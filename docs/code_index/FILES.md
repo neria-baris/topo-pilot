@@ -951,7 +951,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 1228 tracked fil
 | [test_e_gates.py](files/tests/hwbm/test_e_gates.py.md) | python | 354 lines | Job 0280 tests: the real gate chain, the CF extension certificate, the read-only content-address |
 | [test_f_readonly_adapters.py](files/tests/hwbm/test_f_readonly_adapters.py.md) | python | 144 lines | Job 0280 tests (part 2): the read-only content-address check, the real-gate adapters and the |
 | [test_g_release.py](files/tests/hwbm/test_g_release.py.md) | python | 148 lines | Job 0281 tests: release schema hwbm-release-v1, registry loading from release paths, stage |
-| [test_h_freeze.py](files/tests/hwbm/test_h_freeze.py.md) | python | 127 lines | Job 0283 tests: the execution-freeze writer on a temp store and a temp git repo (no real |
+| [test_h_freeze.py](files/tests/hwbm/test_h_freeze.py.md) | python | 137 lines | Job 0283 tests: the execution-freeze writer on a temp store and a temp git repo (no real |
 
 ## tests/hws/
 
@@ -1437,7 +1437,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 1228 tracked fil
 | [hwbm_registry.py](files/tools/hwbm/hwbm_registry.py.md) | python | 288 lines | HWBM registry adapter: own-draw projection, the frozen folder inventory, the sources override |
 | [hwbm_release.py](files/tools/hwbm/hwbm_release.py.md) | python | 94 lines | HWBM release schema hwbm-release-v1 and registry loading from release paths (job 0281). |
 | [hwbm_support.py](files/tools/hwbm/hwbm_support.py.md) | python | 114 lines | HWBM support screen: N2 references per arm, the exact-fraction cap and the per-arm gate |
-| `registry_inventory.json` | json | 402 lines |  |
+| `registry_inventory.json` | json | 407 lines |  |
 
 ## tools/hws/
 

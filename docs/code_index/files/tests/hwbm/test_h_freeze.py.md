@@ -2,7 +2,7 @@
 
 - Source: [tests/hwbm/test_h_freeze.py](../../../../../tests/hwbm/test_h_freeze.py)
 - Kind: python
-- Lines: 127
+- Lines: 137
 
 ## Module docstring
 
@@ -66,4 +66,5 @@
 - **test `test_freeze_reuse_and_measure_bound`** [L106-112]: `def test_freeze_reuse_and_measure_bound(world)`
 - **test `test_g0_accepts_the_written_freeze_as_a_release_freeze`** [L115-122]: `def test_g0_accepts_the_written_freeze_as_a_release_freeze(world, tmp_path)`
 - **test `test_run_stage_record_states_the_enforced_memory_cap`** [L125-127]: `def test_run_stage_record_states_the_enforced_memory_cap()`
+- **test `test_inventory_accepts_d3l_store_and_its_scratch_prefixes`** [L130-137]: `def test_inventory_accepts_d3l_store_and_its_scratch_prefixes(tmp_path)`
 

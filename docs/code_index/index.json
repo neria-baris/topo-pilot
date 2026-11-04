@@ -6,7 +6,7 @@
   "dynamic imports, internal": 77,
   "dynamic imports, stdlib/external literal": 2,
   "files indexed": 1228,
-  "functions and methods (incl. tests)": 12036,
+  "functions and methods (incl. tests)": 12037,
   "import cycles (strongly connected components)": 18,
   "import statements, external": 1109,
   "import statements, internal ambiguous": 6,
@@ -30644,9 +30644,9 @@
   },
   "tests/hwbm/test_h_freeze.py": {
    "kind": "python",
-   "lines": 127,
+   "lines": 137,
    "purpose": "Job 0283 tests: the execution-freeze writer on a temp store and a temp git repo (no real",
-   "sha256": "bf8c760f6cda204fd8d56e2f89952d679e19faac078c477dd87b710c9d130681"
+   "sha256": "687983d5a630f9fdacdba1bca0acb3a63fbca9a8b7c26e9a299f940c84564357"
   },
   "tests/hws/AUTHORSHIP_A.md": {
    "kind": "markdown",
@@ -32660,9 +32660,9 @@
   },
   "tools/hwbm/registry_inventory.json": {
    "kind": "json",
-   "lines": 402,
+   "lines": 407,
    "purpose": "",
-   "sha256": "70a695c6b67cf49702d849b4ba2f4e37884b292fab430f7a5a9391fb3951a6b3"
+   "sha256": "e6a8689951097d3304111227e4b12358d6a0e5769bf6cf9465142e8f6a243e68"
   },
   "tools/hws/API.md": {
    "kind": "markdown",
@@ -135344,6 +135344,16 @@
      "qual": "test_run_stage_record_states_the_enforced_memory_cap",
      "sig": "def test_run_stage_record_states_the_enforced_memory_cap()",
      "start": 125
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 137,
+     "kind": "test",
+     "name": "test_inventory_accepts_d3l_store_and_its_scratch_prefixes",
+     "qual": "test_inventory_accepts_d3l_store_and_its_scratch_prefixes",
+     "sig": "def test_inventory_accepts_d3l_store_and_its_scratch_prefixes(tmp_path)",
+     "start": 130
     }
    ],
    "syspath": [
@@ -327927,5 +327937,5 @@
    ]
   }
  },
- "sources_digest": "9af3e801da3d54a031756aac4777cbc8d40f14fd232fba9c1ae85cd764aa202e"
+ "sources_digest": "3edb916f939184bfcef59141b69d75ee3f31d85f8b898046e0e31b02f1f3a038"
 }

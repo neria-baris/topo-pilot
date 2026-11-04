@@ -112,7 +112,7 @@ def rung_rule(families: dict, se_V: dict, c_alpha_V: float, eps: dict, delta: di
             for s in names:
                 pw = float(projected_power(delta[s], eps[s], se_V[s], c_alpha_V, N))
                 hw = float(projected_halfwidth(se_V[s], c_alpha_V, eps[s], N))
-                lim = M_margin if est.ESTIMANDS[s].kind == "increment" else delta[s]
+                lim = M_margin if est.ESTIMANDS[s.split(":")[-1]].kind == "increment" else delta[s]
                 good = pw >= cfg.POWER and hw <= lim
                 per_stat.setdefault(s, {})[N] = {"power": pw, "halfwidth": hw, "pass": good}
                 ok = ok and good
@@ -224,7 +224,7 @@ def oracle_stage_rows(fit: dict, feas: dict, ref: dict, mask: np.ndarray) -> tup
     import hwbm_carrier as car
     import hwbm_probes as prb
 
-    n, tf, tt = len(fit["canon"]), _o_targets(fit), _o_targets(feas)
+    tf, tt = _o_targets(fit), _o_targets(feas)
     sf, st, plan = _o_sets(fit), _o_sets(feas), prb.make_plan(len(fit["canon"]))
     V = {k: est.variance_norm(v) for k, v in tf.items()}
     if min(V.values()) < est.V_MIN:

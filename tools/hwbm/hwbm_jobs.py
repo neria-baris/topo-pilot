@@ -8,14 +8,10 @@ mapping of callables so the same driver runs on the synthetic dry environment
 from __future__ import annotations  # noqa: I001
 
 import argparse
-import dataclasses
-import hashlib
 import json
-import os
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 
 import hwbm_config as cfg  # first: the sys.path convention
@@ -24,6 +20,7 @@ import hwbm_config as cfg  # first: the sys.path convention
 import hwbm_carrier as car
 import hwbm_decide as dec
 import hwbm_estimands as est
+import hwbm_gates as gt
 import hwbm_inference as inf
 import hwbm_intervention as iv
 import hwbm_known as known
@@ -34,6 +31,14 @@ import hwbm_registry as reg
 import hwbm_support as sup
 import numpy as np
 from c1_records import C1GateFailure
+from hwbm_records import (  # noqa: F401
+    Gates,
+    StageContext,
+    _now,
+    atomic_json,
+    sha256_file,
+    stage_dir,
+)
 from hwbm_registry import (  # noqa: F401
     data_generator,
     end_gate,
@@ -47,57 +52,6 @@ from hwbm_registry import (  # noqa: F401
 from topo_pilot.contracts import SeedTree
 
 STAGES = ("JB1", "O", "JB2", "KC", "ID_REG1", "E1", "REL", "E2", "EXPORT")
-
-@dataclasses.dataclass(frozen=True)
-class StageContext:
-    job_id: str
-    stage: str
-    store: Path
-    release: dict
-    worker_session: str
-    dry: bool
-    attempt_suffix: str
-    policy: object
-    ledger_label: str
-    max_cpu: float
-
-
-def _now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def atomic_json(path: Path, obj) -> None:
-    tmp = Path(str(path) + ".tmp")
-    tmp.write_bytes((json.dumps(obj, sort_keys=True, indent=1, default=float) + "\n").encode())
-    os.replace(tmp, path)
-
-
-def sha256_file(p: Path) -> str:
-    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-
-
-def stage_dir(ctx: StageContext) -> Path:
-    name = ctx.stage + (f"_{ctx.attempt_suffix}" if ctx.attempt_suffix else "")
-    return ctx.store / "stages" / name
-
-
-class Gates:
-    """One gates.jsonl line per gate (append, flushed at once)."""
-
-    def __init__(self, ctx: StageContext, out: Path):
-        self.ctx, self.path, self.names, self.t0 = ctx, out / "gates.jsonl", [], time.process_time()
-
-    def add(self, gate, status="PASS", outcome=None, world=None, model=None, scope="all",
-            values=None, inputs=None):
-        rec = {"gate": gate, "job": self.ctx.job_id, "stage": self.ctx.stage,
-               "attempt_suffix": self.ctx.attempt_suffix, "world": world, "model": model,
-               "status": status, "outcome": outcome, "scope": scope, "values": values or {},
-               "inputs_sha256": inputs or {}, "cpu_s": time.process_time() - self.t0,
-               "ts_utc": _now()}
-        with self.path.open("a", encoding="utf-8", newline="\n") as fh:
-            fh.write(json.dumps(rec, sort_keys=True, default=float) + "\n")
-        self.names.append(gate)
-
 
 # ------------------------------------------------------------------------------------------ stage O
 def _o_world(env, tag, n, log):
@@ -153,8 +107,9 @@ def stage_O(ctx, env, log) -> dict:
             j = O_NAMES.index(f"H_{k}")
             os_[f"h_{k}"] = bd["c_alpha"] * bd["se"][sl][j] * np.sqrt(n / 32768.0) + eps[sl][j]
         g = dec.oracle_gates(os_, {"M": cfg.M_MARGIN})
-        res[tag] = {"gates": g, "stats": {k: {a: float(b) for a, b in v.items()}
-                                          for k, v in os_.items() if isinstance(v, dict)}}
+        res[tag] = {"maps_sha256": gt.maps_sha256(), "gates": g,
+                    "stats": {k: {a: float(b) for a, b in v.items()}
+                              for k, v in os_.items() if isinstance(v, dict)}}
         any_ok = any_ok or g["O-2"]
         for gate in ("O-2", "O-3", "O-4", "O-6"):
             ok = bool(g[gate])
@@ -204,7 +159,9 @@ def stage_ID_REG1(ctx, env, log) -> dict:
 def stage_REL(ctx, env, log) -> dict:
     if not ctx.release.get("accept"):
         cfg.fail("INCONCLUSIVE/AUTHORITY", "REL: coordinator ACCEPT absent")
-    log.add("REL", values={"status": env["registry"]("K-REG2").get("status")})
+    st = env["registry"]("K-REG2").get("status")
+    if gt.run(ctx, env, log, "REL") is None:  # real env: ACCEPT, N*, REG2 sha, worker session
+        log.add("REL", values={"status": st})
     return {"outputs": [], "n_star": ctx.release.get("N")}
 
 
@@ -227,9 +184,13 @@ def _model_sets(env, tag, k, roles):
 
 def stage_E1(ctx, env, log, worlds=None) -> dict:
     rows = dict(env.get("rows", cfg.ROWS))
+    gt.require(ctx, env, log, gt.REAL_E1)  # real env: every gate wired, else FAIL_TECHNICAL
+    gt.run(ctx, env, log, "G0")
     hats, boots, names = [], [], []
     for tag in worlds or env["worlds"]:
         key = cfg.world_key(tag)
+        for name in ("H1", "H2", "ORC"):
+            gt.run(ctx, env, log, name, tag, *(() if name == "H1" else (rows,)), world=tag)
         for k in env["models"][tag]:
             if env["learning"](tag, k) != "PASS":
                 log.add("LRN", "FAIL", "INCONCLUSIVE/NOT_LEARNED", tag, k, "model")
@@ -237,7 +198,8 @@ def stage_E1(ctx, env, log, worlds=None) -> dict:
             sets, carrier, head = _model_sets(env, tag, k,
                                               (("cal", rows["cal"]), ("val", rows["val"])))
             cal, val = sets["cal"], sets["val"]
-            env.get("model_gates", lambda *a: None)(log, tag, k, sets, carrier, head)
+            gt.run(ctx, env, log, "CF", tag, k, sets, world=tag, model=k)
+            gt.run(ctx, env, log, "CR", carrier, val["md"]["a"], world=tag, model=k)
             gauge = car.fit_gauge(cal["c"], cal["md"]["phi"], cal["md"]["supported"])
             agree = car.chart_agreement(val["c"], val["md"]["phi"], val["md"]["supported"], gauge)
             ok = agree >= cfg.CFID_MIN
@@ -245,6 +207,8 @@ def stage_E1(ctx, env, log, worlds=None) -> dict:
                     values={"agreement": agree})
             if not ok:
                 cfg.fail("INCONCLUSIVE/CARRIER_UNAVAILABLE", f"CFID {tag}/{k}")
+            gt.run(ctx, env, log, "KC-R", tag, k, carrier, head, world=tag, model=k)
+            gt.run(ctx, env, log, "SUP", tag, k, cal, val, carrier, world=tag, model=k)
             rng = SeedTree(cfg.MASTERS["valprec"]).generator("boot", cfg.SCOPE, key)
             out = known.run_pipeline(cal, val, rng, env.get("B_val", cfg.B_VAL))
             hats.append(out["theta"]), boots.append(out["boot"])
@@ -277,11 +241,14 @@ def stage_E2(ctx, env, log, n_star=None) -> dict:
     if n_star not in cfg.TEST_RUNGS and not env.get("n_test"):
         cfg.fail("INVALID", "E2 needs N* from the release")
     nt, rows, recs = env.get("n_test", n_star), dict(env.get("rows", cfg.ROWS)), {}
+    gt.require(ctx, env, log, gt.REAL_E2)
     for tag in env["worlds"]:
         key, p = cfg.world_key(tag), env["proc"](tag)
+        gt.run(ctx, env, log, "H2F", tag, nt, world=tag)
         for k in env["models"][tag]:
             sets, carrier, head = _model_sets(env, tag, k, (("cal", rows["cal"]), ("test", nt)))
             tst, cal = sets["test"], sets["cal"]
+            gt.run(ctx, env, log, "T-PRE", tag, k, tst, rows["val"], world=tag, model=k)
             fit = sup.fit_support(cal["a"], cal["canon"][:, 31])
             ref = iv.oracle_reference(tst["orc"]["b32"], p["T"], p["E"], 1 + cfg.DOSE, 1 - cfg.DOSE)
             frames = pl.placebo_frames(carrier.B1, cfg.MASTERS["placebo"], key, str(k))

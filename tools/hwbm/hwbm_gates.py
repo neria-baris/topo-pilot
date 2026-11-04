@@ -1,0 +1,228 @@
+"""HWBM gate chain (job 0280; design D section 14, gate table lines 141-163, job order line 255).
+
+The pure gate functions and the `run` dispatcher the E1/E2/REL drivers use. In the real env
+(`ctx.dry` False) every gate of the chain is mandatory: `env["gates"]` must provide it, and a
+missing gate is FAIL_TECHNICAL. The dry environments carry no gate table, so their stage runs are
+unchanged. The real-root adapters that bind these functions are in hwbm_real_gates.
+"""
+
+from __future__ import annotations  # noqa: I001
+
+import hashlib
+import json
+from fractions import Fraction
+from pathlib import Path
+
+import hwbm_config as cfg  # first: the sys.path convention
+
+# isort: split
+import hwbm_oracle as orc
+import hwbm_registry as reg
+import hwbm_support as sup
+import numpy as np
+from c1_records import C1GateFailure
+
+MISSING = "FAIL_TECHNICAL"
+LINEAGE, ORACLE = "FAIL_TECHNICAL/LINEAGE", "FAIL_TECHNICAL/ORACLE"
+AUTH, CHART = "INCONCLUSIVE/AUTHORITY", "INCONCLUSIVE/CHART_UNAVAILABLE"
+ADDENDA = ("25", "26", "43", "44", "47")
+EXT_CAP = Fraction(1, 10**4)  # k4b_config.CAP: extension certificate (design line 147)
+RISK_CAP = Fraction(1, 100)
+# Registered order (design lines 141-163). REG1 is the ID_REG1 stage; REL is the REL stage.
+E1_ORDER = ("G0", "H1", "H2", "ORC", "LRN", "CF", "CR", "CFID", "KC-R", "SUP", "P1")
+E2_ORDER = ("REL", "H2F", "T-PRE", "SUP", "END")
+REAL_E1 = ("G0", "H1", "H2", "ORC", "CF", "CR", "KC-R", "SUP")  # env["gates"] keys E1 needs
+REAL_E2 = ("H2F", "T-PRE")
+SCOPE = {"G0": "all", "REL": "all", "KC-R": "all"}  # every other gate: that world's cohort
+
+
+def require(ctx, env, log, names) -> None:
+    """Real env: every named gate must be wired before any work starts, else FAIL_TECHNICAL."""
+    if ctx.dry:
+        return
+    have = env.get("gates") or {}
+    miss = [n for n in names if n not in have]
+    if miss:
+        log.add(miss[0], "FAIL", MISSING, scope="all", values={"missing": miss})
+        raise C1GateFailure(MISSING, f"real env lacks gates {miss}")
+
+
+def run(ctx, env, log, name, *args, world=None, model=None, **kw):
+    """Run gate `name` and write its gates.jsonl line (PASS, or FAIL with the status). A dry env
+    without the gate skips it; a real env without it is FAIL_TECHNICAL. A gate may return
+    {"_outcome": status} for a declared non-stopping failure (logged FAIL, the stage continues)."""
+    fn = (env.get("gates") or {}).get(name)
+    scope = SCOPE.get(name, "world")
+    if fn is None:
+        if ctx.dry:
+            return None
+        log.add(name, "FAIL", MISSING, world, model, "all", {"missing": name})
+        raise C1GateFailure(MISSING, f"gate {name} is not wired in the real env")
+    try:
+        vals = dict(fn(*args, **kw) or {})
+    except C1GateFailure as exc:
+        log.add(name, "FAIL", exc.status, world, model, scope, {"reason": str(exc.reason)[:500]})
+        raise
+    out = vals.pop("_outcome", None)
+    log.add(name, "FAIL" if out else "PASS", out, world, model, scope, vals)
+    return vals
+
+
+# ------------------------------------------------------------------------------------- G0
+def _sha(p) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def live_locks(stores) -> list:
+    """RUN.lock present, or OPERATION_ACTIVE.json not {"state": "idle"} (or unreadable)."""
+    live = []
+    for s in map(Path, stores):
+        if (s / "RUN.lock").exists():
+            live.append(str(s / "RUN.lock"))
+        op = s / "OPERATION_ACTIVE.json"
+        if op.exists():
+            try:
+                idle = json.loads(op.read_bytes().decode("utf-8")).get("state") == "idle"
+            except (ValueError, OSError):
+                idle = False
+            if not idle:
+                live.append(str(op))
+    return live
+
+
+def g0(release: dict, stores, hits) -> dict:
+    """AUTHORITY: addenda 25, 26, 43, 44, 47 by sha256; FREEZE; seeds/scopes unused; no live lock
+    or operation in any parent store. Any defect is INCONCLUSIVE/AUTHORITY."""
+    add, got = release.get("addenda") or {}, {}
+    for n in ADDENDA:
+        e = add.get(n) or add.get(int(n)) or {}
+        if not e.get("path") or not Path(e["path"]).is_file():
+            raise C1GateFailure(AUTH, f"G0: addendum {n} file not bound")
+        got[n] = _sha(e["path"])
+        if got[n] != e.get("sha256"):
+            raise C1GateFailure(AUTH, f"G0: addendum {n} sha256 differs from the release")
+    fz = release.get("freeze_sha256")
+    if not fz or not release.get("protocol_sha256"):
+        raise C1GateFailure(AUTH, "G0: FREEZE / protocol sha256 absent from the release")
+    if release.get("freeze_path") and _sha(release["freeze_path"]) != fz:
+        raise C1GateFailure(AUTH, "G0: FREEZE file differs from freeze_sha256")
+    if hits:
+        raise C1GateFailure(AUTH, f"G0: seeds/scopes already in use: {list(hits)[:3]}")
+    live = live_locks(stores)
+    if live:
+        raise C1GateFailure(AUTH, f"G0: live lock/operation {live}")
+    return {"addenda_sha256": got, "freeze_sha256": fz, "stores": [str(s) for s in stores]}
+
+
+# ------------------------------------------------------------------------------- H2 / H2F
+def lineage(registry, tables_by_world: dict, p_d2a: dict) -> dict:
+    """H2 / H2F: tables (canon, ids) or HIST-form disjoint from `registry` and from each other
+    (hwbm_registry.separation, sealed-D-2a predicate included), and rows * p_D2a <= 1/100 per
+    world. Any defect is FAIL_TECHNICAL/LINEAGE; nothing is redrawn."""
+    sep = reg.separation(registry, tables_by_world)
+    if sep["status"] != "PASS":
+        raise C1GateFailure(LINEAGE, json.dumps(sep, default=str)[:2000])
+    risk = {}
+    for w, tabs in tables_by_world.items():
+        rows = sum(len(reg.hwsg_registry._table(t)["seq_ids"]) for t in tabs.values())
+        risk[w] = Fraction(rows) * Fraction(float(p_d2a[w]))
+        if risk[w] > RISK_CAP:
+            raise C1GateFailure(LINEAGE, f"rows * p_D2a = {risk[w]} > 1/100 in world {w}")
+    return {"collisions": sep["collisions"], "risk": {w: str(v) for w, v in risk.items()}}
+
+
+# ------------------------------------------------------------------------------- ORC, T-PRE
+def maps_sha256() -> str:
+    """Digest of the oracle index maps (circular and axial cell of each state, unit circle)."""
+    h = hashlib.sha256()
+    for arr in (orc.STATE_X, orc.STATE_Y, orc.THETA, orc.U):
+        h.update(np.ascontiguousarray(arr, dtype=np.float64).tobytes())
+    h.update(f"{cfg.N_CELLS},{cfg.N_STATES}".encode())
+    return h.hexdigest()
+
+
+def oracle_with_reference(T, E, pi, canon) -> tuple:
+    """(q, reference q): the filter's predictive and the predictive recomputed from b32."""
+    r = orc.oracle_rows(T, E, pi, canon)
+    return r["q"], orc.predictive_rows(r["b32"], T, E)
+
+
+def orc_gate(rows: dict, record_maps) -> dict:
+    """ORC: maps bound to the O record, stochastic sums <= 1e-12, reference rows <= 2e-12
+    relative (hwbm_oracle.check_stochastic). rows = {role: (q, ref)}."""
+    if record_maps != maps_sha256():
+        raise C1GateFailure(ORACLE, "ORC: oracle maps differ from the O record")
+    return {role: orc.check_stochastic(q, ref) for role, (q, ref) in rows.items()}
+
+
+def t_pre_gate(rows: dict, record_maps, fn, rows512) -> dict:
+    """T-PRE: oracle on all TEST rows and frozen maps bound (ORC form), then the bitwise
+    determinism of fn on 512 VAL rows (FAIL_TECHNICAL/DETERMINISM)."""
+    out = orc_gate(rows, record_maps)
+    reg.t_pre(fn, rows512)
+    return dict(out, determinism_rows=int(len(rows512)))
+
+
+# ------------------------------------------------------------------------------- CF, CR
+def extension_certificate(raw: dict, canon, ext, k4b_scores=None, k4b_cert=None) -> dict:
+    """The CF extension certificate: the frozen k4b row bounds (error_bound via k4b_cert) of the
+    endpoint arrays the production extension gives on `canon`; above 1e-4 is CHART_UNAVAILABLE."""
+    if k4b_scores is None or k4b_cert is None:
+        import k4b_cert
+        import k4b_scores
+    T, E, pi = raw["T"], raw["E_canon_shared"], raw["pi"]
+    m = k4b_scores.oracle_moments(T, E, pi, canon, raw["features"])
+    refs = k4b_cert.references(T, E, pi, raw["coords"], canon)
+    a = k4b_scores.endpoint_arrays(ext.phase, ext.supported, m[32], m[4])
+    b = k4b_cert.endpoint_bounds(a, ext.supported, ext.phase, refs, k4b_cert.envelopes())
+    worst = max(Fraction(b["max"][s]) for s in ("minus", "plus", "norm"))
+    if worst > EXT_CAP:
+        raise C1GateFailure(CHART, f"CF: extension certificate {float(worst):.3g} > 1e-4")
+    return {"extension_max_B": float(worst), "extension_cap": float(EXT_CAP)}
+
+
+def cr_gate(carrier, a_val) -> dict:
+    """CR: cond <= 1e8, sigma ratio >= 1e-6 (re-checked), carrier identities <= 1e-10 on VAL."""
+    import hwbm_carrier as car
+
+    if not (carrier.cond_B1 <= cfg.COND_MAX and carrier.sigma_ratio_B1 >= cfg.SIGMA_RATIO_MIN):
+        raise C1GateFailure(car.UNID, f"CR: cond {carrier.cond_B1:.3g}")
+    car.carrier_coords(carrier, a_val)  # raises CARRIER_UNIDENTIFIABLE above IDENT_TOL
+    return {"cond_B1": carrier.cond_B1, "sigma_ratio_B1": carrier.sigma_ratio_B1}
+
+
+# ------------------------------------------------------------------------------- SUP, REL
+def sup_e1(proc: dict, key: str, k, cal: dict, val: dict, carrier) -> dict:
+    """SUP at resid_post_3 on VAL, per arm, from states only. A dose arm outside the N2 support
+    sets INCONCLUSIVE/SUPPORT for the intervention family; the stage continues."""
+    import hwbm_intervention as iv
+    import hwbm_placebo as pl
+
+    try:
+        fit = sup.fit_support(cal["a"], cal["canon"][:, 31])
+        ref = iv.oracle_reference(val["orc"]["b32"], proc["T"], proc["E"], 1 + cfg.DOSE,
+                                  1 - cfg.DOSE)
+        frames = pl.placebo_frames(carrier.B1, cfg.MASTERS["placebo"], key, str(k))
+        g = sup.e1_support(val["a"], carrier, val["c"], val["canon"][:, 31], ref, val["kappa"],
+                           frames, fit)
+    except C1GateFailure as exc:
+        return {"_outcome": exc.status, "reason": str(exc.reason)[:300]}
+    out = {"F_D": g["F_D"], "cap": g["cap"], "dose_ok": g["dose_ok"],
+           "placebo_unsupported": len(g["placebo_unsupported"])}
+    return out if g["status"] == "PASS" else dict(out, _outcome=g["status"])
+
+
+def rel_gate(release: dict, worker_session: str, reg2_sha: str, live_session=None) -> dict:
+    """REL: coordinator ACCEPT; the release binds N* (a TEST rung), the REG2 sha256 and the worker
+    session. Anything absent is INCONCLUSIVE/AUTHORITY and no TEST row is drawn."""
+    if not release.get("accept"):
+        raise C1GateFailure(AUTH, "REL: coordinator ACCEPT absent")
+    if release.get("N") not in cfg.TEST_RUNGS:
+        raise C1GateFailure(AUTH, f"REL: N* {release.get('N')!r} is not a registered rung")
+    if not reg2_sha or release.get("reg2_sha256") != reg2_sha:
+        raise C1GateFailure(AUTH, "REL: release does not bind this K-REG2 sha256")
+    if not worker_session or release.get("worker_session") != worker_session:
+        raise C1GateFailure(AUTH, "REL: release does not bind the worker session")
+    if live_session and live_session != worker_session:
+        raise C1GateFailure(AUTH, "REL: running session differs from the bound worker session")
+    return {"n_star": release["N"], "reg2_sha256": reg2_sha}

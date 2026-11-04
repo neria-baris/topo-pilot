@@ -421,3 +421,10 @@ Tests live in `tests/hwbm/`, `test_a_*.py` and `test_b_*.py`; neither author see
 - **OQ-7 O-1 identity.** `check_multiplier_against_T` assumes axial moves at the boundary do not change the circular coordinate, so `f_k(x,y) = e^{ik theta_x}` is an eigenfunction of `T` exactly; if the world kernel has a boundary rule that breaks this, O-1 fails by design and the identity must be restated for the actual `T`.
 - **OQ-8 Ridge standardisation ddof.** `x4f_scores.standardizer` uses the population sd; this contract adopts it (`ddof=0`) for probes and `variance_norm`.
 - **OQ-9 E2 watchdog scaling.** `watchdog_for("E2", N)` follows D§14 `7500 * N*/8192` per world; the contract takes the E1 bound 15,000 per world as stated.
+
+## 23. Real gate chain (job 0280; rulings of job 0278)
+- `hwbm_gates` holds the gate functions and `run(ctx, env, log, name, ...)`. In the real env (`ctx.dry` False) `env["gates"]` must provide every gate (`REAL_E1`, `REAL_E2`, `REL`); an absent gate is `FAIL_TECHNICAL`. Dry envs carry no `gates` table and run unchanged. `hwbm_real_gates.RealGates` binds the real implementations.
+- E1 order per D§14: `G0` (once), then per world `H1`, `H2`, `ORC`; per model `LRN`, `CF` (chart fidelity plus the extension certificate, max B <= 1e-4 else `INCONCLUSIVE/CHART_UNAVAILABLE`), `CR`, `CFID`, `KC-R`, `SUP`; then `P1`. REL stage: `REL` (ACCEPT, N* rung, REG2 sha256, worker session). E2 per world `H2F`, per model `T-PRE`, then `SUP`, `END`.
+- The O record (`oracle_stats.json`) carries `maps_sha256` per world; `ORC` and `T-PRE` require the recomputed oracle maps digest to equal it.
+- Parent stores are opened with `hwbm_readonly.readonly_store`; process builders run through `check_process`: an absent, incomplete or altered spec is `FAIL_TECHNICAL/IDENTITY`, and no write reaches a parent store.
+- `kc_r` and `kr3` live in `hwbm_kcr` (re-exported by `hwbm_known`); stage records and the gate log live in `hwbm_records` (re-exported by `hwbm_jobs`).

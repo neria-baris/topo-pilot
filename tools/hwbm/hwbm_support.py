@@ -94,3 +94,21 @@ def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, f
     return {"interv": interv, "support": gate, "fallback_rate": rate,
             "max_placebo": float(np.nanmax(a_p)) if mask.any() else float("nan"),
             "degenerate": pl.placebo_degenerate(rate)}
+
+
+def e1_support(a, carrier, c, w32, ref, kappa, frames, fit) -> dict:
+    """E1 SUP gate on VAL: the same arms and per-arm cap as `intervention_rows`, built from
+    states only (no patched forward pass, so no intervention logits are formed in E1)."""
+    import hwbm_intervention as iv
+    import hwbm_placebo as pl
+
+    d, B1, a0 = cfg.DOSE, carrier.B1, carrier.a0
+    ap, am = iv.dose_states(a, a0, B1, c, d)
+    arms = {"a_plus": ap, "a_minus": am}
+    for p, Q in enumerate(frames, 1):
+        pa = pl.placebo_arms(a, a0, B1, c, Q, d)
+        arms[f"pl{p}_plus"], arms[f"pl{p}_minus"] = pa["plus"], pa["minus"]
+    for tag, rep in zip(("plus", "minus"), iv.phase_arm(a, a0, B1, c, d)):
+        arms[f"phase_{tag}"] = rep
+    mask = iv.eligibility(ref["q_plus"], ref["q_nat"], ref["q_minus"], kappa, ref["feasible"])
+    return support_gate(fit, w32, a, arms, mask)

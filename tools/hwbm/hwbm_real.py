@@ -17,13 +17,14 @@ from __future__ import annotations  # noqa: I001
 import contextlib
 import json
 import shutil
+import types
 from pathlib import Path
 
 import hwbm_config as cfg  # first: the sys.path convention
 
 # isort: split
 import hwbm_inference as inf
-import hwbm_known as known
+import hwbm_readonly as ro
 import hwbm_registry as reg
 import hwsc_config
 import hwsc_data
@@ -93,7 +94,7 @@ class RealEnv:
         self.parent = self.root / "hwsg-store"
         self.policy = HwbmPolicy(ctx.stage)
         self._proc, self._samples, self._models, self._cks = {}, {}, {}, {}
-        self._charts, self._inputs, self._table = {}, {}, None
+        self._charts, self._inputs, self._table, self._ext = {}, {}, None, {}
 
     # ------------------------------------------------------------------ paths and records
     def wdir(self, tag) -> Path:
@@ -110,11 +111,13 @@ class RealEnv:
     # ------------------------------------------------------------------ process, data
     def proc(self, tag) -> dict:
         if tag not in self._proc:
-            st = hwsg_oracle.store_for(self.wdir(tag))
+            st = ro.readonly_store(self.wdir(tag))  # content-address check, no write (job 0280)
             if tag == "w*":
-                raw, p = hwsc_data.build_process_c(st), 1 - 4 * float(hwsc_config.NEIGHBOUR)
+                raw = ro.check_process(hwsc_data.build_process_c, st)
+                p = 1 - 4 * float(hwsc_config.NEIGHBOUR)
             else:
-                raw, p = hwsg_oracle.build_process_g(st, tag), float(gc.world(tag).p_float)
+                raw = ro.check_process(hwsg_oracle.build_process_g, st, tag)
+                p = float(gc.world(tag).p_float)
             self._proc[tag] = {"T": np.asarray(raw["T"]), "E": np.asarray(raw["E_canon_shared"]),
                                "pi": np.asarray(raw["pi"]), "p": p, "raw": raw}
         return self._proc[tag]
@@ -136,7 +139,7 @@ class RealEnv:
     # ------------------------------------------------------------------ identity (H1)
     def identity(self, tag) -> bool:
         wd, p = self.wdir(tag), self.proc(tag)
-        st, same = hwsg_oracle.store_for(wd), True
+        st, same = ro.readonly_store(wd), True
         if tag == "w*":
             ident = hwsc_data.process_identity(st, p["raw"])
         else:
@@ -177,7 +180,7 @@ class RealEnv:
             from topo_pilot.contracts import Checkpoint
 
             ids = self.check_checkpoints(tag)
-            st = hwsg_oracle.store_for(self.wdir(tag))
+            st = ro.readonly_store(self.wdir(tag))
             self._cks[(tag, j)] = st.load(Checkpoint, ids[j], consumer="experiment")
         return self._cks[(tag, j)]
 
@@ -225,8 +228,14 @@ class RealEnv:
         a = c2_model.activations3(self._model(tag, j), inputs)["resid_post_3"]
         pr = self.production_charts(tag)[j]
         ext = k4b_charts.extend(pr["chart"], pr["gauge"], a, self.chart_cfg())
+        self._ext[(tag, j, role)] = ext
         return {"a": a, "phi": np.asarray(ext.phase, dtype=np.float64),
                 "supported": np.asarray(ext.supported, dtype=bool)}
+
+    def extension(self, tag, k, role, n) -> types.SimpleNamespace:
+        """The production-chart extension of the first n rows of the latest `role` draw."""
+        e = self._ext[(tag, int(k), role)]
+        return types.SimpleNamespace(phase=e.phase[:n], supported=e.supported[:n])
 
     def head(self, tag, k) -> dict:
         import c2_model
@@ -288,23 +297,6 @@ class RealEnv:
             raise C1GateFailure(res["status"], json.dumps(res["per_model"], default=str)[:2000])
         return res["per_model"][j]
 
-    def model_gates(self, log, tag, k, sets, carrier, head) -> None:
-        """E1 hook (after the carrier fit): CF, CR record, KC-R on the real model."""
-        j = int(k)
-        cf = self.chart_fidelity(tag, j, sets["val"]["md"]["a"],
-                                 self.ids(tag, "val", cfg.ROWS["val"], 0))
-        log.add("CF", world=tag, model=j, scope="world",
-                values={"fidelity": cf["fidelity"], "resultant": cf["resultant"]})
-        log.add("CR", world=tag, model=j, scope="world",
-                values={"cond_B1": carrier.cond_B1, "sigma_ratio_B1": carrier.sigma_ratio_B1})
-        kc = known.kc_r(self._model(tag, j), head["basis"], carrier.B1,
-                        {"inputs": self._inputs[(tag, j, "val")]}, self.policy)
-        ok = all(v["pass"] for v in kc.values())
-        log.add("KC-R", "PASS" if ok else "FAIL", None if ok else "FAIL_TECHNICAL/KNOWN_CASE",
-                tag, j, "model", values={n: v["value"] for n, v in kc.items()})
-        if not ok:
-            raise C1GateFailure("FAIL_TECHNICAL/KNOWN_CASE", f"KC-R {tag}/{j}: {kc}")
-
     # ------------------------------------------------------------------ O gates, eps, registry
     def o_gates(self, tag) -> dict:
         f = self.ctx.store / "stages" / "O" / "oracle_stats.json"
@@ -328,10 +320,12 @@ class RealEnv:
 
 
 def real_env(ctx, root=None) -> dict:
+    from hwbm_real_gates import RealGates
+
     r = RealEnv(ctx, root)
     return {"worlds": WORLDS, "models": {t: list(r.masters(t)) for t in WORLDS},
             "proc": r.proc, "sample": r.sample, "ids": r.ids, "identity": r.identity,
             "learning": r.learning, "model_rows": r.model_rows, "head": r.head,
             "logits": r.logits, "eps_for": r.eps_for, "registry": r.registry,
-            "o_gates": r.o_gates, "model_gates": r.model_gates, "real": r}
+            "o_gates": r.o_gates, "gates": RealGates(r).table(), "real": r}
 

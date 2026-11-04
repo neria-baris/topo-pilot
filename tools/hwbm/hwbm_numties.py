@@ -131,17 +131,23 @@ def _unmasked_terms(iv: dict) -> dict:
     return out
 
 
-def a_rad_elig_terms(row_err: dict, sel, theta_a: float, theta_pl: float) -> tuple:
-    """Max row term, over the ambiguous eligibility rows whatever their current mask, of A_rad
-    (|num_i| + |theta| den_i) and of A_rad - mean A_p (adding the mean placebo |num_i| and
-    |mean A_p| den_i), from the unmasked terms of fraction_row_errs."""
+def a_rad_elig_terms(row_err: dict, sel) -> dict:
+    """Over the ambiguous eligibility rows, whatever their current mask (unmasked terms of
+    fraction_row_errs): maxnum = max |num_i|, maxden = max den_i, maxnum_pl = max (|num_i| +
+    mean placebo |num_i|)."""
     amb = sel(row_err["elig_amb"]) > 0
     num, den = sel(row_err["elig_num_u"])[amb], sel(row_err["elig_den_u"])[amb]
-    t_a = float(np.max(num + abs(theta_a) * den, initial=0.0))
-    if "elig_pl_u" not in row_err:
-        return t_a, t_a
-    pl = sel(row_err["elig_pl_u"])[amb]
-    return t_a, float(np.max(num + pl + (abs(theta_a) + abs(theta_pl)) * den, initial=0.0))
+    pl = sel(row_err["elig_pl_u"])[amb] if "elig_pl_u" in row_err else np.zeros_like(num)
+    mx = lambda x: float(np.max(x, initial=0.0))  # noqa: E731
+    return {"maxnum": mx(num), "maxden": mx(den), "maxnum_pl": mx(num + pl)}
+
+
+def toggle_bound(k: float, D: float, maxnum: float, maxden: float, theta: float) -> float:
+    """Exact bound of |N'/D' - N/D| when k rows toggle (each |num| <= maxnum, den <= maxden):
+    (k maxnum + |theta| k maxden) / (D - k maxden); inf (not executable) if D <= k maxden."""
+    if not D > k * maxden:
+        return float("inf")
+    return (k * maxnum + abs(theta) * k * maxden) / (D - k * maxden)
 
 
 def limit_for(name: str) -> float:

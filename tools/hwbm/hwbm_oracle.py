@@ -200,6 +200,12 @@ def i_projection(b: np.ndarray, s: float, tol: float = 1e-12, max_iter: int = 20
             "iterations": int(iters[0])}
 
 
+def i_projection_rows(B: np.ndarray, s: float, tol: float = 1e-12, max_iter: int = 200):
+    """Batched i_projection over rows of B [n,144]: (b_s [n,144], feasible [n], residual [n])."""
+    bs, conv, res, _ = _iproj_batch(np.asarray(B, dtype=np.float64), float(s), tol, max_iter)
+    return np.where(conv[:, None], bs, np.nan), conv, res
+
+
 def predictive_rows(b: np.ndarray, T: np.ndarray, E: np.ndarray) -> np.ndarray:
     return hws_oracle.predictive(b, T, E)
 

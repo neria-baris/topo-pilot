@@ -4,7 +4,8 @@
 working tree differs only under tools/hwbm, tests/hwbm, docs/code_index and the tree is clean;
 (c) the reused files (everything outside tools/hwbm that tools/hwbm imports, transitively inside
 the repo) hash to the freeze table, and the table lists exactly the current imports; (d) the
-defaults/globals audit: no code for it exists, so the gate reports it as absent. Any defect is
+runtime globals (torch threads, OMP/MKL/OPENBLAS threads, torch default dtype, python/numpy/torch
+versions) equal the freeze environment or the registered values. Any defect is
 INVALID. `stub_git` (dry runs only) skips (b)."""
 
 from __future__ import annotations  # noqa: I001
@@ -23,6 +24,9 @@ import hwbm_config as cfg  # noqa: F401  first: the sys.path convention
 from c1_records import C1GateFailure
 
 INVALID = "INVALID"
+THREAD_ENV = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS")
+REGISTERED_GLOBALS = {"torch_num_threads": 1, "thread_env": dict.fromkeys(THREAD_ENV, "1"),
+                      "torch_default_dtype": "torch.float32"}
 ALLOWED = ("tools/hwbm/", "tests/hwbm/", "docs/code_index/")
 HERE = Path(__file__).resolve().parent
 
@@ -86,7 +90,37 @@ def _git_lines(repo, *args) -> list:
     return [ln for ln in out.decode("utf-8").splitlines() if ln]
 
 
-def s0(release: dict, repo=None, stub_git: bool = False, current_reuse=None) -> dict:
+def runtime_globals() -> dict:
+    """The live process globals S0(d) audits (versions as hwsc_records.environment reports)."""
+    import os
+    import sys
+
+    import numpy
+    import torch
+
+    return {"torch_num_threads": torch.get_num_threads(),
+            "thread_env": {k: os.environ.get(k) for k in THREAD_ENV},
+            "torch_default_dtype": str(torch.get_default_dtype()),
+            "python": sys.version, "numpy": numpy.__version__, "torch": torch.__version__}
+
+
+def audit_globals(fz: dict, live: dict) -> list:
+    """Mismatches between the live globals and the registered values / the freeze environment."""
+    reg, env, bad = fz.get("registered_globals") or REGISTERED_GLOBALS, fz.get("environment"), []
+    for k in ("torch_num_threads", "torch_default_dtype"):
+        if live.get(k) != reg.get(k):
+            bad.append(f"{k} is {live.get(k)!r}, registered {reg.get(k)!r}")
+    for k, want in (reg.get("thread_env") or {}).items():
+        if (live.get("thread_env") or {}).get(k) != want:
+            bad.append(f"{k} is {(live.get('thread_env') or {}).get(k)!r}, registered {want!r}")
+    for k in ("python", "numpy", "torch"):
+        if not isinstance(env, dict) or live.get(k) != env.get(k):
+            bad.append(f"{k} version differs from the freeze environment")
+    return bad
+
+
+def s0(release: dict, repo=None, stub_git: bool = False, current_reuse=None,
+       live_globals=None) -> dict:
     repo = Path(repo or cfg.REPO)
     try:
         fz_path = Path(release["freeze_path"])
@@ -119,10 +153,11 @@ def s0(release: dict, repo=None, stub_git: bool = False, current_reuse=None) -> 
     else:
         bad += [f"reused file differs: {p}" for p, h in table.items()
                 if not (repo / p).is_file() or _sha(repo / p) != h]
+    bad += audit_globals(fz, runtime_globals() if live_globals is None else live_globals)  # (d)
     if bad:
         raise C1GateFailure(INVALID, "S0: " + "; ".join(bad))
     return {"h_exec": fz["h_exec"], "reuse_files": len(table), "git_checked": not stub_git,
-            "defaults_audit": "absent: no code for the defaults/globals audit exists"}
+            "globals_audited": True}
 
 
 def gate(ctx, log):

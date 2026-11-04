@@ -15,6 +15,7 @@ import hwbm_config as cfg  # noqa: F401  first: the sys.path convention
 
 # isort: split
 from c1_records import C1GateFailure
+from hwbm_s0 import REGISTERED_GLOBALS
 from hwsc_records import environment, utc
 
 BINDING = "FAIL_TECHNICAL/BINDING"
@@ -83,7 +84,8 @@ def freeze_hwbm(store, repo, h_exec, design_path, design_sha_path, request_path,
            "stage_measure_record": ({"file": Path(stage_measure).name,
                                      "sha256": _file_sha(stage_measure)}
                                     if stage_measure else None),
-           "reuse_sha256": reuse, "memory": MEMORY, "environment": environment(),
+           "reuse_sha256": reuse, "memory": MEMORY, "registered_globals": REGISTERED_GLOBALS,
+           "environment": environment(),
            "created_utc": utc()}
     with (store / name).open("x", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(rec, indent=1, sort_keys=True, default=str) + "\n")

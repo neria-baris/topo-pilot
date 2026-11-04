@@ -2,6 +2,17 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
+| `test_handoff_rows_malformed_json_is_incomplete` | test | `test_handoff_rows_malformed_json_is_incomplete` | [tests/x6_stage1/test_b_seed_pool_reg.py:269](../../tests/x6_stage1/test_b_seed_pool_reg.py#L269) |  |
+| `test_handoff_scan_finds_token_lists_and_ignores_others` | test | `test_handoff_scan_finds_token_lists_and_ignores_others` | [tests/c1prime_registry/test_registry_builder.py:61](../../tests/c1prime_registry/test_registry_builder.py#L61) |  |
+| `test_handoff_values` | test | `test_handoff_values` | [tests/hwsc/test_a_law.py:67](../../tests/hwsc/test_a_law.py#L67) |  |
+| `test_harmonic_basis` | test | `test_harmonic_basis` | [tests/hwbm/test_a_oracle_math.py:264](../../tests/hwbm/test_a_oracle_math.py#L264) |  |
+| `test_harmonic_dependent_when_the_k1_variant_changes_the_category` | test | `test_harmonic_dependent_when_the_k1_variant_changes_the_category` | [tests/c2_readout/test_a_scope.py:301](../../tests/c2_readout/test_a_scope.py#L301) |  |
+| `test_harmonics_column_order` | test | `test_harmonics_column_order` | [tests/c2_readout/test_b_fwl_l1.py:57](../../tests/c2_readout/test_b_fwl_l1.py#L57) |  |
+| `test_head_carries_the_readout_basis_and_ln_epsilon` | test | `test_head_carries_the_readout_basis_and_ln_epsilon` | [tests/hwbm/test_d_real_env.py:270](../../tests/hwbm/test_d_real_env.py#L270) |  |
+| `test_head_decoy_is_the_base_with_a_new_head` | test | `test_head_decoy_is_the_base_with_a_new_head` | [tests/c2_nd/test_b_decoy_model.py:166](../../tests/c2_nd/test_b_decoy_model.py#L166) |  |
+| `test_head_edit_formula` | test | `test_head_edit_formula` | [tests/c2_nd/test_b_decoy_model.py:135](../../tests/c2_nd/test_b_decoy_model.py#L135) |  |
+| `test_head_without_subprocess_matches_git` | test | `test_head_without_subprocess_matches_git` | [tests/circle_history/test_builder_guards.py:113](../../tests/circle_history/test_builder_guards.py#L113) |  |
+| `test_headroom_at_3x_false` | test | `test_headroom_at_3x_false` | [tests/hwsg/test_a_selection.py:177](../../tests/hwsg/test_a_selection.py#L177) |  |
 | `test_headroom_below_threshold_fails` | test | `test_headroom_below_threshold_fails` | [tests/hwsg/test_a_selection.py:189](../../tests/hwsg/test_a_selection.py#L189) |  |
 | `test_headroom_threshold_equality_passes` | test | `test_headroom_threshold_equality_passes` | [tests/hwsg/test_a_selection.py:183](../../tests/hwsg/test_a_selection.py#L183) |  |
 | `test_heads_read_ln_final_out_and_forward_returns_requested_hooks` | test | `test_heads_read_ln_final_out_and_forward_returns_requested_hooks` | [tests/learner/test_multihorizon.py:151](../../tests/learner/test_multihorizon.py#L151) |  |
@@ -1739,6 +1750,7 @@
 | `test_run_metrics_and_probes_deferred` | test | `test_run_metrics_and_probes_deferred` | [tests/prediction/test_stage.py:70](../../tests/prediction/test_stage.py#L70) |  |
 | `test_run_oracle_is_bayesfilter_with_the_section_3_3_indices` | test | `test_run_oracle_is_bayesfilter_with_the_section_3_3_indices` | [tests/c1prime/test_a_oracle_named.py:101](../../tests/c1prime/test_a_oracle_named.py#L101) |  |
 | `test_run_skips_a_missing_gate_in_dry_and_fails_in_real` | test | `test_run_skips_a_missing_gate_in_dry_and_fails_in_real` | [tests/hwbm/test_e_gates.py:97](../../tests/hwbm/test_e_gates.py#L97) |  |
+| `test_run_stage_record_states_the_enforced_memory_cap` | test | `test_run_stage_record_states_the_enforced_memory_cap` | [tests/hwbm/test_h_freeze.py:125](../../tests/hwbm/test_h_freeze.py#L125) |  |
 | `test_run_train_existing_record_is_rerun` | test | `test_run_train_existing_record_is_rerun` | [tests/hwsc/test_b_train_hold.py:154](../../tests/hwsc/test_b_train_hold.py#L154) |  |
 | `test_run_train_nonfinite_loss` | test | `test_run_train_nonfinite_loss` | [tests/hwsc/test_b_train_hold.py:184](../../tests/hwsc/test_b_train_hold.py#L184) |  |
 | `test_run_train_owner_stop_at_hold_writes_record` | test | `test_run_train_owner_stop_at_hold_writes_record` | [tests/hwsc/test_b_train_hold.py:174](../../tests/hwsc/test_b_train_hold.py#L174) |  |
@@ -3003,6 +3015,7 @@
 | `world` | function | `world` | [tests/c1prime/test_a_release_meter.py:59](../../tests/c1prime/test_a_release_meter.py#L59) |  |
 | `world` | function | `world` | [tests/c2_nd/test_b_lineage.py:48](../../tests/c2_nd/test_b_lineage.py#L48) |  |
 | `world` | function | `world` | [tests/c2_nd/test_impl_dry_hs.py:62](../../tests/c2_nd/test_impl_dry_hs.py#L62) |  |
+| `world` | function | `world` | [tests/hwbm/test_h_freeze.py:28](../../tests/hwbm/test_h_freeze.py#L28) |  |
 | `world` | function | `world` | [tests/hwsb/test_b_e4path.py:98](../../tests/hwsb/test_b_e4path.py#L98) |  |
 | `world` | function | `world` | [tests/hwsb/test_b_hold.py:159](../../tests/hwsb/test_b_hold.py#L159) |  |
 | `world` | function | `world` | [tests/hwsu/test_a_of_oracle.py:35](../../tests/hwsu/test_a_of_oracle.py#L35) |  |
@@ -3016,7 +3029,7 @@
 | `world_id` | function | `world_id` | [src/topo_pilot/experiment/s2.py:55](../../src/topo_pilot/experiment/s2.py#L55) | The unique WorldSpec of ``family`` with the configured dims and metric. |
 | `world_identity` | function | `world_identity` | [tools/x4_oracle_profile/inputs.py:93](../../tools/x4_oracle_profile/inputs.py#L93) | 12x12 cylinder (x periodic) from coords; stored edges and T support match that lattice. |
 | `world_kernels` | function | `world_kernels` | [tools/d2a/d2a_world.py:86](../../tools/d2a/d2a_world.py#L86) | Per-block filters: ``T_C``, ``T_M`` (``T_C`` twice for CC), ``E``, ``mu_C``, ``mu_M``. |
-| `world_key` | function | `world_key` | [tools/hwbm/hwbm_config.py:92](../../tools/hwbm/hwbm_config.py#L92) | The WorldDef.key of a registered world (w* is hwsg_config.W_STAR); hi and w0 are out. |
+| `world_key` | function | `world_key` | [tools/hwbm/hwbm_config.py:94](../../tools/hwbm/hwbm_config.py#L94) | The WorldDef.key of a registered world (w* is hwsg_config.W_STAR); hi and w0 are out. |
 | `world_key` | function | `world_key` | [tools/hws/hws_worlds.py:72](../../tools/hws/hws_worlds.py#L72) |  |
 | `world_look` | function | `world_look` | [tools/hws/hws_oracle.py:162](../../tools/hws/hws_oracle.py#L162) |  |
 | `world_ph` | function | `world_ph` | [src/topo_pilot/experiment/s1.py:49](../../src/topo_pilot/experiment/s1.py#L49) | Diagrams (H0, H1) of the world's ``dist`` or ``dist_graph`` and the scale s (q95). |

@@ -136,6 +136,7 @@
 - [tools/hwbm/hwbm_config.py](../hwbm/hwbm_config.py.md) (line 30, import)
 - [tools/hwbm/hwbm_dry.py](../hwbm/hwbm_dry.py.md) (line 27, import)
 - [tools/hwbm/hwbm_estimands.py](../hwbm/hwbm_estimands.py.md) (line 21, import)
+- [tools/hwbm/hwbm_freeze.py](../hwbm/hwbm_freeze.py.md) (line 17, import)
 - [tools/hwbm/hwbm_gates.py](../hwbm/hwbm_gates.py.md) (line 25, import)
 - [tools/hwbm/hwbm_inference.py](../hwbm/hwbm_inference.py.md) (line 23, import)
 - [tools/hwbm/hwbm_intervention.py](../hwbm/hwbm_intervention.py.md) (line 16, import)

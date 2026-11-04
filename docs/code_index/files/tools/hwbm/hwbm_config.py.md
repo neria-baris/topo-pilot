@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_config.py](../../../../../tools/hwbm/hwbm_config.py)
 - Kind: python
-- Lines: 144
+- Lines: 146
 
 ## Module docstring
 
@@ -58,6 +58,7 @@
 - [tools/hwbm/hwbm_decide.py](hwbm_decide.py.md) (line 11, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 15, import)
 - [tools/hwbm/hwbm_dry_mem.py](hwbm_dry_mem.py.md) (line 15, import)
+- [tools/hwbm/hwbm_freeze.py](hwbm_freeze.py.md) (line 14, import)
 - [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 17, import)
 - [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 17, import)
 - [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 9, import)
@@ -96,6 +97,8 @@
 - `HERE`
 - `IDENT_TOL`
 - `MASTERS`
+- `MEMORY_JOB_CAP`
+- `MEMORY_PROCESS_RULED`
 - `MODE_MIN`
 - `M_MARGIN`
 - `N_CELLS`
@@ -124,10 +127,10 @@
 
 ## Classes and functions
 
-- **function `world_key`** [L92-98]: `def world_key(tag: str) -> str` - The WorldDef.key of a registered world (w* is hwsg_config.W_STAR); hi and w0 are out.
-- **class `ModelId`** [L102-106] decorators: @dataclasses.dataclass(frozen=True)
-- **function `model_table`** [L112-119]: `def model_table() -> tuple[ModelId, ...]` - The nine step-5000 models: w* 620301-3, lo 620611-3, mid 620621-3 (D section 2).
-- **function `seed_for`** [L122-125]: `def seed_for(role: str) -> int`
-- **function `hwsus_forbidden`** [L128-138]: `def hwsus_forbidden(token: str) -> bool` - True for names or integers belonging to HWSUS (hwsus-, RES-HWSUS-, 640201-640220,
-- **function `fail`** [L141-144]: `def fail(status: str, reason: str) -> NoReturn`
+- **function `world_key`** [L94-100]: `def world_key(tag: str) -> str` - The WorldDef.key of a registered world (w* is hwsg_config.W_STAR); hi and w0 are out.
+- **class `ModelId`** [L104-108] decorators: @dataclasses.dataclass(frozen=True)
+- **function `model_table`** [L114-121]: `def model_table() -> tuple[ModelId, ...]` - The nine step-5000 models: w* 620301-3, lo 620611-3, mid 620621-3 (D section 2).
+- **function `seed_for`** [L124-127]: `def seed_for(role: str) -> int`
+- **function `hwsus_forbidden`** [L130-140]: `def hwsus_forbidden(token: str) -> bool` - True for names or integers belonging to HWSUS (hwsus-, RES-HWSUS-, 640201-640220,
+- **function `fail`** [L143-146]: `def fail(status: str, reason: str) -> NoReturn`
 

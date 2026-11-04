@@ -949,6 +949,7 @@
 | `_file` | function | `_file` | [tests/hwsc/test_r_0181_g0c_lineage_order.py:26](../../tests/hwsc/test_r_0181_g0c_lineage_order.py#L26) |  |
 | `_file` | function | `_file` | [tests/hwsd/test_b_registry_r10.py:198](../../tests/hwsd/test_b_registry_r10.py#L198) |  |
 | `_file_sha` | function | `_file_sha` | [tools/c1prime/c1_data.py:87](../../tools/c1prime/c1_data.py#L87) |  |
+| `_file_sha` | function | `_file_sha` | [tools/hwbm/hwbm_freeze.py:40](../../tools/hwbm/hwbm_freeze.py#L40) |  |
 | `_file_sha` | function | `_file_sha` | [tools/x6_stage1/x6s1_data.py:236](../../tools/x6_stage1/x6s1_data.py#L236) |  |
 | `_file_sha` | function | `_file_sha` | [tools/x6_stage1/x6s1_registry.py:49](../../tools/x6_stage1/x6s1_registry.py#L49) |  |
 | `_files` | function | `_files` | [tests/hwsu/test_b_of_config.py:126](../../tests/hwsu/test_b_of_config.py#L126) |  |
@@ -1115,6 +1116,7 @@
 | `_generic` | function | `_generic` | [tools/c2_readout/c2_decide.py:175](../../tools/c2_readout/c2_decide.py#L175) |  |
 | `_geometry` | function | `_geometry` | [tests/c2_readout/test_a_partition.py:54](../../tests/c2_readout/test_a_partition.py#L54) |  |
 | `_get` | function | `_get` | [tests/hwsu/test_b_u2_binding.py:36](../../tests/hwsu/test_b_u2_binding.py#L36) |  |
+| `_git` | function | `_git` | [tests/hwbm/test_h_freeze.py:23](../../tests/hwbm/test_h_freeze.py#L23) |  |
 | `_git` | function | `_git` | [tests/hws/test_b_records.py:197](../../tests/hws/test_b_records.py#L197) |  |
 | `_git` | function | `_git` | [tests/hwsu/test_b_of_freeze.py:35](../../tests/hwsu/test_b_of_freeze.py#L35) |  |
 | `_git` | function | `_git` | [tests/hwsu/test_b_u2_freeze.py:33](../../tests/hwsu/test_b_u2_freeze.py#L33) |  |
@@ -1122,6 +1124,7 @@
 | `_git` | function | `_git` | [tools/c2_nd/nd_driver.py:232](../../tools/c2_nd/nd_driver.py#L232) |  |
 | `_git` | function | `_git` | [tools/d1_seam/d1_seam_checks.py:247](../../tools/d1_seam/d1_seam_checks.py#L247) |  |
 | `_git` | function | `_git` | [tools/d2a/d2a_world.py:262](../../tools/d2a/d2a_world.py#L262) |  |
+| `_git` | function | `_git` | [tools/hwbm/hwbm_freeze.py:32](../../tools/hwbm/hwbm_freeze.py#L32) |  |
 | `_git` | function | `_git` | [tools/hws/hws_records.py:226](../../tools/hws/hws_records.py#L226) |  |
 | `_git` | function | `_git` | [tools/hwsb/hwsb_records.py:83](../../tools/hwsb/hwsb_records.py#L83) |  |
 | `_git` | function | `_git` | [tools/hwsc/hwsc_records.py:161](../../tools/hwsc/hwsc_records.py#L161) |  |
@@ -2371,6 +2374,7 @@
 | `_sha` | function | `_sha` | [tests/c2_readout/test_b_lineage.py:77](../../tests/c2_readout/test_b_lineage.py#L77) |  |
 | `_sha` | function | `_sha` | [tests/c2_readout/test_b_policy.py:209](../../tests/c2_readout/test_b_policy.py#L209) |  |
 | `_sha` | function | `_sha` | [tests/c2_readout/test_b_registry.py:45](../../tests/c2_readout/test_b_registry.py#L45) |  |
+| `_sha` | function | `_sha` | [tests/hwbm/test_h_freeze.py:19](../../tests/hwbm/test_h_freeze.py#L19) |  |
 | `_sha` | function | `_sha` | [tests/hws/test_b_kc1.py:53](../../tests/hws/test_b_kc1.py#L53) |  |
 | `_sha` | function | `_sha` | [tests/hwsc/test_b_records.py:45](../../tests/hwsc/test_b_records.py#L45) |  |
 | `_sha` | function | `_sha` | [tests/hwsc/test_b_registry.py:74](../../tests/hwsc/test_b_registry.py#L74) |  |
@@ -2400,6 +2404,7 @@
 | `_sha` | function | `_sha` | [tools/c1prime/c1_release.py:29](../../tools/c1prime/c1_release.py#L29) |  |
 | `_sha` | function | `_sha` | [tools/c2_nd/store_template/nd_meter_bind.py:45](../../tools/c2_nd/store_template/nd_meter_bind.py#L45) |  |
 | `_sha` | function | `_sha` | [tools/d2a/d2a_world.py:187](../../tools/d2a/d2a_world.py#L187) |  |
+| `_sha` | function | `_sha` | [tools/hwbm/hwbm_freeze.py:36](../../tools/hwbm/hwbm_freeze.py#L36) |  |
 | `_sha` | function | `_sha` | [tools/hwbm/hwbm_gates.py:73](../../tools/hwbm/hwbm_gates.py#L73) |  |
 | `_sha` | function | `_sha` | [tools/hws/hws_exact.py:251](../../tools/hws/hws_exact.py#L251) |  |
 | `_sha` | function | `_sha` | [tools/hwsc/hwsc_records.py:165](../../tools/hwsc/hwsc_records.py#L165) |  |
@@ -3931,6 +3936,7 @@
 | `descriptives` | function | `descriptives` | [tools/hwsu/u2/hwsu_decide.py:199](../../tools/hwsu/u2/hwsu_decide.py#L199) |  |
 | `descriptives_nd` | function | `descriptives_nd` | [tools/c2_nd/nd_attrib.py:257](../../tools/c2_nd/nd_attrib.py#L257) | The point ratios and one c2_attrib.ratio_intervals call (seed 630508, 5,000 draws; ranks |
 | `design_checks` | function | `design_checks` | [tools/hws/hws_dry.py:267](../../tools/hws/hws_dry.py#L267) | R-0118-1: the exact p-weighted SD of H(r_w) under the rebuilt w0 spec (a note). |
+| `design_sha` | function | `design_sha` | [tools/hwbm/hwbm_freeze.py:44](../../tools/hwbm/hwbm_freeze.py#L44) | sha256 of the frozen design; it must equal the .sha256 sidecar (case-insensitive). |
 | `designed` | function | `designed` | [tests/x6_stage1/test_a_designed.py:209](../../tests/x6_stage1/test_a_designed.py#L209) |  |
 | `designed_arrays` | function | `designed_arrays` | [tools/x6_stage1/x6s1_pairs.py:235](../../tools/x6_stage1/x6s1_pairs.py#L235) |  |
 | `designed_counts` | function | `designed_counts` | [tools/x6_stage1/x6s1_decide.py:142](../../tools/x6_stage1/x6s1_decide.py#L142) |  |
@@ -4426,7 +4432,7 @@
 | `fail` | function | `fail` | [src/topo_pilot/contracts/_checks.py:12](../../src/topo_pilot/contracts/_checks.py#L12) | Build a ``StageFailure`` attributed to ``contracts.<owner>``. |
 | `fail` | function | `fail` | [src/topo_pilot/oracle/_common.py:14](../../src/topo_pilot/oracle/_common.py#L14) | Build a ``StageFailure`` attributed to the oracle. |
 | `fail` | function | `fail` | [src/topo_pilot/process/_geometry.py:13](../../src/topo_pilot/process/_geometry.py#L13) | Build a ``StageFailure`` attributed to the process module. |
-| `fail` | function | `fail` | [tools/hwbm/hwbm_config.py:141](../../tools/hwbm/hwbm_config.py#L141) |  |
+| `fail` | function | `fail` | [tools/hwbm/hwbm_config.py:143](../../tools/hwbm/hwbm_config.py#L143) |  |
 | `failed` | function | `failed` | [tests/x6zc/test_x6zc_decide.py:58](../../tests/x6zc/test_x6zc_decide.py#L58) |  |
 | `failing_case` | function | `failing_case` | [tests/hwsc/test_a_learning.py:151](../../tests/hwsc/test_a_learning.py#L151) |  |
 | `failure` | function | `failure` | [tests/c1prime/test_a_exceptions.py:66](../../tests/c1prime/test_a_exceptions.py#L66) |  |
@@ -4601,6 +4607,7 @@
 | `freeze_c` | function | `freeze_c` | [tools/hwsc/hwsc_records.py:183](../../tools/hwsc/hwsc_records.py#L183) |  |
 | `freeze_d` | function | `freeze_d` | [tools/hwsd/hwsd_records.py:119](../../tools/hwsd/hwsd_records.py#L119) |  |
 | `freeze_g` | function | `freeze_g` | [tools/hwsg/hwsg_records.py:184](../../tools/hwsg/hwsg_records.py#L184) |  |
+| `freeze_hwbm` | function | `freeze_hwbm` | [tools/hwbm/hwbm_freeze.py:53](../../tools/hwbm/hwbm_freeze.py#L53) |  |
 | `freeze_of` | function | `freeze_of` | [tools/hwsu/hwsu_freeze.py:74](../../tools/hwsu/hwsu_freeze.py#L74) |  |
 | `freeze_problems` | function | `freeze_problems` | [tools/x6zc/x6zc_guard.py:210](../../tools/x6zc/x6zc_guard.py#L210) |  |
 | `freeze_production` | function | `freeze_production` | [tools/k4b/k4b_charts.py:128](../../tools/k4b/k4b_charts.py#L128) | Writes every production chart, step-0 chart and decoder, then PRODUCTION_FROZEN.json. |
@@ -4943,7 +4950,7 @@
 | `hwsc_fixture` | function | `hwsc_fixture` | [tools/hwsu/u2/hwsu_dry2d.py:60](../../tools/hwsu/u2/hwsu_dry2d.py#L60) | A synthetic stage-C store with the four U2 tables and the observation inventory. |
 | `hwsd_reader` | function | `hwsd_reader` | [tools/hwsu/u2/hwsu_dry2d.py:157](../../tools/hwsu/u2/hwsu_dry2d.py#L157) | A conforming hwsd-store obligation is read (READER U5); a stray array is not. |
 | `HwsStop` | class | `HwsStop` | [tools/hws/hws_worlds.py:49](../../tools/hws/hws_worlds.py#L49) | A technical stop with a full status string (API.md §0). |
-| `hwsus_forbidden` | function | `hwsus_forbidden` | [tools/hwbm/hwbm_config.py:128](../../tools/hwbm/hwbm_config.py#L128) | True for names or integers belonging to HWSUS (hwsus-, RES-HWSUS-, 640201-640220, |
+| `hwsus_forbidden` | function | `hwsus_forbidden` | [tools/hwbm/hwbm_config.py:130](../../tools/hwbm/hwbm_config.py#L130) | True for names or integers belonging to HWSUS (hwsus-, RES-HWSUS-, 640201-640220, |
 | `hygiene_check` | function | `hygiene_check` | [tools/c2_nd/nd_data.py:126](../../tools/c2_nd/nd_data.py#L126) | §6.6: no C2ND file of C2's scanned set (tools/c2_nd/ except the protocol copy; the C2ND |
 | `i_projection` | function | `i_projection` | [tools/hwbm/hwbm_oracle.py:196](../../tools/hwbm/hwbm_oracle.py#L196) |  |
 | `i_projection_rows` | function | `i_projection_rows` | [tools/hwbm/hwbm_oracle.py:204](../../tools/hwbm/hwbm_oracle.py#L204) | Batched i_projection over rows of B [n,144]: (b_s [n,144], feasible [n], residual [n]). |
@@ -4981,8 +4988,3 @@
 | `import_bundle` | method | `ArtifactStore.import_bundle` | [src/topo_pilot/contracts/store.py:235](../../src/topo_pilot/contracts/store.py#L235) | Import a bundle; verifies schema versions, ids, checksums and parents first |
 | `import_bundle` | function | `import_bundle` | [src/topo_pilot/contracts/_bundle.py:95](../../src/topo_pilot/contracts/_bundle.py#L95) | Verify everything first, then write in dependency order. |
 | `import_model` | function | `import_model` | [tools/x6_stage1/x6s1_ingest.py:419](../../tools/x6_stage1/x6s1_ingest.py#L419) |  |
-| `import_outputs` | function | `import_outputs` | [src/topo_pilot/executors/_outputs.py:40](../../src/topo_pilot/executors/_outputs.py#L40) | Check types, then verify-and-import an outputs tarball. |
-| `import_paths` | function | `import_paths` | [tools/check_imports.py:20](../../tools/check_imports.py#L20) | Return the topo_pilot paths (parts after 'topo_pilot') that one import touches. |
-| `import_scientific` | function | `import_scientific` | [tools/x4_circle_history/env_identity.py:89](../../tools/x4_circle_history/env_identity.py#L89) |  |
-| `import_text` | function | `import_text` | [tools/code_index/model.py:13](../../tools/code_index/model.py#L13) |  |
-| `imported_modules` | function | `imported_modules` | [tests/executors/test_static.py:13](../../tests/executors/test_static.py#L13) |  |

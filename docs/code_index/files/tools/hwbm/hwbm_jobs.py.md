@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_jobs.py](../../../../../tools/hwbm/hwbm_jobs.py)
 - Kind: python
-- Lines: 370
+- Lines: 373
 
 ## Module docstring
 
@@ -29,7 +29,7 @@
 - `from hwbm_records import Gates, StageContext, _now, atomic_json, sha256_file, stage_dir` -> [tools/hwbm/hwbm_records.py](hwbm_records.py.md) (line 34, via same directory)
 - `from hwbm_registry import data_generator, end_gate, gate_pf, gate_s0, sample_role, t_pre, world_process` -> [tools/hwbm/hwbm_registry.py](hwbm_registry.py.md) (line 42, via same directory)
 - `from topo_pilot.contracts import SeedTree` -> [src/topo_pilot/contracts/__init__.py](../../src/topo_pilot/contracts/__init__.py.md) (line 52, via package root)
-- `import hwbm_dry` -> [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 361, via same directory) (inside a function)
+- `import hwbm_dry` -> [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 364, via same directory) (inside a function)
 
 ### External (third-party)
 
@@ -84,6 +84,6 @@
 - **function `stage_E1`** [L187-238]: `def stage_E1(ctx, env, log, worlds=None) -> dict`
 - **function `stage_E2`** [L241-287]: `def stage_E2(ctx, env, log, n_star=None) -> dict`
 - **function `stage_export`** [L290-301]: `def stage_export(ctx, env, log) -> dict`
-- **function `run_stage`** [L305-340]: `def run_stage(ctx: StageContext, env: dict) -> dict` - Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared
-- **function `main`** [L343-366]: `def main(argv: list) -> int`
+- **function `run_stage`** [L305-343]: `def run_stage(ctx: StageContext, env: dict) -> dict` - Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared
+- **function `main`** [L346-369]: `def main(argv: list) -> int`
 

@@ -2,6 +2,11 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
+| `import_outputs` | function | `import_outputs` | [src/topo_pilot/executors/_outputs.py:40](../../src/topo_pilot/executors/_outputs.py#L40) | Check types, then verify-and-import an outputs tarball. |
+| `import_paths` | function | `import_paths` | [tools/check_imports.py:20](../../tools/check_imports.py#L20) | Return the topo_pilot paths (parts after 'topo_pilot') that one import touches. |
+| `import_scientific` | function | `import_scientific` | [tools/x4_circle_history/env_identity.py:89](../../tools/x4_circle_history/env_identity.py#L89) |  |
+| `import_text` | function | `import_text` | [tools/code_index/model.py:13](../../tools/code_index/model.py#L13) |  |
+| `imported_modules` | function | `imported_modules` | [tests/executors/test_static.py:13](../../tests/executors/test_static.py#L13) |  |
 | `imports_section` | function | `imports_section` | [tools/code_index/render_pages.py:35](../../tools/code_index/render_pages.py#L35) |  |
 | `in_job` | function | `in_job` | [tools/x6zc/x6zc_guard.py:113](../../tools/x6zc/x6zc_guard.py#L113) |  |
 | `in_memory_rows` | function | `in_memory_rows` | [tools/hwsd/hwsd_dry.py:100](../../tools/hwsd/hwsd_dry.py#L100) |  |
@@ -560,7 +565,7 @@
 | `main` | function | `main` | [tools/check_state_files.py:61](../../tools/check_state_files.py#L61) |  |
 | `main` | function | `main` | [tools/code_index/build.py:91](../../tools/code_index/build.py#L91) |  |
 | `main` | function | `main` | [tools/hwbm/hwbm_dry_mem.py:49](../../tools/hwbm/hwbm_dry_mem.py#L49) |  |
-| `main` | function | `main` | [tools/hwbm/hwbm_jobs.py:343](../../tools/hwbm/hwbm_jobs.py#L343) |  |
+| `main` | function | `main` | [tools/hwbm/hwbm_jobs.py:346](../../tools/hwbm/hwbm_jobs.py#L346) |  |
 | `main` | function | `main` | [tools/hwbm/hwbm_meter.py:151](../../tools/hwbm/hwbm_meter.py#L151) | --release (required), --kind, --task-sha256, --session, --max-cpu (required, finite, |
 | `main` | function | `main` | [tools/hws/hws_driver.py:341](../../tools/hws/hws_driver.py#L341) | Exit codes: 0 complete, 2 refused (nothing sampled), 3 STOP, 4 PAUSE. |
 | `main` | function | `main` | [tools/hws/hws_meter_bind.py:48](../../tools/hws/hws_meter_bind.py#L48) | --job, --task-sha256, --session, --out (all required; choice 30), then the meter argv. |
@@ -763,10 +768,10 @@
 | `model_rowset` | function | `model_rowset` | [tools/hwbm/hwbm_carrier.py:172](../../tools/hwbm/hwbm_carrier.py#L172) | The arrays one (model, role) contributes to the estimands: carrier coordinates, Tier-1 |
 | `model_status` | function | `model_status` | [tools/hwsu/u2/hwsu_decide.py:87](../../tools/hwsu/u2/hwsu_decide.py#L87) |  |
 | `model_status` | function | `model_status` | [tools/k4b/k4b_stats.py:69](../../tools/k4b/k4b_stats.py#L69) | §8.1 in exact rationals, strict inequalities; UNRESOLVED/NUMERICAL when F alone blocks. |
-| `model_table` | function | `model_table` | [tools/hwbm/hwbm_config.py:112](../../tools/hwbm/hwbm_config.py#L112) | The nine step-5000 models: w* 620301-3, lo 620611-3, mid 620621-3 (D section 2). |
+| `model_table` | function | `model_table` | [tools/hwbm/hwbm_config.py:114](../../tools/hwbm/hwbm_config.py#L114) | The nine step-5000 models: w* 620301-3, lo 620611-3, mid 620621-3 (D section 2). |
 | `ModelConfig` | class | `ModelConfig` | [src/topo_pilot/learner/config.py:10](../../src/topo_pilot/learner/config.py#L10) | Decoder-only transformer hyper-parameters. |
 | `ModelData` | class | `ModelData` | [src/topo_pilot/experiment/x4f_data.py:85](../../src/topo_pilot/experiment/x4f_data.py#L85) | Per-model dev rows in HistoryIndex order; ``cal``/``val`` are boolean row masks. |
-| `ModelId` | class | `ModelId` | [tools/hwbm/hwbm_config.py:102](../../tools/hwbm/hwbm_config.py#L102) |  |
+| `ModelId` | class | `ModelId` | [tools/hwbm/hwbm_config.py:104](../../tools/hwbm/hwbm_config.py#L104) |  |
 | `ModelOutput` | class | `ModelOutput` | [src/topo_pilot/learner/model.py:27](../../src/topo_pilot/learner/model.py#L27) | Forward result: ``logits [B, n_ctx, vocab_out]`` and requested ``hooks`` (each |
 | `ModelPredictor` | class | `ModelPredictor` | [tools/x6_stage1/x6s1_eval.py:67](../../tools/x6_stage1/x6s1_eval.py#L67) | The float64 CPU evaluation of a model's verified float32 weights (§2.2). |
 | `models` | function | `models` | [tests/x2a_stage0/test_x2a_stage0.py:109](../../tests/x2a_stage0/test_x2a_stage0.py#L109) |  |
@@ -2203,7 +2208,7 @@
 | `seed` | function | `seed` | [tools/c2_nd/nd_config.py:73](../../tools/c2_nd/nd_config.py#L73) |  |
 | `seed` | function | `seed` | [tools/c2_readout/c2_config.py:92](../../tools/c2_readout/c2_config.py#L92) |  |
 | `seed_flags` | function | `seed_flags` | [tools/x6_stage1/x6s1_decide.py:132](../../tools/x6_stage1/x6s1_decide.py#L132) |  |
-| `seed_for` | function | `seed_for` | [tools/hwbm/hwbm_config.py:122](../../tools/hwbm/hwbm_config.py#L122) |  |
+| `seed_for` | function | `seed_for` | [tools/hwbm/hwbm_config.py:124](../../tools/hwbm/hwbm_config.py#L124) |  |
 | `seed_fresh` | function | `seed_fresh` | [tools/x6_stage1/x6s1_run.py:118](../../tools/x6_stage1/x6s1_run.py#L118) |  |
 | `seed_input` | function | `seed_input` | [tests/executors/exec_helpers.py:17](../../tests/executors/exec_helpers.py#L17) | Save the MetricRecords input (value 10.0) of the stub jobs. |
 | `seed_key` | function | `seed_key` | [tests/k4b/test_b_h1_meta.py:58](../../tests/k4b/test_b_h1_meta.py#L58) |  |
@@ -4086,16 +4091,22 @@
 | `test_frame_mean_is_an_ordered_left_to_right_sum` | test | `test_frame_mean_is_an_ordered_left_to_right_sum` | [tests/c1prime/test_b_identities.py:270](../../tests/c1prime/test_b_identities.py#L270) |  |
 | `test_freeze_field_set_and_implementation_hash` | test | `test_freeze_field_set_and_implementation_hash` | [tests/hwsb/test_b_records.py:317](../../tests/hwsb/test_b_records.py#L317) |  |
 | `test_freeze_fields_and_implementation_hash` | test | `test_freeze_fields_and_implementation_hash` | [tests/hws/test_b_records.py:202](../../tests/hws/test_b_records.py#L202) |  |
+| `test_freeze_never_overwrites` | test | `test_freeze_never_overwrites` | [tests/hwbm/test_h_freeze.py:79](../../tests/hwbm/test_h_freeze.py#L79) |  |
 | `test_freeze_of_fields` | test | `test_freeze_of_fields` | [tests/hwsu/test_b_of_freeze.py:148](../../tests/hwsu/test_b_of_freeze.py#L148) |  |
 | `test_freeze_of_file_changed_refused` | test | `test_freeze_of_file_changed_refused` | [tests/hwsu/test_b_u2_of_binding.py:82](../../tests/hwsu/test_b_u2_of_binding.py#L82) |  |
 | `test_freeze_of_refuses_changed_reuse_blob` | test | `test_freeze_of_refuses_changed_reuse_blob` | [tests/hwsu/test_b_of_freeze.py:177](../../tests/hwsu/test_b_of_freeze.py#L177) |  |
 | `test_freeze_of_refuses_dro_report` | test | `test_freeze_of_refuses_dro_report` | [tests/hwsu/test_b_of_freeze.py:171](../../tests/hwsu/test_b_of_freeze.py#L171) |  |
 | `test_freeze_of_sha_mismatch_in_accept_refused` | test | `test_freeze_of_sha_mismatch_in_accept_refused` | [tests/hwsu/test_b_u2_of_binding.py:76](../../tests/hwsu/test_b_u2_of_binding.py#L76) | R-0206-1: OF_ACCEPT freeze_of_sha256 differs from the sha256 of FREEZE_OF.json. |
+| `test_freeze_record_fields_and_hashes` | test | `test_freeze_record_fields_and_hashes` | [tests/hwbm/test_h_freeze.py:52](../../tests/hwbm/test_h_freeze.py#L52) |  |
+| `test_freeze_refuses_a_design_that_differs_from_its_sidecar` | test | `test_freeze_refuses_a_design_that_differs_from_its_sidecar` | [tests/hwbm/test_h_freeze.py:89](../../tests/hwbm/test_h_freeze.py#L89) |  |
+| `test_freeze_refuses_a_dry_report_for_other_code` | test | `test_freeze_refuses_a_dry_report_for_other_code` | [tests/hwbm/test_h_freeze.py:98](../../tests/hwbm/test_h_freeze.py#L98) |  |
+| `test_freeze_reuse_and_measure_bound` | test | `test_freeze_reuse_and_measure_bound` | [tests/hwbm/test_h_freeze.py:106](../../tests/hwbm/test_h_freeze.py#L106) |  |
 | `test_freeze_u_is_exclusive` | test | `test_freeze_u_is_exclusive` | [tests/hwsu/test_b_u2_freeze.py:130](../../tests/hwsu/test_b_u2_freeze.py#L130) |  |
 | `test_freeze_u_refuses_all_pass_false_and_writes_nothing` | test | `test_freeze_u_refuses_all_pass_false_and_writes_nothing` | [tests/hwsu/test_b_u2_freeze.py:144](../../tests/hwsu/test_b_u2_freeze.py#L144) |  |
 | `test_freeze_u_refuses_other_implementation_sha256_and_writes_nothing` | test | `test_freeze_u_refuses_other_implementation_sha256_and_writes_nothing` | [tests/hwsu/test_b_u2_freeze.py:138](../../tests/hwsu/test_b_u2_freeze.py#L138) |  |
 | `test_freeze_u_refuses_when_verify_freeze_of_fails` | test | `test_freeze_u_refuses_when_verify_freeze_of_fails` | [tests/hwsu/test_b_u2_freeze.py:150](../../tests/hwsu/test_b_u2_freeze.py#L150) |  |
 | `test_freeze_u_writes_contract_fields` | test | `test_freeze_u_writes_contract_fields` | [tests/hwsu/test_b_u2_freeze.py:112](../../tests/hwsu/test_b_u2_freeze.py#L112) |  |
+| `test_freeze_uses_committed_bytes_not_the_working_tree` | test | `test_freeze_uses_committed_bytes_not_the_working_tree` | [tests/hwbm/test_h_freeze.py:71](../../tests/hwbm/test_h_freeze.py#L71) |  |
 | `test_fresh_b4_low_basis` | test | `test_fresh_b4_low_basis` | [tests/k4b/test_a_width_b4.py:196](../../tests/k4b/test_a_width_b4.py#L196) | FRESH_B4_LOW (implementation choice 7) is set iff the guard status is not PASS, i.e. |
 | `test_fresh_fraction_rule` | test | `test_fresh_fraction_rule` | [tests/c1prime/test_b_precision.py:144](../../tests/c1prime/test_b_precision.py#L144) |  |
 | `test_fresh_full_clearance_clears` | test | `test_fresh_full_clearance_clears` | [tests/experiment/test_x5g1t_usage.py:195](../../tests/experiment/test_x5g1t_usage.py#L195) |  |
@@ -4124,6 +4135,7 @@
 | `test_fwl_matches_the_frisch_waugh_lovell_formula_with_noise` | test | `test_fwl_matches_the_frisch_waugh_lovell_formula_with_noise` | [tests/c1prime/test_b_fwl.py:104](../../tests/c1prime/test_b_fwl.py#L104) |  |
 | `test_fwl_recovers_a_known_B_noiselessly` | test | `test_fwl_recovers_a_known_B_noiselessly` | [tests/c1prime/test_b_fwl.py:77](../../tests/c1prime/test_b_fwl.py#L77) |  |
 | `test_fwl_recovers_known_B_with_K3` | test | `test_fwl_recovers_known_B_with_K3` | [tests/c2_readout/test_b_fwl_l1.py:65](../../tests/c2_readout/test_b_fwl_l1.py#L65) |  |
+| `test_g0_accepts_the_written_freeze_as_a_release_freeze` | test | `test_g0_accepts_the_written_freeze_as_a_release_freeze` | [tests/hwbm/test_h_freeze.py:115](../../tests/hwbm/test_h_freeze.py#L115) |  |
 | `test_g0_fit_key_set` | test | `test_g0_fit_key_set` | [tests/c2_nd/test_b_lineage.py:218](../../tests/c2_nd/test_b_lineage.py#L218) |  |
 | `test_g0_fix_gate_passes` | test | `test_g0_fix_gate_passes` | [tests/d2a/test_a_targets.py:143](../../tests/d2a/test_a_targets.py#L143) |  |
 | `test_g0_item_i_accepts_the_exact_copy` | test | `test_g0_item_i_accepts_the_exact_copy` | [tests/c2_readout/test_b_lineage.py:183](../../tests/c2_readout/test_b_lineage.py#L183) |  |
@@ -4256,14 +4268,3 @@
 | `test_handoff_record_keeps_exactly_the_contract_keys` | test | `test_handoff_record_keeps_exactly_the_contract_keys` | [tests/hwsb/test_a_outcomes.py:322](../../tests/hwsb/test_a_outcomes.py#L322) |  |
 | `test_handoff_record_refuses_missing_key_and_nested_forbidden` | test | `test_handoff_record_refuses_missing_key_and_nested_forbidden` | [tests/hwsb/test_a_outcomes.py:329](../../tests/hwsb/test_a_outcomes.py#L329) |  |
 | `test_handoff_rows_keeps_x6_valid_lists` | test | `test_handoff_rows_keeps_x6_valid_lists` | [tests/x6_stage1/test_b_seed_pool_reg.py:276](../../tests/x6_stage1/test_b_seed_pool_reg.py#L276) |  |
-| `test_handoff_rows_malformed_json_is_incomplete` | test | `test_handoff_rows_malformed_json_is_incomplete` | [tests/x6_stage1/test_b_seed_pool_reg.py:269](../../tests/x6_stage1/test_b_seed_pool_reg.py#L269) |  |
-| `test_handoff_scan_finds_token_lists_and_ignores_others` | test | `test_handoff_scan_finds_token_lists_and_ignores_others` | [tests/c1prime_registry/test_registry_builder.py:61](../../tests/c1prime_registry/test_registry_builder.py#L61) |  |
-| `test_handoff_values` | test | `test_handoff_values` | [tests/hwsc/test_a_law.py:67](../../tests/hwsc/test_a_law.py#L67) |  |
-| `test_harmonic_basis` | test | `test_harmonic_basis` | [tests/hwbm/test_a_oracle_math.py:264](../../tests/hwbm/test_a_oracle_math.py#L264) |  |
-| `test_harmonic_dependent_when_the_k1_variant_changes_the_category` | test | `test_harmonic_dependent_when_the_k1_variant_changes_the_category` | [tests/c2_readout/test_a_scope.py:301](../../tests/c2_readout/test_a_scope.py#L301) |  |
-| `test_harmonics_column_order` | test | `test_harmonics_column_order` | [tests/c2_readout/test_b_fwl_l1.py:57](../../tests/c2_readout/test_b_fwl_l1.py#L57) |  |
-| `test_head_carries_the_readout_basis_and_ln_epsilon` | test | `test_head_carries_the_readout_basis_and_ln_epsilon` | [tests/hwbm/test_d_real_env.py:270](../../tests/hwbm/test_d_real_env.py#L270) |  |
-| `test_head_decoy_is_the_base_with_a_new_head` | test | `test_head_decoy_is_the_base_with_a_new_head` | [tests/c2_nd/test_b_decoy_model.py:166](../../tests/c2_nd/test_b_decoy_model.py#L166) |  |
-| `test_head_edit_formula` | test | `test_head_edit_formula` | [tests/c2_nd/test_b_decoy_model.py:135](../../tests/c2_nd/test_b_decoy_model.py#L135) |  |
-| `test_head_without_subprocess_matches_git` | test | `test_head_without_subprocess_matches_git` | [tests/circle_history/test_builder_guards.py:113](../../tests/circle_history/test_builder_guards.py#L113) |  |
-| `test_headroom_at_3x_false` | test | `test_headroom_at_3x_false` | [tests/hwsg/test_a_selection.py:177](../../tests/hwsg/test_a_selection.py#L177) |  |

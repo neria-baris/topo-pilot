@@ -1,20 +1,20 @@
 {
  "counts": {
   "classes": 355,
-  "code files": 805,
+  "code files": 807,
   "dynamic imports, dynamic expression or unresolved": 55,
   "dynamic imports, internal": 77,
   "dynamic imports, stdlib/external literal": 2,
-  "files indexed": 1226,
-  "functions and methods (incl. tests)": 12020,
+  "files indexed": 1228,
+  "functions and methods (incl. tests)": 12036,
   "import cycles (strongly connected components)": 18,
-  "import statements, external": 1108,
+  "import statements, external": 1109,
   "import statements, internal ambiguous": 6,
-  "import statements, internal resolved": 4329,
+  "import statements, internal resolved": 4334,
   "import statements, internal unresolved": 0,
-  "import statements, standard library": 3723,
-  "internal edges (file to file, with kind and line)": 4424,
-  "python files": 804
+  "import statements, standard library": 3734,
+  "internal edges (file to file, with kind and line)": 4429,
+  "python files": 806
  },
  "cycles": [
   [
@@ -7703,6 +7703,18 @@
    "tests/hwbm/test_e_gates.py",
    "import",
    17
+  ],
+  [
+   "tests/hwbm/test_h_freeze.py",
+   "tests/hwbm/test_a_common.py",
+   "import",
+   15
+  ],
+  [
+   "tests/hwbm/test_h_freeze.py",
+   "tests/hwbm/test_e_gates.py",
+   "import",
+   16
   ],
   [
    "tests/hws/test_a_budget.py",
@@ -16519,6 +16531,24 @@
    19
   ],
   [
+   "tools/hwbm/hwbm_freeze.py",
+   "tools/c1prime/c1_records.py",
+   "import",
+   17
+  ],
+  [
+   "tools/hwbm/hwbm_freeze.py",
+   "tools/hwbm/hwbm_config.py",
+   "import",
+   14
+  ],
+  [
+   "tools/hwbm/hwbm_freeze.py",
+   "tools/hwsc/hwsc_records.py",
+   "import",
+   18
+  ],
+  [
    "tools/hwbm/hwbm_gates.py",
    "tools/c1prime/c1_oracle.py",
    "import",
@@ -16708,7 +16738,7 @@
    "tools/hwbm/hwbm_jobs.py",
    "tools/hwbm/hwbm_dry.py",
    "import",
-   361
+   364
   ],
   [
    "tools/hwbm/hwbm_jobs.py",
@@ -30612,6 +30642,12 @@
    "purpose": "Job 0281 tests: release schema hwbm-release-v1, registry loading from release paths, stage",
    "sha256": "fcb7f242d6df846e07eee7a2d9ef9e87f208221dc3d1d295c87e0fee45ec4c37"
   },
+  "tests/hwbm/test_h_freeze.py": {
+   "kind": "python",
+   "lines": 127,
+   "purpose": "Job 0283 tests: the execution-freeze writer on a temp store and a temp git repo (no real",
+   "sha256": "bf8c760f6cda204fd8d56e2f89952d679e19faac078c477dd87b710c9d130681"
+  },
   "tests/hws/AUTHORSHIP_A.md": {
    "kind": "markdown",
    "lines": 41,
@@ -32480,9 +32516,9 @@
   },
   "tools/hwbm/hwbm_config.py": {
    "kind": "python",
-   "lines": 144,
+   "lines": 146,
    "purpose": "HWBM configuration: constants, margins, seeds, world/model tables, error constructors",
-   "sha256": "3cfe90e8ea1c133186375271526558df5dbd3463d731ea7a15bef9d00ab2ff71"
+   "sha256": "769d004e5b7276a734c820f2143a39d1505ebb1c02556974fa0e8eced44561be"
   },
   "tools/hwbm/hwbm_decide.py": {
    "kind": "python",
@@ -32508,6 +32544,12 @@
    "purpose": "HWBM estimands: per-row losses and the 28-statistic vector Theta (API_CONTRACT.md section 11;",
    "sha256": "a8db25b580670670dee1d567e008469eb3379e8aa90a26d2fcc012f5e44c1871"
   },
+  "tools/hwbm/hwbm_freeze.py": {
+   "kind": "python",
+   "lines": 80,
+   "purpose": "HWBM execution-freeze writer (job 0283; pattern: hwsg_records.freeze_g).",
+   "sha256": "2605cc60db7534d4069b7965087e6c44fdf485acea420bfc181f3c5ef24cb9c6"
+  },
   "tools/hwbm/hwbm_gates.py": {
    "kind": "python",
    "lines": 259,
@@ -32528,9 +32570,9 @@
   },
   "tools/hwbm/hwbm_jobs.py": {
    "kind": "python",
-   "lines": 370,
+   "lines": 373,
    "purpose": "HWBM stage drivers and stage records (API_CONTRACT.md section 17; design D sections 8, 9, 14).",
-   "sha256": "f6c3cf9379163a3e270b1ab7396941b074c041eabece7df16d9b1361bff2e339"
+   "sha256": "b857ae80cd5fde7f7a7407bf29d63483a72b927f957e16f5afcb6241fecfa592"
   },
   "tools/hwbm/hwbm_kcr.py": {
    "kind": "python",
@@ -135039,6 +135081,278 @@
      ],
      "expr": "str(Path(__file__).resolve().parent)",
      "line": 15
+    }
+   ]
+  },
+  "tests/hwbm/test_h_freeze.py": {
+   "constants": [],
+   "doc": "Job 0283 tests: the execution-freeze writer on a temp store and a temp git repo (no real\nstore, no payload).",
+   "doc1": "Job 0283 tests: the execution-freeze writer on a temp store and a temp git repo (no real",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "",
+     "names": [
+      "hashlib"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "hashlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "",
+     "names": [
+      "subprocess"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "subprocess"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
+     "module": "",
+     "names": [
+      "pytest"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "pytest"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 15,
+     "module": "test_a_common",
+     "names": [
+      "hb",
+      "raises_gate"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/test_a_common.py"
+     ],
+     "top": "test_a_common"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 16,
+     "module": "test_e_gates",
+     "names": [
+      "_g0_release"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/test_e_gates.py"
+     ],
+     "top": "test_e_gates"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 20,
+     "kind": "function",
+     "name": "_sha",
+     "qual": "_sha",
+     "sig": "def _sha(b: bytes) -> str",
+     "start": 19
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 24,
+     "kind": "function",
+     "name": "_git",
+     "qual": "_git",
+     "sig": "def _git(repo, *a)",
+     "start": 23
+    },
+    {
+     "decorators": [
+      "pytest.fixture"
+     ],
+     "doc": "",
+     "end": 49,
+     "kind": "function",
+     "name": "world",
+     "qual": "world",
+     "sig": "def world(tmp_path)",
+     "start": 28
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 68,
+     "kind": "test",
+     "name": "test_freeze_record_fields_and_hashes",
+     "qual": "test_freeze_record_fields_and_hashes",
+     "sig": "def test_freeze_record_fields_and_hashes(world)",
+     "start": 52
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 76,
+     "kind": "test",
+     "name": "test_freeze_uses_committed_bytes_not_the_working_tree",
+     "qual": "test_freeze_uses_committed_bytes_not_the_working_tree",
+     "sig": "def test_freeze_uses_committed_bytes_not_the_working_tree(world)",
+     "start": 71
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 86,
+     "kind": "test",
+     "name": "test_freeze_never_overwrites",
+     "qual": "test_freeze_never_overwrites",
+     "sig": "def test_freeze_never_overwrites(world)",
+     "start": 79
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 95,
+     "kind": "test",
+     "name": "test_freeze_refuses_a_design_that_differs_from_its_sidecar",
+     "qual": "test_freeze_refuses_a_design_that_differs_from_its_sidecar",
+     "sig": "def test_freeze_refuses_a_design_that_differs_from_its_sidecar(world)",
+     "start": 89
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 103,
+     "kind": "test",
+     "name": "test_freeze_refuses_a_dry_report_for_other_code",
+     "qual": "test_freeze_refuses_a_dry_report_for_other_code",
+     "sig": "def test_freeze_refuses_a_dry_report_for_other_code(world)",
+     "start": 98
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 112,
+     "kind": "test",
+     "name": "test_freeze_reuse_and_measure_bound",
+     "qual": "test_freeze_reuse_and_measure_bound",
+     "sig": "def test_freeze_reuse_and_measure_bound(world)",
+     "start": 106
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 122,
+     "kind": "test",
+     "name": "test_g0_accepts_the_written_freeze_as_a_release_freeze",
+     "qual": "test_g0_accepts_the_written_freeze_as_a_release_freeze",
+     "sig": "def test_g0_accepts_the_written_freeze_as_a_release_freeze(world, tmp_path)",
+     "start": 115
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 127,
+     "kind": "test",
+     "name": "test_run_stage_record_states_the_enforced_memory_cap",
+     "qual": "test_run_stage_record_states_the_enforced_memory_cap",
+     "sig": "def test_run_stage_record_states_the_enforced_memory_cap()",
+     "start": 125
+    }
+   ],
+   "syspath": [
+    {
+     "dirs": [
+      "tests/hwbm"
+     ],
+     "expr": "str(Path(__file__).resolve().parent)",
+     "line": 14
     }
    ]
   },
@@ -241043,6 +241357,8 @@
     "HERE",
     "IDENT_TOL",
     "MASTERS",
+    "MEMORY_JOB_CAP",
+    "MEMORY_PROCESS_RULED",
     "MODE_MIN",
     "M_MARGIN",
     "N_CELLS",
@@ -241221,12 +241537,12 @@
     {
      "decorators": [],
      "doc": "The WorldDef.key of a registered world (w* is hwsg_config.W_STAR); hi and w0 are out.",
-     "end": 98,
+     "end": 100,
      "kind": "function",
      "name": "world_key",
      "qual": "world_key",
      "sig": "def world_key(tag: str) -> str",
-     "start": 92
+     "start": 94
     },
     {
      "bases": [],
@@ -241234,51 +241550,51 @@
       "dataclasses.dataclass(frozen=True)"
      ],
      "doc": "",
-     "end": 106,
+     "end": 108,
      "kind": "class",
      "name": "ModelId",
      "qual": "ModelId",
-     "start": 102
+     "start": 104
     },
     {
      "decorators": [],
      "doc": "The nine step-5000 models: w* 620301-3, lo 620611-3, mid 620621-3 (D section 2).",
-     "end": 119,
+     "end": 121,
      "kind": "function",
      "name": "model_table",
      "qual": "model_table",
      "sig": "def model_table() -> tuple[ModelId, ...]",
-     "start": 112
+     "start": 114
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 125,
+     "end": 127,
      "kind": "function",
      "name": "seed_for",
      "qual": "seed_for",
      "sig": "def seed_for(role: str) -> int",
-     "start": 122
+     "start": 124
     },
     {
      "decorators": [],
      "doc": "True for names or integers belonging to HWSUS (hwsus-, RES-HWSUS-, 640201-640220,",
-     "end": 138,
+     "end": 140,
      "kind": "function",
      "name": "hwsus_forbidden",
      "qual": "hwsus_forbidden",
      "sig": "def hwsus_forbidden(token: str) -> bool",
-     "start": 128
+     "start": 130
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 144,
+     "end": 146,
      "kind": "function",
      "name": "fail",
      "qual": "fail",
      "sig": "def fail(status: str, reason: str) -> NoReturn",
-     "start": 141
+     "start": 143
     }
    ],
    "syspath": [
@@ -242427,6 +242743,202 @@
      "qual": "theta_from_rows",
      "sig": "def theta_from_rows(rows: dict, V: dict, idx) -> np.ndarray",
      "start": 191
+    }
+   ],
+   "syspath": []
+  },
+  "tools/hwbm/hwbm_freeze.py": {
+   "constants": [
+    "API_CONTRACT",
+    "BINDING",
+    "INVENTORY",
+    "MEMORY_RULING",
+    "SCHEMA",
+    "TRACKED"
+   ],
+   "doc": "HWBM execution-freeze writer (job 0283; pattern: hwsg_records.freeze_g).",
+   "doc1": "HWBM execution-freeze writer (job 0283; pattern: hwsg_records.freeze_g).",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "",
+     "names": [
+      "hashlib"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "hashlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "",
+     "names": [
+      "subprocess"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "subprocess"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 14,
+     "module": "",
+     "names": [
+      "hwbm_config"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_config.py"
+     ],
+     "top": "hwbm_config"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "unique basename",
+     "lazy": false,
+     "level": 0,
+     "line": 17,
+     "module": "c1_records",
+     "names": [
+      "C1GateFailure"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/c1prime/c1_records.py"
+     ],
+     "top": "c1_records"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "unique basename",
+     "lazy": false,
+     "level": 0,
+     "line": 18,
+     "module": "hwsc_records",
+     "names": [
+      "environment",
+      "utc"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwsc/hwsc_records.py"
+     ],
+     "top": "hwsc_records"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 33,
+     "kind": "function",
+     "name": "_git",
+     "qual": "_git",
+     "sig": "def _git(repo, *args) -> bytes",
+     "start": 32
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 37,
+     "kind": "function",
+     "name": "_sha",
+     "qual": "_sha",
+     "sig": "def _sha(data: bytes) -> str",
+     "start": 36
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 41,
+     "kind": "function",
+     "name": "_file_sha",
+     "qual": "_file_sha",
+     "sig": "def _file_sha(path) -> str",
+     "start": 40
+    },
+    {
+     "decorators": [],
+     "doc": "sha256 of the frozen design; it must equal the .sha256 sidecar (case-insensitive).",
+     "end": 50,
+     "kind": "function",
+     "name": "design_sha",
+     "qual": "design_sha",
+     "sig": "def design_sha(design_path, design_sha_path) -> str",
+     "start": 44
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 80,
+     "kind": "function",
+     "name": "freeze_hwbm",
+     "qual": "freeze_hwbm",
+     "sig": "def freeze_hwbm(store, repo, h_exec, design_path, design_sha_path, dry_report, pf_record, stage_measure=None, reuse_paths=()) -> dict",
+     "start": 53
     }
    ],
    "syspath": []
@@ -244088,7 +244600,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 361,
+     "line": 364,
      "module": "",
      "names": [
       "hwbm_dry"
@@ -244204,7 +244716,7 @@
     {
      "decorators": [],
      "doc": "Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared",
-     "end": 340,
+     "end": 343,
      "kind": "function",
      "name": "run_stage",
      "qual": "run_stage",
@@ -244214,12 +244726,12 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 366,
+     "end": 369,
      "kind": "function",
      "name": "main",
      "qual": "main",
      "sig": "def main(argv: list) -> int",
-     "start": 343
+     "start": 346
     }
    ],
    "syspath": []
@@ -327415,5 +327927,5 @@
    ]
   }
  },
- "sources_digest": "9d86405ec0d4f5e05b459b7d2a55bef54d06250d93332ede875754d8e144d909"
+ "sources_digest": "9af3e801da3d54a031756aac4777cbc8d40f14fd232fba9c1ae85cd764aa202e"
 }

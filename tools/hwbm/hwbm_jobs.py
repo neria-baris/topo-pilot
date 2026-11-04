@@ -307,7 +307,7 @@ def stage_E2(ctx, env, log, n_star=None) -> dict:
                      "upper": float(bd["upper"][sl][j])} for j, s in enumerate(est.STAT_ORDER)}
         gates = {"CFID": True, "SUP": ir["support"]["status"] == "PASS",
                  "disabled": ["intervention"] if ir["degenerate"] else [],
-                 "max_placebo": float("inf")}
+                 "max_placebo": ir["max_placebo"]}
         res = dec.classify_model(stats, gates, env["o_gates"](tag), {"M": cfg.M_MARGIN})
         outcomes[f"{tag}:{k}"] = res
         atomic_json(stage_dir(ctx) / f"outcome_{tag.replace('*', 'S')}_{k}.json", res)

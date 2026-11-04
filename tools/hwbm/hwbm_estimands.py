@@ -14,7 +14,6 @@ from __future__ import annotations  # noqa: I001
 
 import dataclasses
 
-import hwbm_config as cfg  # first: the sys.path convention
 
 # isort: split
 import hwbm_probes as prb

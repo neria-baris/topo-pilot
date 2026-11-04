@@ -1,10 +1,13 @@
-"""HWBM near-tie bound of the fraction statistics (ruling 5 of jobs/0296/review.md, job 0299).
+"""HWBM certified tie band of the discrete comparisons (ruling R-0299-1, job 0300).
 
-A fraction statistic counts rows that pass a comparison (entropy order, unique common mode,
-eligibility). Rounding can flip a comparison only on a row whose comparison margin is <= that
-row's a-posteriori error bound (a "tie row"). So eps_run = (number of tie rows) / n + u|theta|,
-n the rows the fraction is taken over. The functions return boolean tie rows; hwbm_numbound turns
-them into per-row errors (1 on a tie row) of the fraction rows.
+Let m^ be the computed margin of a comparison and b its row bound (|m^ - m| <= b), b including
+the operands' own bounds (softmax rounding for p, the predictive sum and the I-projection table
+floor for q). The band:
+  * |m^| <= 2b is decided as exact equality: a strict inequality is false; for argmax, the tied
+    set is every value within 2b of the maximum, resolved to the lowest index (numpy's rule), on
+    every arm alike; a "unique mode" needs a tied set of size 1;
+  * a row is ambiguous only if |m^| lies in (b, 3b]; only ambiguous rows enter eps_run
+    (+ ambiguous / n). With exact operands (b = 0) nothing is ambiguous: exact ties count 0.
 """
 
 from __future__ import annotations  # noqa: I001
@@ -13,56 +16,117 @@ import hwbm_config as cfg  # first: the sys.path convention
 
 # isort: split
 import numpy as np
+from hwbm_numblocks import gamma, softmax_bound
 
-U = 2.0**-53
-
-
-def _gamma(n: int) -> float:
-    return n * U / (1.0 - n * U)
+Q_TABLE_FLOOR = 1e-13  # I-projection operand error where no block exists (NUM-CERT EPS_FLOOR)
+FRACTIONS = ("entropy_agreement", "mode_retention", "coverage", "kappa_E")
 
 
-def entropy_and_err(p) -> tuple:
-    """H = -sum p log p (hws_oracle.entropy_rows; p taken as exact operands) and its bound
-    gamma_{K+3} sum |p log p| (log, product and the K-term sum; zero entries are exact)."""
+def p_err(p) -> np.ndarray:
+    """Softmax rounding bound of p from p itself (z - z_max = log(p / p_max))."""
     p = np.nan_to_num(np.asarray(p, dtype=np.float64))
-    t = np.zeros_like(p)
+    with np.errstate(divide="ignore"):
+        z = np.where(p > 0, np.log(np.where(p > 0, p, 1.0)), -745.0)
+    return np.where(p > 0, softmax_bound(z), 0.0)
+
+
+def q_err(q) -> np.ndarray:
+    """q = b T E (non-negative sums: gamma_{2*144+2} q) plus the I-projection table floor."""
+    q = np.abs(np.nan_to_num(np.asarray(q, dtype=np.float64)))
+    return (gamma(2 * cfg.N_STATES + 2) + Q_TABLE_FLOOR) * q
+
+
+def entropy_and_err(p, dp=0.0) -> tuple:
+    """H = -sum p log p and its bound: gamma_{K+3} sum|p log p| + sum dp |log p + 1|."""
+    p = np.nan_to_num(np.asarray(p, dtype=np.float64))
+    lg = np.zeros_like(p)
     pos = p > 0
-    t[pos] = -p[pos] * np.log(p[pos])
-    return t.sum(axis=1), _gamma(p.shape[1] + 3) * np.abs(t).sum(axis=1)
+    lg[pos] = np.log(p[pos])
+    t = -p * lg
+    dp = np.broadcast_to(np.asarray(dp, dtype=np.float64), p.shape)
+    return t.sum(axis=1), gamma(p.shape[1] + 3) * np.abs(t).sum(axis=1) + np.sum(
+        dp * np.abs(lg + 1.0) * pos, axis=1)
 
 
-def entropy_order_ties(p_plus, p_nat, p_minus) -> np.ndarray:
-    """Rows where H+ < H0 < H- can flip: a margin <= the sum of the two entropies' bounds."""
-    (hp, ep), (h0, e0), (hm, em) = (entropy_and_err(x) for x in (p_plus, p_nat, p_minus))
-    return (np.abs(h0 - hp) <= ep + e0) | (np.abs(hm - h0) <= e0 + em)
+def gt_band(mhat, b) -> tuple:
+    """(decision of m > 0, ambiguous) under the band."""
+    mhat, b = np.asarray(mhat), np.asarray(b)
+    return mhat > 2 * b, (np.abs(mhat) > b) & (np.abs(mhat) <= 3 * b)
 
 
-def mode_ties(*ps, dp=0.0) -> np.ndarray:
-    """Rows where an argmax can flip: top1 - top2 <= 2 dp (dp the entries' error; with exact
-    operands only an exact tie counts)."""
-    out = None
-    for p in ps:
-        s = -np.sort(-np.nan_to_num(np.asarray(p, dtype=np.float64)), axis=1)
-        t = (s[:, 0] - s[:, 1]) <= 2.0 * np.max(np.broadcast_to(dp, np.shape(p)), axis=1)
-        out = t if out is None else out | t
-    return out
+def argmax_band(p, dp=0.0) -> tuple:
+    """(index: lowest within 2b of the max, unique: tied set of size 1, ambiguous) per row;
+    b = 2 max_k dp_k (bound of a difference of two entries)."""
+    p = np.nan_to_num(np.asarray(p, dtype=np.float64))
+    b = 2.0 * np.max(np.broadcast_to(np.asarray(dp, dtype=np.float64), p.shape), axis=1)
+    gap = p.max(axis=1, keepdims=True) - p
+    tied = gap <= 2 * b[:, None]
+    amb = ((gap > b[:, None]) & (gap <= 3 * b[:, None])).any(axis=1)
+    return tied.argmax(axis=1), tied.sum(axis=1) == 1, amb
 
 
-def eligibility_ties(q_plus, q_nat, q_minus, kappa, feasible) -> np.ndarray:
-    """Rows where hwbm_intervention.eligibility (hence coverage, kappa_E) can flip: entropy
-    order, unique modes, kappa > TAU0 (kappa an exact operand: only kappa == TAU0); infeasible
-    rows are excluded exactly (the I-projection's convergence flag is not a rounding decision)."""
-    tie = entropy_order_ties(q_plus, q_nat, q_minus) | mode_ties(q_plus, q_nat, q_minus)
-    return np.asarray(feasible, dtype=bool) & (tie | (np.asarray(kappa) == cfg.TAU0))
+def entropy_order(p_plus, p_nat, p_minus, dps=(0.0, 0.0, 0.0)) -> tuple:
+    """(H+ < H0 < H-, ambiguous) under the band."""
+    (hp, ep), (h0, e0), (hm, em) = (entropy_and_err(x, d) for x, d in
+                                    zip((p_plus, p_nat, p_minus), dps))
+    (d1, a1), (d2, a2) = gt_band(h0 - hp, ep + e0), gt_band(hm - h0, e0 + em)
+    return d1 & d2, a1 | a2
+
+
+def mode_agree(p_plus, p_nat, p_minus, dps=(0.0, 0.0, 0.0), unique=False) -> tuple:
+    """(common banded argmax on the three arms [and unique on each], ambiguous)."""
+    r = [argmax_band(x, d) for x, d in zip((p_plus, p_nat, p_minus), dps)]
+    ok = (r[0][0] == r[1][0]) & (r[1][0] == r[2][0])
+    if unique:
+        ok = ok & r[0][1] & r[1][1] & r[2][1]
+    return ok, r[0][2] | r[1][2] | r[2][2]
+
+
+def eligibility_band(q_plus, q_nat, q_minus, kappa, feasible) -> tuple:
+    """(eligible mask, ambiguous rows) of hwbm_intervention.eligibility; kappa is an exact
+    operand (kappa > TAU0 plain); infeasible rows are never eligible nor ambiguous."""
+    qs = [np.nan_to_num(np.asarray(q, dtype=np.float64)) for q in (q_plus, q_nat, q_minus)]
+    dqs = [q_err(q) for q in qs]
+    ent, a1 = entropy_order(*qs, dps=dqs)
+    mode, a2 = mode_agree(*qs, dps=dqs, unique=True)
+    f = np.asarray(feasible, dtype=bool)
+    return f & ent & mode & (np.asarray(kappa) > cfg.TAU0), f & (a1 | a2)
+
+
+def p_decisions(p_plus, p_nat, p_minus) -> tuple:
+    """(entropy order, its ambiguity, mode retention, its ambiguity) of the model p arrays with
+    their softmax bounds."""
+    ps = [np.nan_to_num(np.asarray(p, dtype=np.float64)) for p in (p_plus, p_nat, p_minus)]
+    dps = [p_err(p) for p in ps]
+    return (*entropy_order(*ps, dps=dps), *mode_agree(*ps, dps=dps))
 
 
 def fraction_row_errs(iv: dict, safety: float) -> dict:
-    """Per-row errors of the fraction rows of hwbm_estimands.row_arrays: 1 on a tie row, divided
-    by `safety` so that theta_bound (which multiplies by it) yields exactly count/n."""
+    """Per-row errors of the fraction rows of hwbm_estimands.row_arrays: 1 on an ambiguous row,
+    divided by `safety` so that theta_bound (which multiplies by it) yields ambiguous/n;
+    "elig_amb" (ambiguous eligibility rows) also feeds the A_rad propagation (R-0299-1 d)."""
     m = np.asarray(iv["mask"], dtype=bool)
-    el = np.asarray(iv.get("elig_tie", np.zeros(len(m), bool)), dtype=bool)
-    ent = entropy_order_ties(iv["p_plus"], iv["p_nat"], iv["p_minus"])
-    mode = mode_ties(iv["p_plus"], iv["p_nat"], iv["p_minus"])
+    el = np.asarray(iv.get("elig_amb", np.zeros(len(m), bool)), dtype=bool)
+    _e, ent, _m, mode = p_decisions(iv["p_plus"], iv["p_nat"], iv["p_minus"])
     f = lambda x: x.astype(np.float64) / safety  # noqa: E731
     return {"entropy_agreement.num": f((ent & m) | el), "mode_retention.num": f((mode & m) | el),
-            "entropy_agreement.den": f(el), "mode_retention.den": f(el), "coverage": f(el)}
+            "entropy_agreement.den": f(el), "mode_retention.den": f(el), "coverage": f(el),
+            "elig_amb": el.astype(np.float64)}
+
+
+def a_rad_elig_terms(rows: dict, sel, theta_a: float, theta_pl: float) -> tuple:
+    """Max |row term| of A_rad and of A_rad - mean A_p over the rows (for one flipped
+    eligibility row): (|num_i| + |theta| den_i) and the same with the placebo rows."""
+    num, den = np.abs(sel(rows["A_rad.num"])), np.abs(sel(rows["A_rad.den"]))
+    t_a = float(np.max(num + abs(theta_a) * den, initial=0.0))
+    if "A_pl.num" not in rows:
+        return t_a, t_a
+    pl = np.abs(sel(rows["A_pl.num"])).mean(axis=0)
+    return t_a, float(np.max(num + pl + (abs(theta_a) + abs(theta_pl)) * den, initial=0.0))
+
+
+def limit_for(name: str) -> float:
+    """Fraction statistics: M (up to 1 % ambiguous rows); every other statistic: M/100."""
+    m = float(cfg.M_MARGIN)
+    return m if name.split(":")[-1] in FRACTIONS else m / 100.0
+

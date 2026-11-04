@@ -89,8 +89,8 @@ def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, f
     gate = support_gate(fit, w32, a, arms, mask)
     interv = {"p_plus": soft(ap), "p_nat": soft(a), "p_minus": soft(am), "q_plus": ref["q_plus"],
               "q_minus": ref["q_minus"], "mask": mask, "p_pl_plus": np.array(ppl),
-              "p_pl_minus": np.array(pmi), "elig_tie": nt.eligibility_ties(
-                  ref["q_plus"], ref["q_nat"], ref["q_minus"], kappa, ref["feasible"])}
+              "p_pl_minus": np.array(pmi), "elig_amb": nt.eligibility_band(
+                  ref["q_plus"], ref["q_nat"], ref["q_minus"], kappa, ref["feasible"])[1]}
     a_p = iv.placebo_effects(interv["p_pl_plus"], interv["p_pl_minus"],
                              np.nan_to_num(ref["q_plus"] - ref["q_minus"]), mask)
     return {"interv": interv, "support": gate, "fallback_rate": rate,

@@ -285,8 +285,8 @@ def oracle_stage_rows(fit: dict, feas: dict, ref: dict, mask: np.ndarray) -> tup
                        ("S_3", (e1["ce"], ep["ce"]))):
         rows[nm], rows[f"err:{nm}"] = x[0] - y[0], nb.diff_err(x[0], x[1], y[0], y[1])
     rows["kappa_E"] = mask.astype(float)
-    rows["err:kappa_E"] = nt.eligibility_ties(ref["q_plus"], ref["q_nat"], ref["q_minus"],
-                                              feas["kappa"], ref["feasible"]) / nb.SAFETY
+    rows["err:kappa_E"] = nt.eligibility_band(ref["q_plus"], ref["q_nat"], ref["q_minus"],
+                                              feas["kappa"], ref["feasible"])[1] / nb.SAFETY
     for k in (2, 3):
         lv, dl = loss(f"mu{k}", f"B{k}")
         rows[f"H_{k}"] = lv / V[f"mu{k}"]

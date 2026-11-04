@@ -985,7 +985,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- none
 ### `tests/hwbm/test_a_common.py`
 - -> tools/c1prime/c1_records.py
-- <- tests/hwbm/test_a_carrier_probes.py, tests/hwbm/test_a_decide.py, tests/hwbm/test_a_estimands.py, tests/hwbm/test_a_inference.py, tests/hwbm/test_a_oracle_math.py, tests/hwbm/test_a_oracle_tier2.py, tests/hwbm/test_c_followup.py, tests/hwbm/test_d_real_env.py, tests/hwbm/test_e_gates.py, tests/hwbm/test_f_readonly_adapters.py, tests/hwbm/test_g_release.py, tests/hwbm/test_h_freeze.py, tests/hwbm/test_i_s0.py, tests/hwbm/test_j_prelaunch.py
+- <- tests/hwbm/test_a_carrier_probes.py, tests/hwbm/test_a_decide.py, tests/hwbm/test_a_estimands.py, tests/hwbm/test_a_inference.py, tests/hwbm/test_a_oracle_math.py, tests/hwbm/test_a_oracle_tier2.py, tests/hwbm/test_c_followup.py, tests/hwbm/test_d_real_env.py, tests/hwbm/test_e_gates.py, tests/hwbm/test_f_readonly_adapters.py, tests/hwbm/test_g_release.py, tests/hwbm/test_h_freeze.py, tests/hwbm/test_i_s0.py, tests/hwbm/test_j_prelaunch.py, tests/hwbm/test_k_scoped_numerical.py
 ### `tests/hwbm/test_a_decide.py`
 - -> tests/hwbm/test_a_common.py
 - <- none
@@ -1041,6 +1041,9 @@ Edge counts are file-to-file edges between different subpackages.
 - -> tests/hwbm/test_a_common.py, tests/hwbm/test_e_gates.py, tests/hwbm/test_h_freeze.py
 - <- none
 ### `tests/hwbm/test_j_prelaunch.py`
+- -> tests/hwbm/test_a_common.py
+- <- none
+### `tests/hwbm/test_k_scoped_numerical.py`
 - -> tests/hwbm/test_a_common.py
 - <- none
 ### `tests/hws/test_a_budget.py`
@@ -7600,6 +7603,8 @@ tests/hwbm/test_i_s0.py
     tests/hwbm/test_e_gates.py (see above)
     tests/hwbm/test_h_freeze.py (see above)
 tests/hwbm/test_j_prelaunch.py
+    tests/hwbm/test_a_common.py (see above)
+tests/hwbm/test_k_scoped_numerical.py
     tests/hwbm/test_a_common.py (see above)
 ```
 

@@ -2,6 +2,14 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
+| `test_grid_completions_lie_in_bounds` | test | `test_grid_completions_lie_in_bounds` | [tests/k4b/test_a_theorem_a.py:139](../../tests/k4b/test_a_theorem_a.py#L139) |  |
+| `test_grid_constant` | test | `test_grid_constant` | [tests/experiment/test_x4f_probe.py:61](../../tests/experiment/test_x4f_probe.py#L61) |  |
+| `test_grid_event_accepts_numpy_bool_array` | test | `test_grid_event_accepts_numpy_bool_array` | [tests/analysis/test_x5_endpoint.py:138](../../tests/analysis/test_x5_endpoint.py#L138) |  |
+| `test_grid_event_default_grid_is_GRID` | test | `test_grid_event_default_grid_is_GRID` | [tests/analysis/test_x5_endpoint.py:143](../../tests/analysis/test_x5_endpoint.py#L143) |  |
+| `test_grid_event_is_frozen` | test | `test_grid_event_is_frozen` | [tests/analysis/test_x5_endpoint.py:160](../../tests/analysis/test_x5_endpoint.py#L160) |  |
+| `test_grid_event_length_mismatch` | test | `test_grid_event_length_mismatch` | [tests/analysis/test_x5_endpoint.py:171](../../tests/analysis/test_x5_endpoint.py#L171) |  |
+| `test_grid_event_non_increasing_grid` | test | `test_grid_event_non_increasing_grid` | [tests/analysis/test_x5_endpoint.py:197](../../tests/analysis/test_x5_endpoint.py#L197) |  |
+| `test_grid_event_rejects_non_bool` | test | `test_grid_event_rejects_non_bool` | [tests/analysis/test_x5_endpoint.py:177](../../tests/analysis/test_x5_endpoint.py#L177) |  |
 | `test_grid_event_rejects_none_incomplete_curve` | test | `test_grid_event_rejects_none_incomplete_curve` | [tests/analysis/test_x5_endpoint.py:184](../../tests/analysis/test_x5_endpoint.py#L184) |  |
 | `test_grid_event_short_grid` | test | `test_grid_event_short_grid` | [tests/analysis/test_x5_endpoint.py:191](../../tests/analysis/test_x5_endpoint.py#L191) |  |
 | `test_grid_event_small_custom_grids` | test | `test_grid_event_small_custom_grids` | [tests/analysis/test_x5_endpoint.py:148](../../tests/analysis/test_x5_endpoint.py#L148) |  |
@@ -240,6 +248,7 @@
 | `test_isqrt_zero` | test | `test_isqrt_zero` | [tests/k4b/test_a_lemma_n.py:64](../../tests/k4b/test_a_lemma_n.py#L64) |  |
 | `test_j9_fragments_classify_declarations` | test | `test_j9_fragments_classify_declarations` | [tests/hwsd/test_b_guard_search.py:229](../../tests/hwsd/test_b_guard_search.py#L229) |  |
 | `test_j9_tokens_elsewhere_are_unclassified` | test | `test_j9_tokens_elsewhere_are_unclassified` | [tests/hwsd/test_b_guard_search.py:239](../../tests/hwsd/test_b_guard_search.py#L239) |  |
+| `test_jb1_writer_and_loader_use_the_attempt_directory` | test | `test_jb1_writer_and_loader_use_the_attempt_directory` | [tests/hwbm/test_k_scoped_numerical.py:26](../../tests/hwbm/test_k_scoped_numerical.py#L26) |  |
 | `test_jb1_writes_the_certified_table_into_the_store_only` | test | `test_jb1_writes_the_certified_table_into_the_store_only` | [tests/hwbm/test_j_prelaunch.py:125](../../tests/hwbm/test_j_prelaunch.py#L125) |  |
 | `test_jensen_bias_at_most_root_variance` | test | `test_jensen_bias_at_most_root_variance` | [tests/oracle_profile/test_oracle_profile_kernels.py:170](../../tests/oracle_profile/test_oracle_profile_kernels.py#L170) |  |
 | `test_job_paths_and_placement` | test | `test_job_paths_and_placement` | [tests/hwsc/test_b_guard_meter.py:277](../../tests/hwsc/test_b_guard_meter.py#L277) |  |
@@ -539,6 +548,7 @@
 | `test_load_table_rows_and_values` | test | `test_load_table_rows_and_values` | [tests/hwsd/test_b_binding.py:60](../../tests/hwsd/test_b_binding.py#L60) |  |
 | `test_load_world_hash_checked` | test | `test_load_world_hash_checked` | [tests/hwsg/test_b_records.py:55](../../tests/hwsg/test_b_records.py#L55) |  |
 | `test_loader_absent_phase2_returns_deep_copy` | test | `test_loader_absent_phase2_returns_deep_copy` | [tests/hwsu/test_b_of_config.py:137](../../tests/hwsu/test_b_of_config.py#L137) |  |
+| `test_loader_checks_the_record_of_its_own_attempt` | test | `test_loader_checks_the_record_of_its_own_attempt` | [tests/hwbm/test_k_scoped_numerical.py:41](../../tests/hwbm/test_k_scoped_numerical.py#L41) |  |
 | `test_loader_override_reason_names_dotted_key` | test | `test_loader_override_reason_names_dotted_key` | [tests/hwsu/test_b_of_config.py:184](../../tests/hwsu/test_b_of_config.py#L184) |  |
 | `test_loader_real_contract_with_nested_resource_key` | test | `test_loader_real_contract_with_nested_resource_key` | [tests/hwsu/test_b_of_config.py:155](../../tests/hwsu/test_b_of_config.py#L155) |  |
 | `test_loader_refuses_any_override_even_equal` | test | `test_loader_refuses_any_override_even_equal` | [tests/hwsu/test_b_of_config.py:178](../../tests/hwsu/test_b_of_config.py#L178) |  |
@@ -1903,6 +1913,7 @@
 | `test_scientific_outcome` | test | `test_scientific_outcome` | [tests/x2a_stage0/test_x2a_stage0_ph.py:149](../../tests/x2a_stage0/test_x2a_stage0_ph.py#L149) |  |
 | `test_scope_and_history_streams` | test | `test_scope_and_history_streams` | [tests/c2_readout/test_b_policy.py:287](../../tests/c2_readout/test_b_policy.py#L287) |  |
 | `test_scope_modules` | test | `test_scope_modules` | [tests/hwsd/test_b_binding.py:229](../../tests/hwsd/test_b_binding.py#L229) |  |
+| `test_scoped_eps_makes_the_whole_family_infinite_and_leaves_the_rest` | test | `test_scoped_eps_makes_the_whole_family_infinite_and_leaves_the_rest` | [tests/hwbm/test_k_scoped_numerical.py:73](../../tests/hwbm/test_k_scoped_numerical.py#L73) |  |
 | `test_score_acceptance_record` | test | `test_score_acceptance_record` | [tests/hwsd/test_b_records_meter.py:176](../../tests/hwsd/test_b_records_meter.py#L176) |  |
 | `test_score_e_row_check_against_80_digit_decimal` | test | `test_score_e_row_check_against_80_digit_decimal` | [tests/x6_stage1/test_a_numerics.py:112](../../tests/x6_stage1/test_a_numerics.py#L112) | §7.4 item 3 / T15: \|x_hat - X\| <= 1e-13 with X recomputed in 80-digit Decimal. |
 | `test_scoring_authority_constructed_only_in_release_and_errors` | test | `test_scoring_authority_constructed_only_in_release_and_errors` | [tests/circle_history/test_builder_guards.py:149](../../tests/circle_history/test_builder_guards.py#L149) |  |
@@ -2124,6 +2135,7 @@
 | `test_stage_limiter_grows_with_supervisor_cpu` | test | `test_stage_limiter_grows_with_supervisor_cpu` | [tests/circle_history/test_builder_guards.py:41](../../tests/circle_history/test_builder_guards.py#L41) |  |
 | `test_stage_limiter_includes_supervisor_and_tail` | test | `test_stage_limiter_includes_supervisor_and_tail` | [tests/circle_history/test_builder_guards.py:30](../../tests/circle_history/test_builder_guards.py#L30) |  |
 | `test_stage_o_asks_for_bare_statistic_names` | test | `test_stage_o_asks_for_bare_statistic_names` | [tests/hwbm/test_j_prelaunch.py:160](../../tests/hwbm/test_j_prelaunch.py#L160) |  |
+| `test_stage_o_with_a_missing_oracle_bound_stops_all_worlds` | test | `test_stage_o_with_a_missing_oracle_bound_stops_all_worlds` | [tests/hwbm/test_k_scoped_numerical.py:131](../../tests/hwbm/test_k_scoped_numerical.py#L131) |  |
 | `test_stage_reads_observations_only_with_learner_policy` | test | `test_stage_reads_observations_only_with_learner_policy` | [tests/learner/test_checkpoint.py:82](../../tests/learner/test_checkpoint.py#L82) |  |
 | `test_stage_record_carries_the_registry_reference` | test | `test_stage_record_carries_the_registry_reference` | [tests/hwbm/test_g_release.py:117](../../tests/hwbm/test_g_release.py#L117) |  |
 | `test_stage_record_names_only_the_enforced_job_cap` | test | `test_stage_record_names_only_the_enforced_job_cap` | [tests/hwbm/test_i_s0.py:147](../../tests/hwbm/test_i_s0.py#L147) |  |

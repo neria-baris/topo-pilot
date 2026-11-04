@@ -640,6 +640,7 @@
 | `_ctx` | function | `_ctx` | [tests/hwbm/test_b_endtoend.py:107](../../tests/hwbm/test_b_endtoend.py#L107) |  |
 | `_ctx` | function | `_ctx` | [tests/hwbm/test_i_s0.py:124](../../tests/hwbm/test_i_s0.py#L124) |  |
 | `_ctx` | function | `_ctx` | [tests/hwbm/test_j_prelaunch.py:20](../../tests/hwbm/test_j_prelaunch.py#L20) |  |
+| `_ctx` | function | `_ctx` | [tests/hwbm/test_k_scoped_numerical.py:18](../../tests/hwbm/test_k_scoped_numerical.py#L18) |  |
 | `_ctx` | function | `_ctx` | [tests/hwsu/test_a_of_oracle.py:276](../../tests/hwsu/test_a_of_oracle.py#L276) |  |
 | `_ctx` | function | `_ctx` | [tests/hwsu/test_b_of_driver.py:80](../../tests/hwsu/test_b_of_driver.py#L80) |  |
 | `_ctx` | function | `_ctx` | [tests/hwsu/test_b_of_obligation.py:288](../../tests/hwsu/test_b_of_obligation.py#L288) |  |
@@ -769,8 +770,8 @@
 | `_e16` | function | `_e16` | [tests/hws/test_a_identities.py:59](../../tests/hws/test_a_identities.py#L59) | 16 * E' with E'[:, 2g + b] = sum over i with g(i) = g of E_centres[:, 2i + b]. |
 | `_e1_accepted` | function | `_e1_accepted` | [tests/hwsg/test_b_records.py:119](../../tests/hwsg/test_b_records.py#L119) |  |
 | `_e1_world` | function | `_e1_world` | [tools/hwbm/hwbm_jobs.py:157](../../tools/hwbm/hwbm_jobs.py#L157) | One world of E1: its gates and every learned model's validation statistics. |
-| `_e2_endpoint` | function | `_e2_endpoint` | [tools/hwbm/hwbm_jobs.py:265](../../tools/hwbm/hwbm_jobs.py#L265) |  |
-| `_e2_world` | function | `_e2_world` | [tools/hwbm/hwbm_jobs.py:241](../../tools/hwbm/hwbm_jobs.py#L241) | One world of E2: H2F, then per model T-PRE, the intervention rows and the pipeline. |
+| `_e2_endpoint` | function | `_e2_endpoint` | [tools/hwbm/hwbm_jobs.py:293](../../tools/hwbm/hwbm_jobs.py#L293) |  |
+| `_e2_world` | function | `_e2_world` | [tools/hwbm/hwbm_jobs.py:269](../../tools/hwbm/hwbm_jobs.py#L269) | One world of E2: H2F, then per model T-PRE, the intervention rows and the pipeline. |
 | `_e4_obs` | function | `_e4_obs` | [tools/hwsb/hwsb_known.py:168](../../tools/hwsb/hwsb_known.py#L168) |  |
 | `_e_l` | function | `_e_l` | [tests/c1prime/test_b_cert_bounds.py:113](../../tests/c1prime/test_b_cert_bounds.py#L113) |  |
 | `_eb` | function | `_eb` | [tools/x6_stage1/x6s1_stats.py:52](../../tools/x6_stage1/x6s1_stats.py#L52) |  |
@@ -820,6 +821,7 @@
 | `_entry` | function | `_entry` | [tools/hwsg/hwsg_dry2.py:40](../../tools/hwsg/hwsg_dry2.py#L40) |  |
 | `_entry` | function | `_entry` | [tools/x6_stage1/x6s1_ingest.py:81](../../tools/x6_stage1/x6s1_ingest.py#L81) |  |
 | `_enumerate` | function | `_enumerate` | [tests/hwsd/test_a_known_bound.py:61](../../tests/hwsd/test_a_known_bound.py#L61) |  |
+| `_env` | function | `_env` | [tests/hwbm/test_k_scoped_numerical.py:90](../../tests/hwbm/test_k_scoped_numerical.py#L90) |  |
 | `_environment` | function | `_environment` | [tests/learner/test_trainer_golden.py:81](../../tests/learner/test_trainer_golden.py#L81) |  |
 | `_envs` | function | `_envs` | [tools/x6_stage1/x6s1_stage_post.py:90](../../tools/x6_stage1/x6s1_stage_post.py#L90) |  |
 | `_ep` | function | `_ep` | [tools/hwsg/hwsg_cross.py:75](../../tools/hwsg/hwsg_cross.py#L75) |  |
@@ -1707,8 +1709,8 @@
 | `_o` | function | `_o` | [tests/c2_nd/test_a_inference.py:44](../../tests/c2_nd/test_a_inference.py#L44) |  |
 | `_o_and_p` | function | `_o_and_p` | [tests/process/test_controls.py:38](../../tests/process/test_controls.py#L38) |  |
 | `_o_gates_from` | function | `_o_gates_from` | [tools/hwbm/hwbm_dry.py:139](../../tools/hwbm/hwbm_dry.py#L139) |  |
-| `_o_sets` | function | `_o_sets` | [tools/hwbm/hwbm_inference.py:230](../../tools/hwbm/hwbm_inference.py#L230) |  |
-| `_o_targets` | function | `_o_targets` | [tools/hwbm/hwbm_inference.py:224](../../tools/hwbm/hwbm_inference.py#L224) |  |
+| `_o_sets` | function | `_o_sets` | [tools/hwbm/hwbm_inference.py:235](../../tools/hwbm/hwbm_inference.py#L235) |  |
+| `_o_targets` | function | `_o_targets` | [tools/hwbm/hwbm_inference.py:229](../../tools/hwbm/hwbm_inference.py#L229) |  |
 | `_obl` | function | `_obl` | [tests/hwsu/test_b_of_driver.py:92](../../tests/hwsu/test_b_of_driver.py#L92) |  |
 | `_obl` | function | `_obl` | [tests/hwsu/test_b_of_registry.py:114](../../tests/hwsu/test_b_of_registry.py#L114) |  |
 | `_obl` | function | `_obl` | [tests/hwsu/test_b_u2_hwsd.py:72](../../tests/hwsu/test_b_u2_hwsd.py#L72) | A J11-form obligation (API.md J11 erratum): all top-level keys, files sorted by relpath. |
@@ -2339,6 +2341,7 @@
 | `_scatter` | function | `_scatter` | [tools/c2_readout/c2_oracle.py:104](../../tools/c2_readout/c2_oracle.py#L104) | n-row arrays of a role computed on `rows` only (NaN elsewhere: no H^Y is formed there). |
 | `_scenario_chain` | function | `_scenario_chain` | [tools/hwbm/hwbm_dry.py:176](../../tools/hwbm/hwbm_dry.py#L176) |  |
 | `_scope` | function | `_scope` | [tools/c2_nd/nd_data.py:35](../../tools/c2_nd/nd_data.py#L35) |  |
+| `_scoped_eps` | function | `_scoped_eps` | [tools/hwbm/hwbm_jobs.py:187](../../tools/hwbm/hwbm_jobs.py#L187) | ({name: eps}, numerical families). A statistic with no certified bound (inf.NoBound) makes |
 | `_score_ctx` | function | `_score_ctx` | [tools/hwsd/hwsd_jobs.py:122](../../tools/hwsd/hwsd_jobs.py#L122) |  |
 | `_score_ident` | function | `_score_ident` | [tools/hwsd/hwsd_jobs.py:102](../../tools/hwsd/hwsd_jobs.py#L102) |  |
 | `_Scores` | class | `_Scores` | [tests/hwbm/test_e_gates.py:239](../../tests/hwbm/test_e_gates.py#L239) |  |
@@ -4300,7 +4303,7 @@
 | `environment` | function | `environment` | [tools/x6_stage1/x6s1_cloud.py:413](../../tools/x6_stage1/x6s1_cloud.py#L413) |  |
 | `eps` | function | `eps` | [tests/k4b/test_a_lemma_n.py:58](../../tests/k4b/test_a_lemma_n.py#L58) |  |
 | `eps_for` | method | `RealEnv.eps_for` | [tools/hwbm/hwbm_real.py:309](../../tools/hwbm/hwbm_real.py#L309) |  |
-| `eps_for` | function | `eps_for` | [tools/hwbm/hwbm_inference.py:197](../../tools/hwbm/hwbm_inference.py#L197) | Certified bound of a statistic; ctx = {"table": the loaded table} (see load_certified). |
+| `eps_for` | function | `eps_for` | [tools/hwbm/hwbm_inference.py:202](../../tools/hwbm/hwbm_inference.py#L202) | Certified bound of a statistic; ctx = {"table": the loaded table} (see load_certified). |
 | `equivalence_tolerance` | function | `equivalence_tolerance` | [tools/c1prime/c1_fit.py:171](../../tools/c1prime/c1_fit.py#L171) | R13: the M1 cho_solve-vs-lstsq tolerance. Both solvers are backward stable on the same |
 | `equivalence_tolerance` | function | `equivalence_tolerance` | [tools/k4b/k4b_decoder.py:33](../../tools/k4b/k4b_decoder.py#L33) | R13 formula: tol = max(1e-10, 64 eps kappa max\|pred\|), kappa of Xc'Xc + lam I. |
 | `Eraser` | class | `Eraser` | [src/topo_pilot/analysis/x4f_erasure.py:79](../../src/topo_pilot/analysis/x4f_erasure.py#L79) | Fitted eraser: ``M, E [d, d]``, ``mu [d]``, lost ``rank``, ``status`` and ``checks``. |
@@ -4987,5 +4990,3 @@
 | `id_reuse` | function | `id_reuse` | [tools/x6_stage1/x6s1_registry.py:466](../../tools/x6_stage1/x6s1_registry.py#L466) | Sequence-id reuse between stage-1 pools and ObservationSets of other stores (diagnostic). |
 | `ideal_identities` | function | `ideal_identities` | [tools/x4_circle_history/process_law.py:76](../../tools/x4_circle_history/process_law.py#L76) |  |
 | `ident` | function | `ident` | [tests/circle_history/test_reference_cache.py:57](../../tests/circle_history/test_reference_cache.py#L57) |  |
-| `ident_d` | function | `ident_d` | [tools/hwsd/hwsd_known.py:152](../../tools/hwsd/hwsd_known.py#L152) |  |
-| `Identical` | class | `Identical` | [src/topo_pilot/process/emission.py:191](../../src/topo_pilot/process/emission.py#L191) | N: ``E = 1/V`` (world-independent negative control). |

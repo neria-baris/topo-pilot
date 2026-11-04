@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_inference.py](../../../../../tools/hwbm/hwbm_inference.py)
 - Kind: python
-- Lines: 271
+- Lines: 276
 
 ## Module docstring
 
@@ -17,11 +17,11 @@
 - `import hwbm_estimands` -> [tools/hwbm/hwbm_estimands.py](hwbm_estimands.py.md) (line 20, via same directory)
 - `import k4b_stats` -> [tools/k4b/k4b_stats.py](../k4b/k4b_stats.py.md) (line 21, via unique basename)
 - `from c1_records import C1GateFailure` -> [tools/c1prime/c1_records.py](../c1prime/c1_records.py.md) (line 23, via unique basename)
-- `import hwbm_oracle` -> [tools/hwbm/hwbm_oracle.py](hwbm_oracle.py.md) (line 212, via same directory) (inside a function)
-- `import hwbm_oracle` -> [tools/hwbm/hwbm_oracle.py](hwbm_oracle.py.md) (line 231, via same directory) (inside a function)
-- `import hwbm_probes` -> [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 232, via same directory) (inside a function)
-- `import hwbm_carrier` -> [tools/hwbm/hwbm_carrier.py](hwbm_carrier.py.md) (line 243, via same directory) (inside a function)
-- `import hwbm_probes` -> [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 244, via same directory) (inside a function)
+- `import hwbm_oracle` -> [tools/hwbm/hwbm_oracle.py](hwbm_oracle.py.md) (line 217, via same directory) (inside a function)
+- `import hwbm_oracle` -> [tools/hwbm/hwbm_oracle.py](hwbm_oracle.py.md) (line 236, via same directory) (inside a function)
+- `import hwbm_probes` -> [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 237, via same directory) (inside a function)
+- `import hwbm_carrier` -> [tools/hwbm/hwbm_carrier.py](hwbm_carrier.py.md) (line 248, via same directory) (inside a function)
+- `import hwbm_probes` -> [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 249, via same directory) (inside a function)
 
 ### External (third-party)
 
@@ -87,10 +87,11 @@
 - **function `write_sealed_hwbm`** [L145-155]: `def write_sealed_hwbm(out: Path, payload: dict) -> str` - Exclusive create of SEALED_VALIDATION.json (a second call raises FileExistsError).
 - **function `open_sealed`** [L158-167]: `def open_sealed(out: Path, endpoint_done: bool) -> dict` - Write SEALED_OPENED.json (exclusive) only after the endpoint result exists.
 - **function `load_num_cert`** [L171-176]: `def load_num_cert(path: Path) -> dict` - The NUM-CERT table {"eps": {stat: bound}} written by J-B1; values are never invented.
-- **function `load_certified`** [L179-194]: `def load_certified(store: Path) -> dict` - The J-B1 table <store>/stages/JB1/num_cert.json, its sha256 checked against the JB1
-- **function `eps_for`** [L197-206]: `def eps_for(stat_name: str, ctx: dict) -> float` - Certified bound of a statistic; ctx = {"table": the loaded table} (see load_certified).
-- **function `oracle_rowset`** [L210-221]: `def oracle_rowset(p: dict, canon: np.ndarray) -> dict` - Oracle rows of one stage-O role plus the model-free Tier-1 groups (C*) and eta.
-- **function `_o_targets`** [L224-227]: `def _o_targets(r: dict) -> dict`
-- **function `_o_sets`** [L230-237]: `def _o_sets(r: dict) -> dict`
-- **function `oracle_stage_rows`** [L240-271]: `def oracle_stage_rows(fit: dict, feas: dict, ref: dict, mask: np.ndarray) -> tuple` - Per-row arrays of the stage-O statistics (maps fitted on oracle-fit, scored on oracle-feas):
+- **class `NoBound(C1GateFailure)`** [L179-181] - One statistic has no certified (finite) bound: its family only is INCONCLUSIVE/NUMERICAL
+- **function `load_certified`** [L184-199]: `def load_certified(store: Path, suffix: str = '') -> dict` - The J-B1 table <store>/stages/JB1[_<suffix>]/num_cert.json (the stage directory of the JB1
+- **function `eps_for`** [L202-211]: `def eps_for(stat_name: str, ctx: dict) -> float` - Certified bound of a statistic; ctx = {"table": the loaded table} (see load_certified).
+- **function `oracle_rowset`** [L215-226]: `def oracle_rowset(p: dict, canon: np.ndarray) -> dict` - Oracle rows of one stage-O role plus the model-free Tier-1 groups (C*) and eta.
+- **function `_o_targets`** [L229-232]: `def _o_targets(r: dict) -> dict`
+- **function `_o_sets`** [L235-242]: `def _o_sets(r: dict) -> dict`
+- **function `oracle_stage_rows`** [L245-276]: `def oracle_stage_rows(fit: dict, feas: dict, ref: dict, mask: np.ndarray) -> tuple` - Per-row arrays of the stage-O statistics (maps fitted on oracle-fit, scored on oracle-feas):
 

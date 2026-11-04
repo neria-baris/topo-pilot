@@ -45,8 +45,8 @@
 ## Imported by
 
 - [tools/hwbm/hwbm_estimands.py](hwbm_estimands.py.md) (line 19, import)
-- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 232, import)
-- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 244, import)
+- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 237, import)
+- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 249, import)
 - [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 17, import)
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 24, import)
 

@@ -58,6 +58,7 @@
 - [tests/hwbm/test_h_freeze.py](test_h_freeze.py.md) (line 15, import)
 - [tests/hwbm/test_i_s0.py](test_i_s0.py.md) (line 15, import)
 - [tests/hwbm/test_j_prelaunch.py](test_j_prelaunch.py.md) (line 15, import)
+- [tests/hwbm/test_k_scoped_numerical.py](test_k_scoped_numerical.py.md) (line 13, import)
 
 ## Top-level constants
 

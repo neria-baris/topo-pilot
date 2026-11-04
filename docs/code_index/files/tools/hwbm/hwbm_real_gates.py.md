@@ -50,7 +50,7 @@
 
 ## Imported by
 
-- [tools/hwbm/hwbm_real.py](hwbm_real.py.md) (line 336, import)
+- [tools/hwbm/hwbm_real.py](hwbm_real.py.md) (line 337, import)
 
 ## Top-level constants
 

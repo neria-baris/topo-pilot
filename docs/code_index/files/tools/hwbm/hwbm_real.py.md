@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_real.py](../../../../../tools/hwbm/hwbm_real.py)
 - Kind: python
-- Lines: 345
+- Lines: 346
 
 ## Module docstring
 
@@ -43,7 +43,7 @@
 - `import k4b_charts` -> [tools/k4b/k4b_charts.py](../k4b/k4b_charts.py.md) (line 278, via unique basename) (inside a function)
 - `import k4b_charts` -> [tools/k4b/k4b_charts.py](../k4b/k4b_charts.py.md) (line 292, via unique basename) (inside a function)
 - `import k4b_data` -> [tools/k4b/k4b_data.py](../k4b/k4b_data.py.md) (line 293, via unique basename) (inside a function)
-- `from hwbm_real_gates import RealGates` -> [tools/hwbm/hwbm_real_gates.py](hwbm_real_gates.py.md) (line 336, via same directory) (inside a function)
+- `from hwbm_real_gates import RealGates` -> [tools/hwbm/hwbm_real_gates.py](hwbm_real_gates.py.md) (line 337, via same directory) (inside a function)
 
 ### External (third-party)
 
@@ -94,7 +94,7 @@
 - **method `HwbmPolicy.require`** [L67-69]: `def require(self, kind) -> None`
 - **function `scope_key`** [L74-78]: `def scope_key(tag: str) -> tuple` - (scope, world key) of the parent lineage: w* is the hwsc-v1 world, lo and mid are hwsg.
 - **function `checkpoint_expectation`** [L81-89]: `def checkpoint_expectation(tag: str, j: int, record: dict) -> dict` - Expected checkpoint meta of a parent TRAIN record (hwsc_gates.expected_meta_c with the
-- **class `RealEnv`** [L92-332]
+- **class `RealEnv`** [L92-333]
 - **method `RealEnv.__init__`** [L93-99]: `def __init__(self, ctx, root=None)`
 - **method `RealEnv.wdir`** [L102-104]: `def wdir(self, tag) -> Path` - Parent store directory of a world: hwsc-store itself for w*, hwsg-store/worlds/<key>.
 - **method `RealEnv.masters`** [L106-107]: `def masters(self, tag) -> tuple`
@@ -117,8 +117,8 @@
 - **method `RealEnv._cf_dir`** [L275-288]: `def _cf_dir(self, tag) -> Path` - Per-world hwbm chart workspace: the frozen parent chart files, copied and re-hashed by
 - **method `RealEnv.chart_fidelity`** [L290-300]: `def chart_fidelity(self, tag, k, val_a, val_ids) -> dict` - CF: k4b_charts.c0_val_gate on the VAL landmark rows, one direct chart per model.
 - **method `RealEnv.o_gates`** [L303-307]: `def o_gates(self, tag) -> dict`
-- **method `RealEnv.eps_for`** [L309-312]: `def eps_for(self, name) -> float`
-- **method `RealEnv.registry`** [L314-326]: `def registry(self, version) -> dict`
-- **method `RealEnv.registry_ref`** [L328-332]: `def registry_ref(self, version) -> dict` - Path (relative to the store) and sha256 of the manifest built in this stage.
-- **function `real_env`** [L335-344]: `def real_env(ctx, root=None) -> dict`
+- **method `RealEnv.eps_for`** [L309-313]: `def eps_for(self, name) -> float`
+- **method `RealEnv.registry`** [L315-327]: `def registry(self, version) -> dict`
+- **method `RealEnv.registry_ref`** [L329-333]: `def registry_ref(self, version) -> dict` - Path (relative to the store) and sha256 of the manifest built in this stage.
+- **function `real_env`** [L336-345]: `def real_env(ctx, root=None) -> dict`
 

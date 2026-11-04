@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_jobs.py](../../../../../tools/hwbm/hwbm_jobs.py)
 - Kind: python
-- Lines: 371
+- Lines: 400
 
 ## Module docstring
 
@@ -32,7 +32,7 @@
 - `from hwbm_stage_o import O_NAMES, stage_O` -> [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 52, via same directory)
 - `from topo_pilot.contracts import SeedTree` -> [src/topo_pilot/contracts/__init__.py](../../src/topo_pilot/contracts/__init__.py.md) (line 54, via package root)
 - `import hwbm_numcert` -> [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 79, via same directory) (inside a function)
-- `import hwbm_dry` -> [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 362, via same directory) (inside a function)
+- `import hwbm_dry` -> [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 391, via same directory) (inside a function)
 
 ### External (third-party)
 
@@ -85,11 +85,12 @@
 - **function `stage_REL`** [L130-137]: `def stage_REL(ctx, env, log) -> dict`
 - **function `_model_sets`** [L141-154]: `def _model_sets(env, tag, k, roles)` - Carrier fitted on the first role (CAL; CR gate) and the row sets of every role.
 - **function `_e1_world`** [L157-184]: `def _e1_world(ctx, env, log, tag, rows)` - One world of E1: its gates and every learned model's validation statistics.
-- **function `stage_E1`** [L187-221]: `def stage_E1(ctx, env, log, worlds=None) -> dict`
-- **function `stage_E2`** [L224-238]: `def stage_E2(ctx, env, log, n_star=None) -> dict`
-- **function `_e2_world`** [L241-262]: `def _e2_world(ctx, env, log, tag, nt, rows) -> dict` - One world of E2: H2F, then per model T-PRE, the intervention rows and the pipeline.
-- **function `_e2_endpoint`** [L265-284]: `def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures) -> dict`
-- **function `stage_export`** [L287-298]: `def stage_export(ctx, env, log) -> dict`
-- **function `run_stage`** [L302-341]: `def run_stage(ctx: StageContext, env: dict) -> dict` - Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared
-- **function `main`** [L344-367]: `def main(argv: list) -> int`
+- **function `_scoped_eps`** [L187-202]: `def _scoped_eps(env, names) -> tuple` - ({name: eps}, numerical families). A statistic with no certified bound (inf.NoBound) makes
+- **function `stage_E1`** [L205-245]: `def stage_E1(ctx, env, log, worlds=None) -> dict`
+- **function `stage_E2`** [L248-266]: `def stage_E2(ctx, env, log, n_star=None) -> dict`
+- **function `_e2_world`** [L269-290]: `def _e2_world(ctx, env, log, tag, nt, rows) -> dict` - One world of E2: H2F, then per model T-PRE, the intervention rows and the pipeline.
+- **function `_e2_endpoint`** [L293-313]: `def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical=()) -> dict`
+- **function `stage_export`** [L316-327]: `def stage_export(ctx, env, log) -> dict`
+- **function `run_stage`** [L331-370]: `def run_stage(ctx: StageContext, env: dict) -> dict` - Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared
+- **function `main`** [L373-396]: `def main(argv: list) -> int`
 

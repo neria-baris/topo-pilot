@@ -51,7 +51,7 @@ def test_carrier_coords_identities_and_toy():
     a, phi, _ = _planted(seed=2)
     car = c.fit_carrier(a, phi, np.ones(len(phi), bool))
     cc = c.carrier_coords(car, a)
-    assert np.abs(car.B1.T @ cc["a_perp"]).max() < 1e-10
+    assert np.abs(cc["a_perp"] @ car.B1).max() < 1e-10
     assert np.abs(cc["a_par"] + cc["a_perp"] - (a - car.a0)).max() < 1e-10
     P = car.B1 @ car.B1_pinv
     assert np.abs(P @ P - P).max() < 1e-10 and np.abs(P - P.T).max() < 1e-10

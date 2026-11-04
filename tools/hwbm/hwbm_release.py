@@ -92,3 +92,39 @@ def _registry_at(c2_registry, reg: Path, man: dict):
     x6 = c2_registry.Registry._x6(reg, man.get("x6") or {})
     return c2_registry.Registry(digests, x6, man.get("sealed_ranges", {}),
                                 man.get("predicates", ["sealed_d2a"]), man, seqs)
+
+
+# ----------------------------------------------------------------- per-stage keys and builder
+# Keys the release must hold at each real stage (job 0286). K4B = the meter's own verify_release
+# fields; kind B (E2) adds the inherited FIELDS_B.
+K4B = ("kind", "job_id", "task_sha256", "worker_session", "protocol_sha256", "freeze_sha256",
+       "reservation")
+S0_KEYS = ("freeze_path", "freeze_sha256", "protocol_sha256")
+STAGE_KEYS = {
+    "JB1": K4B + S0_KEYS, "O": K4B + S0_KEYS, "JB2": K4B + S0_KEYS, "KC": K4B + S0_KEYS,
+    "ID_REG1": K4B + S0_KEYS,  # kreg1 does not exist yet: ID_REG1 builds it
+    "E1": K4B + COMMON + ("schema", "addenda", "attempt_suffix"),
+    "REL": K4B + COMMON + ("schema", "addenda", "attempt_suffix", "accept", "N"),
+    "E2": K4B + COMMON + RELEASE_B + ("schema", "addenda", "attempt_suffix", "N", "k",
+                                      "kreg2_sources", "accept"),
+    "EXPORT": K4B + S0_KEYS,
+}
+
+
+def missing_for(release: dict, stage: str) -> list:
+    return [k for k in STAGE_KEYS[stage] if release.get(k) in (None, "")
+            and not (k == "attempt_suffix" and release.get(k) == "")]
+
+
+def build_release(path, stage: str, **keys) -> dict:
+    """Write a release document for `stage` exclusively (never overwrites); every key of
+    STAGE_KEYS[stage] must be given (attempt_suffix may be the empty string)."""
+    rel = {"schema": SCHEMA, "attempt_suffix": "", **keys}
+    miss = missing_for(rel, stage)
+    if miss:
+        _bad(f"stage {stage} release lacks {miss}")
+    if stage == "E1" or stage in ("REL", "E2"):
+        validate(rel, "E2" if stage == "E2" else "E1")
+    with Path(path).open("x", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(rel, indent=1, sort_keys=True) + "\n")
+    return rel

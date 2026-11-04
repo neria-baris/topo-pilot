@@ -33,6 +33,7 @@ assert OUTPUT_CAP == cfg.OUTPUT_CAP
 STORE_TEMP = "X:/Downloads/projects/topo-pilot/hwbm-store"
 WATCHDOG_S = {"J-B1": 5000.0, "O": 12000.0, "J-B2": 7500.0, "KC": 12000.0, "ID+REG1": 2500.0,
               "E1": 15000.0, "REL": 2500.0, "export": 1000.0}
+STAGE_ALIAS = {"JB1": "J-B1", "JB2": "J-B2", "ID_REG1": "ID+REG1", "EXPORT": "export"}
 INF = float("inf")
 
 
@@ -68,6 +69,7 @@ def rewrite_argv(argv: list, max_cpu: float) -> list:
 def watchdog_for(stage: str, n_star: int | None = None, world_count: int = 3) -> float:
     """D 14 per-attempt bound (per world for E1/E2; world_count is accepted for the registered
     signature and does not scale the bound)."""
+    stage = STAGE_ALIAS.get(stage, stage)  # hwbm_jobs stage names are accepted
     if stage == "E2":
         if n_star not in cfg.TEST_RUNGS:
             raise ValueError(f"E2 needs n_star in {cfg.TEST_RUNGS}, got {n_star!r}")

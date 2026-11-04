@@ -185,3 +185,68 @@ def eps_for(stat_name: str, ctx: dict) -> float:
         fam = est.ESTIMANDS[stat_name].family if stat_name in est.ESTIMANDS else "unknown"
         raise C1GateFailure("INCONCLUSIVE/NUMERICAL", f"no certified bound for {stat_name} ({fam})")
     return float(eps[stat_name])
+
+
+# ------------------------------------------------------------------------- stage O statistics
+def oracle_rowset(p: dict, canon: np.ndarray) -> dict:
+    """Oracle rows of one stage-O role plus the model-free Tier-1 groups (C*) and eta."""
+    import hwbm_oracle as orc
+
+    n = len(canon)
+    r = orc.oracle_rows(p["T"], p["E"], p["pi"], canon)
+    t1 = orc.tier1_phase_free(canon)
+    t1[6], t1[8] = np.zeros((n, 1)), orc.harmonic_basis(r["psibar"], 3)
+    eta, conv, _ = orc.max_ent_eta(orc.cap_moment(r["mu"][:, 0]))
+    if not conv.all():
+        raise C1GateFailure("FAIL_TECHNICAL/NUMERICAL", "eta Newton did not converge")
+    return dict(r, canon=canon, tier1=t1, eta=eta)
+
+
+def _o_targets(r: dict) -> dict:
+    mk = lambda z: np.column_stack((z.real, z.imag))  # noqa: E731
+    return {"mu1": mk(r["mu"][:, 0]), "mu2": mk(r["mu"][:, 1]), "mu3": mk(r["mu"][:, 2]),
+            "kappa": r["kappa"][:, None], "eta": r["eta"]}
+
+
+def _o_sets(r: dict) -> dict:
+    import hwbm_oracle as orc
+    import hwbm_probes as prb
+
+    cx = {"c": r["mu"][:, :1].real, "r": r["kappa"], "a_perp": r["kappa"][:, None],
+          "tier1": r["tier1"], "mu1": r["mu"][:, 0], "psibar": r["psibar"], "kappa": r["kappa"],
+          "maxent_mk": {k: orc.maxent_moments(r["eta"], k)[:, k - 1] for k in (2, 3)}}
+    return prb.predictor_sets(cx)[0]
+
+
+def oracle_stage_rows(fit: dict, feas: dict, ref: dict, mask: np.ndarray) -> tuple:
+    """Per-row arrays of the stage-O statistics (maps fitted on oracle-fit, scored on oracle-feas):
+    Omega_2, Omega_3, S_1..S_3, H_2, H_3, kappa_E and the displacement d2."""
+    import hwbm_carrier as car
+    import hwbm_probes as prb
+
+    n, tf, tt = len(fit["canon"]), _o_targets(fit), _o_targets(feas)
+    sf, st, plan = _o_sets(fit), _o_sets(feas), prb.make_plan(len(fit["canon"]))
+    V = {k: est.variance_norm(v) for k, v in tf.items()}
+    if min(V.values()) < est.V_MIN:
+        raise C1GateFailure("INCONCLUSIVE/ORACLE_UNIDENTIFIABLE",
+                            f"stage O: target variance below 1e-10 {V}")
+    d2 = np.where(mask, np.nan_to_num(np.sum((ref["q_plus"] - ref["q_minus"]) ** 2, axis=1)), 0.0)
+
+    def loss(tg, nm):
+        return est.row_loss(tt[tg], prb.predict(prb.select_and_fit(sf[nm], tf[tg], plan), st[nm]))
+
+    codes = {"cK": lambda r: np.column_stack((np.cos(r["psibar"]), np.sin(r["psibar"]))),
+             "cm": lambda r: _o_targets(r)["mu1"], "ce": lambda r: r["eta"]}
+    e1, ep = {}, {}
+    for k, f in codes.items():
+        Dm, Dn = car.fit_D(f(fit), fit["mu"][:, 0]), car.fit_D_eta(f(fit), fit["eta"])
+        e1[k] = est.row_loss(tt["mu1"], f(feas) @ Dm.T) / V["mu1"]
+        ep[k] = est.row_loss(tt["eta"], f(feas) @ Dn.T) / V["eta"]
+    kp = V["kappa"]
+    rows = {"Omega_2": est.increment(loss("kappa", "Cstar"), loss("kappa", "Cstar_kappa"), kp),
+            "Omega_3": est.increment(loss("kappa", "psi"), loss("kappa", "psi_kappa"), kp),
+            "S_1": e1["cK"] - e1["cm"], "S_2": ep["cm"] - e1["cm"], "S_3": e1["ce"] - ep["ce"],
+            "kappa_E": mask.astype(float)}
+    for k in (2, 3):
+        rows[f"H_{k}"] = loss(f"mu{k}", f"B{k}") / V[f"mu{k}"]
+    return rows, d2

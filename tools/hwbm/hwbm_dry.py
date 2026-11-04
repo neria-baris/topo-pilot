@@ -126,7 +126,9 @@ def dry_env(scenario: int = 1, sigma: float = 2.5) -> dict:
 
 
 def real_env(ctx) -> dict:
-    raise C1GateFailure("INVALID", "the real-root env is bound at the execution freeze")
+    import hwbm_real
+
+    return hwbm_real.real_env(ctx)
 
 
 def _ctx(job, stage, store, suffix="", n=None):

@@ -211,8 +211,7 @@ def stage_REL(ctx, env, log) -> dict:
 # ----------------------------------------------------------------------------------- E1 and E2
 def _model_sets(env, tag, k, roles):
     """Carrier fitted on the first role (CAL; CR gate) and the row sets of every role."""
-    p, head = env["proc"](tag), env["head"](tag, k)
-    out, carrier = {}, None
+    p, head, out, carrier = env["proc"](tag), env["head"](tag, k), {}, None
     for role, n in roles:
         canon = env["sample"](tag, role, n, 0)
         r = orc.oracle_rows(p["T"], p["E"], p["pi"], canon)
@@ -238,6 +237,7 @@ def stage_E1(ctx, env, log, worlds=None) -> dict:
             sets, carrier, head = _model_sets(env, tag, k,
                                               (("cal", rows["cal"]), ("val", rows["val"])))
             cal, val = sets["cal"], sets["val"]
+            env.get("model_gates", lambda *a: None)(log, tag, k, sets, carrier, head)
             gauge = car.fit_gauge(cal["c"], cal["md"]["phi"], cal["md"]["supported"])
             agree = car.chart_agreement(val["c"], val["md"]["phi"], val["md"]["supported"], gauge)
             ok = agree >= cfg.CFID_MIN

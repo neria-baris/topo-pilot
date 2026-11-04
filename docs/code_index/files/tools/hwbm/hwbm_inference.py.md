@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_inference.py](../../../../../tools/hwbm/hwbm_inference.py)
 - Kind: python
-- Lines: 276
+- Lines: 292
 
 ## Module docstring
 
@@ -20,8 +20,9 @@
 - `import hwbm_oracle` -> [tools/hwbm/hwbm_oracle.py](hwbm_oracle.py.md) (line 217, via same directory) (inside a function)
 - `import hwbm_oracle` -> [tools/hwbm/hwbm_oracle.py](hwbm_oracle.py.md) (line 236, via same directory) (inside a function)
 - `import hwbm_probes` -> [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 237, via same directory) (inside a function)
-- `import hwbm_carrier` -> [tools/hwbm/hwbm_carrier.py](hwbm_carrier.py.md) (line 248, via same directory) (inside a function)
-- `import hwbm_probes` -> [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 249, via same directory) (inside a function)
+- `import hwbm_carrier` -> [tools/hwbm/hwbm_carrier.py](hwbm_carrier.py.md) (line 249, via same directory) (inside a function)
+- `import hwbm_numbound` -> [tools/hwbm/hwbm_numbound.py](hwbm_numbound.py.md) (line 250, via same directory) (inside a function)
+- `import hwbm_probes` -> [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 251, via same directory) (inside a function)
 
 ### External (third-party)
 
@@ -59,6 +60,7 @@
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 24, import)
 - [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 13, import)
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 19, import)
+- [tools/hwbm/hwbm_numbound.py](hwbm_numbound.py.md) (line 369, import)
 - [tools/hwbm/hwbm_real.py](hwbm_real.py.md) (line 26, import)
 - [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 15, import)
 
@@ -93,5 +95,5 @@
 - **function `oracle_rowset`** [L215-226]: `def oracle_rowset(p: dict, canon: np.ndarray) -> dict` - Oracle rows of one stage-O role plus the model-free Tier-1 groups (C*) and eta.
 - **function `_o_targets`** [L229-232]: `def _o_targets(r: dict) -> dict`
 - **function `_o_sets`** [L235-242]: `def _o_sets(r: dict) -> dict`
-- **function `oracle_stage_rows`** [L245-276]: `def oracle_stage_rows(fit: dict, feas: dict, ref: dict, mask: np.ndarray) -> tuple` - Per-row arrays of the stage-O statistics (maps fitted on oracle-fit, scored on oracle-feas):
+- **function `oracle_stage_rows`** [L245-292]: `def oracle_stage_rows(fit: dict, feas: dict, ref: dict, mask: np.ndarray) -> tuple` - Per-row arrays of the stage-O statistics (maps fitted on oracle-fit, scored on oracle-feas):
 

@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_known.py](../../../../../tools/hwbm/hwbm_known.py)
 - Kind: python
-- Lines: 362
+- Lines: 367
 
 ## Module docstring
 
@@ -20,15 +20,16 @@
 - `import hwbm_inference` -> [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 19, via same directory)
 - `import hwbm_intervention` -> [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 20, via same directory)
 - `import hwbm_ln` -> [tools/hwbm/hwbm_ln.py](hwbm_ln.py.md) (line 21, via same directory)
-- `import hwbm_oracle` -> [tools/hwbm/hwbm_oracle.py](hwbm_oracle.py.md) (line 22, via same directory)
-- `import hwbm_placebo` -> [tools/hwbm/hwbm_placebo.py](hwbm_placebo.py.md) (line 23, via same directory)
-- `import hwbm_probes` -> [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 24, via same directory)
-- `from c1_records import C1GateFailure` -> [tools/c1prime/c1_records.py](../c1prime/c1_records.py.md) (line 26, via unique basename)
-- `from hwbm_kcr import kc_r, kr3` -> [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 27, via same directory)
+- `import hwbm_numbound` -> [tools/hwbm/hwbm_numbound.py](hwbm_numbound.py.md) (line 22, via same directory)
+- `import hwbm_oracle` -> [tools/hwbm/hwbm_oracle.py](hwbm_oracle.py.md) (line 23, via same directory)
+- `import hwbm_placebo` -> [tools/hwbm/hwbm_placebo.py](hwbm_placebo.py.md) (line 24, via same directory)
+- `import hwbm_probes` -> [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 25, via same directory)
+- `from c1_records import C1GateFailure` -> [tools/c1prime/c1_records.py](../c1prime/c1_records.py.md) (line 27, via unique basename)
+- `from hwbm_kcr import kc_r, kr3` -> [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 28, via same directory)
 
 ### External (third-party)
 
-- `numpy` (lines 25)
+- `numpy` (lines 26)
 
 ### Standard library
 
@@ -69,29 +70,29 @@
 
 ## Classes and functions
 
-- **class `KnownCase`** [L36-41] decorators: @dataclasses.dataclass
-- **class `PlantedModel`** [L44-60] - Toy final stage with the c2_model interface: ln_final then a bias-free unembed.
-- **method `PlantedModel.__init__`** [L47-50]: `def __init__(self, W_U, gamma, beta, eps, B1, a0)`
-- **method `PlantedModel.activations3`** [L52-55]: `def activations3(self, inputs) -> dict`
-- **method `PlantedModel.patched_logits`** [L57-60]: `def patched_logits(self, inputs, site, rep) -> np.ndarray`
-- **class `PlantedChart`** [L63-69]
-- **method `PlantedChart.__init__`** [L64-65]: `def __init__(self, B1, a0)`
-- **method `PlantedChart.extend`** [L67-69]: `def extend(self, rows) -> np.ndarray`
-- **function `_capped_eta`** [L73-78]: `def _capped_eta(mu1) -> np.ndarray` - eta Newton of the capped moment; non-convergence is a technical failure (D section 4).
-- **function `_beliefs`** [L81-92]: `def _beliefs(rng, n, zeta=0.0, kmax=4.0)`
-- **function `_rows`** [L95-119]: `def _rows(rng, n, code, zeta=0.0, conf=False, kmax=4.0, extra=None)`
-- **function `_targets`** [L122-125]: `def _targets(d)`
-- **function `_cx`** [L128-136]: `def _cx(d, D)`
-- **function `run_pipeline`** [L139-170]: `def run_pipeline(cal: dict, tst: dict, rng, B: int = 200, *, eps=None, interv=None, gates=None, o_gates=None) -> dict` - Production functions on rows -> {"stats", "theta", "V", "classification"}; eps [28]
-- **function `_labels`** [L173-188]: `def _labels(out: dict) -> set`
-- **function `_extra`** [L209-217]: `def _extra(kind)`
-- **function `make_ks`** [L220-230]: `def make_ks(case: str, rng: np.random.Generator, n: int) -> KnownCase`
-- **function `_ki_model`** [L234-239]: `def _ki_model(rng, d=24, zero_head=False, flip=False, eps=1.0, zero_beta=False)`
-- **function `_ki_rows`** [L242-246]: `def _ki_rows(rng, m, n, perp_scale)`
-- **function `make_ki`** [L249-251]: `def make_ki(case: str, rng: np.random.Generator, n: int) -> KnownCase`
-- **function `make_kp`** [L254-255]: `def make_kp() -> KnownCase`
-- **function `_check`** [L258-259]: `def _check(name, ok, observed)`
-- **function `_run_ki`** [L262-316]: `def _run_ki(kc: KnownCase) -> dict`
-- **function `_run_kp`** [L319-333]: `def _run_kp() -> dict`
-- **function `run_known_case`** [L336-362]: `def run_known_case(kc: KnownCase) -> dict`
+- **class `KnownCase`** [L37-42] decorators: @dataclasses.dataclass
+- **class `PlantedModel`** [L45-61] - Toy final stage with the c2_model interface: ln_final then a bias-free unembed.
+- **method `PlantedModel.__init__`** [L48-51]: `def __init__(self, W_U, gamma, beta, eps, B1, a0)`
+- **method `PlantedModel.activations3`** [L53-56]: `def activations3(self, inputs) -> dict`
+- **method `PlantedModel.patched_logits`** [L58-61]: `def patched_logits(self, inputs, site, rep) -> np.ndarray`
+- **class `PlantedChart`** [L64-70]
+- **method `PlantedChart.__init__`** [L65-66]: `def __init__(self, B1, a0)`
+- **method `PlantedChart.extend`** [L68-70]: `def extend(self, rows) -> np.ndarray`
+- **function `_capped_eta`** [L74-79]: `def _capped_eta(mu1) -> np.ndarray` - eta Newton of the capped moment; non-convergence is a technical failure (D section 4).
+- **function `_beliefs`** [L82-93]: `def _beliefs(rng, n, zeta=0.0, kmax=4.0)`
+- **function `_rows`** [L96-120]: `def _rows(rng, n, code, zeta=0.0, conf=False, kmax=4.0, extra=None)`
+- **function `_targets`** [L123-126]: `def _targets(d)`
+- **function `_cx`** [L129-137]: `def _cx(d, D)`
+- **function `run_pipeline`** [L140-175]: `def run_pipeline(cal: dict, tst: dict, rng, B: int = 200, *, eps=None, interv=None, gates=None, o_gates=None) -> dict` - Production functions on rows -> {"stats", "theta", "V", "classification"}; eps [28]
+- **function `_labels`** [L178-193]: `def _labels(out: dict) -> set`
+- **function `_extra`** [L214-222]: `def _extra(kind)`
+- **function `make_ks`** [L225-235]: `def make_ks(case: str, rng: np.random.Generator, n: int) -> KnownCase`
+- **function `_ki_model`** [L239-244]: `def _ki_model(rng, d=24, zero_head=False, flip=False, eps=1.0, zero_beta=False)`
+- **function `_ki_rows`** [L247-251]: `def _ki_rows(rng, m, n, perp_scale)`
+- **function `make_ki`** [L254-256]: `def make_ki(case: str, rng: np.random.Generator, n: int) -> KnownCase`
+- **function `make_kp`** [L259-260]: `def make_kp() -> KnownCase`
+- **function `_check`** [L263-264]: `def _check(name, ok, observed)`
+- **function `_run_ki`** [L267-321]: `def _run_ki(kc: KnownCase) -> dict`
+- **function `_run_kp`** [L324-338]: `def _run_kp() -> dict`
+- **function `run_known_case`** [L341-367]: `def run_known_case(kc: KnownCase) -> dict`
 

@@ -47,6 +47,8 @@
 - [tests/c1prime/test_b_fwl.py](../../../tests/c1prime/test_b_fwl.py.md) (line 19, import)
 - [tests/c2_readout/test_b_fwl_l1.py](../../../tests/c2_readout/test_b_fwl_l1.py.md) (line 26, import)
 - [tests/c2_readout/test_b_screens.py](../../../tests/c2_readout/test_b_screens.py.md) (line 28, import)
+- [tests/hwbm/test_numcert_a.py](../../../tests/hwbm/test_numcert_a.py.md) (line 185, import)
+- [tests/hwbm/test_numcert_a.py](../../../tests/hwbm/test_numcert_a.py.md) (line 438, import)
 - [tests/k4b/test_b_endpoint.py](../../../tests/k4b/test_b_endpoint.py.md) (line 33, import)
 - [tools/c1prime/c1_fit.py](../../../tools/c1prime/c1_fit.py.md) (line 12, import)
 - [tools/c1prime/c1_gates.py](../../../tools/c1prime/c1_gates.py.md) (line 9, import)

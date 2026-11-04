@@ -51,7 +51,7 @@
 
 ## Imported by
 
-- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 27, import)
+- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 28, import)
 
 ## Top-level constants
 

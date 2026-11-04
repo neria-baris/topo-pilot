@@ -46,6 +46,7 @@
 
 ## Imported by
 
+- [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 36, import)
 - [tests/hws/test_a_identities.py](../../tests/hws/test_a_identities.py.md) (line 29, import)
 - [tests/hws/test_b_oracle.py](../../tests/hws/test_b_oracle.py.md) (line 25, import)
 - [tests/hws/test_b_records.py](../../tests/hws/test_b_records.py.md) (line 30, import)

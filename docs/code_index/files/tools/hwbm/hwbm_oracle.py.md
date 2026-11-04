@@ -46,17 +46,19 @@
 ## Imported by
 
 - [tests/hwbm/test_b_endtoend.py](../../tests/hwbm/test_b_endtoend.py.md) (line 229, import)
+- [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 33, import)
 - [tools/hwbm/hwbm_carrier.py](hwbm_carrier.py.md) (line 176, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 22, import)
 - [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 21, import)
 - [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 217, import)
 - [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 236, import)
 - [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 13, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 28, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 29, import)
 - [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 16, import)
-- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 22, import)
+- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 23, import)
+- [tools/hwbm/hwbm_numbound.py](hwbm_numbound.py.md) (line 202, import)
 - [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 17, import)
-- [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 17, import)
+- [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 18, import)
 
 ## Top-level constants
 

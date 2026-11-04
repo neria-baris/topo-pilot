@@ -59,6 +59,48 @@ def certificate_inv(inv: dict) -> dict:
     return dict(inv, **{STORE_NAME: row})
 
 
+_REG_DIGESTS = re.compile(r"^(K-REG[12]|REHEARSAL)_digests.*\.npz$")
+
+
+def own_store_class(path) -> str | None:
+    """What an array under hwbm-store is: a draw table (own_draw), a registry digest file
+    (K-REG*_digests*.npz, also superseded copies), a chart copy (worlds/<w>/stages/S4a/CHART_*.npz);
+    None for anything else (fails closed in the inventory)."""
+    s = str(path).replace("\\", "/")
+    name = s.rsplit("/", 1)[-1]
+    if f"/{STORE_NAME}/" not in s:
+        return None
+    if own_draw(s):
+        return "draw_table"
+    if _REG_DIGESTS.match(name):
+        return "registry_digests"
+    if name.startswith("CHART_") and name.endswith(".npz") and "/stages/S4a/" in s:
+        return "chart_copy"
+    return None
+
+
+def inventory_own(root, readers) -> dict:
+    """hwsg_registry.inventory_g with hwbm-store treated as this study's own store: its violation
+    row and unlisted entry are dropped, its arrays are classified (own_store_class; any other
+    array, identity reference or unreadable file is a violation), and the returned inventory is
+    certificate_inv (own draw tables removed)."""
+    r = hwsg_registry.inventory_g(root, readers)
+    viol = [v for v in r["violations"] if v["name"] != STORE_NAME]
+    row, classes = r["inv"].get(STORE_NAME), dict(r["classes"])
+    if isinstance(row, dict):
+        files = list(row.get("history_files", [])) + list(row.get("identity_refs", []))
+        bad = [f for f in files if own_store_class(f) is None]
+        bad += [u["path"] for u in row.get("unreadable", [])]
+        if bad:
+            viol.append({"name": STORE_NAME, "reason": f"{len(bad)} array(s) of the own store are "
+                         f"not a draw table, registry digest file or chart copy: {bad[:5]}"})
+        classes[STORE_NAME] = {"class": "INCOMPLETE" if bad else "SCANNED",
+                               "reason": "own store: arrays classified by own_store_class"}
+    return dict(r, inv=certificate_inv(r["inv"]), classes=classes, violations=viol,
+                unlisted=[n for n in r["unlisted"] if n != STORE_NAME],
+                status=INCOMPLETE if viol else "PASS")
+
+
 def _top_names(p: Path) -> list:
     return sorted(x.name for x in Path(p).iterdir() if x.is_dir()) if Path(p).is_dir() else []
 
@@ -128,7 +170,7 @@ def hwbm_sources(root, scratch, worlds) -> dict:
 
     def inventory(readers):
         inventory_check(root_p, scratch, INVENTORY_PATH)
-        return hwsg_registry.inventory_g(root_p, readers)
+        return inventory_own(root_p, readers)
 
     return {"dry": dry, "inventory": inventory,
             "own": lambda: hwsg_registry._close(hwsg_registry._new())}

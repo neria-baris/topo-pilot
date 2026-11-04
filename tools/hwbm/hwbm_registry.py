@@ -17,13 +17,14 @@ from pathlib import Path
 import hwbm_config as cfg  # first: the sys.path convention
 
 # isort: split
+import hwsc_config
+import hwsc_data
 import hwsc_registry
 import hwsg_config as gc
 import hwsg_registry
-import hwsc_config
-import hwsc_data
 import numpy as np
 from c1_records import C1GateFailure
+
 from topo_pilot.contracts import SeedTree, SequenceLayout
 from topo_pilot.dataset import HMMSampler
 
@@ -133,7 +134,7 @@ def build_registry(version: str, out_dir, root, scratch, worlds, extra=None) -> 
     table = inventory_table(Path(root), Path(scratch))
     add = {"hwbm_inventory_sha256": table["sha256"],
            "namespace_search": namespace_search(cfg.REPO, [str(v) for v in cfg.MASTERS.values()],
-                                                ()),
+                                                ("tools/hwbm", "tests/hwbm")),
            "own_draw_projection": []}
     path = Path(out_dir) / f"HWBM_ADDITIONS_{version}.json"
     with path.open("x", encoding="utf-8") as fh:

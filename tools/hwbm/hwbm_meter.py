@@ -66,17 +66,20 @@ def rewrite_argv(argv: list, max_cpu: float) -> list:
     return out + flags
 
 
-def watchdog_for(stage: str, n_star: int | None = None, world_count: int = 3) -> float:
-    """D 14 per-attempt bound (per world for E1/E2; world_count is accepted for the registered
-    signature and does not scale the bound)."""
+def watchdog_for(stage: str, n_star: int | None = None, world_count: int = 1) -> float:
+    """D 14 bound for one launch. The table is per attempt and, for E1/E2, per world; the launch
+    bound is that value times world_count, the number of worlds the launch runs serially
+    (default 1 = one world). Other stages ignore world_count."""
     stage = STAGE_ALIAS.get(stage, stage)  # hwbm_jobs stage names are accepted
+    if isinstance(world_count, bool) or not isinstance(world_count, int) or world_count < 1:
+        raise ValueError(f"world_count must be a positive integer, got {world_count!r}")
     if stage == "E2":
         if n_star not in cfg.TEST_RUNGS:
             raise ValueError(f"E2 needs n_star in {cfg.TEST_RUNGS}, got {n_star!r}")
-        return 7500.0 * n_star / 8192.0
+        return 7500.0 * n_star / 8192.0 * world_count
     if stage not in WATCHDOG_S:
         raise ValueError(f"unknown stage {stage!r}")
-    return WATCHDOG_S[stage]
+    return WATCHDOG_S[stage] * (world_count if stage == "E1" else 1)
 
 
 def bind(job_id, task_sha256, out, worker_session, max_cpu: float) -> dict:

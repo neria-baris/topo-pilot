@@ -16,6 +16,24 @@ from test_a_common import hb, raises_gate
 from test_h_freeze import REUSE, _git, _sha, world  # noqa: F401  (world is a fixture)
 
 
+def _live(**over):
+    import sys
+
+    import numpy
+    import torch
+
+    return {"torch_num_threads": 1, "thread_env": dict.fromkeys(
+        ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"), "1"),
+        "torch_default_dtype": "torch.float32", "python": sys.version,
+        "numpy": numpy.__version__, "torch": torch.__version__, **over}
+
+
+@pytest.fixture(autouse=True)
+def _registered_globals(monkeypatch):
+    """The pytest process has no thread env; S0(d) is tested with explicit live globals."""
+    monkeypatch.setattr(hb("hwbm_s0"), "runtime_globals", lambda: _live())
+
+
 @pytest.fixture
 def frozen(world, tmp_path):  # noqa: F811
     fr = hb("hwbm_freeze")
@@ -30,7 +48,7 @@ def frozen(world, tmp_path):  # noqa: F811
 def test_s0_passes_on_a_consistent_freeze(frozen):
     repo, rel, *_ = frozen
     out = hb("hwbm_s0").s0(rel, repo, current_reuse=REUSE)
-    assert out["git_checked"] and out["reuse_files"] == 1 and "absent" in out["defaults_audit"]
+    assert out["git_checked"] and out["reuse_files"] == 1 and out["globals_audited"]
 
 
 def test_s0_a_protocol_or_request_file_changed(frozen):
@@ -207,3 +225,55 @@ def test_freeze_file_name_is_selectable_for_the_oracle_freeze(world):
     fr.freeze_hwbm(store, repo, head, design, side, req, dry, pf, reuse_paths=REUSE,
                    name="FREEZE_O.json")
     assert (store / "FREEZE_O.json").is_file() and not (store / "FREEZE.json").exists()
+
+
+# ------------------------------------------------------------------------- S0(d) globals
+@pytest.mark.parametrize("over", [
+    {"torch_num_threads": 4},
+    {"torch_default_dtype": "torch.float64"},
+    {"thread_env": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "8"}},
+    {"thread_env": {"OMP_NUM_THREADS": None, "MKL_NUM_THREADS": "1",
+                    "OPENBLAS_NUM_THREADS": "1"}},
+    {"python": "3.0.0"}, {"numpy": "0.0.1"}, {"torch": "0.0.1"}])
+def test_s0_d_each_global_mismatch_is_invalid(frozen, over):
+    repo, rel, *_ = frozen
+    s0 = hb("hwbm_s0")
+    assert s0.s0(rel, repo, current_reuse=REUSE, live_globals=_live())["globals_audited"]
+    with raises_gate("INVALID"):
+        s0.s0(rel, repo, current_reuse=REUSE, live_globals=_live(**over))
+
+
+def test_s0_d_uses_the_real_process_globals_by_default(frozen, monkeypatch):
+    repo, rel, *_ = frozen
+    s0 = hb("hwbm_s0")
+    monkeypatch.undo()
+    live = s0.runtime_globals()
+    assert live["torch_default_dtype"] == "torch.float32" and "python" in live
+    ok = (live["torch_num_threads"] == 1
+          and all(v == "1" for v in live["thread_env"].values()))
+    if ok:
+        assert s0.s0(rel, repo, current_reuse=REUSE)["globals_audited"]
+    else:
+        with raises_gate("INVALID"):
+            s0.s0(rel, repo, current_reuse=REUSE)
+
+
+def test_freeze_records_registered_globals_and_environment(frozen):
+    _, _, _, _, fz = frozen
+    rec = json.loads(fz.read_text())
+    assert rec["registered_globals"]["torch_num_threads"] == 1
+    assert rec["registered_globals"]["thread_env"]["MKL_NUM_THREADS"] == "1"
+    assert {"python", "numpy", "torch"} <= set(rec["environment"])
+
+
+# ------------------------------------------------------------------------- world_count bound
+def test_watchdog_scales_e1_e2_by_the_world_count_only():
+    f = hb("hwbm_meter").watchdog_for
+    assert f("E1") == 15000.0 and f("E1", world_count=3) == 45000.0
+    assert f("E2", 8192, 3) == 22500.0 and f("E2", 32768, 2) == 60000.0
+    assert f("E1", None, 1) == 15000.0
+    for stage in ("JB1", "O", "JB2", "KC", "ID_REG1", "REL", "EXPORT"):
+        assert f(stage, world_count=3) == f(stage)
+    for bad in (0, -1, 1.5, True, "3"):
+        with pytest.raises(ValueError):
+            f("E1", world_count=bad)

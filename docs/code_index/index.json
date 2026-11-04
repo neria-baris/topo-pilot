@@ -6,14 +6,14 @@
   "dynamic imports, internal": 77,
   "dynamic imports, stdlib/external literal": 2,
   "files indexed": 1230,
-  "functions and methods (incl. tests)": 12069,
+  "functions and methods (incl. tests)": 12077,
   "import cycles (strongly connected components)": 18,
-  "import statements, external": 1110,
+  "import statements, external": 1114,
   "import statements, internal ambiguous": 6,
-  "import statements, internal resolved": 4340,
+  "import statements, internal resolved": 4341,
   "import statements, internal unresolved": 0,
-  "import statements, standard library": 3748,
-  "internal edges (file to file, with kind and line)": 4435,
+  "import statements, standard library": 3751,
+  "internal edges (file to file, with kind and line)": 4436,
   "python files": 808
  },
  "cycles": [
@@ -7726,7 +7726,7 @@
    "tests/hwbm/test_i_s0.py",
    "tests/hwbm/test_e_gates.py",
    "import",
-   182
+   200
   ],
   [
    "tests/hwbm/test_i_s0.py",
@@ -16562,9 +16562,15 @@
   ],
   [
    "tools/hwbm/hwbm_freeze.py",
-   "tools/hwsc/hwsc_records.py",
+   "tools/hwbm/hwbm_s0.py",
    "import",
    18
+  ],
+  [
+   "tools/hwbm/hwbm_freeze.py",
+   "tools/hwsc/hwsc_records.py",
+   "import",
+   19
   ],
   [
    "tools/hwbm/hwbm_gates.py",
@@ -17410,13 +17416,13 @@
    "tools/hwbm/hwbm_s0.py",
    "tools/c1prime/c1_records.py",
    "import",
-   23
+   24
   ],
   [
    "tools/hwbm/hwbm_s0.py",
    "tools/hwbm/hwbm_config.py",
    "import",
-   20
+   21
   ],
   [
    "tools/hwbm/hwbm_support.py",
@@ -30686,9 +30692,9 @@
   },
   "tests/hwbm/test_i_s0.py": {
    "kind": "python",
-   "lines": 209,
+   "lines": 279,
    "purpose": "Job 0286 tests: gate S0 (every failure branch), its wiring as the first gate of a real stage,",
-   "sha256": "8784fad735133bbaf5af716a1d1a8ae0a54d7b0c524879023ba257729ed275a0"
+   "sha256": "932bf814d980c0040d4c1a754de77d87892c6d738d0f8201657aa46d7ceb1984"
   },
   "tests/hws/AUTHORSHIP_A.md": {
    "kind": "markdown",
@@ -32548,7 +32554,7 @@
    "kind": "markdown",
    "lines": 431,
    "purpose": "HWBM API contract (job 0265)",
-   "sha256": "5637c670b284e738116b64e4b22ccf2b37f6f583bf9840fa443d3a46a3a948ff"
+   "sha256": "4081e3045c6da4bd5eb3ac93e1ed181b8e37373aadac8ad4d7a80f1c2bf7841d"
   },
   "tools/hwbm/hwbm_carrier.py": {
    "kind": "python",
@@ -32588,9 +32594,9 @@
   },
   "tools/hwbm/hwbm_freeze.py": {
    "kind": "python",
-   "lines": 90,
+   "lines": 92,
    "purpose": "HWBM execution-freeze writer (job 0283; pattern: hwsg_records.freeze_g).",
-   "sha256": "b14b3b79f7885ba9d1fe4cdc8e72c11d8456d37ec856d748af805278047b6fc0"
+   "sha256": "35b4a7b40b110f8375500d8122975e27b3c522af9ed2c01ddcfc3992c6c23f31"
   },
   "tools/hwbm/hwbm_gates.py": {
    "kind": "python",
@@ -32636,9 +32642,9 @@
   },
   "tools/hwbm/hwbm_meter.py": {
    "kind": "python",
-   "lines": 187,
+   "lines": 190,
    "purpose": "HWBM meter adapter (versioned, RC-10; API_CONTRACT.md section 16; design D section 14).",
-   "sha256": "d273eaf4fefb17ee3960cd0380119042c140cf4ebc25c6f8c61a2ca204a60027"
+   "sha256": "317107eb3aad115e11bc5731d220a08cd510b1c2888f509fec47a5278bf522e5"
   },
   "tools/hwbm/hwbm_oracle.py": {
    "kind": "python",
@@ -32696,9 +32702,9 @@
   },
   "tools/hwbm/hwbm_s0.py": {
    "kind": "python",
-   "lines": 139,
+   "lines": 174,
    "purpose": "HWBM gate S0, dispatch BINDING (job 0286; design HWBM-DESIGN-v1 section 8, line 135).",
-   "sha256": "ba9cc558b088bfa9f8422e820acb999cda01c3b5fa609e10cc3596397335c74f"
+   "sha256": "2ffcebfb8b19fe01ba5052c8d080cbfe0957ee7d4d56914a9072345f5a75d0eb"
   },
   "tools/hwbm/hwbm_support.py": {
    "kind": "python",
@@ -135578,11 +135584,56 @@
     },
     {
      "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 20,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 22,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 23,
+     "module": "",
+     "names": [
+      "torch"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
      "form": "from",
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 182,
+     "line": 200,
      "module": "test_e_gates",
      "names": [
       "_g0_release"
@@ -135596,206 +135647,270 @@
    ],
    "symbols": [
     {
+     "decorators": [],
+     "doc": "",
+     "end": 28,
+     "kind": "function",
+     "name": "_live",
+     "qual": "_live",
+     "sig": "def _live(**over)",
+     "start": 19
+    },
+    {
+     "decorators": [
+      "pytest.fixture(autouse=True)"
+     ],
+     "doc": "The pytest process has no thread env; S0(d) is tested with explicit live globals.",
+     "end": 34,
+     "kind": "function",
+     "name": "_registered_globals",
+     "qual": "_registered_globals",
+     "sig": "def _registered_globals(monkeypatch)",
+     "start": 32
+    },
+    {
      "decorators": [
       "pytest.fixture"
      ],
      "doc": "",
-     "end": 27,
+     "end": 45,
      "kind": "function",
      "name": "frozen",
      "qual": "frozen",
      "sig": "def frozen(world, tmp_path)",
-     "start": 20
+     "start": 38
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 33,
+     "end": 51,
      "kind": "test",
      "name": "test_s0_passes_on_a_consistent_freeze",
      "qual": "test_s0_passes_on_a_consistent_freeze",
      "sig": "def test_s0_passes_on_a_consistent_freeze(frozen)",
-     "start": 30
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 45,
-     "kind": "test",
-     "name": "test_s0_a_protocol_or_request_file_changed",
-     "qual": "test_s0_a_protocol_or_request_file_changed",
-     "sig": "def test_s0_a_protocol_or_request_file_changed(frozen)",
-     "start": 36
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 53,
-     "kind": "test",
-     "name": "test_s0_release_protocol_or_freeze_hash_differs",
-     "qual": "test_s0_release_protocol_or_freeze_hash_differs",
-     "sig": "def test_s0_release_protocol_or_freeze_hash_differs(frozen)",
      "start": 48
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 69,
+     "end": 63,
+     "kind": "test",
+     "name": "test_s0_a_protocol_or_request_file_changed",
+     "qual": "test_s0_a_protocol_or_request_file_changed",
+     "sig": "def test_s0_a_protocol_or_request_file_changed(frozen)",
+     "start": 54
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 71,
+     "kind": "test",
+     "name": "test_s0_release_protocol_or_freeze_hash_differs",
+     "qual": "test_s0_release_protocol_or_freeze_hash_differs",
+     "sig": "def test_s0_release_protocol_or_freeze_hash_differs(frozen)",
+     "start": 66
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 87,
      "kind": "test",
      "name": "test_s0_protected_path_changed_or_dirty_tree",
      "qual": "test_s0_protected_path_changed_or_dirty_tree",
      "sig": "def test_s0_protected_path_changed_or_dirty_tree(frozen)",
-     "start": 56
+     "start": 74
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 76,
+     "end": 94,
      "kind": "test",
      "name": "test_s0_untracked_file_is_a_dirty_tree",
      "qual": "test_s0_untracked_file_is_a_dirty_tree",
      "sig": "def test_s0_untracked_file_is_a_dirty_tree(frozen)",
-     "start": 72
+     "start": 90
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 86,
+     "end": 104,
      "kind": "test",
      "name": "test_s0_reuse_file_changed_or_table_differs_from_imports",
      "qual": "test_s0_reuse_file_changed_or_table_differs_from_imports",
      "sig": "def test_s0_reuse_file_changed_or_table_differs_from_imports(frozen)",
-     "start": 79
+     "start": 97
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 93,
+     "end": 111,
      "kind": "test",
      "name": "test_s0_missing_freeze_is_invalid",
      "qual": "test_s0_missing_freeze_is_invalid",
      "sig": "def test_s0_missing_freeze_is_invalid(tmp_path)",
-     "start": 89
+     "start": 107
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 100,
+     "end": 118,
      "kind": "test",
      "name": "test_stub_git_skips_only_the_diff_check",
      "qual": "test_stub_git_skips_only_the_diff_check",
      "sig": "def test_stub_git_skips_only_the_diff_check(frozen)",
-     "start": 96
+     "start": 114
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 107,
+     "end": 125,
      "kind": "function",
      "name": "_ctx",
      "qual": "_ctx",
      "sig": "def _ctx(tmp_path, dry, release)",
-     "start": 103
+     "start": 121
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 116,
+     "end": 134,
      "kind": "test",
      "name": "test_run_stage_real_without_a_freeze_fails_first_with_invalid",
      "qual": "test_run_stage_real_without_a_freeze_fails_first_with_invalid",
      "sig": "def test_run_stage_real_without_a_freeze_fails_first_with_invalid(tmp_path)",
-     "start": 110
+     "start": 128
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 123,
+     "end": 141,
      "kind": "test",
      "name": "test_run_stage_dry_without_a_freeze_skips_s0",
      "qual": "test_run_stage_dry_without_a_freeze_skips_s0",
      "sig": "def test_run_stage_dry_without_a_freeze_skips_s0(tmp_path)",
-     "start": 119
+     "start": 137
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 130,
+     "end": 148,
      "kind": "test",
      "name": "test_stage_record_names_only_the_enforced_job_cap",
      "qual": "test_stage_record_names_only_the_enforced_job_cap",
      "sig": "def test_stage_record_names_only_the_enforced_job_cap(tmp_path)",
-     "start": 126
+     "start": 144
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 150,
+     "end": 168,
      "kind": "test",
      "name": "test_reuse_files_cover_every_direct_outside_import",
      "qual": "test_reuse_files_cover_every_direct_outside_import",
      "sig": "def test_reuse_files_cover_every_direct_outside_import()",
-     "start": 134
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 160,
-     "kind": "test",
-     "name": "test_reuse_files_are_stable_and_hashable",
-     "qual": "test_reuse_files_are_stable_and_hashable",
-     "sig": "def test_reuse_files_are_stable_and_hashable()",
-     "start": 153
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 169,
-     "kind": "test",
-     "name": "test_watchdog_accepts_the_driver_stage_names",
-     "qual": "test_watchdog_accepts_the_driver_stage_names",
-     "sig": "def test_watchdog_accepts_the_driver_stage_names()",
-     "start": 164
+     "start": 152
     },
     {
      "decorators": [],
      "doc": "",
      "end": 178,
      "kind": "test",
-     "name": "test_stage_keys_early_stages_need_no_registry_and_later_ones_do",
-     "qual": "test_stage_keys_early_stages_need_no_registry_and_later_ones_do",
-     "sig": "def test_stage_keys_early_stages_need_no_registry_and_later_ones_do()",
-     "start": 172
+     "name": "test_reuse_files_are_stable_and_hashable",
+     "qual": "test_reuse_files_are_stable_and_hashable",
+     "sig": "def test_reuse_files_are_stable_and_hashable()",
+     "start": 171
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 184,
+     "end": 187,
+     "kind": "test",
+     "name": "test_watchdog_accepts_the_driver_stage_names",
+     "qual": "test_watchdog_accepts_the_driver_stage_names",
+     "sig": "def test_watchdog_accepts_the_driver_stage_names()",
+     "start": 182
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 196,
+     "kind": "test",
+     "name": "test_stage_keys_early_stages_need_no_registry_and_later_ones_do",
+     "qual": "test_stage_keys_early_stages_need_no_registry_and_later_ones_do",
+     "sig": "def test_stage_keys_early_stages_need_no_registry_and_later_ones_do()",
+     "start": 190
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 202,
      "kind": "function",
      "name": "_keys",
      "qual": "_keys",
      "sig": "def _keys(tmp_path)",
-     "start": 181
+     "start": 199
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 201,
+     "end": 219,
      "kind": "test",
      "name": "test_build_release_is_exclusive_and_checks_the_stage_keys",
      "qual": "test_build_release_is_exclusive_and_checks_the_stage_keys",
      "sig": "def test_build_release_is_exclusive_and_checks_the_stage_keys(tmp_path)",
-     "start": 187
+     "start": 205
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 209,
+     "end": 227,
      "kind": "test",
      "name": "test_freeze_file_name_is_selectable_for_the_oracle_freeze",
      "qual": "test_freeze_file_name_is_selectable_for_the_oracle_freeze",
      "sig": "def test_freeze_file_name_is_selectable_for_the_oracle_freeze(world)",
-     "start": 204
+     "start": 222
+    },
+    {
+     "decorators": [
+      "pytest.mark.parametrize('over', [{'torch_num_threads': 4}, {'torch_default_dtype': 'torch.float64'}, {'thread_env': {'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '8'}}, {'thread_env': {'OMP_NUM_THREADS': None, 'MKL_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1'}}, {'python': '3.0.0'}, {'numpy': '0.0.1'}, {'torch': '0.0.1'}])"
+     ],
+     "doc": "",
+     "end": 243,
+     "kind": "test",
+     "name": "test_s0_d_each_global_mismatch_is_invalid",
+     "qual": "test_s0_d_each_global_mismatch_is_invalid",
+     "sig": "def test_s0_d_each_global_mismatch_is_invalid(frozen, over)",
+     "start": 238
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 258,
+     "kind": "test",
+     "name": "test_s0_d_uses_the_real_process_globals_by_default",
+     "qual": "test_s0_d_uses_the_real_process_globals_by_default",
+     "sig": "def test_s0_d_uses_the_real_process_globals_by_default(frozen, monkeypatch)",
+     "start": 246
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 266,
+     "kind": "test",
+     "name": "test_freeze_records_registered_globals_and_environment",
+     "qual": "test_freeze_records_registered_globals_and_environment",
+     "sig": "def test_freeze_records_registered_globals_and_environment(frozen)",
+     "start": 261
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 279,
+     "kind": "test",
+     "name": "test_watchdog_scales_e1_e2_by_the_world_count_only",
+     "qual": "test_watchdog_scales_e1_e2_by_the_world_count_only",
+     "sig": "def test_watchdog_scales_e1_e2_by_the_world_count_only()",
+     "start": 270
     }
    ],
    "syspath": [
@@ -243324,10 +243439,27 @@
     {
      "candidates": [],
      "form": "from",
-     "how": "unique basename",
+     "how": "same directory",
      "lazy": false,
      "level": 0,
      "line": 18,
+     "module": "hwbm_s0",
+     "names": [
+      "REGISTERED_GLOBALS"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_s0.py"
+     ],
+     "top": "hwbm_s0"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "unique basename",
+     "lazy": false,
+     "level": 0,
+     "line": 19,
      "module": "hwsc_records",
      "names": [
       "environment",
@@ -243344,62 +243476,62 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 30,
+     "end": 31,
      "kind": "function",
      "name": "_git",
      "qual": "_git",
      "sig": "def _git(repo, *args) -> bytes",
-     "start": 29
+     "start": 30
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 34,
+     "end": 35,
      "kind": "function",
      "name": "_sha",
      "qual": "_sha",
      "sig": "def _sha(data: bytes) -> str",
-     "start": 33
+     "start": 34
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 38,
+     "end": 39,
      "kind": "function",
      "name": "_file_sha",
      "qual": "_file_sha",
      "sig": "def _file_sha(path) -> str",
-     "start": 37
+     "start": 38
     },
     {
      "decorators": [],
      "doc": "sha256 of the frozen design; it must equal the .sha256 sidecar (case-insensitive).",
-     "end": 47,
+     "end": 48,
      "kind": "function",
      "name": "design_sha",
      "qual": "design_sha",
      "sig": "def design_sha(design_path, design_sha_path) -> str",
-     "start": 41
+     "start": 42
     },
     {
      "decorators": [],
      "doc": "sha256 of the sorted {path: sha256} map of tools/hwbm and tests/hwbm at h_exec.",
-     "end": 56,
+     "end": 57,
      "kind": "function",
      "name": "implementation_sha256",
      "qual": "implementation_sha256",
      "sig": "def implementation_sha256(repo, h_exec) -> str",
-     "start": 50
+     "start": 51
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 90,
+     "end": 92,
      "kind": "function",
      "name": "freeze_hwbm",
      "qual": "freeze_hwbm",
      "sig": "def freeze_hwbm(store, repo, h_exec, design_path, design_sha_path, request_path, dry_report, pf_record, stage_measure=None, reuse_paths=(), name='FREEZE.json') -> dict",
-     "start": 59
+     "start": 60
     }
    ],
    "syspath": []
@@ -246409,93 +246541,93 @@
     },
     {
      "decorators": [],
-     "doc": "D 14 per-attempt bound (per world for E1/E2; world_count is accepted for the registered",
-     "end": 79,
+     "doc": "D 14 bound for one launch. The table is per attempt and, for E1/E2, per world; the launch",
+     "end": 82,
      "kind": "function",
      "name": "watchdog_for",
      "qual": "watchdog_for",
-     "sig": "def watchdog_for(stage: str, n_star: int | None = None, world_count: int = 3) -> float",
+     "sig": "def watchdog_for(stage: str, n_star: int | None = None, world_count: int = 1) -> float",
      "start": 69
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 87,
+     "end": 90,
      "kind": "function",
      "name": "bind",
      "qual": "bind",
      "sig": "def bind(job_id, task_sha256, out, worker_session, max_cpu: float) -> dict",
-     "start": 82
+     "start": 85
     },
     {
      "decorators": [],
      "doc": "The meter's own parse of the rewritten argv (meter.parse semantics).",
-     "end": 97,
+     "end": 100,
      "kind": "function",
      "name": "effective_args",
      "qual": "effective_args",
      "sig": "def effective_args(argv: list, max_cpu: float) -> argparse.Namespace",
-     "start": 90
+     "start": 93
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 103,
+     "end": 106,
      "kind": "function",
      "name": "classify_stop",
      "qual": "classify_stop",
      "sig": "def classify_stop(reason: str, state: str) -> str",
-     "start": 100
+     "start": 103
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 107,
+     "end": 110,
      "kind": "function",
      "name": "make_limiter",
      "qual": "make_limiter",
      "sig": "def make_limiter(op_marker, disk=k4b_meter_bind.disk_reason, legacy=None, clock=time.time)",
-     "start": 106
+     "start": 109
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 116,
+     "end": 119,
      "kind": "function",
      "name": "child_env",
      "qual": "child_env",
      "sig": "def child_env(job, store, base=None) -> dict",
-     "start": 110
+     "start": 113
     },
     {
      "decorators": [],
      "doc": "k4b_release.verify_release; with protocol_sha256 given, that value replaces the K4b",
-     "end": 141,
+     "end": 144,
      "kind": "function",
      "name": "verify_release",
      "qual": "verify_release",
      "sig": "def verify_release(path, kind, task_sha256, session, protocol_sha256=None) -> dict",
-     "start": 119
+     "start": 122
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 150,
+     "end": 153,
      "kind": "function",
      "name": "_pop",
      "qual": "_pop",
      "sig": "def _pop(argv, flag)",
-     "start": 144
+     "start": 147
     },
     {
      "decorators": [],
      "doc": "--release (required), --kind, --task-sha256, --session, --max-cpu (required, finite,",
-     "end": 183,
+     "end": 186,
      "kind": "function",
      "name": "main",
      "qual": "main",
      "sig": "def main() -> int",
-     "start": 153
+     "start": 156
     }
    ],
    "syspath": []
@@ -249813,7 +249945,9 @@
    "constants": [
     "ALLOWED",
     "HERE",
-    "INVALID"
+    "INVALID",
+    "REGISTERED_GLOBALS",
+    "THREAD_ENV"
    ],
    "doc": "HWBM gate S0, dispatch BINDING (job 0286; design HWBM-DESIGN-v1 section 8, line 135).",
    "doc1": "HWBM gate S0, dispatch BINDING (job 0286; design HWBM-DESIGN-v1 section 8, line 135).",
@@ -249822,7 +249956,7 @@
      "expr": "f.stem",
      "func": "import_module",
      "label": "dynamic: f.stem",
-     "line": 60,
+     "line": 64,
      "literal": null,
      "paths": [],
      "status": "dynamic",
@@ -249837,7 +249971,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 10,
+     "line": 11,
      "module": "__future__",
      "names": [
       "annotations"
@@ -249852,7 +249986,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 12,
+     "line": 13,
      "module": "",
      "names": [
       "ast"
@@ -249867,7 +250001,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 13,
+     "line": 14,
      "module": "",
      "names": [
       "hashlib"
@@ -249882,7 +250016,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 14,
+     "line": 15,
      "module": "",
      "names": [
       "importlib"
@@ -249897,7 +250031,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 15,
+     "line": 16,
      "module": "",
      "names": [
       "importlib.util"
@@ -249912,7 +250046,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 16,
+     "line": 17,
      "module": "",
      "names": [
       "json"
@@ -249927,7 +250061,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 17,
+     "line": 18,
      "module": "",
      "names": [
       "subprocess"
@@ -249942,7 +250076,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 18,
+     "line": 19,
      "module": "pathlib",
      "names": [
       "Path"
@@ -249957,7 +250091,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 20,
+     "line": 21,
      "module": "",
      "names": [
       "hwbm_config"
@@ -249974,7 +250108,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 23,
+     "line": 24,
      "module": "c1_records",
      "names": [
       "C1GateFailure"
@@ -249984,88 +250118,168 @@
       "tools/c1prime/c1_records.py"
      ],
      "top": "c1_records"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 95,
+     "module": "",
+     "names": [
+      "os"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "os"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 96,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 98,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 99,
+     "module": "",
+     "names": [
+      "torch"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
     }
    ],
    "symbols": [
     {
      "decorators": [],
      "doc": "",
-     "end": 31,
+     "end": 35,
      "kind": "function",
      "name": "_sha",
      "qual": "_sha",
      "sig": "def _sha(p) -> str",
-     "start": 30
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 42,
-     "kind": "function",
-     "name": "_imported_names",
-     "qual": "_imported_names",
-     "sig": "def _imported_names(path: Path) -> set",
      "start": 34
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 50,
+     "end": 46,
+     "kind": "function",
+     "name": "_imported_names",
+     "qual": "_imported_names",
+     "sig": "def _imported_names(path: Path) -> set",
+     "start": 38
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 54,
      "kind": "function",
      "name": "_origin",
      "qual": "_origin",
      "sig": "def _origin(name: str)",
-     "start": 45
+     "start": 49
     },
     {
      "decorators": [],
      "doc": "Sorted repo-relative posix paths of every file outside tools/hwbm that tools/hwbm imports,",
-     "end": 73,
+     "end": 77,
      "kind": "function",
      "name": "reuse_files",
      "qual": "reuse_files",
      "sig": "def reuse_files(repo=None) -> list",
-     "start": 53
+     "start": 57
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 81,
+     "end": 85,
      "kind": "function",
      "name": "reuse_table",
      "qual": "reuse_table",
      "sig": "def reuse_table(repo, paths, rev=None) -> dict",
-     "start": 76
+     "start": 80
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 86,
+     "end": 90,
      "kind": "function",
      "name": "_git_lines",
      "qual": "_git_lines",
      "sig": "def _git_lines(repo, *args) -> list",
-     "start": 84
+     "start": 88
+    },
+    {
+     "decorators": [],
+     "doc": "The live process globals S0(d) audits (versions as hwsc_records.environment reports).",
+     "end": 104,
+     "kind": "function",
+     "name": "runtime_globals",
+     "qual": "runtime_globals",
+     "sig": "def runtime_globals() -> dict",
+     "start": 93
+    },
+    {
+     "decorators": [],
+     "doc": "Mismatches between the live globals and the registered values / the freeze environment.",
+     "end": 119,
+     "kind": "function",
+     "name": "audit_globals",
+     "qual": "audit_globals",
+     "sig": "def audit_globals(fz: dict, live: dict) -> list",
+     "start": 107
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 125,
+     "end": 160,
      "kind": "function",
      "name": "s0",
      "qual": "s0",
-     "sig": "def s0(release: dict, repo=None, stub_git: bool = False, current_reuse=None) -> dict",
-     "start": 89
+     "sig": "def s0(release: dict, repo=None, stub_git: bool = False, current_reuse=None, live_globals=None) -> dict",
+     "start": 122
     },
     {
      "decorators": [],
      "doc": "Dispatch hook: first gate of every real stage. A dry stage without a freeze in its release",
-     "end": 139,
+     "end": 174,
      "kind": "function",
      "name": "gate",
      "qual": "gate",
      "sig": "def gate(ctx, log)",
-     "start": 128
+     "start": 163
     }
    ],
    "syspath": []
@@ -328690,5 +328904,5 @@
    ]
   }
  },
- "sources_digest": "1070a15117be54e52d3018e31a9c43aaf2dd3d17986d5c7d87e904a405326843"
+ "sources_digest": "8251939b95307bd1b466f42d1873bac58d8236eaf8a1c284dc2c3a996cfce131"
 }

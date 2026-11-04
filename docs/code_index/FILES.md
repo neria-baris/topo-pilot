@@ -952,7 +952,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 1230 tracked fil
 | [test_f_readonly_adapters.py](files/tests/hwbm/test_f_readonly_adapters.py.md) | python | 144 lines | Job 0280 tests (part 2): the read-only content-address check, the real-gate adapters and the |
 | [test_g_release.py](files/tests/hwbm/test_g_release.py.md) | python | 148 lines | Job 0281 tests: release schema hwbm-release-v1, registry loading from release paths, stage |
 | [test_h_freeze.py](files/tests/hwbm/test_h_freeze.py.md) | python | 156 lines | Job 0283 tests: the execution-freeze writer on a temp store and a temp git repo (no real |
-| [test_i_s0.py](files/tests/hwbm/test_i_s0.py.md) | python | 209 lines | Job 0286 tests: gate S0 (every failure branch), its wiring as the first gate of a real stage, |
+| [test_i_s0.py](files/tests/hwbm/test_i_s0.py.md) | python | 279 lines | Job 0286 tests: gate S0 (every failure branch), its wiring as the first gate of a real stage, |
 
 ## tests/hws/
 
@@ -1419,7 +1419,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 1230 tracked fil
 | [hwbm_dry.py](files/tools/hwbm/hwbm_dry.py.md) | python | 291 lines | HWBM synthetic dry run, scenarios 1-11 (API_CONTRACT.md section 18; design D section 10). |
 | [hwbm_dry_mem.py](files/tools/hwbm/hwbm_dry_mem.py.md) | python | 61 lines | Run one dry HWBM stage in this process and report its peak committed memory (job 0282). |
 | [hwbm_estimands.py](files/tools/hwbm/hwbm_estimands.py.md) | python | 204 lines | HWBM estimands: per-row losses and the 28-statistic vector Theta (API_CONTRACT.md section 11; |
-| [hwbm_freeze.py](files/tools/hwbm/hwbm_freeze.py.md) | python | 90 lines | HWBM execution-freeze writer (job 0283; pattern: hwsg_records.freeze_g). |
+| [hwbm_freeze.py](files/tools/hwbm/hwbm_freeze.py.md) | python | 92 lines | HWBM execution-freeze writer (job 0283; pattern: hwsg_records.freeze_g). |
 | [hwbm_gates.py](files/tools/hwbm/hwbm_gates.py.md) | python | 259 lines | HWBM gate chain (job 0280; design D section 14, gate table lines 141-163, job order line 255). |
 | [hwbm_inference.py](files/tools/hwbm/hwbm_inference.py.md) | python | 252 lines | HWBM inference: paired bootstrap, simultaneous bounds, the P1 ladder and sealing |
 | [hwbm_intervention.py](files/tools/hwbm/hwbm_intervention.py.md) | python | 120 lines | HWBM intervention: doses, oracle reference, eligibility, A_rad, entropy agreement, mode |
@@ -1427,7 +1427,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 1230 tracked fil
 | [hwbm_kcr.py](files/tools/hwbm/hwbm_kcr.py.md) | python | 65 lines | HWBM real-activation known cases KR1-KR3 (moved verbatim out of hwbm_known to keep every |
 | [hwbm_known.py](files/tools/hwbm/hwbm_known.py.md) | python | 362 lines | HWBM known cases: deterministic synthetic fixtures KS1-KS10, KI1-KI6, KP1 and the real-activation |
 | [hwbm_ln.py](files/tools/hwbm/hwbm_ln.py.md) | python | 67 lines | HWBM LayerNorm closed form of the final stage and the carrier-annihilating head |
-| [hwbm_meter.py](files/tools/hwbm/hwbm_meter.py.md) | python | 187 lines | HWBM meter adapter (versioned, RC-10; API_CONTRACT.md section 16; design D section 14). |
+| [hwbm_meter.py](files/tools/hwbm/hwbm_meter.py.md) | python | 190 lines | HWBM meter adapter (versioned, RC-10; API_CONTRACT.md section 16; design D section 14). |
 | [hwbm_oracle.py](files/tools/hwbm/hwbm_oracle.py.md) | python | 321 lines | HWBM oracle quantities: cell marginal, Fourier moments, max-ent eta, I-projection, polygon cap, |
 | [hwbm_placebo.py](files/tools/hwbm/hwbm_placebo.py.md) | python | 58 lines | HWBM placebo planes: rank-two frames orthogonal to the carrier and the matched-length arms |
 | [hwbm_probes.py](files/tools/hwbm/hwbm_probes.py.md) | python | 173 lines | HWBM probes: contiguous CAL folds, ridge with CV over the registered grid, projections of the |
@@ -1437,7 +1437,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 1230 tracked fil
 | [hwbm_records.py](files/tools/hwbm/hwbm_records.py.md) | python | 63 lines | HWBM stage records: the stage context, atomic JSON, hashes, stage directory and the gate log |
 | [hwbm_registry.py](files/tools/hwbm/hwbm_registry.py.md) | python | 288 lines | HWBM registry adapter: own-draw projection, the frozen folder inventory, the sources override |
 | [hwbm_release.py](files/tools/hwbm/hwbm_release.py.md) | python | 130 lines | HWBM release schema hwbm-release-v1 and registry loading from release paths (job 0281). |
-| [hwbm_s0.py](files/tools/hwbm/hwbm_s0.py.md) | python | 139 lines | HWBM gate S0, dispatch BINDING (job 0286; design HWBM-DESIGN-v1 section 8, line 135). |
+| [hwbm_s0.py](files/tools/hwbm/hwbm_s0.py.md) | python | 174 lines | HWBM gate S0, dispatch BINDING (job 0286; design HWBM-DESIGN-v1 section 8, line 135). |
 | [hwbm_support.py](files/tools/hwbm/hwbm_support.py.md) | python | 114 lines | HWBM support screen: N2 references per arm, the exact-fraction cap and the per-arm gate |
 | `registry_inventory.json` | json | 407 lines |  |
 

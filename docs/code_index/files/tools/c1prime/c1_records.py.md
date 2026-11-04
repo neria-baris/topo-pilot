@@ -150,7 +150,7 @@
 - [tools/hwbm/hwbm_real_gates.py](../hwbm/hwbm_real_gates.py.md) (line 16, import)
 - [tools/hwbm/hwbm_registry.py](../hwbm/hwbm_registry.py.md) (line 27, import)
 - [tools/hwbm/hwbm_release.py](../hwbm/hwbm_release.py.md) (line 16, import)
-- [tools/hwbm/hwbm_s0.py](../hwbm/hwbm_s0.py.md) (line 23, import)
+- [tools/hwbm/hwbm_s0.py](../hwbm/hwbm_s0.py.md) (line 24, import)
 - [tools/hwbm/hwbm_support.py](../hwbm/hwbm_support.py.md) (line 18, import)
 - [tools/hws/hws_driver.py](../hws/hws_driver.py.md) (line 331, import)
 - [tools/hwsb/hwsb_driver.py](../hwsb/hwsb_driver.py.md) (line 64, import)

@@ -1842,7 +1842,7 @@ Edge counts are file-to-file edges between different subpackages.
 - -> tools/c1prime/c1_records.py, tools/hwbm/hwbm_probes.py
 - <- tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py
 ### `tools/hwbm/hwbm_freeze.py`
-- -> tools/c1prime/c1_records.py, tools/hwbm/hwbm_config.py, tools/hwsc/hwsc_records.py
+- -> tools/c1prime/c1_records.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_s0.py, tools/hwsc/hwsc_records.py
 - <- none
 ### `tools/hwbm/hwbm_gates.py`
 - -> tools/c1prime/c1_oracle.py, tools/c1prime/c1_records.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_placebo.py, tools/hwbm/hwbm_registry.py, tools/hwbm/hwbm_release.py, tools/hwbm/hwbm_support.py, tools/k4b/k4b_cert.py, tools/k4b/k4b_scores.py
@@ -1897,7 +1897,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_real.py, tools/hwbm/hwbm_real_gates.py
 ### `tools/hwbm/hwbm_s0.py`
 - -> tools/c1prime/c1_records.py, tools/hwbm/hwbm_config.py
-- <- tools/hwbm/hwbm_jobs.py
+- <- tools/hwbm/hwbm_freeze.py, tools/hwbm/hwbm_jobs.py
 ### `tools/hwbm/hwbm_support.py`
 - -> tools/c1prime/c1_gates.py, tools/c1prime/c1_records.py, tools/c2_readout/c2_code.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_placebo.py
 - <- tests/hwbm/test_b_patching.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_jobs.py
@@ -18718,6 +18718,7 @@ tools/hwbm/hwbm_estimands.py (see above)
 tools/hwbm/hwbm_freeze.py
     tools/c1prime/c1_records.py (see above)
     tools/hwbm/hwbm_config.py (see above)
+    tools/hwbm/hwbm_s0.py (see above)
     tools/hwsc/hwsc_records.py (see above)
 tools/hwbm/hwbm_gates.py (see above)
 tools/hwbm/hwbm_inference.py (see above)

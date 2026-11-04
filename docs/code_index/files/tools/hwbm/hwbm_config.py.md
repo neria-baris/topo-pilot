@@ -75,7 +75,7 @@
 - [tools/hwbm/hwbm_real_gates.py](hwbm_real_gates.py.md) (line 9, import)
 - [tools/hwbm/hwbm_registry.py](hwbm_registry.py.md) (line 18, import)
 - [tools/hwbm/hwbm_release.py](hwbm_release.py.md) (line 13, import)
-- [tools/hwbm/hwbm_s0.py](hwbm_s0.py.md) (line 20, import)
+- [tools/hwbm/hwbm_s0.py](hwbm_s0.py.md) (line 21, import)
 - [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 12, import)
 
 ## Top-level constants

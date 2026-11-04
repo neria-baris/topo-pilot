@@ -10,8 +10,8 @@ import hwbm_config as cfg  # first: the sys.path convention
 
 # isort: split
 import c2_model
-import hws_oracle
 import hwbm_oracle as orc
+import hws_oracle
 import numpy as np
 from c1_records import C1GateFailure
 

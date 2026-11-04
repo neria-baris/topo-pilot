@@ -13,7 +13,7 @@ Excluded by project rule (public research summary, for external readers only): `
 
 Input: `git ls-files` minus the excluded prefixes and minus `docs/code_index/` itself. No code is imported or executed (Python is parsed with `ast`). Output is sorted, has no timestamps, uses `/` separators, LF newlines and UTF-8.
 
-Sources digest: `99a3197054cdf31cf1672711cd932353917c9b864ed56a98cc4c412df0fe400e`
+Sources digest: `1070a15117be54e52d3018e31a9c43aaf2dd3d17986d5c7d87e904a405326843`
 
 ## Layout
 

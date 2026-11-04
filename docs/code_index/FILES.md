@@ -948,7 +948,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 1230 tracked fil
 | [test_b_sealing.py](files/tests/hwbm/test_b_sealing.py.md) | python | 119 lines | Author B: sealing and release ordering (contract sections 12, 19, 21). |
 | [test_c_followup.py](files/tests/hwbm/test_c_followup.py.md) | python | 234 lines | Job 0274 follow-up tests: CFID (ruling OQ-3), the seam functionals against the verified seam map |
 | [test_d_real_env.py](files/tests/hwbm/test_d_real_env.py.md) | python | 349 lines | Job 0278 tests: the real-root env wiring and the frozen inventory. No protected payload |
-| [test_e_gates.py](files/tests/hwbm/test_e_gates.py.md) | python | 354 lines | Job 0280 tests: the real gate chain, the CF extension certificate, the read-only content-address |
+| [test_e_gates.py](files/tests/hwbm/test_e_gates.py.md) | python | 355 lines | Job 0280 tests: the real gate chain, the CF extension certificate, the read-only content-address |
 | [test_f_readonly_adapters.py](files/tests/hwbm/test_f_readonly_adapters.py.md) | python | 144 lines | Job 0280 tests (part 2): the read-only content-address check, the real-gate adapters and the |
 | [test_g_release.py](files/tests/hwbm/test_g_release.py.md) | python | 148 lines | Job 0281 tests: release schema hwbm-release-v1, registry loading from release paths, stage |
 | [test_h_freeze.py](files/tests/hwbm/test_h_freeze.py.md) | python | 156 lines | Job 0283 tests: the execution-freeze writer on a temp store and a temp git repo (no real |

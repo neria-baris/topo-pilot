@@ -128,13 +128,17 @@ def test_projected_halfwidth_and_power():
 
 
 def _rung_args(passing_at):
-    """3 families x 1 statistic; passing_at maps family -> smallest passing rung (None = never)."""
-    fams = {f: [f"s_{f}"] for f in passing_at}
-    se = {}
-    for f, rung in passing_at.items():
-        # choose se_V so that the power/width pass from `rung` upwards: width = c*se*sqrt(4096/N)
-        se[f"s_{f}"] = {None: 0.5, 8192: 0.01, 16384: 0.022, 32768: 0.032}[rung]
-    return fams, se
+    """Families of one registered increment statistic each (G_R, G_RC, G_RC_T2); passing_at maps
+    family -> smallest passing rung (None = never). The half-width limit is the registered margin
+    M = hwbm_config.M_MARGIN (0.01) and delta is the registered increment delta (2M); with
+    c_alpha_V = 3 the width c*se_V*sqrt(4096/N) <= M is the binding condition."""
+    names = dict(zip(passing_at, ("G_R", "G_RC", "G_RC_T2")))
+    fams = {f: [names[f]] for f in passing_at}
+    # se_V values straddling the rung boundaries (see the arithmetic in the comment below)
+    # 8192: 3*0.004*0.7071=0.0085<=0.01; 16384: 3*0.0055*0.5=0.00825 (8192: 0.01167 fails);
+    # 32768: 3*0.008*0.3536=0.0085 (16384: 0.012 fails)
+    table = {None: 0.5, 8192: 0.004, 16384: 0.0055, 32768: 0.008}
+    return fams, {names[f]: table[r] for f, r in passing_at.items()}
 
 
 @pytest.mark.parametrize("pa,expect", [
@@ -142,15 +146,17 @@ def _rung_args(passing_at):
     ({"a": 8192, "b": 32768}, 32768),
     ({"a": 16384, "b": 8192}, 16384),
     ({"a": None, "b": None}, None),
+    ({"a": None, "b": 16384}, 16384),
 ])
 def test_rung_rule(pa, expect):
     i = hb("hwbm_inference")
+    cfg = hb("hwbm_config")
     fams, se = _rung_args(pa)
     names = [s for v in fams.values() for s in v]
-    c = dict.fromkeys(names, 3.0)
     eps = dict.fromkeys(names, 0.0)
-    delta = dict.fromkeys(names, 0.05)
-    # power 0.8 needs se(N) <= 0.05/3.8416 = 0.013; width 3*se(N) <= 0.05 is then also met
-    out = i.rung_rule(fams, se, c, eps, delta, 0.05)
-    assert out["N_star"] == expect or (expect is None and out["N_star"] is None)
+    delta = dict.fromkeys(names, cfg.DELTA["increment"])
+    out = i.rung_rule(fams, se, 3.0, eps, delta, cfg.M_MARGIN)
+    assert out["N_star"] == expect
     assert set(out["N_f"]) == set(pa)
+    for f, r in pa.items():  # a failed family stays reported as UNDERPOWERED
+        assert out["N_f"][f] == (r if r is not None else "UNDERPOWERED")

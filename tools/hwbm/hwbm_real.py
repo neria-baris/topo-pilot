@@ -308,7 +308,8 @@ class RealEnv:
 
     def eps_for(self, name) -> float:
         if self._table is None:
-            self._table = inf.load_certified(self.ctx.store)
+            rel = getattr(self.ctx, "release", None) or {}
+            self._table = inf.load_certified(self.ctx.store, rel.get("jb1_suffix", ""))
         return inf.eps_for(name, {"table": self._table})
 
     def registry(self, version) -> dict:

@@ -176,11 +176,16 @@ def load_num_cert(path: Path) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def load_certified(store: Path) -> dict:
-    """The J-B1 table <store>/stages/JB1/num_cert.json, its sha256 checked against the JB1
-    STAGE_COMPLETE record (outputs and num_cert_sha256); any absence or mismatch is
-    INCONCLUSIVE/NUMERICAL."""
-    d = Path(store) / "stages" / "JB1"
+class NoBound(C1GateFailure):
+    """One statistic has no certified (finite) bound: its family only is INCONCLUSIVE/NUMERICAL
+    (D 8, 8.1). An absent or tampered table is the plain C1GateFailure and stops the stage."""
+
+
+def load_certified(store: Path, suffix: str = "") -> dict:
+    """The J-B1 table <store>/stages/JB1[_<suffix>]/num_cert.json (the stage directory of the JB1
+    attempt, hwbm_records.stage_dir), its sha256 checked against that attempt's STAGE_COMPLETE
+    record (outputs and num_cert_sha256); any absence or mismatch is INCONCLUSIVE/NUMERICAL."""
+    d = Path(store) / "stages" / ("JB1" + (f"_{suffix}" if suffix else ""))
     bad = "INCONCLUSIVE/NUMERICAL"
     try:
         rec = json.loads((d / "STAGE_COMPLETE.json").read_text(encoding="utf-8"))
@@ -202,7 +207,7 @@ def eps_for(stat_name: str, ctx: dict) -> float:
     eps = table.get("eps", {})
     if stat_name not in eps or not np.isfinite(eps[stat_name]):
         fam = est.ESTIMANDS[stat_name].family if stat_name in est.ESTIMANDS else "unknown"
-        raise C1GateFailure("INCONCLUSIVE/NUMERICAL", f"no certified bound for {stat_name} ({fam})")
+        raise NoBound("INCONCLUSIVE/NUMERICAL", f"no certified bound for {stat_name} ({fam})")
     return float(eps[stat_name])
 
 

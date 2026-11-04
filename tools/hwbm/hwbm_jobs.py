@@ -184,6 +184,24 @@ def _e1_world(ctx, env, log, tag, rows):
     return hats, boots, names
 
 
+def _scoped_eps(env, names) -> tuple:
+    """({name: eps}, numerical families). A statistic with no certified bound (inf.NoBound) makes
+    its whole family INCONCLUSIVE/NUMERICAL: every statistic of that family gets eps = inf, so no
+    interval or rung of it can support a claim; the other families are unchanged."""
+    eps, bad = {}, set()
+    for n in names:
+        bare = n.split(":")[-1]
+        try:
+            eps[n] = float(env["eps_for"](bare))
+        except inf.NoBound:
+            eps[n] = float("inf")
+            bad.add(est.ESTIMANDS[bare].family)
+    for n in names:
+        if est.ESTIMANDS[n.split(":")[-1]].family in bad:
+            eps[n] = float("inf")
+    return eps, sorted(bad)
+
+
 def stage_E1(ctx, env, log, worlds=None) -> dict:
     rows = dict(env.get("rows", cfg.ROWS))
     gt.require(ctx, env, log, gt.REAL_E1)  # real env: every gate wired, else FAIL_TECHNICAL
@@ -202,13 +220,19 @@ def stage_E1(ctx, env, log, worlds=None) -> dict:
     hat, boot = np.concatenate(hats), np.hstack(boots)
     rep = inf.centred_val_report(boot, hat)
     se = dict(zip(names, rep["se_V"]))
-    eps = {n: env["eps_for"](n.split(":")[-1]) for n in names}
+    eps, numerical = _scoped_eps(env, names)
+    if numerical:
+        log.add("NUM-CERT", "FAIL", "INCONCLUSIVE/NUMERICAL", scope="family",
+                values={"families": numerical})
     fams = {}
     for n in names:
         fams.setdefault(est.ESTIMANDS[n.split(":")[-1]].family, []).append(n)
     delta = {n: inf.delta_for(n.split(":")[-1]) for n in names}
     rung = inf.rung_rule(fams, se, rep["c_alpha_V"], eps, delta, cfg.M_MARGIN)
-    p1 = {"se_V": {n: float(v) for n, v in se.items()}, "c_alpha_V": rep["c_alpha_V"],
+    for fam in numerical:
+        rung["N_f"][fam] = "INCONCLUSIVE/NUMERICAL"
+    p1 = {"numerical_families": numerical, "se_V": {n: float(v) for n, v in se.items()},
+          "c_alpha_V": rep["c_alpha_V"],
           "zero_se": [names[i] for i in rep["zero_se"]], "N_f": rung["N_f"],
           "N_star": rung["N_star"]}
     inf.check_unsealed_hwbm(p1)
@@ -234,8 +258,12 @@ def stage_E2(ctx, env, log, n_star=None) -> dict:
     failures = wf.finish(stage_dir(ctx), len(env["worlds"]))
     keys = list(recs)
     hat = np.concatenate([recs[x][0]["theta"] for x in keys])
-    eps = np.array([env["eps_for"](s) for _ in keys for s in est.STAT_ORDER])
-    return _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures)
+    eps_by, numerical = _scoped_eps(env, list(est.STAT_ORDER))
+    if numerical:
+        log.add("NUM-CERT", "FAIL", "INCONCLUSIVE/NUMERICAL", scope="family",
+                values={"families": numerical})
+    eps = np.array([eps_by[s] for _ in keys for s in est.STAT_ORDER])
+    return _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical)
 
 
 def _e2_world(ctx, env, log, tag, nt, rows) -> dict:
@@ -262,7 +290,7 @@ def _e2_world(ctx, env, log, tag, nt, rows) -> dict:
     return recs
 
 
-def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures) -> dict:
+def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical=()) -> dict:
     bd = inf.simultaneous_bounds(hat, np.hstack([recs[x][0]["boot"] for x in keys]), eps,
                                  alpha=0.05)
     J, outcomes = len(est.STAT_ORDER), {}
@@ -274,6 +302,7 @@ def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures) -> dict:
                  "disabled": ["intervention"] if ir["degenerate"] else [],
                  "max_placebo": ir["max_placebo"]}
         res = dec.classify_model(stats, gates, env["o_gates"](tag), {"M": cfg.M_MARGIN})
+        res["numerical_families"] = list(numerical)
         outcomes[f"{tag}:{k}"] = res
         atomic_json(stage_dir(ctx) / f"outcome_{tag.replace('*', 'S')}_{k}.json", res)
     end_gate({"c_alpha": float(bd["c_alpha"])})

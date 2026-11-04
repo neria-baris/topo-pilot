@@ -80,7 +80,7 @@ def test_eligibility_each_condition_alone_fails():
 def test_eligibility_rowwise():
     k2, t2 = np.array([0.3, 0.3]), np.array([True, True])
     got = iv.eligibility(np.array([QP, QP]), np.array([QN, QM]), np.array([QM, QN]), k2, t2)
-    assert got.tolist() == [False, False]
+    assert got.tolist() == [True, False]  # row 0 is the hand case, row 1 swaps nat and minus
     got = iv.eligibility(np.array([QP, QP]), np.array([QN, QN]), np.array([QM, QM]), k2, t2)
     assert got.tolist() == [True, True]
 

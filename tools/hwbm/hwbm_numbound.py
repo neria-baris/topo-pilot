@@ -272,11 +272,12 @@ def theta_bound(rows: dict, V: dict, idx=None, row_err: dict | None = None,
         out["A_rad_minus_placebo"] = out["A_rad"] + dmean + U * (abs(th["A_rad"]) + abs(mean_ap))
     if "elig_amb" in re and np.isfinite(th["A_rad"]):  # R-0299-1 (d): ambiguous eligibility
         k, D = float(np.sum(_sel(re["elig_amb"], idx))), float(np.sum(_sel(rows["A_rad.den"], idx)))
-        ta, tp = nt.a_rad_elig_terms(rows, lambda x: _sel(x, idx), th["A_rad"],
-                                     th["A_rad"] - th["A_rad_minus_placebo"])
-        out["A_rad"] += k * ta / D / SAFETY
-        if np.isfinite(th["A_rad_minus_placebo"]):
-            out["A_rad_minus_placebo"] += k * tp / D / SAFETY
+        t = nt.a_rad_elig_terms(re, lambda x: _sel(x, idx))
+        out["A_rad"] += nt.toggle_bound(k, D, t["maxnum"], t["maxden"], th["A_rad"]) / SAFETY
+        if np.isfinite(th["A_rad_minus_placebo"]):  # theta term: |A_rad| + |mean A_p|
+            out["A_rad_minus_placebo"] += nt.toggle_bound(
+                k, D, t["maxnum_pl"], t["maxden"], abs(th["A_rad"]) + abs(
+                    th["A_rad"] - th["A_rad_minus_placebo"])) / SAFETY
     return SAFETY * np.array([out[n] for n in est.STAT_ORDER], dtype=np.float64)
 
 

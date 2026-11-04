@@ -73,10 +73,13 @@ def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, f
     d, B1, a0 = cfg.DOSE, carrier.B1, carrier.a0
     ap, am = iv.dose_states(a, a0, B1, c, d)
     soft = lambda rep: ln.softmax(logits_fn(rep))  # noqa: E731
-    for rep in (ap, am):
+    lg, disc = {}, []  # job 0302: the per-row discrepancy x SAFETY is the logit operand error
+    for k, rep in (("plus", ap), ("nat", a), ("minus", am)):
+        lg[k] = logits_fn(rep)
         cf = ln.closed_form_logits(rep, head["WU"], head["gamma"], head["beta"], head["eps"])
-        if ln.relative_agreement(logits_fn(rep), cf) > 1e-9:
+        if ln.relative_agreement(lg[k], cf) > 1e-9:
             raise C1GateFailure("FAIL_TECHNICAL/NUMERICAL", "patched/closed-form differ")
+        disc.append(nt.SAFETY * np.max(np.abs(lg[k] - cf), axis=1))
     mask = iv.eligibility(ref["q_plus"], ref["q_nat"], ref["q_minus"], kappa, ref["feasible"])
     arms, ppl, pmi, fb = {"a_plus": ap, "a_minus": am}, [], [], []
     for p, Q in enumerate(frames, 1):
@@ -87,7 +90,8 @@ def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, f
         arms[f"phase_{tag}"] = rep
     rate = pl.fallback_rate(np.array(fb)) if mask.any() else 0.0
     gate = support_gate(fit, w32, a, arms, mask)
-    interv = {"p_plus": soft(ap), "p_nat": soft(a), "p_minus": soft(am), "q_plus": ref["q_plus"],
+    interv = {"p_plus": ln.softmax(lg["plus"]), "p_nat": ln.softmax(lg["nat"]),
+              "p_minus": ln.softmax(lg["minus"]), "dlogit": np.array(disc), "q_plus": ref["q_plus"],
               "q_minus": ref["q_minus"], "mask": mask, "p_pl_plus": np.array(ppl),
               "p_pl_minus": np.array(pmi), "elig_amb": nt.eligibility_band(
                   ref["q_plus"], ref["q_nat"], ref["q_minus"], kappa, ref["feasible"])[1]}

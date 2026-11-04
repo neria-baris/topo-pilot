@@ -77,19 +77,19 @@ def _ent(*ps):
     return [hws_oracle.entropy_rows(np.asarray(p)) for p in ps]
 
 
-def entropy_agreement(p_plus, p_nat, p_minus, mask) -> float:
+def entropy_agreement(p_plus, p_nat, p_minus, mask, dlogit=None) -> float:
     import hwbm_numties as nt  # the certified tie band (R-0299-1)
 
     m = np.asarray(mask, dtype=bool)
-    ent = nt.p_decisions(p_plus, p_nat, p_minus)[0]
+    ent = nt.p_decisions(p_plus, p_nat, p_minus, dlogit)[0]
     return float(np.mean(ent[m])) if m.any() else float("nan")
 
 
-def mode_retention(p_plus, p_nat, p_minus, mask) -> float:
+def mode_retention(p_plus, p_nat, p_minus, mask, dlogit=None) -> float:
     import hwbm_numties as nt  # the certified tie band (R-0299-1)
 
     m = np.asarray(mask, dtype=bool)
-    mode = nt.p_decisions(p_plus, p_nat, p_minus)[2]
+    mode = nt.p_decisions(p_plus, p_nat, p_minus, dlogit)[2]
     return float(np.mean(mode[m])) if m.any() else float("nan")
 
 

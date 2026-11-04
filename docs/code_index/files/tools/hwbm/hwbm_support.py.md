@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_support.py](../../../../../tools/hwbm/hwbm_support.py)
 - Kind: python
-- Lines: 116
+- Lines: 120
 
 ## Module docstring
 
@@ -21,8 +21,8 @@
 - `import hwbm_ln` -> [tools/hwbm/hwbm_ln.py](hwbm_ln.py.md) (line 69, via same directory) (inside a function)
 - `import hwbm_numties` -> [tools/hwbm/hwbm_numties.py](hwbm_numties.py.md) (line 70, via same directory) (inside a function)
 - `import hwbm_placebo` -> [tools/hwbm/hwbm_placebo.py](hwbm_placebo.py.md) (line 71, via same directory) (inside a function)
-- `import hwbm_intervention` -> [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 104, via same directory) (inside a function)
-- `import hwbm_placebo` -> [tools/hwbm/hwbm_placebo.py](hwbm_placebo.py.md) (line 105, via same directory) (inside a function)
+- `import hwbm_intervention` -> [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 108, via same directory) (inside a function)
+- `import hwbm_placebo` -> [tools/hwbm/hwbm_placebo.py](hwbm_placebo.py.md) (line 109, via same directory) (inside a function)
 
 ### External (third-party)
 
@@ -68,6 +68,6 @@
 - **function `arm_fraction`** [L31-34]: `def arm_fraction(fit: dict, w32: np.ndarray, states: np.ndarray, mask: np.ndarray) -> float`
 - **function `_exact`** [L37-38]: `def _exact(x: float) -> Fraction`
 - **function `support_gate`** [L41-61]: `def support_gate(fit: dict, w32: np.ndarray, nat: np.ndarray, arms: dict, mask: np.ndarray) -> dict` - F_D = natural fraction on E; cap = max(1/20, F_D + 1/50) in exact Fractions; per-arm
-- **function `intervention_rows`** [L64-98]: `def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, fit) -> dict` - Arms, patched-versus-closed-form agreement, the eligible mask, the p arrays for the
-- **function `e1_support`** [L101-116]: `def e1_support(a, carrier, c, w32, ref, kappa, frames, fit) -> dict` - E1 SUP gate on VAL: the same arms and per-arm cap as `intervention_rows`, built from
+- **function `intervention_rows`** [L64-102]: `def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, fit) -> dict` - Arms, patched-versus-closed-form agreement, the eligible mask, the p arrays for the
+- **function `e1_support`** [L105-120]: `def e1_support(a, carrier, c, w32, ref, kappa, frames, fit) -> dict` - E1 SUP gate on VAL: the same arms and per-arm cap as `intervention_rows`, built from
 

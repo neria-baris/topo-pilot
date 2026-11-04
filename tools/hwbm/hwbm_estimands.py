@@ -152,7 +152,8 @@ def row_arrays(model_frozen: dict, test_rows: dict) -> dict:
         out["A_pl.num"] = np.einsum("pnk,nk->pn", pp, d)
         import hwbm_numties as nt  # the certified tie band (R-0299-1)
 
-        ent, _a, mode, _b = nt.p_decisions(iv["p_plus"], iv["p_nat"], iv["p_minus"])
+        ent, _a, mode, _b = nt.p_decisions(iv["p_plus"], iv["p_nat"], iv["p_minus"],
+                                            iv.get("dlogit"))
         out["entropy_agreement.num"] = (ent & m).astype(np.float64)
         out["mode_retention.num"] = (mode & m).astype(np.float64)
         out["entropy_agreement.den"] = out["mode_retention.den"] = m.astype(np.float64)

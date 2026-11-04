@@ -6,7 +6,7 @@
   "dynamic imports, internal": 77,
   "dynamic imports, stdlib/external literal": 2,
   "files indexed": 1244,
-  "functions and methods (incl. tests)": 12295,
+  "functions and methods (incl. tests)": 12302,
   "import cycles (strongly connected components)": 19,
   "import statements, external": 1136,
   "import statements, internal ambiguous": 6,
@@ -17218,7 +17218,7 @@
    "tools/hwbm/hwbm_numbound.py",
    "tools/hwbm/hwbm_inference.py",
    "import",
-   309
+   310
   ],
   [
    "tools/hwbm/hwbm_numbound.py",
@@ -17236,7 +17236,7 @@
    "tools/hwbm/hwbm_numbound.py",
    "tools/hwbm/hwbm_stage_o.py",
    "import",
-   286
+   287
   ],
   [
    "tools/hwbm/hwbm_numcert.py",
@@ -17794,7 +17794,7 @@
    "tools/hwbm/hwbm_support.py",
    "tools/hwbm/hwbm_intervention.py",
    "import",
-   104
+   108
   ],
   [
    "tools/hwbm/hwbm_support.py",
@@ -17818,7 +17818,7 @@
    "tools/hwbm/hwbm_support.py",
    "tools/hwbm/hwbm_placebo.py",
    "import",
-   105
+   109
   ],
   [
    "tools/hws/hws_driver.py",
@@ -31076,9 +31076,9 @@
   },
   "tests/hwbm/test_m_near_ties.py": {
    "kind": "python",
-   "lines": 175,
+   "lines": 283,
    "purpose": "Jobs 0299/0300 tests: the certified tie band of the fraction statistics (ruling R-0299-1).",
-   "sha256": "4dfbac7d60a7b43f87e53bd9d619ec5c1e7c4ad72cd2c4e00dbf69fbd8f1582c"
+   "sha256": "ce6c4ac0c91e7e21d2b2bb2792a797cda04ed8049529308c40871d733aa34154"
   },
   "tests/hwbm/test_numcert_a.py": {
    "kind": "python",
@@ -32984,9 +32984,9 @@
   },
   "tools/hwbm/hwbm_estimands.py": {
    "kind": "python",
-   "lines": 204,
+   "lines": 205,
    "purpose": "HWBM estimands: per-row losses and the 28-statistic vector Theta (API_CONTRACT.md section 11;",
-   "sha256": "94b54d50cc5f28a5b6475f8180f303a18712587a34562c9d40c4dbcf74886cef"
+   "sha256": "202299b0eac139bd2d7a84d80575f9bc38aaf995b5508e4e1282128a856c3275"
   },
   "tools/hwbm/hwbm_freeze.py": {
    "kind": "python",
@@ -33010,7 +33010,7 @@
    "kind": "python",
    "lines": 124,
    "purpose": "HWBM intervention: doses, oracle reference, eligibility, A_rad, entropy agreement, mode",
-   "sha256": "3cfe7fa8a4655c35f0ec746e1199b9d21a8d7c75840f3de4d7cbeb0bdf315cf6"
+   "sha256": "039bcfe27224694cfea3e012789c0ad369a155e53aa21b1aab8fdcbc7ea1ade9"
   },
   "tools/hwbm/hwbm_jobs.py": {
    "kind": "python",
@@ -33050,9 +33050,9 @@
   },
   "tools/hwbm/hwbm_numbound.py": {
    "kind": "python",
-   "lines": 331,
+   "lines": 332,
    "purpose": "HWBM run-time a-posteriori rounding-error bounds (ruling R-0294-1; design D 7.1 l.119, 8, 8.1).",
-   "sha256": "78894fc2b22f806d813cca54f857d1c016b1f78ce936f136944bea657257b632"
+   "sha256": "b786d10b105255b8a5bc69a2b91ae46200f11fc80b7e1cd7154854700dcc7d35"
   },
   "tools/hwbm/hwbm_numcert.py": {
    "kind": "python",
@@ -33062,9 +33062,9 @@
   },
   "tools/hwbm/hwbm_numties.py": {
    "kind": "python",
-   "lines": 132,
+   "lines": 157,
    "purpose": "HWBM certified tie band of the discrete comparisons (ruling R-0299-1, job 0300).",
-   "sha256": "d07086aff7315a421f7d8bb6eef992412d8642c037c628a18da6820642978560"
+   "sha256": "dc4d5f9f56539812ad2cdaed4cfccfdbeb07b7515318ce9a6c57a91a57bea745"
   },
   "tools/hwbm/hwbm_oracle.py": {
    "kind": "python",
@@ -33134,9 +33134,9 @@
   },
   "tools/hwbm/hwbm_support.py": {
    "kind": "python",
-   "lines": 116,
+   "lines": 120,
    "purpose": "HWBM support screen: N2 references per arm, the exact-fraction cap and the per-arm gate",
-   "sha256": "61a9a308f69df6749462223318c907aa419f3293ce269ed5f04a0dbf2559009c"
+   "sha256": "4e488b774a468e5c1eadd25aeee769ad2f0f9f648617be7c3b30a1bfb22df0c4"
   },
   "tools/hwbm/registry_inventory.json": {
    "kind": "json",
@@ -137963,7 +137963,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 149,
+     "end": 151,
      "kind": "test",
      "name": "test_eligibility_ambiguity_propagates_into_a_rad",
      "qual": "test_eligibility_ambiguity_propagates_into_a_rad",
@@ -137973,22 +137973,72 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 164,
+     "end": 166,
      "kind": "test",
      "name": "test_band_primitives",
      "qual": "test_band_primitives",
      "sig": "def test_band_primitives()",
-     "start": 152
+     "start": 154
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 175,
+     "end": 177,
      "kind": "test",
      "name": "test_kappa_e_ambiguous_rows_reach_theta_o_bound",
      "qual": "test_kappa_e_ambiguous_rows_reach_theta_o_bound",
      "sig": "def test_kappa_e_ambiguous_rows_reach_theta_o_bound()",
-     "start": 167
+     "start": 169
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 186,
+     "kind": "test",
+     "name": "test_logit_discrepancy_enlarges_dp",
+     "qual": "test_logit_discrepancy_enlarges_dp",
+     "sig": "def test_logit_discrepancy_enlarges_dp()",
+     "start": 181
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 214,
+     "kind": "test",
+     "name": "test_near_tie_1e10_with_1e9_discrepancy_is_never_silently_decided",
+     "qual": "test_near_tie_1e10_with_1e9_discrepancy_is_never_silently_decided",
+     "sig": "def test_near_tie_1e10_with_1e9_discrepancy_is_never_silently_decided()",
+     "start": 189
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 240,
+     "kind": "test",
+     "name": "test_dlogit_reaches_row_arrays_and_eps",
+     "qual": "test_dlogit_reaches_row_arrays_and_eps",
+     "sig": "def test_dlogit_reaches_row_arrays_and_eps()",
+     "start": 217
+    },
+    {
+     "decorators": [],
+     "doc": "Job 0301 finding: the A_rad toggle term of an ambiguous row that the mask currently",
+     "end": 267,
+     "kind": "test",
+     "name": "test_excluded_ambiguous_row_with_large_term_is_seen",
+     "qual": "test_excluded_ambiguous_row_with_large_term_is_seen",
+     "sig": "def test_excluded_ambiguous_row_with_large_term_is_seen()",
+     "start": 243
+    },
+    {
+     "decorators": [],
+     "doc": "Small D: removing/adding the ambiguous rows moves D a lot; the first-order k*term/D",
+     "end": 283,
+     "kind": "test",
+     "name": "test_exact_toggle_bound_small_denominator",
+     "qual": "test_exact_toggle_bound_small_denominator",
+     "sig": "def test_exact_toggle_bound_small_denominator()",
+     "start": 270
     }
    ],
    "syspath": [
@@ -246600,7 +246650,7 @@
     {
      "decorators": [],
      "doc": "Per-row arrays from which every statistic is a function of means. model_frozen:",
-     "end": 163,
+     "end": 164,
      "kind": "function",
      "name": "row_arrays",
      "qual": "row_arrays",
@@ -246610,42 +246660,42 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 168,
+     "end": 169,
      "kind": "function",
      "name": "_sel",
      "qual": "_sel",
      "sig": "def _sel(x, idx)",
-     "start": 166
+     "start": 167
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 173,
+     "end": 174,
      "kind": "function",
      "name": "_ratio",
      "qual": "_ratio",
      "sig": "def _ratio(num, den, idx) -> float",
-     "start": 171
+     "start": 172
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 188,
+     "end": 189,
      "kind": "function",
      "name": "_stat",
      "qual": "_stat",
      "sig": "def _stat(s: EstimandSpec, rows: dict, V: dict, idx) -> float",
-     "start": 176
+     "start": 177
     },
     {
      "decorators": [],
      "doc": "The 28 statistics, in the fixed order of ESTIMANDS, on all rows (idx None) or the rows",
-     "end": 204,
+     "end": 205,
      "kind": "function",
      "name": "theta_from_rows",
      "qual": "theta_from_rows",
      "sig": "def theta_from_rows(rows: dict, V: dict, idx) -> np.ndarray",
-     "start": 191
+     "start": 192
     }
    ],
    "syspath": []
@@ -248212,7 +248262,7 @@
      "kind": "function",
      "name": "entropy_agreement",
      "qual": "entropy_agreement",
-     "sig": "def entropy_agreement(p_plus, p_nat, p_minus, mask) -> float",
+     "sig": "def entropy_agreement(p_plus, p_nat, p_minus, mask, dlogit=None) -> float",
      "start": 80
     },
     {
@@ -248222,7 +248272,7 @@
      "kind": "function",
      "name": "mode_retention",
      "qual": "mode_retention",
-     "sig": "def mode_retention(p_plus, p_nat, p_minus, mask) -> float",
+     "sig": "def mode_retention(p_plus, p_nat, p_minus, mask, dlogit=None) -> float",
      "start": 88
     },
     {
@@ -250520,7 +250570,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 286,
+     "line": 287,
      "module": "",
      "names": [
       "hwbm_stage_o"
@@ -250537,7 +250587,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 309,
+     "line": 310,
      "module": "",
      "names": [
       "hwbm_inference"
@@ -250743,7 +250793,7 @@
     {
      "decorators": [],
      "doc": "eps_run of the 28 statistics of hwbm_estimands.theta_from_rows (same rows, V, idx), in",
-     "end": 280,
+     "end": 281,
      "kind": "function",
      "name": "theta_bound",
      "qual": "theta_bound",
@@ -250753,32 +250803,32 @@
     {
      "decorators": [],
      "doc": "eps_run of the stage-O statistics (hwbm_stage_o.theta_o, O_NAMES order), SAFETY included;",
-     "end": 299,
+     "end": 300,
      "kind": "function",
      "name": "theta_o_bound",
      "qual": "theta_o_bound",
      "sig": "def theta_o_bound(per: dict, tag, idx=None) -> np.ndarray",
-     "start": 283
+     "start": 284
     },
     {
      "decorators": [],
      "doc": "({name: eps_used}, numerical families). eps_used =",
-     "end": 325,
+     "end": 326,
      "kind": "function",
      "name": "scoped_eps",
      "qual": "scoped_eps",
      "sig": "def scoped_eps(env, names, run: dict | None = None) -> tuple",
-     "start": 303
+     "start": 304
     },
     {
      "decorators": [],
      "doc": "{name: eps_run} of the statistics that are not executable: eps_run (or nan) above M/100,",
-     "end": 331,
+     "end": 332,
      "kind": "function",
      "name": "over_limit",
      "qual": "over_limit",
      "sig": "def over_limit(run: dict) -> dict",
-     "start": 328
+     "start": 329
     }
    ],
    "syspath": []
@@ -251105,6 +251155,7 @@
      "line": 19,
      "module": "hwbm_numblocks",
      "names": [
+      "SAFETY",
       "gamma",
       "softmax_bound"
      ],
@@ -251118,123 +251169,143 @@
    "symbols": [
     {
      "decorators": [],
-     "doc": "Softmax rounding bound of p from p itself (z - z_max = log(p / p_max)).",
-     "end": 30,
+     "doc": "Softmax bound of p from p itself (z - z_max = log(p / p_max)) with the logit operand error",
+     "end": 34,
      "kind": "function",
      "name": "p_err",
      "qual": "p_err",
-     "sig": "def p_err(p) -> np.ndarray",
+     "sig": "def p_err(p, dlogit=0.0) -> np.ndarray",
      "start": 25
     },
     {
      "decorators": [],
      "doc": "q = b T E (non-negative sums: gamma_{2*144+2} q) plus the I-projection table floor.",
-     "end": 36,
+     "end": 40,
      "kind": "function",
      "name": "q_err",
      "qual": "q_err",
      "sig": "def q_err(q) -> np.ndarray",
-     "start": 33
+     "start": 37
     },
     {
      "decorators": [],
      "doc": "H = -sum p log p and its bound: gamma_{K+3} sum|p log p| + sum dp |log p + 1|.",
-     "end": 48,
+     "end": 52,
      "kind": "function",
      "name": "entropy_and_err",
      "qual": "entropy_and_err",
      "sig": "def entropy_and_err(p, dp=0.0) -> tuple",
-     "start": 39
+     "start": 43
     },
     {
      "decorators": [],
      "doc": "(decision of m > 0, ambiguous) under the band.",
-     "end": 54,
+     "end": 58,
      "kind": "function",
      "name": "gt_band",
      "qual": "gt_band",
      "sig": "def gt_band(mhat, b) -> tuple",
-     "start": 51
+     "start": 55
     },
     {
      "decorators": [],
      "doc": "(index: lowest within 2b of the max, unique: tied set of size 1, ambiguous) per row;",
-     "end": 65,
+     "end": 69,
      "kind": "function",
      "name": "argmax_band",
      "qual": "argmax_band",
      "sig": "def argmax_band(p, dp=0.0) -> tuple",
-     "start": 57
+     "start": 61
     },
     {
      "decorators": [],
      "doc": "(H+ < H0 < H-, ambiguous) under the band.",
-     "end": 73,
+     "end": 77,
      "kind": "function",
      "name": "entropy_order",
      "qual": "entropy_order",
      "sig": "def entropy_order(p_plus, p_nat, p_minus, dps=(0.0, 0.0, 0.0)) -> tuple",
-     "start": 68
+     "start": 72
     },
     {
      "decorators": [],
      "doc": "(common banded argmax on the three arms [and unique on each], ambiguous).",
-     "end": 82,
+     "end": 86,
      "kind": "function",
      "name": "mode_agree",
      "qual": "mode_agree",
      "sig": "def mode_agree(p_plus, p_nat, p_minus, dps=(0.0, 0.0, 0.0), unique=False) -> tuple",
-     "start": 76
+     "start": 80
     },
     {
      "decorators": [],
      "doc": "(eligible mask, ambiguous rows) of hwbm_intervention.eligibility; kappa is an exact",
-     "end": 93,
+     "end": 97,
      "kind": "function",
      "name": "eligibility_band",
      "qual": "eligibility_band",
      "sig": "def eligibility_band(q_plus, q_nat, q_minus, kappa, feasible) -> tuple",
-     "start": 85
+     "start": 89
     },
     {
      "decorators": [],
      "doc": "(entropy order, its ambiguity, mode retention, its ambiguity) of the model p arrays with",
-     "end": 101,
+     "end": 106,
      "kind": "function",
      "name": "p_decisions",
      "qual": "p_decisions",
-     "sig": "def p_decisions(p_plus, p_nat, p_minus) -> tuple",
-     "start": 96
+     "sig": "def p_decisions(p_plus, p_nat, p_minus, dlogit=None) -> tuple",
+     "start": 100
     },
     {
      "decorators": [],
      "doc": "Per-row errors of the fraction rows of hwbm_estimands.row_arrays: 1 on an ambiguous row,",
-     "end": 114,
+     "end": 119,
      "kind": "function",
      "name": "fraction_row_errs",
      "qual": "fraction_row_errs",
      "sig": "def fraction_row_errs(iv: dict, safety: float) -> dict",
-     "start": 104
+     "start": 109
     },
     {
      "decorators": [],
-     "doc": "Max |row term| of A_rad and of A_rad - mean A_p over the rows (for one flipped",
-     "end": 125,
+     "doc": "Per-row A_rad terms computed WITHOUT the eligibility mask (job 0302 fix of the 0301",
+     "end": 131,
+     "kind": "function",
+     "name": "_unmasked_terms",
+     "qual": "_unmasked_terms",
+     "sig": "def _unmasked_terms(iv: dict) -> dict",
+     "start": 122
+    },
+    {
+     "decorators": [],
+     "doc": "Over the ambiguous eligibility rows, whatever their current mask (unmasked terms of",
+     "end": 142,
      "kind": "function",
      "name": "a_rad_elig_terms",
      "qual": "a_rad_elig_terms",
-     "sig": "def a_rad_elig_terms(rows: dict, sel, theta_a: float, theta_pl: float) -> tuple",
-     "start": 117
+     "sig": "def a_rad_elig_terms(row_err: dict, sel) -> dict",
+     "start": 134
+    },
+    {
+     "decorators": [],
+     "doc": "Exact bound of |N'/D' - N/D| when k rows toggle (each |num| <= maxnum, den <= maxden):",
+     "end": 150,
+     "kind": "function",
+     "name": "toggle_bound",
+     "qual": "toggle_bound",
+     "sig": "def toggle_bound(k: float, D: float, maxnum: float, maxden: float, theta: float) -> float",
+     "start": 145
     },
     {
      "decorators": [],
      "doc": "Fraction statistics: M (up to 1 % ambiguous rows); every other statistic: M/100.",
-     "end": 131,
+     "end": 156,
      "kind": "function",
      "name": "limit_for",
      "qual": "limit_for",
      "sig": "def limit_for(name: str) -> float",
-     "start": 128
+     "start": 153
     }
    ],
    "syspath": []
@@ -255354,7 +255425,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 104,
+     "line": 108,
      "module": "",
      "names": [
       "hwbm_intervention"
@@ -255371,7 +255442,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 105,
+     "line": 109,
      "module": "",
      "names": [
       "hwbm_placebo"
@@ -255427,7 +255498,7 @@
     {
      "decorators": [],
      "doc": "Arms, patched-versus-closed-form agreement, the eligible mask, the p arrays for the",
-     "end": 98,
+     "end": 102,
      "kind": "function",
      "name": "intervention_rows",
      "qual": "intervention_rows",
@@ -255437,12 +255508,12 @@
     {
      "decorators": [],
      "doc": "E1 SUP gate on VAL: the same arms and per-arm cap as `intervention_rows`, built from",
-     "end": 116,
+     "end": 120,
      "kind": "function",
      "name": "e1_support",
      "qual": "e1_support",
      "sig": "def e1_support(a, carrier, c, w32, ref, kappa, frames, fit) -> dict",
-     "start": 101
+     "start": 105
     }
    ],
    "syspath": []
@@ -333794,5 +333865,5 @@
    ]
   }
  },
- "sources_digest": "08a0c5e6bee1d06057bc9435e50cb8777668fd24c6270a91a5481f8020e256ea"
+ "sources_digest": "9930959480ddda6731fb73aa42b7004e62c31f977d31948c3ec3baf4e7e146cf"
 }

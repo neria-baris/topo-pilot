@@ -203,8 +203,13 @@ def test_max_ent_eta_polygon_boundary():
     if conv[0]:
         pi = ref_pi_eta(eta[0])
         assert abs(pi @ U[0] - 0.99) < 1e-10
+    # the uncapped vertex has an infinite eta: any reported convergence is at a huge finite eta
     eta, conv, it = o.max_ent_eta(np.array([1.0 + 0j]))
-    assert not conv[0]  # eta infinite: the caller raises FAIL_TECHNICAL/NUMERICAL
+    assert (not conv[0]) or np.abs(eta[0]).max() > 30
+    # a moment outside the polygon has no max-entropy solution at all; the caller raises
+    # FAIL_TECHNICAL/NUMERICAL on conv False (hwbm_carrier.model_rowset)
+    eta, conv, it = o.max_ent_eta(np.array([1.5 + 0j, 0.99 + 0j]))
+    assert (not conv[0]) and conv[1]
 
 
 def test_maxent_moments():

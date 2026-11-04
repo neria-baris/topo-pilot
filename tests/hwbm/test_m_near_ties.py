@@ -142,12 +142,13 @@ def test_eligibility_ambiguity_propagates_into_a_rad():
     _e1, eps1, got1, interv, _ = _run(arrs, with_amb=True)
     k, D = 2.0, float(np.sum(rows["A_rad.den"]))
     re = nt.fraction_row_errs(interv, 4.0)
-    ta, tp = nt.a_rad_elig_terms(re, lambda x: np.asarray(x), got1["A_rad"],
-                                 got1["A_rad"] - got1["A_rad_minus_placebo"])
-    assert abs((eps1["A_rad"] - eps0["A_rad"]) - k * ta / D) <= 1e-9 * k * ta / D
-    assert abs((eps1["A_rad_minus_placebo"] - eps0["A_rad_minus_placebo"]) - k * tp / D) \
-        <= 1e-9 * k * tp / D
-    assert ta > 0 and tp >= ta * 0.5
+    t = nt.a_rad_elig_terms(re, np.asarray)
+    ta = nt.toggle_bound(k, D, t["maxnum"], t["maxden"], got1["A_rad"])
+    tp = nt.toggle_bound(k, D, t["maxnum_pl"], t["maxden"], abs(got1["A_rad"]) + abs(
+        got1["A_rad"] - got1["A_rad_minus_placebo"]))
+    assert abs((eps1["A_rad"] - eps0["A_rad"]) - ta) <= 1e-9 * ta
+    assert abs((eps1["A_rad_minus_placebo"] - eps0["A_rad_minus_placebo"]) - tp) <= 1e-9 * tp
+    assert 0 < ta <= tp
 
 
 def test_band_primitives():
@@ -255,11 +256,28 @@ def test_excluded_ambiguous_row_with_large_term_is_seen():
     re = nt.fraction_row_errs(interv, 4.0)
     num3 = abs(float(np.sum((pp[3] - pm[3]) * (qp[3] - qm[3]))))
     den3 = float(np.sum((qp[3] - qm[3]) ** 2))
-    ta, _tp = nt.a_rad_elig_terms(re, np.asarray, got["A_rad"], 0.0)
-    assert ta >= num3 + abs(got["A_rad"]) * den3 * (1 - 1e-12)
+    t = nt.a_rad_elig_terms(re, np.asarray)
+    ta = t["maxnum"] + abs(got["A_rad"]) * t["maxden"]
+    assert t["maxnum"] >= num3 * (1 - 1e-12) and t["maxden"] >= den3 * (1 - 1e-12)
     m2 = interv["mask"].copy()
     m2[3] = True  # the toggle actually changes A_rad by about the term / D
     toggle = abs(iv.a_rad(pp, pm, qp, qm, m2) - got["A_rad"])
     assert toggle <= eps["A_rad"]
     masked = float(np.max(np.abs(rows["A_rad.num"]) + abs(got["A_rad"]) * rows["A_rad.den"]))
     assert ta > masked  # the old masked maximum would have missed it
+
+
+def test_exact_toggle_bound_small_denominator():
+    """Small D: removing/adding the ambiguous rows moves D a lot; the first-order k*term/D
+    under-bounds, the exact (k maxnum + |theta| k maxden) / (D - k maxden) covers."""
+    nt = hb("hwbm_numties")
+    num = np.array([1.0, 1.0, -1.0])  # rows 0, 1 ambiguous and currently in; row 2 in
+    den = np.array([1.0, 1.0, 0.1])
+    N0, D0 = num.sum(), den.sum()
+    th = N0 / D0
+    k, mn, md = 2.0, 1.0, 1.0
+    exact = abs(num[2] / den[2] - th)  # both ambiguous rows toggled out
+    first = k * (mn + abs(th) * md) / D0
+    assert first < exact  # first order under-bounds
+    assert exact <= nt.toggle_bound(k, D0, mn, md, th)
+    assert nt.toggle_bound(2.0, 1.5, 1.0, 1.0, th) == float("inf")  # D <= k maxden

@@ -29,6 +29,8 @@ from c1_records import C1GateFailure
 NX = cfg.N_CELLS
 THETA = 2.0 * np.pi * np.arange(NX) / NX
 U = np.column_stack((np.cos(THETA), np.sin(THETA)))  # [12, 2]
+_UNIT12 = np.exp(2j * np.pi * np.arange(NX) / NX)
+_UNIT12[[0, 3, 6, 9]] = (1, 1j, -1, -1j)  # exact at the multiples of pi/2
 STATE_X = np.arange(cfg.N_STATES) // NX  # circular cell of each state (OQ-2)
 STATE_Y = np.arange(cfg.N_STATES) % NX  # axial cell of each state
 
@@ -43,7 +45,9 @@ def cell_marginal(b: np.ndarray) -> np.ndarray:
 def fourier_moments(pi_b: np.ndarray, k_max: int = 6) -> np.ndarray:
     pi_b = np.asarray(pi_b, dtype=np.float64)
     ks = np.arange(1, k_max + 1)
-    return pi_b @ np.exp(1j * np.outer(THETA, ks))
+    # exp(i k theta_x) = E[(k x) mod 12] with exact values at the multiples of pi/2, so the k=6
+    # entry is exactly real (contract section 4: real to 1e-15)
+    return pi_b @ _UNIT12[(np.arange(NX)[:, None] * ks[None, :]) % NX]
 
 
 def kappa_psibar(mu1: np.ndarray) -> tuple[np.ndarray, np.ndarray]:

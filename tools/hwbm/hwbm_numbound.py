@@ -20,6 +20,7 @@ import hwbm_config as cfg  # first: the sys.path convention
 
 # isort: split
 import hwbm_estimands as est
+import hwbm_numties as nt
 import numpy as np
 
 U = 2.0**-53
@@ -269,6 +270,7 @@ def rows_err(frozen: dict, test_rows: dict, V_err: dict | None = None) -> dict:
         out["A_rad.den"] = dot_rows_err(d, dd, d, dd)
         pp = np.nan_to_num(iv["p_pl_plus"] - iv["p_pl_minus"])
         out["A_pl.num"] = dot_rows_err(pp, U * np.abs(pp), d[None], dd[None])
+        out.update(nt.fraction_row_errs(iv, SAFETY))  # job 0299: near-tie rows / n
     return out
 
 

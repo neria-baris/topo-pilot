@@ -67,6 +67,7 @@ def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, f
     head = {"WU","gamma","beta","eps"}; ref = oracle_reference output; frames = placebo frames."""
     import hwbm_intervention as iv
     import hwbm_ln as ln
+    import hwbm_numties as nt
     import hwbm_placebo as pl
 
     d, B1, a0 = cfg.DOSE, carrier.B1, carrier.a0
@@ -88,7 +89,8 @@ def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, f
     gate = support_gate(fit, w32, a, arms, mask)
     interv = {"p_plus": soft(ap), "p_nat": soft(a), "p_minus": soft(am), "q_plus": ref["q_plus"],
               "q_minus": ref["q_minus"], "mask": mask, "p_pl_plus": np.array(ppl),
-              "p_pl_minus": np.array(pmi)}
+              "p_pl_minus": np.array(pmi), "elig_tie": nt.eligibility_ties(
+                  ref["q_plus"], ref["q_nat"], ref["q_minus"], kappa, ref["feasible"])}
     a_p = iv.placebo_effects(interv["p_pl_plus"], interv["p_pl_minus"],
                              np.nan_to_num(ref["q_plus"] - ref["q_minus"]), mask)
     return {"interv": interv, "support": gate, "fallback_rate": rate,

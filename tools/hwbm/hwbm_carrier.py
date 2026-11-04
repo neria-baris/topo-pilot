@@ -1,5 +1,6 @@
 """HWBM carrier: the two-dimensional chart-phase carrier, its coordinates, the moment maps D and
-D_eta, the secondary C2 code and the chart agreement (API_CONTRACT.md section 5; design D section 4).
+D_eta, the secondary C2 code and the chart agreement (API_CONTRACT.md section 5;
+design D section 4).
 
 Everything here is a function of activations, the frozen gauged phase and (for D) CAL oracle
 moments passed in; no row or symbol origin and no oracle label enters the carrier itself.

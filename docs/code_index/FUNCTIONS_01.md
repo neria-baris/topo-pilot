@@ -497,7 +497,7 @@
 | `_check_alignment` | function | `_check_alignment` | [tools/x4_circle_history/runner.py:169](../../tools/x4_circle_history/runner.py#L169) | Saved oracle IDs must equal the reloaded rows EXACTLY (Invalid -> FAIL_TECHNICAL). |
 | `_check_alpha` | method | `NGramBaseline._check_alpha` | [src/topo_pilot/prediction/ngram.py:66](../../src/topo_pilot/prediction/ngram.py#L66) |  |
 | `_check_artifact` | function | `_check_artifact` | [tools/hws/hws_exact.py:297](../../tools/hws/hws_exact.py#L297) |  |
-| `_check_bound` | function | `_check_bound` | [tools/hwbm/hwbm_meter.py:39](../../tools/hwbm/hwbm_meter.py#L39) |  |
+| `_check_bound` | function | `_check_bound` | [tools/hwbm/hwbm_meter.py:40](../../tools/hwbm/hwbm_meter.py#L40) |  |
 | `_check_config` | method | `Trainer._check_config` | [src/topo_pilot/learner/trainer.py:98](../../src/topo_pilot/learner/trainer.py#L98) |  |
 | `_check_config` | function | `_check_config` | [src/topo_pilot/process/emission.py:77](../../src/topo_pilot/process/emission.py#L77) |  |
 | `_check_dist` | function | `_check_dist` | [src/topo_pilot/prediction/metrics.py:21](../../src/topo_pilot/prediction/metrics.py#L21) |  |
@@ -637,6 +637,7 @@
 | `_ctx` | function | `_ctx` | [tests/c2_readout/test_b_lineage.py:96](../../tests/c2_readout/test_b_lineage.py#L96) |  |
 | `_ctx` | function | `_ctx` | [tests/c2_readout/test_b_policy.py:163](../../tests/c2_readout/test_b_policy.py#L163) |  |
 | `_ctx` | function | `_ctx` | [tests/hwbm/test_b_endtoend.py:107](../../tests/hwbm/test_b_endtoend.py#L107) |  |
+| `_ctx` | function | `_ctx` | [tests/hwbm/test_i_s0.py:103](../../tests/hwbm/test_i_s0.py#L103) |  |
 | `_ctx` | function | `_ctx` | [tests/hwsu/test_a_of_oracle.py:276](../../tests/hwsu/test_a_of_oracle.py#L276) |  |
 | `_ctx` | function | `_ctx` | [tests/hwsu/test_b_of_driver.py:80](../../tests/hwsu/test_b_of_driver.py#L80) |  |
 | `_ctx` | function | `_ctx` | [tests/hwsu/test_b_of_obligation.py:288](../../tests/hwsu/test_b_of_obligation.py#L288) |  |
@@ -949,7 +950,7 @@
 | `_file` | function | `_file` | [tests/hwsc/test_r_0181_g0c_lineage_order.py:26](../../tests/hwsc/test_r_0181_g0c_lineage_order.py#L26) |  |
 | `_file` | function | `_file` | [tests/hwsd/test_b_registry_r10.py:198](../../tests/hwsd/test_b_registry_r10.py#L198) |  |
 | `_file_sha` | function | `_file_sha` | [tools/c1prime/c1_data.py:87](../../tools/c1prime/c1_data.py#L87) |  |
-| `_file_sha` | function | `_file_sha` | [tools/hwbm/hwbm_freeze.py:40](../../tools/hwbm/hwbm_freeze.py#L40) |  |
+| `_file_sha` | function | `_file_sha` | [tools/hwbm/hwbm_freeze.py:37](../../tools/hwbm/hwbm_freeze.py#L37) |  |
 | `_file_sha` | function | `_file_sha` | [tools/x6_stage1/x6s1_data.py:236](../../tools/x6_stage1/x6s1_data.py#L236) |  |
 | `_file_sha` | function | `_file_sha` | [tools/x6_stage1/x6s1_registry.py:49](../../tools/x6_stage1/x6s1_registry.py#L49) |  |
 | `_files` | function | `_files` | [tests/hwsu/test_b_of_config.py:126](../../tests/hwsu/test_b_of_config.py#L126) |  |
@@ -1124,7 +1125,7 @@
 | `_git` | function | `_git` | [tools/c2_nd/nd_driver.py:232](../../tools/c2_nd/nd_driver.py#L232) |  |
 | `_git` | function | `_git` | [tools/d1_seam/d1_seam_checks.py:247](../../tools/d1_seam/d1_seam_checks.py#L247) |  |
 | `_git` | function | `_git` | [tools/d2a/d2a_world.py:262](../../tools/d2a/d2a_world.py#L262) |  |
-| `_git` | function | `_git` | [tools/hwbm/hwbm_freeze.py:32](../../tools/hwbm/hwbm_freeze.py#L32) |  |
+| `_git` | function | `_git` | [tools/hwbm/hwbm_freeze.py:29](../../tools/hwbm/hwbm_freeze.py#L29) |  |
 | `_git` | function | `_git` | [tools/hws/hws_records.py:226](../../tools/hws/hws_records.py#L226) |  |
 | `_git` | function | `_git` | [tools/hwsb/hwsb_records.py:83](../../tools/hwsb/hwsb_records.py#L83) |  |
 | `_git` | function | `_git` | [tools/hwsc/hwsc_records.py:161](../../tools/hwsc/hwsc_records.py#L161) |  |
@@ -1138,6 +1139,7 @@
 | `_git` | function | `_git` | [tools/x6zc/x6zc_guard.py:207](../../tools/x6zc/x6zc_guard.py#L207) |  |
 | `_git_dir` | function | `_git_dir` | [tools/x4_circle_history/release.py:49](../../tools/x4_circle_history/release.py#L49) |  |
 | `_git_dirs` | function | `_git_dirs` | [tools/c1prime/c1_release.py:40](../../tools/c1prime/c1_release.py#L40) |  |
+| `_git_lines` | function | `_git_lines` | [tools/hwbm/hwbm_s0.py:84](../../tools/hwbm/hwbm_s0.py#L84) |  |
 | `_glob_re` | function | `_glob_re` | [tools/hwsg/hwsg_registry.py:155](../../tools/hwsg/hwsg_registry.py#L155) |  |
 | `_got` | function | `_got` | [tests/c2_nd/test_a_family.py:90](../../tests/c2_nd/test_a_family.py#L90) |  |
 | `_grid` | function | `_grid` | [tests/c2_nd/test_a_family.py:205](../../tests/c2_nd/test_a_family.py#L205) | Every sign pattern of `stats`: the rule equals the protocol table (so the categories |
@@ -1257,6 +1259,7 @@
 | `_image_counts` | function | `_image_counts` | [tools/x6_stage0/x6_dp.py:42](../../tools/x6_stage0/x6_dp.py#L42) |  |
 | `_impl` | function | `_impl` | [tests/hwsu/test_b_of_freeze.py:101](../../tests/hwsu/test_b_of_freeze.py#L101) |  |
 | `_import_checks` | function | `_import_checks` | [tools/hwsd/hwsd_config.py:89](../../tools/hwsd/hwsd_config.py#L89) |  |
+| `_imported_names` | function | `_imported_names` | [tools/hwbm/hwbm_s0.py:34](../../tools/hwbm/hwbm_s0.py#L34) |  |
 | `_imports` | function | `_imports` | [tests/hwsg/test_a_cross.py:32](../../tests/hwsg/test_a_cross.py#L32) |  |
 | `_imports` | function | `_imports` | [tests/hwsg/test_a_law.py:42](../../tests/hwsg/test_a_law.py#L42) |  |
 | `_imports` | function | `_imports` | [tests/hwsg/test_a_outcomes_licences.py:34](../../tests/hwsg/test_a_outcomes_licences.py#L34) |  |
@@ -1352,6 +1355,7 @@
 | `_key` | function | `_key` | [tools/c2_readout/c2_decide.py:371](../../tools/c2_readout/c2_decide.py#L371) |  |
 | `_key` | function | `_key` | [tools/x6_stage0/x6_store.py:189](../../tools/x6_stage0/x6_store.py#L189) |  |
 | `_keys` | function | `_keys` | [tests/experiment/test_x4.py:153](../../tests/experiment/test_x4.py#L153) |  |
+| `_keys` | function | `_keys` | [tests/hwbm/test_i_s0.py:181](../../tests/hwbm/test_i_s0.py#L181) |  |
 | `_keys` | function | `_keys` | [tests/hws/test_a_classify.py:337](../../tests/hws/test_a_classify.py#L337) |  |
 | `_keys` | function | `_keys` | [tools/k4b/k4b_fresh.py:177](../../tools/k4b/k4b_fresh.py#L177) |  |
 | `_kget` | function | `_kget` | [tests/hws/test_a_identities.py:76](../../tests/hws/test_a_identities.py#L76) | API-AMBIGUITY: dicts 'D[K]' may be keyed by int K or by str(K). |
@@ -1576,7 +1580,7 @@
 | `_model_and_inputs` | function | `_model_and_inputs` | [tests/experiment/test_x5g1t_lineage_oracle.py:268](../../tests/experiment/test_x5g1t_lineage_oracle.py#L268) |  |
 | `_model_arrays` | function | `_model_arrays` | [tools/x4_oracle_profile/oracle_profile.py:94](../../tools/x4_oracle_profile/oracle_profile.py#L94) | Structural kernel invariants: finite, nonnegative, consistent shapes (stochasticity and |
 | `_model_arrays` | function | `_model_arrays` | [tools/x6_stage1/x6s1_stage_pre.py:189](../../tools/x6_stage1/x6s1_stage_pre.py#L189) |  |
-| `_model_sets` | function | `_model_sets` | [tools/hwbm/hwbm_jobs.py:171](../../tools/hwbm/hwbm_jobs.py#L171) | Carrier fitted on the first role (CAL; CR gate) and the row sets of every role. |
+| `_model_sets` | function | `_model_sets` | [tools/hwbm/hwbm_jobs.py:172](../../tools/hwbm/hwbm_jobs.py#L172) | Carrier fitted on the first role (CAL; CR gate) and the row sets of every role. |
 | `_model_status` | function | `_model_status` | [tools/x6_stage1/x6s1_cloud.py:434](../../tools/x6_stage1/x6s1_cloud.py#L434) |  |
 | `_model_value` | function | `_model_value` | [tests/c1prime/test_b_inference.py:62](../../tests/c1prime/test_b_inference.py#L62) |  |
 | `_models` | function | `_models` | [tests/c1prime/test_b_cert_guards.py:121](../../tests/c1prime/test_b_cert_guards.py#L121) |  |
@@ -1696,7 +1700,7 @@
 | `_o_gates_from` | function | `_o_gates_from` | [tools/hwbm/hwbm_dry.py:139](../../tools/hwbm/hwbm_dry.py#L139) |  |
 | `_o_sets` | function | `_o_sets` | [tools/hwbm/hwbm_inference.py:211](../../tools/hwbm/hwbm_inference.py#L211) |  |
 | `_o_targets` | function | `_o_targets` | [tools/hwbm/hwbm_inference.py:205](../../tools/hwbm/hwbm_inference.py#L205) |  |
-| `_o_world` | function | `_o_world` | [tools/hwbm/hwbm_jobs.py:57](../../tools/hwbm/hwbm_jobs.py#L57) |  |
+| `_o_world` | function | `_o_world` | [tools/hwbm/hwbm_jobs.py:58](../../tools/hwbm/hwbm_jobs.py#L58) |  |
 | `_obl` | function | `_obl` | [tests/hwsu/test_b_of_driver.py:92](../../tests/hwsu/test_b_of_driver.py#L92) |  |
 | `_obl` | function | `_obl` | [tests/hwsu/test_b_of_registry.py:114](../../tests/hwsu/test_b_of_registry.py#L114) |  |
 | `_obl` | function | `_obl` | [tests/hwsu/test_b_u2_hwsd.py:72](../../tests/hwsu/test_b_u2_hwsd.py#L72) | A J11-form obligation (API.md J11 erratum): all top-level keys, files sorted by relpath. |
@@ -1751,6 +1755,7 @@
 | `_oracle_D` | method | `X4Job._oracle_D` | [src/topo_pilot/experiment/x4.py:201](../../src/topo_pilot/experiment/x4.py#L201) |  |
 | `_oracle_split` | function | `_oracle_split` | [tools/x4_circle_history/runner.py:85](../../tools/x4_circle_history/runner.py#L85) |  |
 | `_order` | function | `_order` | [tools/hwsd/hwsd_summary.py:57](../../tools/hwsd/hwsd_summary.py#L57) |  |
+| `_origin` | function | `_origin` | [tools/hwbm/hwbm_s0.py:45](../../tools/hwbm/hwbm_s0.py#L45) |  |
 | `_os_canonical` | function | `_os_canonical` | [tools/hwsc/hwsc_registry.py:155](../../tools/hwsc/hwsc_registry.py#L155) |  |
 | `_os_digests` | function | `_os_digests` | [tools/hwsb/hwsb_registry.py:115](../../tools/hwsb/hwsb_registry.py#L115) |  |
 | `_os_parent_ok` | function | `_os_parent_ok` | [tools/hwsc/hwsc_drystore.py:40](../../tools/hwsc/hwsc_drystore.py#L40) | An ObservationSet whose single EmissionSpec parent lies in the same artifacts dir. |
@@ -1893,7 +1898,7 @@
 | `_pools` | function | `_pools` | [src/topo_pilot/experiment/x4b_run.py:163](../../src/topo_pilot/experiment/x4b_run.py#L163) |  |
 | `_pools` | function | `_pools` | [tests/experiment/test_x5g1t_identity.py:75](../../tests/experiment/test_x5g1t_identity.py#L75) |  |
 | `_pools` | function | `_pools` | [tests/experiment/test_x5g1t_identity_eval.py:56](../../tests/experiment/test_x5g1t_identity_eval.py#L56) |  |
-| `_pop` | function | `_pop` | [tools/hwbm/hwbm_meter.py:142](../../tools/hwbm/hwbm_meter.py#L142) |  |
+| `_pop` | function | `_pop` | [tools/hwbm/hwbm_meter.py:144](../../tools/hwbm/hwbm_meter.py#L144) |  |
 | `_pop` | function | `_pop` | [tools/hws/hws_meter_bind.py:40](../../tools/hws/hws_meter_bind.py#L40) |  |
 | `_pop` | function | `_pop` | [tools/hwsb/hwsb_meter_bind.py:83](../../tools/hwsb/hwsb_meter_bind.py#L83) |  |
 | `_pop` | function | `_pop` | [tools/hwsc/hwsc_meter_bind.py:87](../../tools/hwsc/hwsc_meter_bind.py#L87) |  |
@@ -2404,8 +2409,9 @@
 | `_sha` | function | `_sha` | [tools/c1prime/c1_release.py:29](../../tools/c1prime/c1_release.py#L29) |  |
 | `_sha` | function | `_sha` | [tools/c2_nd/store_template/nd_meter_bind.py:45](../../tools/c2_nd/store_template/nd_meter_bind.py#L45) |  |
 | `_sha` | function | `_sha` | [tools/d2a/d2a_world.py:187](../../tools/d2a/d2a_world.py#L187) |  |
-| `_sha` | function | `_sha` | [tools/hwbm/hwbm_freeze.py:36](../../tools/hwbm/hwbm_freeze.py#L36) |  |
+| `_sha` | function | `_sha` | [tools/hwbm/hwbm_freeze.py:33](../../tools/hwbm/hwbm_freeze.py#L33) |  |
 | `_sha` | function | `_sha` | [tools/hwbm/hwbm_gates.py:73](../../tools/hwbm/hwbm_gates.py#L73) |  |
+| `_sha` | function | `_sha` | [tools/hwbm/hwbm_s0.py:30](../../tools/hwbm/hwbm_s0.py#L30) |  |
 | `_sha` | function | `_sha` | [tools/hws/hws_exact.py:251](../../tools/hws/hws_exact.py#L251) |  |
 | `_sha` | function | `_sha` | [tools/hwsc/hwsc_records.py:165](../../tools/hwsc/hwsc_records.py#L165) |  |
 | `_sha` | function | `_sha` | [tools/hwsd/hwsd_records.py:109](../../tools/hwsd/hwsd_records.py#L109) |  |
@@ -2606,7 +2612,7 @@
 | `_sub` | function | `_sub` | [tests/c2_readout/test_a_gls.py:51](../../tests/c2_readout/test_a_gls.py#L51) |  |
 | `_Subst` | class | `_Subst` | [tools/code_index/pathval.py:49](../../tools/code_index/pathval.py#L49) |  |
 | `_SubStop` | class | `_SubStop` | [tools/c1prime/c1_driver_fresh.py:26](../../tools/c1prime/c1_driver_fresh.py#L26) |  |
-| `_suite` | function | `_suite` | [tools/hwbm/hwbm_jobs.py:126](../../tools/hwbm/hwbm_jobs.py#L126) |  |
+| `_suite` | function | `_suite` | [tools/hwbm/hwbm_jobs.py:127](../../tools/hwbm/hwbm_jobs.py#L127) |  |
 | `_sum` | function | `_sum` | [tools/c1prime/c1_bounds.py:24](../../tools/c1prime/c1_bounds.py#L24) |  |
 | `_summ` | function | `_summ` | [tools/c1prime/c1_driver_fresh.py:112](../../tools/c1prime/c1_driver_fresh.py#L112) |  |
 | `_summaries` | function | `_summaries` | [tools/c2_readout/c2_stats.py:310](../../tools/c2_readout/c2_stats.py#L310) | One sd_b4_draws call per array (4,096 VAL rows) and one centered_draws + |
@@ -3217,7 +3223,7 @@
 | `biased_first` | function | `biased_first` | [tests/hwsb/test_b_streams.py:223](../../tests/hwsb/test_b_streams.py#L223) |  |
 | `bin_positions` | function | `bin_positions` | [tools/d2a/d2a_world.py:119](../../tools/d2a/d2a_world.py#L119) | ``[3, R]``: per bin one decision t chosen uniformly (registered stream), or 0. |
 | `bind` | function | `bind` | [tools/c1prime/c1_meter_bind.py:38](../../tools/c1prime/c1_meter_bind.py#L38) |  |
-| `bind` | function | `bind` | [tools/hwbm/hwbm_meter.py:80](../../tools/hwbm/hwbm_meter.py#L80) |  |
+| `bind` | function | `bind` | [tools/hwbm/hwbm_meter.py:82](../../tools/hwbm/hwbm_meter.py#L82) |  |
 | `bind` | function | `bind` | [tools/hws/hws_meter_bind.py:23](../../tools/hws/hws_meter_bind.py#L23) |  |
 | `bind` | function | `bind` | [tools/hwsb/hwsb_meter_bind.py:33](../../tools/hwsb/hwsb_meter_bind.py#L33) |  |
 | `bind` | function | `bind` | [tools/hwsc/hwsc_meter_bind.py:42](../../tools/hwsc/hwsc_meter_bind.py#L42) |  |
@@ -3361,6 +3367,7 @@
 | `build_reg2` | function | `build_reg2` | [tools/x6_stage1/x6s1_registry.py:421](../../tools/x6_stage1/x6s1_registry.py#L421) | X6-REG2 = REG1 runs + every non-test stage-1 pool (after the draw, before the test draw). |
 | `build_registry` | function | `build_registry` | [tools/c1prime/c1_data.py:91](../../tools/c1prime/c1_data.py#L91) | Each source: {name, path, meta, reader?}. reader(path) -> canonical uint8 [n, 32]; the |
 | `build_registry` | function | `build_registry` | [tools/hwbm/hwbm_registry.py:137](../../tools/hwbm/hwbm_registry.py#L137) |  |
+| `build_release` | function | `build_release` | [tools/hwbm/hwbm_release.py:119](../../tools/hwbm/hwbm_release.py#L119) | Write a release document for `stage` exclusively (never overwrites); every key of |
 | `build_reports` | function | `build_reports` | [src/topo_pilot/experiment/cli.py:66](../../src/topo_pilot/experiment/cli.py#L66) | Write the report(s) for ``level``; ``all`` skips E2 / E3 / E4 until an S4 / S5 |
 | `build_root` | function | `build_root` | [tests/k4b/test_b_registry.py:310](../../tests/k4b/test_b_registry.py#L310) |  |
 | `build_scheduler` | function | `build_scheduler` | [tools/x6_stage1/x6s1_cloud.py:141](../../tools/x6_stage1/x6s1_cloud.py#L141) |  |
@@ -3590,7 +3597,7 @@
 | `checks` | function | `checks` | [tools/c2_nd/nd_dry.py:273](../../tools/c2_nd/nd_dry.py#L273) | §10.1: the broken decoys, the forbidden accesses (DTEST before ACCEPT, a construction |
 | `child` | function | `child` | [tools/hwsg/hwsg_train.py:90](../../tools/hwsg/hwsg_train.py#L90) |  |
 | `child_argv` | function | `child_argv` | [tools/hwsg/hwsg_train.py:40](../../tools/hwsg/hwsg_train.py#L40) |  |
-| `child_env` | function | `child_env` | [tools/hwbm/hwbm_meter.py:108](../../tools/hwbm/hwbm_meter.py#L108) |  |
+| `child_env` | function | `child_env` | [tools/hwbm/hwbm_meter.py:110](../../tools/hwbm/hwbm_meter.py#L110) |  |
 | `child_env` | function | `child_env` | [tools/hwsg/hwsg_train.py:31](../../tools/hwsg/hwsg_train.py#L31) |  |
 | `child_env` | function | `child_env` | [tools/k4b/k4b_meter_bind.py:95](../../tools/k4b/k4b_meter_bind.py#L95) |  |
 | `child_env_c` | function | `child_env_c` | [tools/hwsc/hwsc_meter_bind.py:95](../../tools/hwsc/hwsc_meter_bind.py#L95) | k4b_meter_bind.child_env(job) with its TEMP folder created (D-0177-1). |
@@ -3644,7 +3651,7 @@
 | `classify_root` | function | `classify_root` | [tests/k4b/test_b_registry_rules.py:88](../../tests/k4b/test_b_registry_rules.py#L88) |  |
 | `classify_seed_hits` | function | `classify_seed_hits` | [tools/hws/hws_driver.py:81](../../tools/hws/hws_driver.py#L81) |  |
 | `classify_seed_hits` | function | `classify_seed_hits` | [tools/k4b/k4b_driver.py:87](../../tools/k4b/k4b_driver.py#L87) | RC5: PASS iff every hit is this lineage's declaration; anything else fails closed. |
-| `classify_stop` | function | `classify_stop` | [tools/hwbm/hwbm_meter.py:98](../../tools/hwbm/hwbm_meter.py#L98) |  |
+| `classify_stop` | function | `classify_stop` | [tools/hwbm/hwbm_meter.py:100](../../tools/hwbm/hwbm_meter.py#L100) |  |
 | `classify_stop` | function | `classify_stop` | [tools/k4b/k4b_meter_bind.py:104](../../tools/k4b/k4b_meter_bind.py#L104) |  |
 | `clean` | function | `clean` | [tools/code_index/scan.py:23](../../tools/code_index/scan.py#L23) | Remove mentions of the forbidden paths from free text copied out of sources. |
 | `clean_report` | function | `clean_report` | [tests/k4b/test_b_flow.py:45](../../tests/k4b/test_b_flow.py#L45) |  |
@@ -3936,7 +3943,7 @@
 | `descriptives` | function | `descriptives` | [tools/hwsu/u2/hwsu_decide.py:199](../../tools/hwsu/u2/hwsu_decide.py#L199) |  |
 | `descriptives_nd` | function | `descriptives_nd` | [tools/c2_nd/nd_attrib.py:257](../../tools/c2_nd/nd_attrib.py#L257) | The point ratios and one c2_attrib.ratio_intervals call (seed 630508, 5,000 draws; ranks |
 | `design_checks` | function | `design_checks` | [tools/hws/hws_dry.py:267](../../tools/hws/hws_dry.py#L267) | R-0118-1: the exact p-weighted SD of H(r_w) under the rebuilt w0 spec (a note). |
-| `design_sha` | function | `design_sha` | [tools/hwbm/hwbm_freeze.py:44](../../tools/hwbm/hwbm_freeze.py#L44) | sha256 of the frozen design; it must equal the .sha256 sidecar (case-insensitive). |
+| `design_sha` | function | `design_sha` | [tools/hwbm/hwbm_freeze.py:41](../../tools/hwbm/hwbm_freeze.py#L41) | sha256 of the frozen design; it must equal the .sha256 sidecar (case-insensitive). |
 | `designed` | function | `designed` | [tests/x6_stage1/test_a_designed.py:209](../../tests/x6_stage1/test_a_designed.py#L209) |  |
 | `designed_arrays` | function | `designed_arrays` | [tools/x6_stage1/x6s1_pairs.py:235](../../tools/x6_stage1/x6s1_pairs.py#L235) |  |
 | `designed_counts` | function | `designed_counts` | [tools/x6_stage1/x6s1_decide.py:142](../../tools/x6_stage1/x6s1_decide.py#L142) |  |
@@ -4179,7 +4186,7 @@
 | `edge_list` | function | `edge_list` | [tools/x4_circle_history/cochain.py:28](../../tools/x4_circle_history/cochain.py#L28) | All i < j with D[i, j] <= radius, lexicographic order; int64 [E, 2]. |
 | `edge_set` | function | `edge_set` | [tools/d1_seam/d1_seam.py:46](../../tools/d1_seam/d1_seam.py#L46) |  |
 | `edge_use` | function | `edge_use` | [tests/x6_stage0/test_x6_stage0.py:185](../../tests/x6_stage0/test_x6_stage0.py#L185) |  |
-| `effective_args` | function | `effective_args` | [tools/hwbm/hwbm_meter.py:88](../../tools/hwbm/hwbm_meter.py#L88) | The meter's own parse of the rewritten argv (meter.parse semantics). |
+| `effective_args` | function | `effective_args` | [tools/hwbm/hwbm_meter.py:90](../../tools/hwbm/hwbm_meter.py#L90) | The meter's own parse of the rewritten argv (meter.parse semantics). |
 | `effective_settings` | function | `effective_settings` | [tools/hws/hws_meter_bind.py:29](../../tools/hws/hws_meter_bind.py#L29) |  |
 | `effective_settings` | function | `effective_settings` | [tools/hwsb/hwsb_meter_bind.py:72](../../tools/hwsb/hwsb_meter_bind.py#L72) |  |
 | `effective_settings` | function | `effective_settings` | [tools/hwsc/hwsc_meter_bind.py:81](../../tools/hwsc/hwsc_meter_bind.py#L81) |  |
@@ -4432,7 +4439,7 @@
 | `fail` | function | `fail` | [src/topo_pilot/contracts/_checks.py:12](../../src/topo_pilot/contracts/_checks.py#L12) | Build a ``StageFailure`` attributed to ``contracts.<owner>``. |
 | `fail` | function | `fail` | [src/topo_pilot/oracle/_common.py:14](../../src/topo_pilot/oracle/_common.py#L14) | Build a ``StageFailure`` attributed to the oracle. |
 | `fail` | function | `fail` | [src/topo_pilot/process/_geometry.py:13](../../src/topo_pilot/process/_geometry.py#L13) | Build a ``StageFailure`` attributed to the process module. |
-| `fail` | function | `fail` | [tools/hwbm/hwbm_config.py:143](../../tools/hwbm/hwbm_config.py#L143) |  |
+| `fail` | function | `fail` | [tools/hwbm/hwbm_config.py:142](../../tools/hwbm/hwbm_config.py#L142) |  |
 | `failed` | function | `failed` | [tests/x6zc/test_x6zc_decide.py:58](../../tests/x6zc/test_x6zc_decide.py#L58) |  |
 | `failing_case` | function | `failing_case` | [tests/hwsc/test_a_learning.py:151](../../tests/hwsc/test_a_learning.py#L151) |  |
 | `failure` | function | `failure` | [tests/c1prime/test_a_exceptions.py:66](../../tests/c1prime/test_a_exceptions.py#L66) |  |
@@ -4607,7 +4614,7 @@
 | `freeze_c` | function | `freeze_c` | [tools/hwsc/hwsc_records.py:183](../../tools/hwsc/hwsc_records.py#L183) |  |
 | `freeze_d` | function | `freeze_d` | [tools/hwsd/hwsd_records.py:119](../../tools/hwsd/hwsd_records.py#L119) |  |
 | `freeze_g` | function | `freeze_g` | [tools/hwsg/hwsg_records.py:184](../../tools/hwsg/hwsg_records.py#L184) |  |
-| `freeze_hwbm` | function | `freeze_hwbm` | [tools/hwbm/hwbm_freeze.py:53](../../tools/hwbm/hwbm_freeze.py#L53) |  |
+| `freeze_hwbm` | function | `freeze_hwbm` | [tools/hwbm/hwbm_freeze.py:59](../../tools/hwbm/hwbm_freeze.py#L59) |  |
 | `freeze_of` | function | `freeze_of` | [tools/hwsu/hwsu_freeze.py:74](../../tools/hwsu/hwsu_freeze.py#L74) |  |
 | `freeze_problems` | function | `freeze_problems` | [tools/x6zc/x6zc_guard.py:210](../../tools/x6zc/x6zc_guard.py#L210) |  |
 | `freeze_production` | function | `freeze_production` | [tools/k4b/k4b_charts.py:128](../../tools/k4b/k4b_charts.py#L128) | Writes every production chart, step-0 chart and decoder, then PRODUCTION_FROZEN.json. |
@@ -4626,6 +4633,7 @@
 | `from_payload` | method | `Artifact.from_payload` | [src/topo_pilot/contracts/base.py:145](../../src/topo_pilot/contracts/base.py#L145) | Inverse of :meth:`to_payload`. |
 | `from_state` | method | `ModelPredictor.from_state` | [tools/x6_stage1/x6s1_eval.py:81](../../tools/x6_stage1/x6s1_eval.py#L81) |  |
 | `frozen` | function | `frozen` | [tests/c2_nd/test_b_registry.py:215](../../tests/c2_nd/test_b_registry.py#L215) |  |
+| `frozen` | function | `frozen` | [tests/hwbm/test_i_s0.py:20](../../tests/hwbm/test_i_s0.py#L20) |  |
 | `frozen` | function | `frozen` | [tests/hwsu/test_b_u2_freeze.py:83](../../tests/hwsu/test_b_u2_freeze.py#L83) |  |
 | `frozen` | function | `frozen` | [tools/x6_stage1/x6s1_stage_pre.py:381](../../tools/x6_stage1/x6s1_stage_pre.py#L381) |  |
 | `frozen_base` | function | `frozen_base` | [tests/hwsu/test_b_of_freeze.py:142](../../tests/hwsu/test_b_of_freeze.py#L142) |  |
@@ -4703,6 +4711,7 @@
 | `garbage` | function | `garbage` | [tests/c2_nd/test_b_registry.py:53](../../tests/c2_nd/test_b_registry.py#L53) |  |
 | `gate` | method | `SensitivityJob.gate` | [src/topo_pilot/experiment/s7_sensitivity.py:173](../../src/topo_pilot/experiment/s7_sensitivity.py#L173) | Learning gate of a run from its S4 (O) or S5 (P) run record. |
 | `gate` | function | `gate` | [tools/c1prime/c1_driver.py:64](../../tools/c1prime/c1_driver.py#L64) |  |
+| `gate` | function | `gate` | [tools/hwbm/hwbm_s0.py:128](../../tools/hwbm/hwbm_s0.py#L128) | Dispatch hook: first gate of every real stage. A dry stage without a freeze in its release |
 | `gate_cloud_prov` | function | `gate_cloud_prov` | [tools/x6_stage1/x6s1_ingest.py:323](../../tools/x6_stage1/x6s1_ingest.py#L323) |  |
 | `gate_D` | function | `gate_D` | [tools/x2a_stage0/x2a_mc.py:263](../../tools/x2a_stage0/x2a_mc.py#L263) |  |
 | `gate_data_id` | function | `gate_data_id` | [tools/x6_stage1/x6s1_ingest.py:330](../../tools/x6_stage1/x6s1_ingest.py#L330) |  |
@@ -4950,7 +4959,7 @@
 | `hwsc_fixture` | function | `hwsc_fixture` | [tools/hwsu/u2/hwsu_dry2d.py:60](../../tools/hwsu/u2/hwsu_dry2d.py#L60) | A synthetic stage-C store with the four U2 tables and the observation inventory. |
 | `hwsd_reader` | function | `hwsd_reader` | [tools/hwsu/u2/hwsu_dry2d.py:157](../../tools/hwsu/u2/hwsu_dry2d.py#L157) | A conforming hwsd-store obligation is read (READER U5); a stray array is not. |
 | `HwsStop` | class | `HwsStop` | [tools/hws/hws_worlds.py:49](../../tools/hws/hws_worlds.py#L49) | A technical stop with a full status string (API.md §0). |
-| `hwsus_forbidden` | function | `hwsus_forbidden` | [tools/hwbm/hwbm_config.py:130](../../tools/hwbm/hwbm_config.py#L130) | True for names or integers belonging to HWSUS (hwsus-, RES-HWSUS-, 640201-640220, |
+| `hwsus_forbidden` | function | `hwsus_forbidden` | [tools/hwbm/hwbm_config.py:129](../../tools/hwbm/hwbm_config.py#L129) | True for names or integers belonging to HWSUS (hwsus-, RES-HWSUS-, 640201-640220, |
 | `hygiene_check` | function | `hygiene_check` | [tools/c2_nd/nd_data.py:126](../../tools/c2_nd/nd_data.py#L126) | §6.6: no C2ND file of C2's scanned set (tools/c2_nd/ except the protocol copy; the C2ND |
 | `i_projection` | function | `i_projection` | [tools/hwbm/hwbm_oracle.py:196](../../tools/hwbm/hwbm_oracle.py#L196) |  |
 | `i_projection_rows` | function | `i_projection_rows` | [tools/hwbm/hwbm_oracle.py:204](../../tools/hwbm/hwbm_oracle.py#L204) | Batched i_projection over rows of B [n,144]: (b_s [n,144], feasible [n], residual [n]). |
@@ -4981,10 +4990,3 @@
 | `implementation_files` | function | `implementation_files` | [tools/hws/hws_records.py:230](../../tools/hws/hws_records.py#L230) |  |
 | `implementation_files` | function | `implementation_files` | [tools/hwsb/hwsb_records.py:87](../../tools/hwsb/hwsb_records.py#L87) |  |
 | `implementation_files` | function | `implementation_files` | [tools/hwsc/hwsc_records.py:177](../../tools/hwsc/hwsc_records.py#L177) |  |
-| `implementation_files` | function | `implementation_files` | [tools/hwsu/hwsu_freeze.py:67](../../tools/hwsu/hwsu_freeze.py#L67) |  |
-| `implementation_files_d` | function | `implementation_files_d` | [tools/hwsd/hwsd_records.py:113](../../tools/hwsd/hwsd_records.py#L113) |  |
-| `implementation_files_u` | function | `implementation_files_u` | [tools/hwsu/u2/hwsu_known.py:70](../../tools/hwsu/u2/hwsu_known.py#L70) |  |
-| `implied_law` | function | `implied_law` | [tests/hwsu/test_a_of_sampler.py:67](../../tests/hwsu/test_a_of_sampler.py#L67) | API §2.1: Σ_{z1..zP} bridge[zP] Π E[z_t, w'_t] Π_{t=2..P} T_rev[z_t, z_{t-1}]. |
-| `import_bundle` | method | `ArtifactStore.import_bundle` | [src/topo_pilot/contracts/store.py:235](../../src/topo_pilot/contracts/store.py#L235) | Import a bundle; verifies schema versions, ids, checksums and parents first |
-| `import_bundle` | function | `import_bundle` | [src/topo_pilot/contracts/_bundle.py:95](../../src/topo_pilot/contracts/_bundle.py#L95) | Verify everything first, then write in dependency order. |
-| `import_model` | function | `import_model` | [tools/x6_stage1/x6s1_ingest.py:419](../../tools/x6_stage1/x6s1_ingest.py#L419) |  |

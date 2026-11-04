@@ -56,6 +56,7 @@
 - [tests/hwbm/test_f_readonly_adapters.py](test_f_readonly_adapters.py.md) (line 14, import)
 - [tests/hwbm/test_g_release.py](test_g_release.py.md) (line 16, import)
 - [tests/hwbm/test_h_freeze.py](test_h_freeze.py.md) (line 15, import)
+- [tests/hwbm/test_i_s0.py](test_i_s0.py.md) (line 15, import)
 
 ## Top-level constants
 

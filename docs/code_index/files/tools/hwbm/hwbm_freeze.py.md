@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_freeze.py](../../../../../tools/hwbm/hwbm_freeze.py)
 - Kind: python
-- Lines: 80
+- Lines: 90
 
 ## Module docstring
 
@@ -53,15 +53,16 @@
 - `API_CONTRACT`
 - `BINDING`
 - `INVENTORY`
-- `MEMORY_RULING`
+- `MEMORY`
 - `SCHEMA`
 - `TRACKED`
 
 ## Classes and functions
 
-- **function `_git`** [L32-33]: `def _git(repo, *args) -> bytes`
-- **function `_sha`** [L36-37]: `def _sha(data: bytes) -> str`
-- **function `_file_sha`** [L40-41]: `def _file_sha(path) -> str`
-- **function `design_sha`** [L44-50]: `def design_sha(design_path, design_sha_path) -> str` - sha256 of the frozen design; it must equal the .sha256 sidecar (case-insensitive).
-- **function `freeze_hwbm`** [L53-80]: `def freeze_hwbm(store, repo, h_exec, design_path, design_sha_path, dry_report, pf_record, stage_measure=None, reuse_paths=()) -> dict`
+- **function `_git`** [L29-30]: `def _git(repo, *args) -> bytes`
+- **function `_sha`** [L33-34]: `def _sha(data: bytes) -> str`
+- **function `_file_sha`** [L37-38]: `def _file_sha(path) -> str`
+- **function `design_sha`** [L41-47]: `def design_sha(design_path, design_sha_path) -> str` - sha256 of the frozen design; it must equal the .sha256 sidecar (case-insensitive).
+- **function `implementation_sha256`** [L50-56]: `def implementation_sha256(repo, h_exec) -> str` - sha256 of the sorted {path: sha256} map of tools/hwbm and tests/hwbm at h_exec.
+- **function `freeze_hwbm`** [L59-90]: `def freeze_hwbm(store, repo, h_exec, design_path, design_sha_path, request_path, dry_report, pf_record, stage_measure=None, reuse_paths=(), name='FREEZE.json') -> dict`
 

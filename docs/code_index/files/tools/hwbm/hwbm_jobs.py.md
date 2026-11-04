@@ -28,7 +28,8 @@
 - `from c1_records import C1GateFailure` -> [tools/c1prime/c1_records.py](../c1prime/c1_records.py.md) (line 33, via unique basename)
 - `from hwbm_records import Gates, StageContext, _now, atomic_json, sha256_file, stage_dir` -> [tools/hwbm/hwbm_records.py](hwbm_records.py.md) (line 34, via same directory)
 - `from hwbm_registry import data_generator, end_gate, gate_pf, gate_s0, sample_role, t_pre, world_process` -> [tools/hwbm/hwbm_registry.py](hwbm_registry.py.md) (line 42, via same directory)
-- `from topo_pilot.contracts import SeedTree` -> [src/topo_pilot/contracts/__init__.py](../../src/topo_pilot/contracts/__init__.py.md) (line 52, via package root)
+- `from hwbm_s0 import gate` -> [tools/hwbm/hwbm_s0.py](hwbm_s0.py.md) (line 51, via same directory)
+- `from topo_pilot.contracts import SeedTree` -> [src/topo_pilot/contracts/__init__.py](../../src/topo_pilot/contracts/__init__.py.md) (line 53, via package root)
 - `import hwbm_dry` -> [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 364, via same directory) (inside a function)
 
 ### External (third-party)
@@ -74,16 +75,16 @@
 
 ## Classes and functions
 
-- **function `_o_world`** [L57-77]: `def _o_world(env, tag, n, log)`
-- **function `stage_O`** [L83-122]: `def stage_O(ctx, env, log) -> dict`
-- **function `_suite`** [L126-132]: `def _suite(ctx, env, log, which)`
-- **function `stage_KC`** [L135-146]: `def stage_KC(ctx, env, log) -> dict`
-- **function `stage_ID_REG1`** [L149-157]: `def stage_ID_REG1(ctx, env, log) -> dict`
-- **function `stage_REL`** [L160-167]: `def stage_REL(ctx, env, log) -> dict`
-- **function `_model_sets`** [L171-184]: `def _model_sets(env, tag, k, roles)` - Carrier fitted on the first role (CAL; CR gate) and the row sets of every role.
-- **function `stage_E1`** [L187-238]: `def stage_E1(ctx, env, log, worlds=None) -> dict`
-- **function `stage_E2`** [L241-287]: `def stage_E2(ctx, env, log, n_star=None) -> dict`
-- **function `stage_export`** [L290-301]: `def stage_export(ctx, env, log) -> dict`
-- **function `run_stage`** [L305-343]: `def run_stage(ctx: StageContext, env: dict) -> dict` - Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared
+- **function `_o_world`** [L58-78]: `def _o_world(env, tag, n, log)`
+- **function `stage_O`** [L84-123]: `def stage_O(ctx, env, log) -> dict`
+- **function `_suite`** [L127-133]: `def _suite(ctx, env, log, which)`
+- **function `stage_KC`** [L136-147]: `def stage_KC(ctx, env, log) -> dict`
+- **function `stage_ID_REG1`** [L150-158]: `def stage_ID_REG1(ctx, env, log) -> dict`
+- **function `stage_REL`** [L161-168]: `def stage_REL(ctx, env, log) -> dict`
+- **function `_model_sets`** [L172-185]: `def _model_sets(env, tag, k, roles)` - Carrier fitted on the first role (CAL; CR gate) and the row sets of every role.
+- **function `stage_E1`** [L188-239]: `def stage_E1(ctx, env, log, worlds=None) -> dict`
+- **function `stage_E2`** [L242-288]: `def stage_E2(ctx, env, log, n_star=None) -> dict`
+- **function `stage_export`** [L291-302]: `def stage_export(ctx, env, log) -> dict`
+- **function `run_stage`** [L306-343]: `def run_stage(ctx: StageContext, env: dict) -> dict` - Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared
 - **function `main`** [L346-369]: `def main(argv: list) -> int`
 

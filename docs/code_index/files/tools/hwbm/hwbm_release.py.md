@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_release.py](../../../../../tools/hwbm/hwbm_release.py)
 - Kind: python
-- Lines: 94
+- Lines: 130
 
 ## Module docstring
 
@@ -54,8 +54,11 @@
 - `ADDENDA`
 - `AUTH`
 - `COMMON`
+- `K4B`
 - `RELEASE_B`
+- `S0_KEYS`
 - `SCHEMA`
+- `STAGE_KEYS`
 
 ## Classes and functions
 
@@ -65,4 +68,6 @@
 - **function `validate`** [L40-63]: `def validate(release: dict, stage: str = 'E1', attempt_suffix=None) -> dict` - Validate a hwbm-release-v1 release. E2 and REL (release B) additionally need kreg2_*.
 - **function `load_registry`** [L66-77]: `def load_registry(store, release: dict, which: str)` - The c2_registry.Registry whose manifest is exactly release[<which>_path] (which = kreg1 or
 - **function `_registry_at`** [L80-94]: `def _registry_at(c2_registry, reg: Path, man: dict)` - c2_registry.Registry.load for a registry directory of any name (same re-hash rules).
+- **function `missing_for`** [L114-116]: `def missing_for(release: dict, stage: str) -> list`
+- **function `build_release`** [L119-130]: `def build_release(path, stage: str, **keys) -> dict` - Write a release document for `stage` exclusively (never overwrites); every key of
 

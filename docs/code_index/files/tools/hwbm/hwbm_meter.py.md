@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_meter.py](../../../../../tools/hwbm/hwbm_meter.py)
 - Kind: python
-- Lines: 185
+- Lines: 187
 
 ## Module docstring
 
@@ -61,20 +61,21 @@
 - `ADAPTER_VERSION`
 - `INF`
 - `OUTPUT_CAP`
+- `STAGE_ALIAS`
 - `STORE_TEMP`
 - `WATCHDOG_S`
 
 ## Classes and functions
 
-- **function `_check_bound`** [L39-43]: `def _check_bound(max_cpu: float) -> float`
-- **function `rewrite_argv`** [L46-65]: `def rewrite_argv(argv: list, max_cpu: float) -> list` - Drop every --max-cpu/--max-wall (both forms) and insert the finite CPU bound and an
-- **function `watchdog_for`** [L68-77]: `def watchdog_for(stage: str, n_star: int | None = None, world_count: int = 3) -> float` - D 14 per-attempt bound (per world for E1/E2; world_count is accepted for the registered
-- **function `bind`** [L80-85]: `def bind(job_id, task_sha256, out, worker_session, max_cpu: float) -> dict`
-- **function `effective_args`** [L88-95]: `def effective_args(argv: list, max_cpu: float) -> argparse.Namespace` - The meter's own parse of the rewritten argv (meter.parse semantics).
-- **function `classify_stop`** [L98-101]: `def classify_stop(reason: str, state: str) -> str`
-- **function `make_limiter`** [L104-105]: `def make_limiter(op_marker, disk=k4b_meter_bind.disk_reason, legacy=None, clock=time.time)`
-- **function `child_env`** [L108-114]: `def child_env(job, store, base=None) -> dict`
-- **function `verify_release`** [L117-139]: `def verify_release(path, kind, task_sha256, session, protocol_sha256=None) -> dict` - k4b_release.verify_release; with protocol_sha256 given, that value replaces the K4b
-- **function `_pop`** [L142-148]: `def _pop(argv, flag)`
-- **function `main`** [L151-181]: `def main() -> int` - --release (required), --kind, --task-sha256, --session, --max-cpu (required, finite,
+- **function `_check_bound`** [L40-44]: `def _check_bound(max_cpu: float) -> float`
+- **function `rewrite_argv`** [L47-66]: `def rewrite_argv(argv: list, max_cpu: float) -> list` - Drop every --max-cpu/--max-wall (both forms) and insert the finite CPU bound and an
+- **function `watchdog_for`** [L69-79]: `def watchdog_for(stage: str, n_star: int | None = None, world_count: int = 3) -> float` - D 14 per-attempt bound (per world for E1/E2; world_count is accepted for the registered
+- **function `bind`** [L82-87]: `def bind(job_id, task_sha256, out, worker_session, max_cpu: float) -> dict`
+- **function `effective_args`** [L90-97]: `def effective_args(argv: list, max_cpu: float) -> argparse.Namespace` - The meter's own parse of the rewritten argv (meter.parse semantics).
+- **function `classify_stop`** [L100-103]: `def classify_stop(reason: str, state: str) -> str`
+- **function `make_limiter`** [L106-107]: `def make_limiter(op_marker, disk=k4b_meter_bind.disk_reason, legacy=None, clock=time.time)`
+- **function `child_env`** [L110-116]: `def child_env(job, store, base=None) -> dict`
+- **function `verify_release`** [L119-141]: `def verify_release(path, kind, task_sha256, session, protocol_sha256=None) -> dict` - k4b_release.verify_release; with protocol_sha256 given, that value replaces the K4b
+- **function `_pop`** [L144-150]: `def _pop(argv, flag)`
+- **function `main`** [L153-183]: `def main() -> int` - --release (required), --kind, --task-sha256, --session, --max-cpu (required, finite,
 

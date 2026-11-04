@@ -80,7 +80,7 @@ def test_exact_tie_statistic_is_executable():
     rows, V = _rows(rng, n), {s.target: 1.0 for s in est.ESTIMANDS.values() if s.target}
     rows["entropy_agreement.num"] = np.zeros(n)
     rows["entropy_agreement.den"] = rows["coverage"] = np.ones(n)
-    iv_ = {"p_plus": pp, "p_nat": p, "p_minus": pp, "mask": mask}
+    iv_ = {"p_plus": pp, "p_nat": p, "p_minus": pp, "mask": mask, "q_plus": pp, "q_minus": p}
     run = nb.theta_bound(rows, V, None, nt.fraction_row_errs(iv_, nb.SAFETY))
     got = dict(zip(est.STAT_ORDER, run, strict=True))
     assert got["entropy_agreement"] < 1e-12  # no ambiguous rows => ~ rounding only
@@ -266,6 +266,15 @@ def _rows_for(mask, d, dp, pp, base):
     return r
 
 
+def _elig_err(amb, d, dp, pp=None):
+    """Row errors of the ambiguous-eligibility propagation, built here from unmasked row terms."""
+    out = {"elig_amb": amb, "elig_num_u": np.abs(np.sum(dp * d, -1)) if d.ndim > 1
+           else np.abs(dp * d), "elig_den_u": np.sum(d * d, -1) if d.ndim > 1 else d * d}
+    if pp is not None:
+        out["elig_pl_u"] = np.abs(np.einsum("pnk,nk->pn", pp, d)).mean(axis=0)
+    return out
+
+
 def _exact_arad(mask, d, dp, pp):
     num = den = mp.mpf(0)
     pl = [mp.mpf(0)] * pp.shape[0]
@@ -294,7 +303,7 @@ def test_arad_eligibility_propagation(flipped_is_eligible, n, ncol):
         dp[0] *= 40.0
         pp[:, 0] *= 40.0
     rows = _rows_for(mask, d, dp, pp, base)
-    with_amb = nb.theta_bound(rows, V, None, {"elig_amb": amb})
+    with_amb = nb.theta_bound(rows, V, None, _elig_err(amb, d, dp, pp))
     without = nb.theta_bound(rows, V, None, {})
     e = dict(zip(est.STAT_ORDER, with_amb, strict=True))
     e0 = dict(zip(est.STAT_ORDER, without, strict=True))
@@ -316,7 +325,7 @@ def test_arad_eligibility_propagation(flipped_is_eligible, n, ncol):
 
 
 @pytest.mark.parametrize("excluded,scale", [(False, 10.0), (True, 10.0),
-                                            (True, 40.0)])
+                                            (True, 40.0)])  # (True, 40) was the job 0301 xfail
 def test_arad_propagation_executable_regime_exact_fractions(excluded, scale):
     """Large eligible set (eps_run < M/100): one ambiguous row toggled, exact Fraction ratio."""
     from fractions import Fraction
@@ -338,7 +347,8 @@ def test_arad_propagation_executable_regime_exact_fractions(excluded, scale):
     dm = np.where(mask, d, 0.0)
     rows["A_rad.num"], rows["A_rad.den"] = dp * dm, dm * dm
     rows["A_pl.num"] = np.zeros((32, n))
-    e = dict(zip(est.STAT_ORDER, nb.theta_bound(rows, V, None, {"elig_amb": amb}), strict=True))
+    e = dict(zip(est.STAT_ORDER, nb.theta_bound(rows, V, None, _elig_err(amb, d, dp)),
+                         strict=True))
 
     def ratio(m):
         num = sum(Fraction(float(a)) * Fraction(float(b)) for a, b in zip(dp[m], d[m], strict=True))
@@ -348,7 +358,43 @@ def test_arad_propagation_executable_regime_exact_fractions(excluded, scale):
     flipped = mask.copy()
     flipped[j] = not flipped[j]
     eff = abs(float(ratio(flipped) - ratio(mask)))
-    assert e["A_rad"] <= nb.limit(), "this regime must be executable"
-    if eff > max(e["A_rad"], 1e-13):
-        pytest.xfail(f"NUM-CERT propagation too small: needed {eff:.3g} for A_rad (eps_run "
-                     f"{e['A_rad']:.3g}); ambiguous row excluded={excluded}, term x{scale}")
+    # the exact toggle bound now covers the excluded-row case (job 0301 defect, fixed)
+    assert eff <= max(e["A_rad"], 1e-13), (eff, e["A_rad"])
+    assert bool(e["A_rad"] <= nb.limit()) == (scale == 10.0 and not excluded)  # else non-executable
+
+
+def test_arad_small_D_toggle_bound_vs_exact():
+    """Small eligible denominator: the exact toggle form (k maxnum + |t| k maxden)/(D - k maxden)
+    covers the 60-digit effect when D > k maxden, and is inf (non-executable) when D <= k maxden."""
+    rng = np.random.default_rng(11)
+    n, ncol = 6, 4
+    d, dp, pp = _ar_rows(rng, n, ncol)
+    base = _rows(rng, n)
+    V = {s.target: 1.0 for s in est.ESTIMANDS.values() if s.target}
+    mask = np.array([True, True, True, False, False, False])
+    # (a) ambiguous row 0 is eligible and sizeable but D' = D - den_0 stays positive
+    amb = np.zeros(n)
+    amb[0] = 1.0
+    d[0] *= 0.5
+    rows = _rows_for(mask, d, dp, pp, base)
+    e = dict(zip(est.STAT_ORDER, nb.theta_bound(rows, V, None, _elig_err(amb, d, dp, pp)),
+                 strict=True))
+    flipped = mask.copy()
+    flipped[0] = False
+    a0, a1 = _exact_arad(mask, d, dp, pp), _exact_arad(flipped, d, dp, pp)
+    for name, i in (("A_rad", 0), ("A_rad_minus_placebo", 1)):
+        assert abs(a1[i] - a0[i]) <= e[name], (name, abs(a1[i] - a0[i]), e[name])
+    # (b) ambiguous row excluded, its den exceeds the whole eligible D: toggling can flip the
+    # sign of the ratio, the bound is inf and the statistic is non-executable
+    d2, amb2 = d.copy(), np.zeros(n)
+    amb2[4] = 1.0
+    d2[4] *= 1e3
+    dp2 = dp.copy()
+    rows2 = _rows_for(mask, d2, dp2, pp, base)
+    e2 = dict(zip(est.STAT_ORDER, nb.theta_bound(rows2, V, None, _elig_err(amb2, d2, dp2, pp)),
+                  strict=True))
+    assert e2["A_rad"] == float("inf") and nb.over_limit({"A_rad": e2["A_rad"]})
+    flip2 = mask.copy()
+    flip2[4] = True
+    a2 = _exact_arad(flip2, d2, dp2, pp)
+    assert abs(a2[0] - _exact_arad(mask, d2, dp2, pp)[0]) > 0  # the toggle does change A_rad

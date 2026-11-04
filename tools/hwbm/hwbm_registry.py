@@ -62,17 +62,21 @@ def _top_names(p: Path) -> list:
     return sorted(x.name for x in Path(p).iterdir() if x.is_dir()) if Path(p).is_dir() else []
 
 
-def inventory_table(root: Path, scratch: Path | None = None, table_path: Path | None = None
-                    ) -> dict:
+def inventory_table(root: Path) -> dict:
+    """Contract form: the frozen table and the topo-scratch location are module constants."""
+    return inventory_check(root, gc.SCRATCH, INVENTORY_PATH)
+
+
+def inventory_check(root: Path, scratch: Path, table_path: Path) -> dict:
     """Every top-level folder of root and of topo-scratch must be covered by name in the frozen
     table (registry_inventory.json: {"root": [...], "scratch": [...], "scratch_prefixes": [...]});
     an unknown folder, a missing table or a present HWSUS path fails closed."""
-    tp = Path(table_path) if table_path is not None else INVENTORY_PATH
+    tp = Path(table_path)
     if not tp.is_file():
         raise C1GateFailure(INCOMPLETE, f"frozen inventory table {tp.name} absent")
     raw = tp.read_bytes()
     tab = json.loads(raw.decode("utf-8"))
-    sc = Path(gc.SCRATCH if scratch is None else scratch)
+    sc = Path(scratch)
     out = {"root": _top_names(root), "scratch": _top_names(sc),
            "sha256": hashlib.sha256(raw).hexdigest()}
     for label, names in (("root", out["root"]), ("scratch", out["scratch"])):
@@ -114,12 +118,15 @@ def hwbm_sources(root, scratch, worlds) -> dict:
                    lambda: hwsg_registry.source_obligation(root_p / "hwsg-store"),
                    lambda: hwsg_registry.source_scratch_g(scratch, None),
                    lambda: source_archive(ARCHIVE)):
-            hwsg_registry._merge(res, fn())
+            try:
+                hwsg_registry._merge(res, fn())
+            except OSError as e:  # an unresolved store fails closed (contract section 15)
+                raise C1GateFailure(INCOMPLETE, f"store unresolved: {e}") from e
         res["status"] = hwsg_registry._close(res)["status"]
         return res
 
     def inventory(readers):
-        inventory_table(root_p, scratch)
+        inventory_check(root_p, scratch, INVENTORY_PATH)
         return hwsg_registry.inventory_g(root_p, readers)
 
     return {"dry": dry, "inventory": inventory,
@@ -131,7 +138,7 @@ def build_registry(version: str, out_dir, root, scratch, worlds, extra=None) -> 
         raise ValueError(f"registry version {version!r} not in {VERSIONS}")
     man = hwsg_registry.build(version, out_dir, root=root, scratch=scratch, worlds=worlds,
                               extra=extra, sources_fn=hwbm_sources)
-    table = inventory_table(Path(root), Path(scratch))
+    table = inventory_check(Path(root), Path(scratch), INVENTORY_PATH)
     add = {"hwbm_inventory_sha256": table["sha256"],
            "namespace_search": namespace_search(cfg.REPO, [str(v) for v in cfg.MASTERS.values()],
                                                 ("tools/hwbm", "tests/hwbm")),
@@ -163,11 +170,22 @@ def separation(reg, tables_by_world: dict) -> dict:
     return {"status": status, "within_collisions": coll, "collisions": bad, "base": base}
 
 
+def _rel_exclude(root: Path, e) -> str:
+    """An excluded path is given relative to tree_root or absolute (then made relative)."""
+    p = Path(str(e))
+    if p.is_absolute():
+        try:
+            p = p.relative_to(root)
+        except ValueError:
+            return str(e).replace("\\", "/").strip("/")
+    return p.as_posix().strip("/")
+
+
 def namespace_search(tree_root: Path, tokens: Iterable[str], exclude: Iterable[str]) -> list:
     """Whole-token search of tools, src and tests under tree_root (not .git, not the public
     summary paths, never an excluded path); hits are {"path", "line", "token"}."""
     root = Path(tree_root)
-    ex = tuple(str(e).replace("\\", "/").strip("/") for e in exclude)
+    ex = tuple(_rel_exclude(root, e) for e in exclude)
     pats = [(t, re.compile(rf"(?<!\w){re.escape(str(t))}(?!\w)")) for t in tokens]
     hits = []
     for sub in ("tools", "src", "tests"):

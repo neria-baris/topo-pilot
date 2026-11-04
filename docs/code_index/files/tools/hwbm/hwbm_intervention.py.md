@@ -57,7 +57,7 @@
 - [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 22, import)
 - [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 16, import)
 - [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 68, import)
-- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 104, import)
+- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 108, import)
 
 ## Top-level constants
 
@@ -72,8 +72,8 @@
 - **function `coverage`** [L63-64]: `def coverage(mask: np.ndarray) -> float`
 - **function `a_rad`** [L67-73]: `def a_rad(p_plus, p_minus, q_plus, q_minus, mask) -> float`
 - **function `_ent`** [L76-77]: `def _ent(*ps)`
-- **function `entropy_agreement`** [L80-85]: `def entropy_agreement(p_plus, p_nat, p_minus, mask) -> float`
-- **function `mode_retention`** [L88-93]: `def mode_retention(p_plus, p_nat, p_minus, mask) -> float`
+- **function `entropy_agreement`** [L80-85]: `def entropy_agreement(p_plus, p_nat, p_minus, mask, dlogit=None) -> float`
+- **function `mode_retention`** [L88-93]: `def mode_retention(p_plus, p_nat, p_minus, mask, dlogit=None) -> float`
 - **function `placebo_effects`** [L96-102]: `def placebo_effects(p_pl_plus, p_pl_minus, d, mask) -> np.ndarray` - A_p for p = 1..32 on the primary E; d = q_plus - q_minus [n, 36].
 - **function `phase_arm`** [L105-114]: `def phase_arm(a, a0, B1, c, dose: float) -> tuple[np.ndarray, np.ndarray]` - Report-only: rotate c by t = 2 arcsin(dose/2) (chord = dose * |c|); returns the states
 - **function `patched_logits_at`** [L117-124]: `def patched_logits_at(model64, inputs, site, rep, policy, kind) -> np.ndarray`

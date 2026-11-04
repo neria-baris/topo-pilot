@@ -2,7 +2,7 @@
 
 - Source: [tests/hwbm/test_m_near_ties.py](../../../../../tests/hwbm/test_m_near_ties.py)
 - Kind: python
-- Lines: 175
+- Lines: 265
 
 ## Module docstring
 
@@ -64,7 +64,11 @@
 - **test `test_exact_symmetric_ties_are_decided_exactly_and_executable`** [L97-105]: `def test_exact_symmetric_ties_are_decided_exactly_and_executable()`
 - **test `test_planted_ambiguous_rows_counted_and_covered`** [L108-121]: `def test_planted_ambiguous_rows_counted_and_covered()`
 - **test `test_one_percent_or_more_ambiguous_is_not_executable`** [L124-134]: `def test_one_percent_or_more_ambiguous_is_not_executable()`
-- **test `test_eligibility_ambiguity_propagates_into_a_rad`** [L137-149]: `def test_eligibility_ambiguity_propagates_into_a_rad()`
-- **test `test_band_primitives`** [L152-164]: `def test_band_primitives()`
-- **test `test_kappa_e_ambiguous_rows_reach_theta_o_bound`** [L167-175]: `def test_kappa_e_ambiguous_rows_reach_theta_o_bound()`
+- **test `test_eligibility_ambiguity_propagates_into_a_rad`** [L137-150]: `def test_eligibility_ambiguity_propagates_into_a_rad()`
+- **test `test_band_primitives`** [L153-165]: `def test_band_primitives()`
+- **test `test_kappa_e_ambiguous_rows_reach_theta_o_bound`** [L168-176]: `def test_kappa_e_ambiguous_rows_reach_theta_o_bound()`
+- **test `test_logit_discrepancy_enlarges_dp`** [L180-185]: `def test_logit_discrepancy_enlarges_dp()`
+- **test `test_near_tie_1e10_with_1e9_discrepancy_is_never_silently_decided`** [L188-213]: `def test_near_tie_1e10_with_1e9_discrepancy_is_never_silently_decided()`
+- **test `test_dlogit_reaches_row_arrays_and_eps`** [L216-239]: `def test_dlogit_reaches_row_arrays_and_eps()`
+- **test `test_excluded_ambiguous_row_with_large_term_is_seen`** [L242-265]: `def test_excluded_ambiguous_row_with_large_term_is_seen()` - Job 0301 finding: the A_rad toggle term of an ambiguous row that the mask currently
 

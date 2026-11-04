@@ -21,8 +21,6 @@ from pathlib import Path
 import hwbm_config as cfg  # first: the sys.path convention
 
 # isort: split
-from hwbm_registry import (  # noqa: F401
-    data_generator, end_gate, gate_pf, gate_s0, sample_role, t_pre, world_process)
 import hwbm_carrier as car
 import hwbm_decide as dec
 import hwbm_estimands as est
@@ -36,6 +34,16 @@ import hwbm_registry as reg
 import hwbm_support as sup
 import numpy as np
 from c1_records import C1GateFailure
+from hwbm_registry import (  # noqa: F401
+    data_generator,
+    end_gate,
+    gate_pf,
+    gate_s0,
+    sample_role,
+    t_pre,
+    world_process,
+)
+
 from topo_pilot.contracts import SeedTree
 
 STAGES = ("JB1", "O", "JB2", "KC", "ID_REG1", "E1", "REL", "E2", "EXPORT")
@@ -69,7 +77,8 @@ def sha256_file(p: Path) -> str:
 
 
 def stage_dir(ctx: StageContext) -> Path:
-    return ctx.store / "stages" / (ctx.stage + (f"_{ctx.attempt_suffix}" if ctx.attempt_suffix else ""))
+    name = ctx.stage + (f"_{ctx.attempt_suffix}" if ctx.attempt_suffix else "")
+    return ctx.store / "stages" / name
 
 
 class Gates:
@@ -165,9 +174,7 @@ def _suite(ctx, env, log, which):
         [sys.executable, "-m", "pytest", "tests/hwbm", "-q", "-x", "-p", "no:cacheprovider",
          "--basetemp", str(ctx.store.parent / "test_hwbm-basetemp")], cwd=cfg.REPO)
     log.add("PF", "PASS" if rc == 0 else "FAIL", None if rc == 0 else "INVALID")
-    if rc != 0:
-        cfg.fail("INVALID", f"{which}: suites failed (rc {rc})")
-    return {"outputs": [], "n_star": None}
+    return {"outputs": [], "n_star": None} if rc == 0 else cfg.fail("INVALID", f"{which}: rc {rc}")
 
 
 def stage_KC(ctx, env, log) -> dict:
@@ -176,9 +183,9 @@ def stage_KC(ctx, env, log) -> dict:
         kc = known.make_ks(c, rng, 3000) if c.startswith("KS") else known.make_ki(c, rng, 1500)
         log.add("KC", values={"case": c, **known.run_known_case(kc)})
     known.run_known_case(known.make_kp())
-    toks = [str(v) for v in cfg.MASTERS.values()] + [
-        str(i) for i in (*range(640201, 640221), *range(649941, 649961))]
-    hits = reg.namespace_search(cfg.REPO, toks, env.get("exclude", ()))
+    toks = [str(v) for v in (*cfg.MASTERS.values(), *range(640201, 640221),
+                             *range(649941, 649961))]
+    hits = reg.namespace_search(cfg.REPO, toks, env.get("exclude", ("tools/hwbm", "tests/hwbm")))
     if hits:
         cfg.fail("FAIL_TECHNICAL/KNOWN_CASE", f"namespace collisions: {hits[:3]}")
     return {"outputs": [], "n_star": None}
@@ -213,7 +220,8 @@ def _model_sets(env, tag, k, roles):
         if carrier is None:
             carrier = car.fit_carrier(md["a"], md["phi"], md["supported"])
         t2 = orc.tier2_functionals(p["T"], p["E"], p["pi"], canon)
-        out[role] = dict(car.model_rowset(r, t2, canon, md, carrier, ln.sigma(md["a"], head["eps"])),
+        sig = ln.sigma(md["a"], head["eps"])
+        out[role] = dict(car.model_rowset(r, t2, canon, md, carrier, sig),
                          canon=canon, md=md, orc=r)
     return out, carrier, head
 

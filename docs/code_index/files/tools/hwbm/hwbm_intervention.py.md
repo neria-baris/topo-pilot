@@ -54,7 +54,7 @@
 - [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 22, import)
 - [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 16, import)
 - [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 68, import)
-- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 102, import)
+- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 104, import)
 
 ## Top-level constants
 

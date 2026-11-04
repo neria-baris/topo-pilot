@@ -991,7 +991,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- none
 ### `tests/hwbm/test_a_common.py`
 - -> tools/c1prime/c1_records.py
-- <- tests/hwbm/conftest.py, tests/hwbm/test_a_carrier_probes.py, tests/hwbm/test_a_decide.py, tests/hwbm/test_a_estimands.py, tests/hwbm/test_a_inference.py, tests/hwbm/test_a_oracle_math.py, tests/hwbm/test_a_oracle_tier2.py, tests/hwbm/test_c_followup.py, tests/hwbm/test_d_real_env.py, tests/hwbm/test_e_gates.py, tests/hwbm/test_f_readonly_adapters.py, tests/hwbm/test_g_release.py, tests/hwbm/test_h_freeze.py, tests/hwbm/test_i_s0.py, tests/hwbm/test_j_prelaunch.py, tests/hwbm/test_k_scoped_numerical.py, tests/hwbm/test_l_runtime_bound.py, tests/hwbm/test_numcert_a.py
+- <- tests/hwbm/conftest.py, tests/hwbm/test_a_carrier_probes.py, tests/hwbm/test_a_decide.py, tests/hwbm/test_a_estimands.py, tests/hwbm/test_a_inference.py, tests/hwbm/test_a_oracle_math.py, tests/hwbm/test_a_oracle_tier2.py, tests/hwbm/test_c_followup.py, tests/hwbm/test_d_real_env.py, tests/hwbm/test_e_gates.py, tests/hwbm/test_f_readonly_adapters.py, tests/hwbm/test_g_release.py, tests/hwbm/test_h_freeze.py, tests/hwbm/test_i_s0.py, tests/hwbm/test_j_prelaunch.py, tests/hwbm/test_k_scoped_numerical.py, tests/hwbm/test_l_runtime_bound.py, tests/hwbm/test_m_near_ties.py, tests/hwbm/test_numcert_a.py
 ### `tests/hwbm/test_a_decide.py`
 - -> tests/hwbm/test_a_common.py
 - <- none
@@ -1053,6 +1053,9 @@ Edge counts are file-to-file edges between different subpackages.
 - -> tests/hwbm/test_a_common.py
 - <- none
 ### `tests/hwbm/test_l_runtime_bound.py`
+- -> tests/hwbm/test_a_common.py
+- <- none
+### `tests/hwbm/test_m_near_ties.py`
 - -> tests/hwbm/test_a_common.py
 - <- none
 ### `tests/hwbm/test_numcert_a.py`
@@ -1849,7 +1852,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py
 ### `tools/hwbm/hwbm_config.py`
 - -> tools/c1prime/c1_records.py, tools/hwsg/hwsg_config.py, tools/k4b/k4b_decoder.py
-- <- tests/hwbm/test_b_endtoend.py, tests/hwbm/test_b_lineage.py, tests/hwbm/test_b_meter.py, tests/hwbm/test_b_patching.py, tests/hwbm/test_b_sealing.py, tests/hwbm/test_numcert_b.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_dry_mem.py, tools/hwbm/hwbm_freeze.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_meter.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numcert.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_placebo.py, tools/hwbm/hwbm_probes.py, tools/hwbm/hwbm_readonly.py, tools/hwbm/hwbm_real.py, tools/hwbm/hwbm_real_gates.py, tools/hwbm/hwbm_registry.py, tools/hwbm/hwbm_release.py, tools/hwbm/hwbm_s0.py, tools/hwbm/hwbm_stage_o.py, tools/hwbm/hwbm_support.py
+- <- tests/hwbm/test_b_endtoend.py, tests/hwbm/test_b_lineage.py, tests/hwbm/test_b_meter.py, tests/hwbm/test_b_patching.py, tests/hwbm/test_b_sealing.py, tests/hwbm/test_numcert_b.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_dry_mem.py, tools/hwbm/hwbm_freeze.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_meter.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numcert.py, tools/hwbm/hwbm_numties.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_placebo.py, tools/hwbm/hwbm_probes.py, tools/hwbm/hwbm_readonly.py, tools/hwbm/hwbm_real.py, tools/hwbm/hwbm_real_gates.py, tools/hwbm/hwbm_registry.py, tools/hwbm/hwbm_release.py, tools/hwbm/hwbm_s0.py, tools/hwbm/hwbm_stage_o.py, tools/hwbm/hwbm_support.py
 ### `tools/hwbm/hwbm_decide.py`
 - -> tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_estimands.py
 - <- tests/hwbm/test_b_patching.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_stage_o.py
@@ -1869,7 +1872,7 @@ Edge counts are file-to-file edges between different subpackages.
 - -> tools/c1prime/c1_oracle.py, tools/c1prime/c1_records.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_placebo.py, tools/hwbm/hwbm_registry.py, tools/hwbm/hwbm_release.py, tools/hwbm/hwbm_support.py, tools/k4b/k4b_cert.py, tools/k4b/k4b_scores.py
 - <- tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_real_gates.py, tools/hwbm/hwbm_stage_o.py
 ### `tools/hwbm/hwbm_inference.py`
-- -> tools/c1prime/c1_records.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_probes.py, tools/k4b/k4b_stats.py
+- -> tools/c1prime/c1_records.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numties.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_probes.py, tools/k4b/k4b_stats.py
 - <- tests/hwbm/test_b_sealing.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_real.py, tools/hwbm/hwbm_stage_o.py
 ### `tools/hwbm/hwbm_intervention.py`
 - -> tools/c1prime/c1_records.py, tools/c2_readout/c2_model.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_oracle.py, tools/hws/hws_oracle.py
@@ -1890,11 +1893,14 @@ Edge counts are file-to-file edges between different subpackages.
 - -> tools/c1prime/c1_records.py, tools/hwbm/hwbm_config.py, tools/k4b/k4b_meter_bind.py, tools/k4b/k4b_release.py, tools/x4_circle_history/op_guard.py, tools/x4_oracle_profile/meter.py, tools/x4_oracle_profile/winjob.py
 - <- tests/hwbm/test_b_meter.py, tools/hwbm/hwbm_dry.py
 ### `tools/hwbm/hwbm_numbound.py`
-- -> tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_stage_o.py
+- -> tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_numties.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_stage_o.py
 - <- tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_stage_o.py
 ### `tools/hwbm/hwbm_numcert.py`
 - -> tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_placebo.py, tools/hwbm/hwbm_stage_o.py, tools/hwbm/hwbm_support.py
 - <- tools/hwbm/hwbm_jobs.py
+### `tools/hwbm/hwbm_numties.py`
+- -> tools/hwbm/hwbm_config.py
+- <- tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_support.py
 ### `tools/hwbm/hwbm_oracle.py`
 - -> tools/c1prime/c1_oracle.py, tools/c1prime/c1_records.py, tools/hwbm/hwbm_config.py, tools/hws/hws_oracle.py
 - <- tests/hwbm/test_b_endtoend.py, tests/hwbm/test_numcert_b.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_probes.py, tools/hwbm/hwbm_stage_o.py
@@ -1929,7 +1935,7 @@ Edge counts are file-to-file edges between different subpackages.
 - -> src/topo_pilot/contracts/__init__.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_records.py, tools/hwbm/hwbm_registry.py
 - <- tests/hwbm/test_numcert_b.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numcert.py
 ### `tools/hwbm/hwbm_support.py`
-- -> tools/c1prime/c1_gates.py, tools/c1prime/c1_records.py, tools/c2_readout/c2_code.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_placebo.py
+- -> tools/c1prime/c1_gates.py, tools/c1prime/c1_records.py, tools/c2_readout/c2_code.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_numties.py, tools/hwbm/hwbm_placebo.py
 - <- tests/hwbm/test_b_patching.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_numcert.py
 ### `tools/hws/hws_driver.py`
 - -> src/topo_pilot/contracts/__init__.py, tools/c1prime/c1_records.py, tools/hws/hws_dry.py, tools/hws/hws_exact.py, tools/hws/hws_known.py, tools/hws/hws_oracle.py, tools/hws/hws_records.py, tools/hws/hws_select.py, tools/hws/hws_stats.py, tools/hws/hws_worlds.py, tools/x4_circle_history/stage_records.py, tools/x4_oracle_profile/oracle_profile.py
@@ -7185,6 +7191,8 @@ tests/hwbm/test_b_endtoend.py
                     tools/hwbm/hwbm_intervention.py (see above)
                     tools/hwbm/hwbm_ln.py
                         tools/hwbm/hwbm_config.py (see above)
+                    tools/hwbm/hwbm_numties.py
+                        tools/hwbm/hwbm_config.py (see above)
                     tools/hwbm/hwbm_placebo.py (see above)
                 tools/k4b/k4b_cert.py (see above)
                 tools/k4b/k4b_scores.py (see above)
@@ -7197,6 +7205,7 @@ tests/hwbm/test_b_endtoend.py
                     tools/hwbm/hwbm_config.py (see above)
                     tools/hwbm/hwbm_estimands.py (see above)
                     tools/hwbm/hwbm_inference.py (cycle)
+                    tools/hwbm/hwbm_numties.py (see above)
                     tools/hwbm/hwbm_oracle.py (see above)
                     tools/hwbm/hwbm_stage_o.py
                         src/topo_pilot/contracts/__init__.py (see above)
@@ -7209,6 +7218,7 @@ tests/hwbm/test_b_endtoend.py
                         tools/hwbm/hwbm_oracle.py (see above)
                         tools/hwbm/hwbm_records.py
                         tools/hwbm/hwbm_registry.py (see above)
+                tools/hwbm/hwbm_numties.py (see above)
                 tools/hwbm/hwbm_oracle.py (see above)
                 tools/hwbm/hwbm_probes.py (see above)
                 tools/k4b/k4b_stats.py (see above)
@@ -7637,6 +7647,8 @@ tests/hwbm/test_j_prelaunch.py
 tests/hwbm/test_k_scoped_numerical.py
     tests/hwbm/test_a_common.py (see above)
 tests/hwbm/test_l_runtime_bound.py
+    tests/hwbm/test_a_common.py (see above)
+tests/hwbm/test_m_near_ties.py
     tests/hwbm/test_a_common.py (see above)
 tests/hwbm/test_numcert_a.py
     src/topo_pilot/analysis/x4f_scores.py (see above)
@@ -18424,6 +18436,8 @@ tools/hwbm/hwbm_dry.py
                 tools/hwbm/hwbm_intervention.py (see above)
                 tools/hwbm/hwbm_ln.py
                     tools/hwbm/hwbm_config.py (see above)
+                tools/hwbm/hwbm_numties.py
+                    tools/hwbm/hwbm_config.py (see above)
                 tools/hwbm/hwbm_placebo.py (see above)
             tools/k4b/k4b_cert.py (see above)
             tools/k4b/k4b_scores.py (see above)
@@ -18436,6 +18450,7 @@ tools/hwbm/hwbm_dry.py
                 tools/hwbm/hwbm_config.py (see above)
                 tools/hwbm/hwbm_estimands.py (see above)
                 tools/hwbm/hwbm_inference.py (cycle)
+                tools/hwbm/hwbm_numties.py (see above)
                 tools/hwbm/hwbm_oracle.py (see above)
                 tools/hwbm/hwbm_stage_o.py
                     src/topo_pilot/contracts/__init__.py (see above)
@@ -18448,6 +18463,7 @@ tools/hwbm/hwbm_dry.py
                     tools/hwbm/hwbm_oracle.py (see above)
                     tools/hwbm/hwbm_records.py
                     tools/hwbm/hwbm_registry.py (see above)
+            tools/hwbm/hwbm_numties.py (see above)
             tools/hwbm/hwbm_oracle.py (see above)
             tools/hwbm/hwbm_probes.py (see above)
             tools/k4b/k4b_stats.py (see above)
@@ -18838,6 +18854,7 @@ tools/hwbm/hwbm_ln.py (see above)
 tools/hwbm/hwbm_meter.py (see above)
 tools/hwbm/hwbm_numbound.py (see above)
 tools/hwbm/hwbm_numcert.py (see above)
+tools/hwbm/hwbm_numties.py (see above)
 tools/hwbm/hwbm_oracle.py (see above)
 tools/hwbm/hwbm_placebo.py (see above)
 tools/hwbm/hwbm_probes.py (see above)

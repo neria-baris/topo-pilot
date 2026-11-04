@@ -2,6 +2,16 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
+| `test_function_reads_real_functions_equal_contract` | test | `test_function_reads_real_functions_equal_contract` | [tests/hwsu/test_b_of_bind.py:261](../../tests/hwsu/test_b_of_bind.py#L261) |  |
+| `test_future_maps_four_state_path` | test | `test_future_maps_four_state_path` | [tests/experiment/test_x4b.py:37](../../tests/experiment/test_x4b.py#L37) |  |
+| `test_future_maps_routes_agree_and_checks_pass` | test | `test_future_maps_routes_agree_and_checks_pass` | [tests/experiment/test_x4b.py:26](../../tests/experiment/test_x4b.py#L26) |  |
+| `test_fw_events_by_hand_at_most_two` | test | `test_fw_events_by_hand_at_most_two` | [tests/hwsu/test_a_u2_family.py:169](../../tests/hwsu/test_a_u2_family.py#L169) |  |
+| `test_fw_events_implementation_at_most_two` | test | `test_fw_events_implementation_at_most_two` | [tests/hwsu/test_a_u2_family.py:175](../../tests/hwsu/test_a_u2_family.py#L175) |  |
+| `test_fw_events_protocol_counts` | test | `test_fw_events_protocol_counts` | [tests/hwsu/test_a_u2_family.py:182](../../tests/hwsu/test_a_u2_family.py#L182) |  |
+| `test_fwl_design_column_order` | test | `test_fwl_design_column_order` | [tests/c1prime/test_b_fwl.py:70](../../tests/c1prime/test_b_fwl.py#L70) |  |
+| `test_fwl_matches_the_frisch_waugh_lovell_formula_with_noise` | test | `test_fwl_matches_the_frisch_waugh_lovell_formula_with_noise` | [tests/c1prime/test_b_fwl.py:104](../../tests/c1prime/test_b_fwl.py#L104) |  |
+| `test_fwl_recovers_a_known_B_noiselessly` | test | `test_fwl_recovers_a_known_B_noiselessly` | [tests/c1prime/test_b_fwl.py:77](../../tests/c1prime/test_b_fwl.py#L77) |  |
+| `test_fwl_recovers_known_B_with_K3` | test | `test_fwl_recovers_known_B_with_K3` | [tests/c2_readout/test_b_fwl_l1.py:65](../../tests/c2_readout/test_b_fwl_l1.py#L65) |  |
 | `test_g0_accepts_the_written_freeze_as_a_release_freeze` | test | `test_g0_accepts_the_written_freeze_as_a_release_freeze` | [tests/hwbm/test_h_freeze.py:134](../../tests/hwbm/test_h_freeze.py#L134) |  |
 | `test_g0_fit_key_set` | test | `test_g0_fit_key_set` | [tests/c2_nd/test_b_lineage.py:218](../../tests/c2_nd/test_b_lineage.py#L218) |  |
 | `test_g0_fix_gate_passes` | test | `test_g0_fix_gate_passes` | [tests/d2a/test_a_targets.py:143](../../tests/d2a/test_a_targets.py#L143) |  |
@@ -367,6 +377,7 @@
 | `test_k_L_and_k_P_strict` | test | `test_k_L_and_k_P_strict` | [tests/hwsd/test_a_onsets_order.py:130](../../tests/hwsd/test_a_onsets_order.py#L130) |  |
 | `test_k_y_sign_rule` | test | `test_k_y_sign_rule` | [tests/c2_readout/test_b_policy.py:268](../../tests/c2_readout/test_b_policy.py#L268) |  |
 | `test_k_y_sign_rule_with_the_tie_going_to_minus_one` | test | `test_k_y_sign_rule_with_the_tie_going_to_minus_one` | [tests/c2_readout/test_a_oracle.py:102](../../tests/c2_readout/test_a_oracle.py#L102) |  |
+| `test_kappa_e_tie_rows_reach_theta_o_bound` | test | `test_kappa_e_tie_rows_reach_theta_o_bound` | [tests/hwbm/test_m_near_ties.py:116](../../tests/hwbm/test_m_near_ties.py#L116) |  |
 | `test_kappa_is_known_exactly` | test | `test_kappa_is_known_exactly` | [tests/k4b/test_a_lemma_t.py:92](../../tests/k4b/test_a_lemma_t.py#L92) |  |
 | `test_kappa_leak_and_canonical_angles` | test | `test_kappa_leak_and_canonical_angles` | [tests/c2_nd/test_a_identity.py:230](../../tests/c2_nd/test_a_identity.py#L230) |  |
 | `test_kappa_nu_population_covariance_and_eligible_mean` | test | `test_kappa_nu_population_covariance_and_eligible_mean` | [tests/c1prime/test_a_eligibility_support.py:76](../../tests/c1prime/test_a_eligibility_support.py#L76) |  |
@@ -963,6 +974,7 @@
 | `test_no_statement_heads` | test | `test_no_statement_heads` | [tests/hwsc/test_a_outcomes.py:260](../../tests/hwsc/test_a_outcomes.py#L260) |  |
 | `test_no_suitable_world_filter` | test | `test_no_suitable_world_filter` | [tests/hws/test_a_outcomes.py:230](../../tests/hws/test_a_outcomes.py#L230) |  |
 | `test_no_suitable_world_headroom` | test | `test_no_suitable_world_headroom` | [tests/hws/test_a_outcomes.py:220](../../tests/hws/test_a_outcomes.py#L220) |  |
+| `test_no_ties_keep_eps_at_rounding_level` | test | `test_no_ties_keep_eps_at_rounding_level` | [tests/hwbm/test_m_near_ties.py:95](../../tests/hwbm/test_m_near_ties.py#L95) |  |
 | `test_no_value_check_passes_clean` | test | `test_no_value_check_passes_clean` | [tests/hwsd/test_b_records_meter.py:141](../../tests/hwsd/test_b_records_meter.py#L141) |  |
 | `test_no_value_check_refuses` | test | `test_no_value_check_refuses` | [tests/hwsd/test_b_records_meter.py:135](../../tests/hwsd/test_b_records_meter.py#L135) |  |
 | `test_no_world_confirmed_needs_an_unresolved_world` | test | `test_no_world_confirmed_needs_an_unresolved_world` | [tests/hws/test_a_outcomes.py:201](../../tests/hws/test_a_outcomes.py#L201) |  |
@@ -1327,6 +1339,7 @@
 | `test_planted_lambda_breaks_ko3` | test | `test_planted_lambda_breaks_ko3` | [tests/hwsu/test_a_u2_known.py:70](../../tests/hwsu/test_a_u2_known.py#L70) |  |
 | `test_planted_model_ln_patching_matches_closed_form` | test | `test_planted_model_ln_patching_matches_closed_form` | [tests/hwbm/test_b_endtoend.py:82](../../tests/hwbm/test_b_endtoend.py#L82) | KC-R twin: the annihilating head on a planted model gives the LN-mediated response. |
 | `test_planted_narrow_enclosure_is_caught_by_the_reference` | test | `test_planted_narrow_enclosure_is_caught_by_the_reference` | [tests/hwsb/test_b_meter_law.py:250](../../tests/hwsb/test_b_meter_law.py#L250) |  |
+| `test_planted_near_ties_flip_and_are_covered` | test | `test_planted_near_ties_flip_and_are_covered` | [tests/hwbm/test_m_near_ties.py:85](../../tests/hwbm/test_m_near_ties.py#L85) |  |
 | `test_planted_ratio_point_and_bounds` | test | `test_planted_ratio_point_and_bounds` | [tests/hwsg/test_a_ratio.py:90](../../tests/hwsg/test_a_ratio.py#L90) |  |
 | `test_planted_shared_sigma_pair_collides_under_sigma_only_tags` | test | `test_planted_shared_sigma_pair_collides_under_sigma_only_tags` | [tests/hwsg/test_b_streams.py:96](../../tests/hwsg/test_b_streams.py#L96) |  |
 | `test_planted_y_direction_inside_col_B_fails_y1` | test | `test_planted_y_direction_inside_col_B_fails_y1` | [tests/c2_readout/test_a_scope.py:225](../../tests/c2_readout/test_a_scope.py#L225) |  |
@@ -2506,6 +2519,7 @@
 | `test_threshold_constants` | test | `test_threshold_constants` | [tests/k4b/test_a_decision.py:79](../../tests/k4b/test_a_decision.py#L79) |  |
 | `test_threshold_law_equals_direct_counting` | test | `test_threshold_law_equals_direct_counting` | [tests/circle_history/test_process_law.py:93](../../tests/circle_history/test_process_law.py#L93) |  |
 | `test_threshold_law_hand_values` | test | `test_threshold_law_hand_values` | [tests/circle_history/test_process_law.py:102](../../tests/circle_history/test_process_law.py#L102) |  |
+| `test_tie_primitives` | test | `test_tie_primitives` | [tests/hwbm/test_m_near_ties.py:104](../../tests/hwbm/test_m_near_ties.py#L104) |  |
 | `test_tie_resolved_by_finalists_order` | test | `test_tie_resolved_by_finalists_order` | [tests/hwsg/test_a_selection.py:126](../../tests/hwsg/test_a_selection.py#L126) |  |
 | `test_tie_rule_larger_lambda_wins` | test | `test_tie_rule_larger_lambda_wins` | [tests/experiment/test_x4f_probe.py:123](../../tests/experiment/test_x4f_probe.py#L123) |  |
 | `test_tier1_group7_seam_recency_matches_brute_force` | test | `test_tier1_group7_seam_recency_matches_brute_force` | [tests/hwbm/test_c_followup.py:97](../../tests/hwbm/test_c_followup.py#L97) |  |
@@ -2908,10 +2922,10 @@
 | `test_zero_variance_validation_target_status` | test | `test_zero_variance_validation_target_status` | [tests/experiment/test_x4f_probe.py:170](../../tests/experiment/test_x4f_probe.py#L170) |  |
 | `text` | function | `text` | [tests/k4b/test_b_store_reader.py:56](../../tests/k4b/test_b_store_reader.py#L56) |  |
 | `theta` | function | `theta` | [tools/c2_readout/c2_stats.py:84](../../tools/c2_readout/c2_stats.py#L84) | theta_q = q u_D / (1 - q u_D), u_D = 1/2 10^(1 - p) at the active precision p. |
-| `theta_bound` | function | `theta_bound` | [tools/hwbm/hwbm_numbound.py:303](../../tools/hwbm/hwbm_numbound.py#L303) | eps_run of the 28 statistics of hwbm_estimands.theta_from_rows (same rows, V, idx), in |
+| `theta_bound` | function | `theta_bound` | [tools/hwbm/hwbm_numbound.py:305](../../tools/hwbm/hwbm_numbound.py#L305) | eps_run of the 28 statistics of hwbm_estimands.theta_from_rows (same rows, V, idx), in |
 | `theta_from_rows` | function | `theta_from_rows` | [tools/hwbm/hwbm_estimands.py:191](../../tools/hwbm/hwbm_estimands.py#L191) | The 28 statistics, in the fixed order of ESTIMANDS, on all rows (idx None) or the rows |
 | `theta_o` | function | `theta_o` | [tools/hwbm/hwbm_stage_o.py:51](../../tools/hwbm/hwbm_stage_o.py#L51) |  |
-| `theta_o_bound` | function | `theta_o_bound` | [tools/hwbm/hwbm_numbound.py:343](../../tools/hwbm/hwbm_numbound.py#L343) | eps_run of the stage-O statistics (hwbm_stage_o.theta_o, O_NAMES order), SAFETY included; |
+| `theta_o_bound` | function | `theta_o_bound` | [tools/hwbm/hwbm_numbound.py:345](../../tools/hwbm/hwbm_numbound.py#L345) | eps_run of the stage-O statistics (hwbm_stage_o.theta_o, O_NAMES order), SAFETY included; |
 | `threshold_arrays` | function | `threshold_arrays` | [tools/c2_readout/c2_attrib.py:260](../../tools/c2_readout/c2_attrib.py#L260) | Z010, Z050, Vabs, Vrand of one pair() result (x pair, E_x). |
 | `threshold_law` | function | `threshold_law` | [tools/x4_circle_history/process_law.py:147](../../tools/x4_circle_history/process_law.py#L147) | Exact law of j = min(#{i: c'_i <= u}, V-1) for u on the 2^-53 grid, c' clamped to [0, 1]. |
 | `through_oracle` | function | `through_oracle` | [tests/circle_history/test_builder_v24_stages.py:76](../../tests/circle_history/test_builder_v24_stages.py#L76) |  |
@@ -3131,7 +3145,7 @@
 | `values` | method | `Records.values` | [tests/hws/test_a_classify.py:50](../../tests/hws/test_a_classify.py#L50) |  |
 | `values` | method | `Records.values` | [tests/hws/test_a_outcomes.py:46](../../tests/hws/test_a_outcomes.py#L46) |  |
 | `variance_norm` | function | `variance_norm` | [tools/hwbm/hwbm_estimands.py:81](../../tools/hwbm/hwbm_estimands.py#L81) |  |
-| `variance_norm_err` | function | `variance_norm_err` | [tools/hwbm/hwbm_numbound.py:102](../../tools/hwbm/hwbm_numbound.py#L102) | hwbm_estimands.variance_norm: sum_j var(Y_j) (mean, centring, squares, sums). |
+| `variance_norm_err` | function | `variance_norm_err` | [tools/hwbm/hwbm_numbound.py:103](../../tools/hwbm/hwbm_numbound.py#L103) | hwbm_estimands.variance_norm: sum_j var(Y_j) (mean, centring, squares, sums). |
 | `variant_arrays` | function | `variant_arrays` | [tools/x6zc/x6zc_core.py:76](../../tools/x6zc/x6zc_core.py#L76) |  |
 | `variant_category` | function | `variant_category` | [tools/c2_readout/c2_decide.py:164](../../tools/c2_readout/c2_decide.py#L164) | The R category rule on the variant arrays, with the primary RESP/SPEC prerequisites. |
 | `variant_history` | function | `variant_history` | [tools/x6zc/x6zc_core.py:73](../../tools/x6zc/x6zc_core.py#L73) |  |

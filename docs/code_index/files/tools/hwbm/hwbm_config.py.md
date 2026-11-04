@@ -70,6 +70,7 @@
 - [tools/hwbm/hwbm_meter.py](hwbm_meter.py.md) (line 20, import)
 - [tools/hwbm/hwbm_numbound.py](hwbm_numbound.py.md) (line 19, import)
 - [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 18, import)
+- [tools/hwbm/hwbm_numties.py](hwbm_numties.py.md) (line 12, import)
 - [tools/hwbm/hwbm_oracle.py](hwbm_oracle.py.md) (line 21, import)
 - [tools/hwbm/hwbm_placebo.py](hwbm_placebo.py.md) (line 7, import)
 - [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 13, import)

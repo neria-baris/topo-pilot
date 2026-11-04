@@ -51,7 +51,7 @@
 
 - [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 35, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 53, import)
-- [tools/hwbm/hwbm_numbound.py](hwbm_numbound.py.md) (line 346, import)
+- [tools/hwbm/hwbm_numbound.py](hwbm_numbound.py.md) (line 348, import)
 - [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 25, import)
 
 ## Top-level constants

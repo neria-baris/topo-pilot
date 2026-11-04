@@ -61,6 +61,7 @@
 - [tests/hwbm/test_j_prelaunch.py](test_j_prelaunch.py.md) (line 15, import)
 - [tests/hwbm/test_k_scoped_numerical.py](test_k_scoped_numerical.py.md) (line 13, import)
 - [tests/hwbm/test_l_runtime_bound.py](test_l_runtime_bound.py.md) (line 17, import)
+- [tests/hwbm/test_m_near_ties.py](test_m_near_ties.py.md) (line 15, import)
 - [tests/hwbm/test_numcert_a.py](test_numcert_a.py.md) (line 39, import)
 
 ## Top-level constants

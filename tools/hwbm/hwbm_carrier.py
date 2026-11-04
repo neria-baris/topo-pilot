@@ -165,3 +165,24 @@ def chart_agreement(c: np.ndarray, phi_val: np.ndarray, supported: np.ndarray,
     ang = np.arctan2(c[sup, 1], c[sup, 0])
     d = _wrap(gauge["sign"] * ang + gauge["offset"] - np.asarray(phi_val)[sup])
     return float(np.mean(np.cos(d)))
+
+
+# ------------------------------------------------------------------------------------ row sets
+def model_rowset(orc_rows: dict, tier2: dict, canon32, md: dict, carrier: Carrier,
+                 sigma_a: np.ndarray) -> dict:
+    """The arrays one (model, role) contributes to the estimands: carrier coordinates, Tier-1
+    groups 1-7 (group 8 comes from the fitted D), Tier-2 functionals and the oracle targets."""
+    import hwbm_oracle as orc
+
+    a = np.asarray(md["a"], dtype=np.float64)
+    cc = carrier_coords(carrier, a)
+    t1 = orc.tier1_phase_free(canon32)
+    t1[6] = np.column_stack((np.linalg.norm(a, axis=1), np.linalg.norm(a - carrier.a0, axis=1),
+                             np.linalg.norm(cc["a_perp"], axis=1), np.asarray(sigma_a)))
+    mu = orc_rows["mu"]
+    eta, conv, _ = orc.max_ent_eta(orc.cap_moment(mu[:, 0]))
+    if not conv.all():
+        raise C1GateFailure("FAIL_TECHNICAL/NUMERICAL", "eta Newton did not converge")
+    return {"c": cc["c"], "a_perp": cc["a_perp"], "n_coord": cc["n"], "tier1": t1,
+            "tier2": tier2, "mu1": mu[:, 0], "mu2": mu[:, 1], "mu3": mu[:, 2], "eta": eta,
+            "pi": orc_rows["pi_b"], "kappa": orc_rows["kappa"], "a": a, "mu_all": mu}

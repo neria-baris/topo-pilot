@@ -116,12 +116,17 @@ def test_ln_mediated_no_change_when_apm_equals_a():
 
 
 def test_ln_mediated_scale_case_eps0():
+    """eps = 0: LayerNorm is scale invariant, and the closed form (valid when Wp annihilates
+    the patch direction gamma J (a_pm - a); here a_pm - a = a) agrees with the true patched
+    computation. A head that does not annihilate the direction is outside the formula."""
     r, a, gamma, beta, WU, _ = toy()
-    ref = ln.ln_out(a, gamma, beta, 0.0) @ WU.T
-    got = ln.ln_mediated_logits(WU, a, 2 * a, gamma, beta, 0.0)
-    via2 = ln.ln_out(2 * a, gamma, beta, 0.0) @ WU.T
-    assert np.allclose(got, ref, atol=1e-12)
+    a1 = a[:1]
+    Wp = ln.annihilating_head(WU, gamma, a1[0][:, None])
+    got = ln.ln_mediated_logits(Wp, a1, 2 * a1, gamma, beta, 0.0)
+    via2 = ln.ln_out(2 * a1, gamma, beta, 0.0) @ Wp.T
     assert np.allclose(got, via2, atol=1e-12)
+    assert np.allclose(via2, Wp @ beta, atol=1e-12)  # the annihilated direction contributes 0
+    assert np.allclose(ln.ln_out(2 * a1, gamma, beta, 0.0), ln.ln_out(a1, gamma, beta, 0.0), atol=1e-12)
 
 
 def test_ln_mediated_equals_true_patched_computation():

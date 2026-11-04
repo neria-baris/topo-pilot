@@ -92,7 +92,8 @@ def test_real_env_has_every_key_the_dry_env_has_and_reads_nothing(tmp_path, monk
     assert need <= set(env)
     assert env["worlds"] == ("w*", "lo", "mid")
     assert all(len(v) == 3 for v in env["models"].values())
-    assert "model_gates" in env
+    assert {"G0", "H1", "H2", "ORC", "CF", "CR", "KC-R", "SUP", "H2F", "T-PRE", "REL"} <= set(env["gates"])
+    assert "model_gates" not in env
 
 
 def test_dry_real_env_entry_point_returns_the_real_env(tmp_path):
@@ -305,49 +306,6 @@ def test_chart_fidelity_failure_is_chart_unavailable(tmp_path, monkeypatch):
     _cf_setup(env, monkeypatch, "INCONCLUSIVE/CHART_UNAVAILABLE")
     with raises_gate("INCONCLUSIVE/CHART_UNAVAILABLE"):
         env.chart_fidelity("lo", 5, np.zeros((600, 128)), np.arange(600))
-
-
-def _hook_env(tmp_path, monkeypatch, kc):
-    env, known = make(tmp_path), hb("hwbm_known")
-    monkeypatch.setattr(env, "chart_fidelity",
-                        lambda *a: {"fidelity": 1.0, "resultant": 0.0})
-    monkeypatch.setattr(env, "ids", lambda *a: np.arange(3))
-    monkeypatch.setattr(env, "_model", lambda tag, j: "m")
-    monkeypatch.setattr(known, "kc_r", lambda *a: kc)
-    env._inputs[("lo", 4, "val")] = "val-inputs"
-    car = type("C", (), {"cond_B1": 3.0, "sigma_ratio_B1": 0.5, "B1": np.eye(2)})()
-    sets = {"val": {"md": {"a": np.zeros((3, 128))}}}
-    return env, car, sets
-
-
-def test_model_gates_logs_cf_cr_and_kc_r(tmp_path, monkeypatch):
-    kc = {"KR1": {"pass": True, "value": 1e-12}, "KR2": {"pass": True, "value": 0.0}}
-    env, car, sets = _hook_env(tmp_path, monkeypatch, kc)
-    log = FakeLog()
-    env.model_gates(log, "lo", 4, sets, car, {"basis": {}})
-    assert [r[0] for r in log.rows] == ["CF", "CR", "KC-R"] and log.rows[2][1] == "PASS"
-
-
-def test_model_gates_kc_r_failure_is_known_case_failure(tmp_path, monkeypatch):
-    kc = {"KR1": {"pass": False, "value": 1e-3}, "KR2": {"pass": True, "value": 0.0}}
-    env, car, sets = _hook_env(tmp_path, monkeypatch, kc)
-    log = FakeLog()
-    with raises_gate("FAIL_TECHNICAL/KNOWN_CASE"):
-        env.model_gates(log, "lo", 4, sets, car, {"basis": {}})
-    assert log.rows[-1][:3] == ("KC-R", "FAIL", "FAIL_TECHNICAL/KNOWN_CASE")
-
-
-def test_stage_e1_calls_the_model_gates_hook_once_per_learned_model(tmp_path):
-    dry, jobs = hb("hwbm_dry"), hb("hwbm_jobs")
-    env, calls = dry.dry_env(1), []
-    env["model_gates"] = lambda log, tag, k, sets, carrier, head: calls.append(
-        (tag, k, sorted(sets), type(carrier).__name__, sorted(head)[:2]))
-    store = tmp_path / "hwbm-store"
-    assert not jobs.run_stage(dry._ctx("0278-t", "O", store, n=dry.N["test"]), env).get("failed")
-    env["o_gates"] = lambda tag: dry._o_gates_from(store)
-    jobs.run_stage(dry._ctx("0278-t", "E1", store, n=dry.N["test"]), env)
-    assert [(c[0], c[1]) for c in calls] == [("w*", 0), ("w*", 1)]
-    assert all(c[2] == ["cal", "val"] and c[3] == "Carrier" for c in calls)
 
 
 # ------------------------------------------------------------------------- o gates, eps, registry

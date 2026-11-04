@@ -71,6 +71,14 @@ class PlantedChart:
 
 
 # ------------------------------------------------------------------------------------- KS rows
+def _capped_eta(mu1) -> np.ndarray:
+    """eta Newton of the capped moment; non-convergence is a technical failure (D section 4)."""
+    eta, conv, _ = orc.max_ent_eta(orc.cap_moment(mu1))
+    if not np.all(conv):
+        raise C1GateFailure("FAIL_TECHNICAL/NUMERICAL", "eta Newton did not converge")
+    return eta
+
+
 def _beliefs(rng, n, zeta=0.0, kmax=4.0):
     ang = rng.uniform(0, 2 * np.pi, n)
     rad = rng.uniform(0.1, kmax, n)
@@ -81,7 +89,7 @@ def _beliefs(rng, n, zeta=0.0, kmax=4.0):
     pi = np.exp(lg - lg.max(1, keepdims=True))
     pi /= pi.sum(1, keepdims=True)
     mu = orc.fourier_moments(pi, 3)
-    eta_c = orc.max_ent_eta(orc.cap_moment(mu[:, 0]))[0]
+    eta_c = _capped_eta(mu[:, 0])
     return {"pi": pi, "mu1": mu[:, 0], "mu2": mu[:, 1], "mu3": mu[:, 2], "eta": eta_c}
 
 
@@ -122,7 +130,7 @@ def _cx(d, D):
     z, mh, r = car.moment_estimate(D, d["c"], d["zmed"])
     t1 = dict(d["tier1"])
     t1[8] = orc.harmonic_basis(mh, 3)
-    eta_c = orc.max_ent_eta(orc.cap_moment(d["mu1"]))[0]
+    eta_c = _capped_eta(d["mu1"])
     cx = {"c": d["c"], "r": r, "a_perp": d["a_perp"], "n_coord": d["n_coord"], "tier1": t1,
           "tier2": d["tier2"], "mu1": d["mu1"],
           "maxent_mk": {k: orc.maxent_moments(eta_c, k)[:, k - 1] for k in (2, 3)}}
@@ -363,7 +371,7 @@ def kc_r(model64, basis: dict, B1: np.ndarray, rows: dict, policy) -> dict:
     a3, u = a["resid_post_3"], a["ln_final_out"]
     Wp = ln.annihilating_head(basis["WU"], basis["gamma"], B1)
     edit = copy.deepcopy(model64)
-    edit.unembed.weight.data = type(edit.unembed.weight.data)(Wp)
+    edit.unembed.weight.data = edit.unembed.weight.data.new_tensor(Wp)  # keeps float64
     a0 = a3.mean(axis=0)
     c = (a3 - a0) @ np.linalg.pinv(B1).T
     ap, _ = iv.dose_states(a3, a0, B1, c, cfg.DOSE)

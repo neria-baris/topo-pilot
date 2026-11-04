@@ -125,3 +125,13 @@ def test_g0_accepts_the_written_freeze_as_a_release_freeze(world, tmp_path):
 def test_run_stage_record_states_the_enforced_memory_cap():
     cfg = hb("hwbm_config")
     assert cfg.MEMORY_JOB_CAP == 12 * 1024**3 and cfg.MEMORY_PROCESS_RULED == 3 * 1024**3
+
+
+def test_inventory_accepts_d3l_store_and_its_scratch_prefixes(tmp_path):
+    reg = hb("hwbm_registry")
+    root, scratch = tmp_path / "root", tmp_path / "scratch"
+    (root / "d3l-store").mkdir(parents=True)
+    for n in ("d3l-dry", "d3l-dry-1", "d3l-run-0001", "d3l-job-x", "test_d3l-q"):
+        (scratch / n).mkdir(parents=True)
+    out = reg.inventory_check(root, scratch, reg.INVENTORY_PATH)
+    assert "d3l-store" in out["root"]

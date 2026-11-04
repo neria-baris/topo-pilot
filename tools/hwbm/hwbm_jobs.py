@@ -68,7 +68,7 @@ def _now() -> str:
 
 def atomic_json(path: Path, obj) -> None:
     tmp = Path(str(path) + ".tmp")
-    tmp.write_text(json.dumps(obj, sort_keys=True, indent=1, default=float) + "\n", "utf-8")
+    tmp.write_bytes((json.dumps(obj, sort_keys=True, indent=1, default=float) + "\n").encode())
     os.replace(tmp, path)
 
 
@@ -94,7 +94,7 @@ class Gates:
                "status": status, "outcome": outcome, "scope": scope, "values": values or {},
                "inputs_sha256": inputs or {}, "cpu_s": time.process_time() - self.t0,
                "ts_utc": _now()}
-        with self.path.open("a", encoding="utf-8") as fh:
+        with self.path.open("a", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps(rec, sort_keys=True, default=float) + "\n")
         self.names.append(gate)
 

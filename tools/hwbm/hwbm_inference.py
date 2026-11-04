@@ -150,7 +150,7 @@ def write_sealed_hwbm(out: Path, payload: dict) -> str:
     body = {"protocol_sha256": str(payload["protocol_sha256"])}
     body.update({k: _num(payload[k]) for k in need[1:]})
     path = Path(out) / SEALED_FILE
-    with path.open("x", encoding="utf-8") as handle:
+    with path.open("x", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(body, sort_keys=True) + "\n")
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -162,7 +162,7 @@ def open_sealed(out: Path, endpoint_done: bool) -> dict:
     sealed = Path(out) / SEALED_FILE
     sha = hashlib.sha256(sealed.read_bytes()).hexdigest()
     path = Path(out) / OPENED_FILE
-    with path.open("x", encoding="utf-8") as handle:
+    with path.open("x", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps({"sealed_sha256": sha}, sort_keys=True) + "\n")
     return {"sealed_sha256": sha, "opened_sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
 

@@ -144,7 +144,7 @@ def build_registry(version: str, out_dir, root, scratch, worlds, extra=None) -> 
                                                 ("tools/hwbm", "tests/hwbm")),
            "own_draw_projection": []}
     path = Path(out_dir) / f"HWBM_ADDITIONS_{version}.json"
-    with path.open("x", encoding="utf-8") as fh:
+    with path.open("x", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(add, sort_keys=True) + "\n")
     return {**man, **add}
 

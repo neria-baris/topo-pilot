@@ -20,8 +20,12 @@ import hwbm_config as cfg  # first: the sys.path convention
 import hwsc_registry
 import hwsg_config as gc
 import hwsg_registry
+import hwsc_config
+import hwsc_data
 import numpy as np
 from c1_records import C1GateFailure
+from topo_pilot.contracts import SeedTree, SequenceLayout
+from topo_pilot.dataset import HMMSampler
 
 STORE_NAME = "hwbm-store"
 INCOMPLETE = "INCONCLUSIVE/REGISTRY_INCOMPLETE"
@@ -184,3 +188,56 @@ def namespace_search(tree_root: Path, tokens: Iterable[str], exclude: Iterable[s
                         if pat.search(line):
                             hits.append({"path": rel, "line": i, "token": str(t)})
     return hits
+
+
+# ---------------------------------------------------------------------------------- gates S0..END
+def gate_s0(freeze: dict, request: dict) -> dict:
+    ok_sha = all(freeze.get(k) == request.get(k) for k in ("protocol_sha256", "request_sha256"))
+    bad = [p for p in request.get("protected_diff", ())
+           if not str(p).startswith(("tools/hwbm", "tests/hwbm", "docs/code_index"))]
+    if not ok_sha or bad:
+        raise C1GateFailure("INVALID", f"S0: sha equal {ok_sha}, protected paths changed {bad}")
+    return {"ok": True}
+
+
+def gate_pf(paths: dict) -> dict:
+    long = [f for f in paths.get("files", ()) if len(Path(f).read_text("utf-8").splitlines()) > 400]
+    root = str(paths.get("root", "")).replace("\\", "/")
+    bt = [b for b in paths.get("basetemps", ())
+          if str(b).replace("\\", "/").startswith(root) or "test_hwbm-" not in str(b)]
+    if long or bt:
+        raise C1GateFailure("INVALID", f"PF: files over 400 lines {long}, basetemps {bt}")
+    return {"ok": True}
+
+
+def t_pre(fn, rows512) -> dict:
+    a, b = np.asarray(fn(rows512)), np.asarray(fn(rows512))
+    if a.shape != b.shape or a.tobytes() != b.tobytes():
+        raise C1GateFailure("FAIL_TECHNICAL/DETERMINISM", "T-PRE: 512 VAL rows not bitwise equal")
+    return {"ok": True}
+
+
+def end_gate(endpoint: dict) -> dict:
+    bad = [k for k, v in endpoint.items() if isinstance(v, float) and not np.isfinite(v)]
+    if bad:
+        raise C1GateFailure("FAIL_TECHNICAL/NUMERICAL", f"END: ranks/estimates not finite {bad}")
+    return {"ok": True}
+
+
+def world_process(tag: str) -> tuple:
+    return tuple(hwsc_config.PROCESS) if tag == "w*" else tuple(gc.world(tag).process)
+
+
+def data_generator(split, world_key, role, block) -> np.random.Generator:
+    return SeedTree(cfg.MASTERS["hist"]).generator("data", cfg.SCOPE, world_key, role, int(block))
+
+
+def sample_role(T, E_canon, pi, tag: str, role: str, n: int, block: int = 0) -> tuple:
+    """One HMMSampler.sample on the role stream; rows in ascending sequence-ID order."""
+    gen = data_generator(role, cfg.world_key(tag), role, block)
+    tokens, states = HMMSampler(T, E_canon, pi, SequenceLayout()).sample(int(n), gen)
+    canon = np.asarray(tokens[:, :32], dtype=np.uint8)
+    del tokens, states
+    ids = hwsc_data.block_ids(role, block, n, scope=cfg.SCOPE, process=world_process(tag))
+    order = np.argsort(ids, kind="stable")
+    return np.ascontiguousarray(canon[order]), np.ascontiguousarray(ids[order])

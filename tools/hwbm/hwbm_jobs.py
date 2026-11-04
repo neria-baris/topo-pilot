@@ -153,7 +153,8 @@ def stage_ID_REG1(ctx, env, log) -> dict:
         if not ok:
             cfg.fail("FAIL_TECHNICAL/IDENTITY", f"H1 {tag}")
     log.add("REG1", values={"status": env["registry"]("K-REG1").get("status")})
-    return {"outputs": [], "n_star": None}
+    ref = env["registry_ref"]("K-REG1") if "registry_ref" in env else None
+    return {"outputs": [], "n_star": None, "registry": ref}
 
 
 def stage_REL(ctx, env, log) -> dict:
@@ -162,7 +163,8 @@ def stage_REL(ctx, env, log) -> dict:
     st = env["registry"]("K-REG2").get("status")
     if gt.run(ctx, env, log, "REL") is None:  # real env: ACCEPT, N*, REG2 sha, worker session
         log.add("REL", values={"status": st})
-    return {"outputs": [], "n_star": ctx.release.get("N")}
+    ref = env["registry_ref"]("K-REG2") if "registry_ref" in env else None
+    return {"outputs": [], "n_star": ctx.release.get("N"), "registry": ref}
 
 
 # ----------------------------------------------------------------------------------- E1 and E2
@@ -330,7 +332,8 @@ def run_stage(ctx: StageContext, env: dict) -> dict:
            "outputs": outputs, "cpu_s": float(time.process_time() - t0),
            "meter": {"adapter": "hwbm-meter-1", "max_cpu": ctx.max_cpu,
                      "output_cap": cfg.OUTPUT_CAP, "memory_cap": 12 * 1024**3},
-           "n_star": res.get("n_star"), "sealed_sha256": res.get("sealed_sha256"),
+           "n_star": res.get("n_star"), "registry": res.get("registry"),
+           "sealed_sha256": res.get("sealed_sha256"),
            "opened_sha256": res.get("opened_sha256"), "started_utc": started,
            "ended_utc": _now()}
     atomic_json(out / "STAGE_COMPLETE.json", rec)

@@ -10,6 +10,7 @@ from __future__ import annotations  # noqa: I001
 
 import hashlib
 import json
+import time
 from fractions import Fraction
 from pathlib import Path
 
@@ -18,6 +19,7 @@ import hwbm_config as cfg  # first: the sys.path convention
 # isort: split
 import hwbm_oracle as orc
 import hwbm_registry as reg
+import hwbm_release as rl
 import hwbm_support as sup
 import numpy as np
 from c1_records import C1GateFailure
@@ -25,7 +27,7 @@ from c1_records import C1GateFailure
 MISSING = "FAIL_TECHNICAL"
 LINEAGE, ORACLE = "FAIL_TECHNICAL/LINEAGE", "FAIL_TECHNICAL/ORACLE"
 AUTH, CHART = "INCONCLUSIVE/AUTHORITY", "INCONCLUSIVE/CHART_UNAVAILABLE"
-ADDENDA = ("25", "26", "43", "44", "47")
+REF_ROWS = 64  # Decimal reference rows per role (lowest sequence IDs); precision 80 digits
 EXT_CAP = Fraction(1, 10**4)  # k4b_config.CAP: extension certificate (design line 147)
 RISK_CAP = Fraction(1, 100)
 # Registered order (design lines 141-163). REG1 is the ID_REG1 stage; REL is the REL stage.
@@ -90,22 +92,22 @@ def live_locks(stores) -> list:
     return live
 
 
-def g0(release: dict, stores, hits) -> dict:
-    """AUTHORITY: addenda 25, 26, 43, 44, 47 by sha256; FREEZE; seeds/scopes unused; no live lock
-    or operation in any parent store. Any defect is INCONCLUSIVE/AUTHORITY."""
-    add, got = release.get("addenda") or {}, {}
-    for n in ADDENDA:
-        e = add.get(n) or add.get(int(n)) or {}
-        if not e.get("path") or not Path(e["path"]).is_file():
-            raise C1GateFailure(AUTH, f"G0: addendum {n} file not bound")
+def g0(release: dict, stores, hits, attempt_suffix=None) -> dict:
+    """AUTHORITY: release schema hwbm-release-v1; addenda 25, 26, 43, 44, 47 by sha256; FREEZE;
+    seeds/scopes unused; no live lock or operation in any parent store. Any defect is
+    INCONCLUSIVE/AUTHORITY."""
+    rl.validate(release, "E1", attempt_suffix)
+    add, got = release["addenda"], {}
+    for n in rl.ADDENDA:
+        e = add.get(n) or add.get(int(n))
+        if not Path(e["path"]).is_file():
+            raise C1GateFailure(AUTH, f"G0: addendum {n} file not found")
         got[n] = _sha(e["path"])
-        if got[n] != e.get("sha256"):
+        if got[n] != e["sha256"]:
             raise C1GateFailure(AUTH, f"G0: addendum {n} sha256 differs from the release")
-    fz = release.get("freeze_sha256")
-    if not fz or not release.get("protocol_sha256"):
-        raise C1GateFailure(AUTH, "G0: FREEZE / protocol sha256 absent from the release")
-    if release.get("freeze_path") and _sha(release["freeze_path"]) != fz:
-        raise C1GateFailure(AUTH, "G0: FREEZE file differs from freeze_sha256")
+    fz = release["freeze_sha256"]
+    if not Path(release["freeze_path"]).is_file() or _sha(release["freeze_path"]) != fz:
+        raise C1GateFailure(AUTH, "G0: FREEZE file missing or differs from freeze_sha256")
     if hits:
         raise C1GateFailure(AUTH, f"G0: seeds/scopes already in use: {list(hits)[:3]}")
     live = live_locks(stores)
@@ -141,18 +143,34 @@ def maps_sha256() -> str:
     return h.hexdigest()
 
 
+def decimal_reference_q(T, E, pi, canon, k: int = REF_ROWS) -> np.ndarray:
+    """Decimal (80 digits, c1_oracle.decimal_reference, exact Decimal(float) inputs) predictive
+    rows q32 for the first k rows, as float64: the ORC / T-PRE reference set."""
+    import c1_oracle
+
+    rows = np.asarray(canon)[: int(k)]
+    return np.array([[float(x) for x in c1_oracle.decimal_reference(T, E, pi, r)["q32"]]
+                     for r in rows], dtype=np.float64)
+
+
 def oracle_with_reference(T, E, pi, canon) -> tuple:
-    """(q, reference q): the filter's predictive and the predictive recomputed from b32."""
-    r = orc.oracle_rows(T, E, pi, canon)
-    return r["q"], orc.predictive_rows(r["b32"], T, E)
+    """(q for all rows, Decimal reference q for the first REF_ROWS rows)."""
+    return orc.oracle_rows(T, E, pi, canon)["q"], decimal_reference_q(T, E, pi, canon)
 
 
 def orc_gate(rows: dict, record_maps) -> dict:
-    """ORC: maps bound to the O record, stochastic sums <= 1e-12, reference rows <= 2e-12
-    relative (hwbm_oracle.check_stochastic). rows = {role: (q, ref)}."""
+    """ORC: maps bound to the O record, stochastic sums <= 1e-12 on every row, Decimal reference
+    rows (the first len(ref) rows) <= 2e-12 relative (hwbm_oracle.check_stochastic).
+    rows = {role: (q, ref)}."""
     if record_maps != maps_sha256():
         raise C1GateFailure(ORACLE, "ORC: oracle maps differ from the O record")
-    return {role: orc.check_stochastic(q, ref) for role, (q, ref) in rows.items()}
+    out = {}
+    for role, (q, ref) in rows.items():
+        out[role] = orc.check_stochastic(q)  # sums on every row (1e-12)
+        if ref is not None:  # reference rows against the Decimal reference (2e-12 relative)
+            out[role].update(ref_rows=len(ref), **{k: v for k, v in orc.check_stochastic(
+                np.asarray(q)[: len(ref)], ref).items() if k == "ref_rel_err"})
+    return out
 
 
 def t_pre_gate(rows: dict, record_maps, fn, rows512) -> dict:
@@ -164,21 +182,31 @@ def t_pre_gate(rows: dict, record_maps, fn, rows512) -> dict:
 
 
 # ------------------------------------------------------------------------------- CF, CR
-def extension_certificate(raw: dict, canon, ext, k4b_scores=None, k4b_cert=None) -> dict:
-    """The CF extension certificate: the frozen k4b row bounds (error_bound via k4b_cert) of the
-    endpoint arrays the production extension gives on `canon`; above 1e-4 is CHART_UNAVAILABLE."""
+def extension_certificate(raw: dict, canon, ext, k4b_scores=None, k4b_cert=None,
+                          cache=None) -> dict:
+    """The CF extension certificate: the frozen k4b row bounds (Fraction references and
+    error_bound via k4b_cert) of the endpoint arrays the production extension gives on every row of
+    `canon` (all VAL rows, as in K4b); above 1e-4 is CHART_UNAVAILABLE. Cost is recorded.
+     shares the references of one world's VAL rows across its three models."""
     if k4b_scores is None or k4b_cert is None:
         import k4b_cert
         import k4b_scores
+    t0 = time.process_time()
     T, E, pi = raw["T"], raw["E_canon_shared"], raw["pi"]
-    m = k4b_scores.oracle_moments(T, E, pi, canon, raw["features"])
-    refs = k4b_cert.references(T, E, pi, raw["coords"], canon)
+    key = hashlib.sha256(np.ascontiguousarray(canon).tobytes()).hexdigest()
+    if cache is None or key not in cache:  # moments and references depend on the rows only
+        got = (k4b_scores.oracle_moments(T, E, pi, canon, raw["features"]),
+               k4b_cert.references(T, E, pi, raw["coords"], canon))
+        if cache is not None:
+            cache[key] = got
+    m, refs = got if cache is None else cache[key]
     a = k4b_scores.endpoint_arrays(ext.phase, ext.supported, m[32], m[4])
     b = k4b_cert.endpoint_bounds(a, ext.supported, ext.phase, refs, k4b_cert.envelopes())
     worst = max(Fraction(b["max"][s]) for s in ("minus", "plus", "norm"))
     if worst > EXT_CAP:
         raise C1GateFailure(CHART, f"CF: extension certificate {float(worst):.3g} > 1e-4")
-    return {"extension_max_B": float(worst), "extension_cap": float(EXT_CAP)}
+    return {"extension_max_B": float(worst), "extension_cap": float(EXT_CAP),
+            "extension_rows": int(len(canon)), "extension_cpu_s": time.process_time() - t0}
 
 
 def cr_gate(carrier, a_val) -> dict:
@@ -217,12 +245,13 @@ def rel_gate(release: dict, worker_session: str, reg2_sha: str, live_session=Non
     session. Anything absent is INCONCLUSIVE/AUTHORITY and no TEST row is drawn."""
     if not release.get("accept"):
         raise C1GateFailure(AUTH, "REL: coordinator ACCEPT absent")
+    rl.validate(release, "REL")
     if release.get("N") not in cfg.TEST_RUNGS:
         raise C1GateFailure(AUTH, f"REL: N* {release.get('N')!r} is not a registered rung")
-    if not reg2_sha or release.get("reg2_sha256") != reg2_sha:
+    if not reg2_sha or release.get("kreg2_sha256") != reg2_sha:
         raise C1GateFailure(AUTH, "REL: release does not bind this K-REG2 sha256")
     if not worker_session or release.get("worker_session") != worker_session:
         raise C1GateFailure(AUTH, "REL: release does not bind the worker session")
     if live_session and live_session != worker_session:
         raise C1GateFailure(AUTH, "REL: running session differs from the bound worker session")
-    return {"n_star": release["N"], "reg2_sha256": reg2_sha}
+    return {"n_star": release["N"], "kreg2_sha256": reg2_sha}

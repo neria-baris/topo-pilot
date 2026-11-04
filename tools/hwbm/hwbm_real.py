@@ -26,6 +26,7 @@ import hwbm_config as cfg  # first: the sys.path convention
 import hwbm_inference as inf
 import hwbm_readonly as ro
 import hwbm_registry as reg
+import hwbm_release as rl
 import hwsc_config
 import hwsc_data
 import hwsg_bind
@@ -95,6 +96,7 @@ class RealEnv:
         self.policy = HwbmPolicy(ctx.stage)
         self._proc, self._samples, self._models, self._cks = {}, {}, {}, {}
         self._charts, self._inputs, self._table, self._ext = {}, {}, None, {}
+        self._built = {}
 
     # ------------------------------------------------------------------ paths and records
     def wdir(self, tag) -> Path:
@@ -316,7 +318,18 @@ class RealEnv:
             n = cfg.ROWS
             extra = {f"{t}:{r}": (self.sample(t, r, n[r], 0), self.ids(t, r, n[r], 0))
                      for t in WORLDS for r in ("oracle_fit", "oracle_feas", "cal", "val")}
-        return reg.build_registry(version, out, gc.ROOT, gc.SCRATCH, gc.TAGS, extra)
+        man = reg.build_registry(version, out, gc.ROOT, gc.SCRATCH, gc.TAGS, extra)
+        f = out / f"{version}.json"
+        if f.is_file():
+            self._built[version] = {"version": version, "sha256": rl.sha256_file(f),
+                                    "path": f.relative_to(self.ctx.store).as_posix()}
+        return man
+
+    def registry_ref(self, version) -> dict:
+        """Path (relative to the store) and sha256 of the manifest built in this stage."""
+        if version not in self._built:
+            raise C1GateFailure("INCONCLUSIVE/REGISTRY_INCOMPLETE", f"{version} not built here")
+        return self._built[version]
 
 
 def real_env(ctx, root=None) -> dict:
@@ -327,5 +340,6 @@ def real_env(ctx, root=None) -> dict:
             "proc": r.proc, "sample": r.sample, "ids": r.ids, "identity": r.identity,
             "learning": r.learning, "model_rows": r.model_rows, "head": r.head,
             "logits": r.logits, "eps_for": r.eps_for, "registry": r.registry,
+            "registry_ref": r.registry_ref,
             "o_gates": r.o_gates, "gates": RealGates(r).table(), "real": r}
 

@@ -51,6 +51,8 @@ def _std(X: np.ndarray, std: tuple) -> np.ndarray:
 
 
 def fit_ridge(X: np.ndarray, Y: np.ndarray, lam: float, std: tuple) -> RidgeMap:
+    sd = np.asarray(std[1], dtype=np.float64)
+    std = (std[0], np.where(sd <= 1e-12, 1.0, sd))  # contract: sd <= 1e-12 gives scale 1
     Xs = _std(X, std)
     Y = np.asarray(Y, dtype=np.float64)
     xm, ym = Xs.mean(axis=0), Y.mean(axis=0)

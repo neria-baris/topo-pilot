@@ -77,8 +77,9 @@ def test_o_record_binds_the_oracle_maps(chain):
 
 
 @pytest.mark.parametrize("stage", ["E1", "E2", "REL"])
-def test_real_env_without_the_gates_is_fail_technical(tmp_path, stage):
+def test_real_env_without_the_gates_is_fail_technical(tmp_path, stage, monkeypatch):
     dry, jobs = hb("hwbm_dry"), hb("hwbm_jobs")
+    monkeypatch.setattr(jobs, "s0_gate", lambda ctx, log: None)  # S0 is tested in test_i_s0
     ctx = dataclasses.replace(dry._ctx("0280-m", stage, tmp_path / "s", n=dry.N["test"]),
                               dry=False)
     out = jobs.run_stage(ctx, dry.dry_env(1))

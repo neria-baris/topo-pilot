@@ -1,0 +1,183 @@
+"""HWBM inference: paired bootstrap, simultaneous bounds, the P1 ladder and sealing
+(API_CONTRACT.md section 12; design D section 7).
+
+The bootstrap follows the c1_means.bootstrap_means idiom (one rng.integers(0, n, n) per draw);
+ratios are recomputed on every draw by the stat_fn the caller passes.
+"""
+
+from __future__ import annotations  # noqa: I001
+
+import hashlib
+import json
+import math
+from collections.abc import Callable, Iterator
+from pathlib import Path
+
+import hwbm_config as cfg  # first: the sys.path convention
+
+# isort: split
+import hwbm_estimands as est
+import k4b_stats
+import numpy as np
+from c1_records import C1GateFailure
+
+SEALED_FILE = "SEALED_VALIDATION.json"
+OPENED_FILE = "SEALED_OPENED.json"
+NUM_CERT_PATH = Path(__file__).resolve().parent / "num_cert.json"
+HWBM_SEALED_KEYS = ("means", "signed_effects", "model_comparisons", "estimate", "theta_hat")
+Z80 = 0.8416212335729143  # Phi^-1(0.80)
+
+
+def index_stream(n: int, draws: int, rng: np.random.Generator) -> Iterator[np.ndarray]:
+    for _ in range(int(draws)):
+        yield rng.integers(0, n, size=n)
+
+
+def bootstrap_theta(stat_fn: Callable[[np.ndarray], np.ndarray], n: int, draws: int,
+                    rng: np.random.Generator) -> np.ndarray:
+    return np.vstack([np.asarray(stat_fn(idx), dtype=np.float64)
+                      for idx in index_stream(n, draws, rng)])
+
+
+def _q(x: np.ndarray, level: float) -> float:
+    return float(np.quantile(x, level, method="inverted_cdf"))
+
+
+def simultaneous_bounds(theta_hat: np.ndarray, boot: np.ndarray, eps: np.ndarray, *,
+                        alpha: float) -> dict:
+    """theta_hat_j +- (c_alpha se_j + eps_j); c_alpha = (1-alpha) quantile (inverted_cdf) of
+    max_j |T_j^b| over the non-excluded coordinates; se_j < 1e-12 (or non-finite) coordinates are
+    excluded, get theta_hat +- eps_j and flag SE_ZERO."""
+    hat, boot, eps = (np.asarray(x, dtype=np.float64) for x in (theta_hat, boot, eps))
+    with np.errstate(invalid="ignore"):
+        se = np.nanstd(boot, axis=0, ddof=1)
+    use = np.isfinite(hat) & (se >= 1e-12)
+    T = np.abs(boot[:, use] - hat[use]) / se[use]
+    c = _q(np.nanmax(T, axis=1), 1.0 - alpha) if use.any() else 0.0
+    half = np.where(use, c * np.where(use, se, 0.0), 0.0) + eps
+    flag = [None if u else "SE_ZERO" for u in use]
+    return {"se": se, "c_alpha": c, "lower": hat - half, "upper": hat + half, "flag": flag}
+
+
+def centred_val_report(boot_val: np.ndarray, theta_hat_val: np.ndarray) -> dict:
+    """Sealed-aware (D 7.3): se_V and the centred 95% max-statistic quantile only; the estimate
+    never leaves this function."""
+    boot = np.asarray(boot_val, dtype=np.float64)
+    hat = np.asarray(theta_hat_val, dtype=np.float64)
+    se = np.nanstd(boot, axis=0, ddof=1)
+    use = np.isfinite(hat) & (se >= 1e-12)
+    T = np.abs(boot[:, use] - hat[use]) / se[use]
+    c = _q(np.nanmax(T, axis=1), 0.95) if use.any() else 0.0
+    return {"se_V": se, "c_alpha_V": c, "zero_se": [int(i) for i in np.flatnonzero(~use)]}
+
+
+def _se_n(se_V, N):
+    return np.asarray(se_V, dtype=np.float64) * math.sqrt(4096.0 / N)
+
+
+def projected_halfwidth(se_V, c_alpha_V, eps, N) -> np.ndarray:
+    return c_alpha_V * _se_n(se_V, N) + np.asarray(eps, dtype=np.float64)
+
+
+def projected_power(delta, eps, se_V, c_alpha_V, N) -> np.ndarray:
+    """Phi((delta - eps)/se(N) - c_alpha_V); 0 if delta <= eps; 1 for se_V < 1e-12."""
+    delta, eps, se = (np.asarray(x, dtype=np.float64) for x in (delta, eps, _se_n(se_V, N)))
+    zero = se < 1e-12
+    z = (delta - eps) / np.where(zero, 1.0, se) - c_alpha_V
+    p = 0.5 * (1.0 + np.vectorize(math.erf)(z / math.sqrt(2.0)))
+    return np.where(delta <= eps, 0.0, np.where(zero, 1.0, p))
+
+
+def delta_for(name: str) -> float:
+    """The D 7.3 delta of a statistic (increments 2M, dE M, others by name)."""
+    if name in cfg.DELTA and name != "increment":
+        return cfg.DELTA[name]
+    return cfg.DELTA["increment"]
+
+
+def rung_rule(families: dict, se_V: dict, c_alpha_V: float, eps: dict, delta: dict,
+              M_margin: float) -> dict:
+    """N_f = smallest rung at which every statistic of the family has power >= 0.80 and
+    half-width <= M (increments, dE) or <= delta_j (others); N* = max N_f over qualified
+    families, None if none qualifies."""
+    per_stat, n_f = {}, {}
+    for fam, names in families.items():
+        n_f[fam] = "UNDERPOWERED"
+        for N in cfg.TEST_RUNGS:
+            ok = True
+            for s in names:
+                pw = float(projected_power(delta[s], eps[s], se_V[s], c_alpha_V, N))
+                hw = float(projected_halfwidth(se_V[s], c_alpha_V, eps[s], N))
+                lim = M_margin if est.ESTIMANDS[s].kind == "increment" else delta[s]
+                good = pw >= cfg.POWER and hw <= lim
+                per_stat.setdefault(s, {})[N] = {"power": pw, "halfwidth": hw, "pass": good}
+                ok = ok and good
+            if ok and n_f[fam] == "UNDERPOWERED":
+                n_f[fam] = N
+    done = [v for v in n_f.values() if v != "UNDERPOWERED"]
+    return {"N_f": n_f, "N_star": max(done) if done else None, "per_stat": per_stat}
+
+
+# ---------------------------------------------------------------------------------- sealing
+def check_unsealed_hwbm(report) -> None:
+    """Refuse any sealed key (k4b's and HWBM's) anywhere in an unsealed report."""
+    k4b_stats.check_unsealed(report)
+    if isinstance(report, dict):
+        for k, v in report.items():
+            if str(k) in HWBM_SEALED_KEYS:
+                raise C1GateFailure("FAIL_TECHNICAL/SEALING", str(k))
+            check_unsealed_hwbm(v)
+    elif isinstance(report, (list, tuple)):
+        for v in report:
+            check_unsealed_hwbm(v)
+
+
+def _num(x):
+    if isinstance(x, dict):
+        return {str(k): _num(v) for k, v in x.items()}
+    return float(x)
+
+
+def write_sealed_hwbm(out: Path, payload: dict) -> str:
+    """Exclusive create of SEALED_VALIDATION.json (a second call raises FileExistsError)."""
+    need = ("protocol_sha256", "means", "signed_effects", "model_comparisons")
+    if any(k not in payload for k in need):
+        raise ValueError(f"sealed payload needs {need}")
+    body = {"protocol_sha256": str(payload["protocol_sha256"])}
+    body.update({k: _num(payload[k]) for k in need[1:]})
+    path = Path(out) / SEALED_FILE
+    with path.open("x", encoding="utf-8") as handle:
+        handle.write(json.dumps(body, sort_keys=True) + "\n")
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def open_sealed(out: Path, endpoint_done: bool) -> dict:
+    """Write SEALED_OPENED.json (exclusive) only after the endpoint result exists."""
+    if endpoint_done is not True:
+        raise C1GateFailure("INVALID", "sealed file opened before the endpoint was written")
+    sealed = Path(out) / SEALED_FILE
+    sha = hashlib.sha256(sealed.read_bytes()).hexdigest()
+    path = Path(out) / OPENED_FILE
+    with path.open("x", encoding="utf-8") as handle:
+        handle.write(json.dumps({"sealed_sha256": sha}, sort_keys=True) + "\n")
+    return {"sealed_sha256": sha, "opened_sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+# ------------------------------------------------------------------------------------ NUM-CERT
+def load_num_cert(path: Path | None = None) -> dict:
+    """The NUM-CERT table {"eps": {stat: bound}} written by J-B1; values are never invented."""
+    p = Path(path) if path is not None else NUM_CERT_PATH
+    if not p.is_file():
+        raise C1GateFailure("INCONCLUSIVE/NUMERICAL", f"NUM-CERT table {p.name} absent")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def eps_for(stat_name: str, ctx: dict) -> float:
+    """Certified bound of a statistic; ctx = {"table": loaded table or None}."""
+    table = ctx.get("table") if ctx else None
+    table = table if table is not None else load_num_cert()
+    eps = table.get("eps", {})
+    if stat_name not in eps or not np.isfinite(eps[stat_name]):
+        fam = est.ESTIMANDS[stat_name].family if stat_name in est.ESTIMANDS else "unknown"
+        raise C1GateFailure("INCONCLUSIVE/NUMERICAL", f"no certified bound for {stat_name} ({fam})")
+    return float(eps[stat_name])

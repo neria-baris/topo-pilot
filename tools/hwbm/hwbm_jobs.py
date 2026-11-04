@@ -48,6 +48,7 @@ from hwbm_registry import (  # noqa: F401
     t_pre,
     world_process,
 )
+from hwbm_s0 import gate as s0_gate
 
 from topo_pilot.contracts import SeedTree
 
@@ -316,6 +317,7 @@ def run_stage(ctx: StageContext, env: dict) -> dict:
            "REL": lambda: stage_REL(ctx, env, log), "E2": lambda: stage_E2(ctx, env, log),
            "EXPORT": lambda: stage_export(ctx, env, log)}
     try:
+        s0_gate(ctx, log)
         res = fns[ctx.stage]()
     except C1GateFailure as exc:
         fail = {"job": ctx.job_id, "stage": ctx.stage, "gate": log.names[-1] if log.names else None,
@@ -332,9 +334,7 @@ def run_stage(ctx: StageContext, env: dict) -> dict:
            "outputs": outputs, "cpu_s": float(time.process_time() - t0),
            "meter": {"adapter": "hwbm-meter-1", "max_cpu": ctx.max_cpu,
                      "output_cap": cfg.OUTPUT_CAP, "memory_cap": cfg.MEMORY_JOB_CAP,
-                     "memory_cap_scope": "job (winjob.JobMemoryLimit, enforced)",
-                     "process_memory_ruled": cfg.MEMORY_PROCESS_RULED,
-                     "process_memory_enforced": False},
+                     "memory_cap_scope": "job (winjob.JobMemoryLimit, enforced)"},
            "n_star": res.get("n_star"), "registry": res.get("registry"),
            "sealed_sha256": res.get("sealed_sha256"),
            "opened_sha256": res.get("opened_sha256"), "started_utc": started,

@@ -22,11 +22,8 @@ SCHEMA = "hwbm-freeze-v1"
 TRACKED = ("tools/hwbm", "tests/hwbm")
 API_CONTRACT = "tools/hwbm/API_CONTRACT.md"
 INVENTORY = "tools/hwbm/registry_inventory.json"
-MEMORY_RULING = {"memory_cap_job_bytes": cfg.MEMORY_JOB_CAP, "memory_cap_job_enforced_by": (
-    "winjob.JobMemoryLimit (LIMIT_JOB_MEMORY) set by k4b_meter_bind.bind"),
-    "memory_cap_process_bytes_ruled": cfg.MEMORY_PROCESS_RULED,
-    "memory_cap_process_enforced": False,
-    "memory_cap_process_checked_by": "PeakProcessMemoryUsed, dry stage measure"}
+MEMORY = {"memory_cap_job_bytes": cfg.MEMORY_JOB_CAP, "memory_cap_job_enforced_by": (
+    "winjob.JobMemoryLimit (LIMIT_JOB_MEMORY) set by k4b_meter_bind.bind")}
 
 
 def _git(repo, *args) -> bytes:
@@ -50,20 +47,33 @@ def design_sha(design_path, design_sha_path) -> str:
     return got
 
 
-def freeze_hwbm(store, repo, h_exec, design_path, design_sha_path, dry_report, pf_record,
-                stage_measure=None, reuse_paths=()) -> dict:
+def implementation_sha256(repo, h_exec) -> str:
+    """sha256 of the sorted {path: sha256} map of tools/hwbm and tests/hwbm at h_exec."""
+    repo = Path(repo)
+    names = _git(repo, "ls-tree", "-r", "--name-only", h_exec, "--", *TRACKED)
+    files = {p: _sha(_git(repo, "show", f"{h_exec}:{p}"))
+             for p in names.decode("utf-8").splitlines() if p}
+    return _sha(json.dumps(files, sort_keys=True).encode())
+
+
+def freeze_hwbm(store, repo, h_exec, design_path, design_sha_path, request_path, dry_report,
+                pf_record, stage_measure=None, reuse_paths=(), name="FREEZE.json") -> dict:
     store, repo = Path(store), Path(repo)
     names = _git(repo, "ls-tree", "-r", "--name-only", h_exec, "--", *TRACKED)
     files = {p: _sha(_git(repo, "show", f"{h_exec}:{p}"))
              for p in names.decode("utf-8").splitlines() if p}
     impl = _sha(json.dumps(files, sort_keys=True).encode())
     dry = json.loads(Path(dry_report).read_text(encoding="utf-8"))
-    if dry.get("implementation_sha256") not in (None, impl):
-        raise C1GateFailure(BINDING, "dry report implementation_sha256 differs")
+    if dry.get("implementation_sha256") != impl:
+        raise C1GateFailure(BINDING, "dry report implementation_sha256 absent or differs")
+    if not reuse_paths:
+        raise C1GateFailure(BINDING, "reuse table is empty (hwbm_s0.reuse_files())")
     reuse = {p: _sha(_git(repo, "show", f"{h_exec}:{p}")) for p in reuse_paths}
     rec = {"schema": SCHEMA, "h_exec": h_exec, "implementation_files": files,
            "implementation_sha256": impl,
+           "protocol_path": str(design_path),
            "protocol_sha256": design_sha(design_path, design_sha_path),
+           "request_path": str(request_path), "request_sha256": _file_sha(request_path),
            "api_contract_sha256": files.get(API_CONTRACT) or _sha(
                _git(repo, "show", f"{h_exec}:{API_CONTRACT}")),
            "inventory_sha256": files.get(INVENTORY) or _sha(
@@ -73,8 +83,8 @@ def freeze_hwbm(store, repo, h_exec, design_path, design_sha_path, dry_report, p
            "stage_measure_record": ({"file": Path(stage_measure).name,
                                      "sha256": _file_sha(stage_measure)}
                                     if stage_measure else None),
-           "reuse_sha256": reuse, "memory": MEMORY_RULING, "environment": environment(),
+           "reuse_sha256": reuse, "memory": MEMORY, "environment": environment(),
            "created_utc": utc()}
-    with (store / "FREEZE.json").open("x", encoding="utf-8", newline="\n") as fh:
+    with (store / name).open("x", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(rec, indent=1, sort_keys=True, default=str) + "\n")
     return rec

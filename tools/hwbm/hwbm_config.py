@@ -66,7 +66,6 @@ DELTA: Final = {"increment": 2 * M_MARGIN, "E1": 0.05, "E_prec": 0.05, "dE": M_M
                 "mode_retention": 0.05, "coverage": 0.10}
 OUTPUT_CAP: Final = 16 * 1024**3
 MEMORY_JOB_CAP: Final = 12 * 1024**3  # winjob.JobMemoryLimit, the enforced job-wide cap
-MEMORY_PROCESS_RULED: Final = 3 * 1024**3  # design cap per process; checked, not enforced
 N_CELLS: Final = 12
 N_STATES: Final = 144
 D_MODEL: Final = 128

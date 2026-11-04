@@ -1,0 +1,186 @@
+"""HWBM registry adapter: own-draw projection, the frozen folder inventory, the sources override
+for hwsg_registry.build, separation checks and the namespace search (API_CONTRACT.md section 15;
+design D section 12). The registry never opens sealed/, payload.npz or state.pt; path-opening
+goes through hwsg_config.guard/read_json/read_bytes.
+"""
+
+from __future__ import annotations  # noqa: I001
+
+import hashlib
+import json
+import os
+import re
+from collections.abc import Iterable
+from itertools import combinations
+from pathlib import Path
+
+import hwbm_config as cfg  # first: the sys.path convention
+
+# isort: split
+import hwsc_registry
+import hwsg_config as gc
+import hwsg_registry
+import numpy as np
+from c1_records import C1GateFailure
+
+STORE_NAME = "hwbm-store"
+INCOMPLETE = "INCONCLUSIVE/REGISTRY_INCOMPLETE"
+LINEAGE = "FAIL_TECHNICAL/LINEAGE"
+INVENTORY_PATH = Path(__file__).resolve().parent / "registry_inventory.json"
+ARCHIVE = Path("X:/Downloads/topo-archive")
+ROLES = ("oracle_fit", "oracle_feas", "cal", "val", "test")
+VERSIONS = tuple(hwsg_registry.REG["versions"])
+TEXT_SUFFIXES = (".py", ".md", ".json", ".txt", ".toml", ".yaml", ".yml", ".cfg", ".sh")
+
+
+def own_draw(path) -> bool:
+    """.../hwbm-store/worlds/<w>/stages/S3|S7/HIST_*.npz (copy of the hwsg_config._own_draw
+    pattern)."""
+    s = str(path).replace("\\", "/")
+    return (f"/{STORE_NAME}/worlds/" in s and s.endswith(".npz")
+            and ("/stages/S3/HIST_" in s or "/stages/S7/HIST_" in s))
+
+
+def certificate_inv(inv: dict) -> dict:
+    """The inventory without the own store's E1/E2 draw tables (hwsg_config.certificate_inv
+    pattern)."""
+    row = inv.get(STORE_NAME)
+    if not isinstance(row, dict):
+        return inv
+    row = dict(row, history_files=[f for f in row.get("history_files", []) if not own_draw(f)],
+               history_shapes={k: v for k, v in row.get("history_shapes", {}).items()
+                               if not own_draw(k)})
+    return dict(inv, **{STORE_NAME: row})
+
+
+def _top_names(p: Path) -> list:
+    return sorted(x.name for x in Path(p).iterdir() if x.is_dir()) if Path(p).is_dir() else []
+
+
+def inventory_table(root: Path, scratch: Path | None = None, table_path: Path | None = None
+                    ) -> dict:
+    """Every top-level folder of root and of topo-scratch must be covered by name in the frozen
+    table (registry_inventory.json: {"root": [...], "scratch": [...], "scratch_prefixes": [...]});
+    an unknown folder, a missing table or a present HWSUS path fails closed."""
+    tp = Path(table_path) if table_path is not None else INVENTORY_PATH
+    if not tp.is_file():
+        raise C1GateFailure(INCOMPLETE, f"frozen inventory table {tp.name} absent")
+    raw = tp.read_bytes()
+    tab = json.loads(raw.decode("utf-8"))
+    sc = Path(gc.SCRATCH if scratch is None else scratch)
+    out = {"root": _top_names(root), "scratch": _top_names(sc),
+           "sha256": hashlib.sha256(raw).hexdigest()}
+    for label, names in (("root", out["root"]), ("scratch", out["scratch"])):
+        known = set(tab.get(label, ()))
+        pre = tuple(tab.get(f"{label}_prefixes", ()))
+        bad = [n for n in names if n not in known and not n.startswith(pre or ("\0",))]
+        if bad:
+            raise C1GateFailure(INCOMPLETE, f"unlisted {label} folders: {bad}")
+        hw = [n for n in names if cfg.hwsus_forbidden(n) or n.lower().startswith("hwsus")]
+        if hw:
+            raise C1GateFailure(INCOMPLETE, f"HWSUS paths present (absent-expected): {hw}")
+    return out
+
+
+def source_archive(archive: Path) -> dict:
+    """Digests of history arrays under topo-archive through the inherited token reader."""
+    out = hwsg_registry._new()
+    if not Path(archive).is_dir():
+        return hwsg_registry._close(out)
+    for f in hwsc_registry._walk_arrays(Path(archive), None):
+        try:
+            hwsc_registry._token_file(f, out)
+        except Exception as exc:  # noqa: BLE001
+            out["other"].append({"path": str(f), "reason": f"unreadable {exc!r}"})
+    return hwsg_registry._close(out)
+
+
+def hwbm_sources(root, scratch, worlds) -> dict:
+    """The sources_fn override for hwsg_registry.build: hwsg-store through its obligation,
+    topo-archive through the token reader, the frozen inventory check, and no own-draw rows (the
+    own roles of this study live in hwbm-store and are covered by separation())."""
+    root_p = Path(root)
+
+    def dry():
+        res = hwsg_registry._merge(hwsg_registry._new(), hwsc_registry.source_dry())
+        for fn in (lambda: hwsg_registry.source_hwsc(root_p / "hwsc-store"),
+                   lambda: hwsg_registry.source_obligation(root_p / "hwsu-store"),
+                   lambda: hwsg_registry.source_obligation(root_p / "hwsd-store"),
+                   lambda: hwsg_registry.source_obligation(root_p / "hwsg-store"),
+                   lambda: hwsg_registry.source_scratch_g(scratch, None),
+                   lambda: source_archive(ARCHIVE)):
+            hwsg_registry._merge(res, fn())
+        res["status"] = hwsg_registry._close(res)["status"]
+        return res
+
+    def inventory(readers):
+        inventory_table(root_p, scratch)
+        return hwsg_registry.inventory_g(root_p, readers)
+
+    return {"dry": dry, "inventory": inventory,
+            "own": lambda: hwsg_registry._close(hwsg_registry._new())}
+
+
+def build_registry(version: str, out_dir, root, scratch, worlds, extra=None) -> dict:
+    if version not in VERSIONS:
+        raise ValueError(f"registry version {version!r} not in {VERSIONS}")
+    man = hwsg_registry.build(version, out_dir, root=root, scratch=scratch, worlds=worlds,
+                              extra=extra, sources_fn=hwbm_sources)
+    table = inventory_table(Path(root), Path(scratch))
+    add = {"hwbm_inventory_sha256": table["sha256"],
+           "namespace_search": namespace_search(cfg.REPO, [str(v) for v in cfg.MASTERS.values()],
+                                                ()),
+           "own_draw_projection": []}
+    path = Path(out_dir) / f"HWBM_ADDITIONS_{version}.json"
+    with path.open("x", encoding="utf-8") as fh:
+        fh.write(json.dumps(add, sort_keys=True) + "\n")
+    return {**man, **add}
+
+
+def _digest_set(t) -> tuple:
+    t = hwsg_registry._table(t)
+    return set(np.asarray(t["digest"]).astype(str).tolist()), \
+        set(np.asarray(t["seq_ids"]).tolist())
+
+
+def separation(reg, tables_by_world: dict) -> dict:
+    """hwsg_registry.separation_g plus the within-HWBM disjointness of the roles of each world
+    (H2, H2F, O-8); any collision is FAIL_TECHNICAL/LINEAGE and nothing is redrawn."""
+    coll = {}
+    for w, tabs in tables_by_world.items():
+        sets = {r: _digest_set(t) for r, t in tabs.items() if r in ROLES}
+        for a, b in combinations(sorted(sets), 2):
+            n = len(sets[a][0] & sets[b][0]) + len(sets[a][1] & sets[b][1])
+            coll[f"{w}:{a}_{b}"] = n
+    base = hwsg_registry.separation_g(reg, tables_by_world)
+    bad = sum(coll.values())
+    status = LINEAGE if bad or base["status"] == LINEAGE else base["status"]
+    return {"status": status, "within_collisions": coll, "collisions": bad, "base": base}
+
+
+def namespace_search(tree_root: Path, tokens: Iterable[str], exclude: Iterable[str]) -> list:
+    """Whole-token search of tools, src and tests under tree_root (not .git, not the public
+    summary paths, never an excluded path); hits are {"path", "line", "token"}."""
+    root = Path(tree_root)
+    ex = tuple(str(e).replace("\\", "/").strip("/") for e in exclude)
+    pats = [(t, re.compile(rf"(?<!\w){re.escape(str(t))}(?!\w)")) for t in tokens]
+    hits = []
+    for sub in ("tools", "src", "tests"):
+        for folder, dirs, files in os.walk(root / sub):
+            here = Path(folder)
+            rel_dir = here.relative_to(root).as_posix()
+            dirs[:] = sorted(d for d in dirs if d != ".git" and not gc.public_summary(here / d)
+                             and not any((f"{rel_dir}/{d}").startswith(e) for e in ex if e))
+            for n in sorted(files):
+                p = here / n
+                rel = p.relative_to(root).as_posix()
+                if p.suffix not in TEXT_SUFFIXES or any(rel.startswith(e) for e in ex if e):
+                    continue
+                if gc.public_summary(p) or p.stat().st_size > 5_000_000:
+                    continue
+                for i, line in enumerate(p.read_text(encoding="utf-8", errors="ignore")
+                                         .splitlines(), 1):
+                    for t, pat in pats:
+                        if pat.search(line):
+                            hits.append({"path": rel, "line": i, "token": str(t)})
+    return hits

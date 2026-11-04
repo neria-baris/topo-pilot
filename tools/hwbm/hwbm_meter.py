@@ -45,11 +45,14 @@ def _check_bound(max_cpu: float) -> float:
 
 
 def rewrite_argv(argv: list, max_cpu: float) -> list:
-    """Drop every --max-cpu/--max-wall (both forms) and insert the finite CPU bound and an
-    infinite wall bound before the first `--` (or append them)."""
+    """Drop every --max-cpu/--max-wall (both forms) from the meter's part of argv (before the
+    first `--`) and insert the finite CPU bound and an infinite wall bound there. The child
+    command after `--` is passed through unchanged (it may carry its own --max-cpu)."""
     bound = _check_bound(max_cpu)
+    argv = list(argv)
+    head, tail = (argv[:argv.index("--")], argv[argv.index("--"):]) if "--" in argv else (argv, [])
     out, skip = [], False
-    for a in argv:
+    for a in head:
         if skip:
             skip = False
             continue
@@ -59,11 +62,7 @@ def rewrite_argv(argv: list, max_cpu: float) -> list:
         if a.startswith(("--max-cpu=", "--max-wall=")):
             continue
         out.append(a)
-    flags = ["--max-cpu", repr(bound), "--max-wall", "inf"]
-    if "--" in out:
-        i = out.index("--")
-        return out[:i] + flags + out[i:]
-    return out + flags
+    return out + ["--max-cpu", repr(bound), "--max-wall", "inf"] + tail
 
 
 def watchdog_for(stage: str, n_star: int | None = None, world_count: int = 1) -> float:
@@ -110,9 +109,39 @@ def make_limiter(op_marker, disk=k4b_meter_bind.disk_reason, legacy=None, clock=
     return k4b_meter_bind.make_limiter(op_marker, disk=disk, legacy=legacy, clock=clock)
 
 
+LEDGER_SCHEMA = "x4-oracle-profile-ledger-v1"
+
+
+def prepare_store(store, worker_session) -> dict:
+    """Idempotently pre-create the empty cpu_ledger.json (the inherited schema) and the
+    RUN.lock {"session": worker_session} the inherited meter needs on a first launch. An existing
+    ledger is never touched; a RUN.lock of a different session is never overwritten (fails
+    closed with INCONCLUSIVE/AUTHORITY). Returns what was created."""
+    store, made = Path(store), []
+    store.mkdir(parents=True, exist_ok=True)
+    ledger, lock = store / "cpu_ledger.json", store / "RUN.lock"
+    if not ledger.exists():
+        empty = {"schema": LEDGER_SCHEMA, "cumulative_cpu_s": 0.0, "cumulative_measured_cpu_s": 0.0,
+                 "cumulative_tail_allowance_s": 0.0, "entries": []}
+        with ledger.open("x", encoding="utf-8", newline="\n") as handle:
+            handle.write(json.dumps(empty, indent=1, sort_keys=True) + "\n")
+        made.append(ledger.name)
+    if lock.exists():
+        text = lock.read_text(encoding="utf-8", errors="replace")
+        if str(worker_session) not in text:  # the same test main() applies after the bind
+            raise C1GateFailure("INCONCLUSIVE/AUTHORITY",
+                                f"RUN.lock belongs to another session, not {worker_session!r}")
+    else:
+        with lock.open("x", encoding="utf-8", newline="\n") as handle:
+            handle.write(json.dumps({"session": str(worker_session)}) + "\n")
+        made.append(lock.name)
+    return {"created": made}
+
+
 def child_env(job, store, base=None) -> dict:
     env = dict(os.environ if base is None else base)
     tmp = f"{str(store).replace(chr(92), '/')}/tmp-{job}"
+    Path(tmp).mkdir(parents=True, exist_ok=True)  # the child's TEMP folder must exist (F-11)
     env.update(TEMP=tmp, TMP=tmp, TMPDIR=tmp)
     for var in meter.THREAD_VARS:
         env[var] = "1"
@@ -174,6 +203,11 @@ def main() -> int:
         return 2
     rel = verify_release(release, kind or "A", task or "", session or "", proto)
     out = Path(store or STORE_TEMP)
+    try:
+        prepare_store(out, rel["worker_session"])
+    except C1GateFailure as exc:
+        print(f"hwbm_meter: {exc.status}: {exc.reason}", file=sys.stderr)
+        return 3
     bind(rel["job_id"], rel["task_sha256"], out, rel["worker_session"], bound)
     if meter.LOCK.exists() and rel["worker_session"] not in meter.LOCK.read_text("utf-8"):
         print("hwbm_meter: RUN.lock identity differs from the release", file=sys.stderr)

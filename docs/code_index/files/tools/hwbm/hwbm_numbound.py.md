@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_numbound.py](../../../../../tools/hwbm/hwbm_numbound.py)
 - Kind: python
-- Lines: 331
+- Lines: 332
 
 ## Module docstring
 
@@ -16,8 +16,8 @@
 - `import hwbm_estimands` -> [tools/hwbm/hwbm_estimands.py](hwbm_estimands.py.md) (line 22, via same directory)
 - `import hwbm_numties` -> [tools/hwbm/hwbm_numties.py](hwbm_numties.py.md) (line 23, via same directory)
 - `from hwbm_numblocks import SAFETY, U, eta_bound, gamma, ln_bound, ln_mediated_bound, logits_bound, softmax_bound` -> [tools/hwbm/hwbm_numblocks.py](hwbm_numblocks.py.md) (line 25, via same directory)
-- `import hwbm_stage_o` -> [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 286, via same directory) (inside a function)
-- `import hwbm_inference` -> [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 309, via same directory) (inside a function)
+- `import hwbm_stage_o` -> [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 287, via same directory) (inside a function)
+- `import hwbm_inference` -> [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 310, via same directory) (inside a function)
 
 ### External (third-party)
 
@@ -75,8 +75,8 @@
 - **function `_err`** [L214-216]: `def _err(row_err, key, x, idx)`
 - **function `_ratio`** [L219-229]: `def _ratio(rows, row_err, name, idx) -> tuple`
 - **function `_mean_bound`** [L232-233]: `def _mean_bound(x, ex) -> float`
-- **function `theta_bound`** [L236-280]: `def theta_bound(rows: dict, V: dict, idx=None, row_err: dict | None = None, V_err: dict | None = None) -> np.ndarray` - eps_run of the 28 statistics of hwbm_estimands.theta_from_rows (same rows, V, idx), in
-- **function `theta_o_bound`** [L283-299]: `def theta_o_bound(per: dict, tag, idx=None) -> np.ndarray` - eps_run of the stage-O statistics (hwbm_stage_o.theta_o, O_NAMES order), SAFETY included;
-- **function `scoped_eps`** [L303-325]: `def scoped_eps(env, names, run: dict | None = None) -> tuple` - ({name: eps_used}, numerical families). eps_used =
-- **function `over_limit`** [L328-331]: `def over_limit(run: dict) -> dict` - {name: eps_run} of the statistics that are not executable: eps_run (or nan) above M/100,
+- **function `theta_bound`** [L236-281]: `def theta_bound(rows: dict, V: dict, idx=None, row_err: dict | None = None, V_err: dict | None = None) -> np.ndarray` - eps_run of the 28 statistics of hwbm_estimands.theta_from_rows (same rows, V, idx), in
+- **function `theta_o_bound`** [L284-300]: `def theta_o_bound(per: dict, tag, idx=None) -> np.ndarray` - eps_run of the stage-O statistics (hwbm_stage_o.theta_o, O_NAMES order), SAFETY included;
+- **function `scoped_eps`** [L304-326]: `def scoped_eps(env, names, run: dict | None = None) -> tuple` - ({name: eps_used}, numerical families). eps_used =
+- **function `over_limit`** [L329-332]: `def over_limit(run: dict) -> dict` - {name: eps_run} of the statistics that are not executable: eps_run (or nan) above M/100,
 

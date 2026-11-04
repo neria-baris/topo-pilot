@@ -394,7 +394,7 @@
 | `test_k_L_and_k_P_strict` | test | `test_k_L_and_k_P_strict` | [tests/hwsd/test_a_onsets_order.py:130](../../tests/hwsd/test_a_onsets_order.py#L130) |  |
 | `test_k_y_sign_rule` | test | `test_k_y_sign_rule` | [tests/c2_readout/test_b_policy.py:268](../../tests/c2_readout/test_b_policy.py#L268) |  |
 | `test_k_y_sign_rule_with_the_tie_going_to_minus_one` | test | `test_k_y_sign_rule_with_the_tie_going_to_minus_one` | [tests/c2_readout/test_a_oracle.py:102](../../tests/c2_readout/test_a_oracle.py#L102) |  |
-| `test_kappa_e_ambiguous_rows_reach_theta_o_bound` | test | `test_kappa_e_ambiguous_rows_reach_theta_o_bound` | [tests/hwbm/test_m_near_ties.py:168](../../tests/hwbm/test_m_near_ties.py#L168) |  |
+| `test_kappa_e_ambiguous_rows_reach_theta_o_bound` | test | `test_kappa_e_ambiguous_rows_reach_theta_o_bound` | [tests/hwbm/test_m_near_ties.py:169](../../tests/hwbm/test_m_near_ties.py#L169) |  |
 | `test_kappa_is_known_exactly` | test | `test_kappa_is_known_exactly` | [tests/k4b/test_a_lemma_t.py:92](../../tests/k4b/test_a_lemma_t.py#L92) |  |
 | `test_kappa_leak_and_canonical_angles` | test | `test_kappa_leak_and_canonical_angles` | [tests/c2_nd/test_a_identity.py:230](../../tests/c2_nd/test_a_identity.py#L230) |  |
 | `test_kappa_nu_population_covariance_and_eligible_mean` | test | `test_kappa_nu_population_covariance_and_eligible_mean` | [tests/c1prime/test_a_eligibility_support.py:76](../../tests/c1prime/test_a_eligibility_support.py#L76) |  |
@@ -679,7 +679,7 @@
 | `test_log_softmax_form_differs_from_logit_form_by_the_normaliser_term` | test | `test_log_softmax_form_differs_from_logit_form_by_the_normaliser_term` | [tests/c1prime/test_b_identities.py:191](../../tests/c1prime/test_b_identities.py#L191) |  |
 | `test_log_tables_small_q_complete_and_correctly_rounded` | test | `test_log_tables_small_q_complete_and_correctly_rounded` | [tests/x6_stage1/test_a_numerics.py:95](../../tests/x6_stage1/test_a_numerics.py#L95) |  |
 | `test_logit_difference_form_is_the_exact_rational_on_dyadic_fixture` | test | `test_logit_difference_form_is_the_exact_rational_on_dyadic_fixture` | [tests/c1prime/test_b_identities.py:87](../../tests/c1prime/test_b_identities.py#L87) |  |
-| `test_logit_discrepancy_enlarges_dp` | test | `test_logit_discrepancy_enlarges_dp` | [tests/hwbm/test_m_near_ties.py:180](../../tests/hwbm/test_m_near_ties.py#L180) |  |
+| `test_logit_discrepancy_enlarges_dp` | test | `test_logit_discrepancy_enlarges_dp` | [tests/hwbm/test_m_near_ties.py:181](../../tests/hwbm/test_m_near_ties.py#L181) |  |
 | `test_logit_form_equals_log_softmax_form_exactly_when_sum_d_is_zero` | test | `test_logit_form_equals_log_softmax_form_exactly_when_sum_d_is_zero` | [tests/c1prime/test_b_identities.py:132](../../tests/c1prime/test_b_identities.py#L132) |  |
 | `test_logit_policy_table` | test | `test_logit_policy_table` | [tests/c1prime/test_a_gates.py:93](../../tests/c1prime/test_a_gates.py#L93) |  |
 | `test_logits32_equals_activation_extractor_bitwise` | test | `test_logits32_equals_activation_extractor_bitwise` | [tests/hwsb/test_b_e4path.py:187](../../tests/hwsb/test_b_e4path.py#L187) |  |
@@ -938,7 +938,7 @@
 | `test_natural_prefix_rule_independent` | test | `test_natural_prefix_rule_independent` | [tests/x6_stage1/test_a_designed.py:199](../../tests/x6_stage1/test_a_designed.py#L199) |  |
 | `test_nb_static_refuses` | test | `test_nb_static_refuses` | [tests/x6_stage1/test_b_nb_s0_ops.py:153](../../tests/x6_stage1/test_b_nb_s0_ops.py#L153) |  |
 | `test_near_threshold_plus_fail_is_inconclusive` | test | `test_near_threshold_plus_fail_is_inconclusive` | [tests/analysis/test_x5_context.py:126](../../tests/analysis/test_x5_context.py#L126) |  |
-| `test_near_tie_1e10_with_1e9_discrepancy_is_never_silently_decided` | test | `test_near_tie_1e10_with_1e9_discrepancy_is_never_silently_decided` | [tests/hwbm/test_m_near_ties.py:188](../../tests/hwbm/test_m_near_ties.py#L188) |  |
+| `test_near_tie_1e10_with_1e9_discrepancy_is_never_silently_decided` | test | `test_near_tie_1e10_with_1e9_discrepancy_is_never_silently_decided` | [tests/hwbm/test_m_near_ties.py:189](../../tests/hwbm/test_m_near_ties.py#L189) |  |
 | `test_near_unit_gap_is_inconclusive` | test | `test_near_unit_gap_is_inconclusive` | [tests/analysis/test_x5_context.py:122](../../tests/analysis/test_x5_context.py#L122) |  |
 | `test_nearest_partners_excludes_self_duplicates_and_other_symbols` | test | `test_nearest_partners_excludes_self_duplicates_and_other_symbols` | [tests/analysis/test_horizon.py:139](../../tests/analysis/test_horizon.py#L139) |  |
 | `test_nec_known_cancellation_is_low_aligned_not_necessary` | test | `test_nec_known_cancellation_is_low_aligned_not_necessary` | [tests/c2_nd/test_a_known.py:103](../../tests/c2_nd/test_a_known.py#L103) |  |
@@ -2943,7 +2943,7 @@
 | `theta_bound` | function | `theta_bound` | [tools/hwbm/hwbm_numbound.py:236](../../tools/hwbm/hwbm_numbound.py#L236) | eps_run of the 28 statistics of hwbm_estimands.theta_from_rows (same rows, V, idx), in |
 | `theta_from_rows` | function | `theta_from_rows` | [tools/hwbm/hwbm_estimands.py:192](../../tools/hwbm/hwbm_estimands.py#L192) | The 28 statistics, in the fixed order of ESTIMANDS, on all rows (idx None) or the rows |
 | `theta_o` | function | `theta_o` | [tools/hwbm/hwbm_stage_o.py:51](../../tools/hwbm/hwbm_stage_o.py#L51) |  |
-| `theta_o_bound` | function | `theta_o_bound` | [tools/hwbm/hwbm_numbound.py:283](../../tools/hwbm/hwbm_numbound.py#L283) | eps_run of the stage-O statistics (hwbm_stage_o.theta_o, O_NAMES order), SAFETY included; |
+| `theta_o_bound` | function | `theta_o_bound` | [tools/hwbm/hwbm_numbound.py:284](../../tools/hwbm/hwbm_numbound.py#L284) | eps_run of the stage-O statistics (hwbm_stage_o.theta_o, O_NAMES order), SAFETY included; |
 | `threshold_arrays` | function | `threshold_arrays` | [tools/c2_readout/c2_attrib.py:260](../../tools/c2_readout/c2_attrib.py#L260) | Z010, Z050, Vabs, Vrand of one pair() result (x pair, E_x). |
 | `threshold_law` | function | `threshold_law` | [tools/x4_circle_history/process_law.py:147](../../tools/x4_circle_history/process_law.py#L147) | Exact law of j = min(#{i: c'_i <= u}, V-1) for u on the 2^-53 grid, c' clamped to [0, 1]. |
 | `through_oracle` | function | `through_oracle` | [tests/circle_history/test_builder_v24_stages.py:76](../../tests/circle_history/test_builder_v24_stages.py#L76) |  |
@@ -2986,6 +2986,7 @@
 | `to_json_dict` | method | `ArtifactMeta.to_json_dict` | [src/topo_pilot/contracts/base.py:49](../../src/topo_pilot/contracts/base.py#L49) | Plain-JSON form for ``meta.json``. |
 | `to_named` | function | `to_named` | [tests/c1prime/test_a_oracle_named.py:84](../../tests/c1prime/test_a_oracle_named.py#L84) |  |
 | `to_payload` | method | `Artifact.to_payload` | [src/topo_pilot/contracts/base.py:125](../../src/topo_pilot/contracts/base.py#L125) | Split the artifact into ``(arrays, extra)``; blob fields appear in ``arrays`` as |
+| `toggle_bound` | function | `toggle_bound` | [tools/hwbm/hwbm_numties.py:145](../../tools/hwbm/hwbm_numties.py#L145) | Exact bound of \|N'/D' - N/D\| when k rows toggle (each \|num\| <= maxnum, den <= maxden): |
 | `tok` | function | `tok` | [tests/x6_stage0/test_x6_stage0.py:70](../../tests/x6_stage0/test_x6_stage0.py#L70) |  |
 | `tok` | function | `tok` | [tools/x6_stage0/x6_model.py:72](../../tools/x6_stage0/x6_model.py#L72) |  |
 | `token` | function | `token` | [tools/x2a_stage0/x2a_model.py:51](../../tools/x2a_stage0/x2a_model.py#L51) |  |

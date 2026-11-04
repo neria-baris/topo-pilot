@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_numties.py](../../../../../tools/hwbm/hwbm_numties.py)
 - Kind: python
-- Lines: 151
+- Lines: 157
 
 ## Module docstring
 
@@ -67,6 +67,7 @@
 - **function `p_decisions`** [L100-106]: `def p_decisions(p_plus, p_nat, p_minus, dlogit=None) -> tuple` - (entropy order, its ambiguity, mode retention, its ambiguity) of the model p arrays with
 - **function `fraction_row_errs`** [L109-119]: `def fraction_row_errs(iv: dict, safety: float) -> dict` - Per-row errors of the fraction rows of hwbm_estimands.row_arrays: 1 on an ambiguous row,
 - **function `_unmasked_terms`** [L122-131]: `def _unmasked_terms(iv: dict) -> dict` - Per-row A_rad terms computed WITHOUT the eligibility mask (job 0302 fix of the 0301
-- **function `a_rad_elig_terms`** [L134-144]: `def a_rad_elig_terms(row_err: dict, sel, theta_a: float, theta_pl: float) -> tuple` - Max row term, over the ambiguous eligibility rows whatever their current mask, of A_rad
-- **function `limit_for`** [L147-150]: `def limit_for(name: str) -> float` - Fraction statistics: M (up to 1 % ambiguous rows); every other statistic: M/100.
+- **function `a_rad_elig_terms`** [L134-142]: `def a_rad_elig_terms(row_err: dict, sel) -> dict` - Over the ambiguous eligibility rows, whatever their current mask (unmasked terms of
+- **function `toggle_bound`** [L145-150]: `def toggle_bound(k: float, D: float, maxnum: float, maxden: float, theta: float) -> float` - Exact bound of |N'/D' - N/D| when k rows toggle (each |num| <= maxnum, den <= maxden):
+- **function `limit_for`** [L153-156]: `def limit_for(name: str) -> float` - Fraction statistics: M (up to 1 % ambiguous rows); every other statistic: M/100.
 

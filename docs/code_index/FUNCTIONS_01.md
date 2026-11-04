@@ -3008,7 +3008,7 @@
 | `A_logsoftmax` | function | `A_logsoftmax` | [tools/c1prime/c1_endpoint.py:50](../../tools/c1prime/c1_endpoint.py#L50) | The log-softmax definition (secondary quantities and checks only). |
 | `a_rad` | function | `a_rad` | [tools/hwbm/hwbm_intervention.py:67](../../tools/hwbm/hwbm_intervention.py#L67) |  |
 | `a_rad_bound` | function | `a_rad_bound` | [tools/hwbm/hwbm_numbound.py:148](../../tools/hwbm/hwbm_numbound.py#L148) | hwbm_intervention.a_rad (sum dp.d / sum d.d over the eligible rows). |
-| `a_rad_elig_terms` | function | `a_rad_elig_terms` | [tools/hwbm/hwbm_numties.py:134](../../tools/hwbm/hwbm_numties.py#L134) | Max row term, over the ambiguous eligibility rows whatever their current mask, of A_rad |
+| `a_rad_elig_terms` | function | `a_rad_elig_terms` | [tools/hwbm/hwbm_numties.py:134](../../tools/hwbm/hwbm_numties.py#L134) | Over the ambiguous eligibility rows, whatever their current mask (unmasked terms of |
 | `above_s` | function | `above_s` | [tests/hwsd/test_a_hwsd_ref.py:99](../../tests/hwsd/test_a_hwsd_ref.py#L99) |  |
 | `above_s` | function | `above_s` | [tools/hwsd/hwsd_statements.py:34](../../tools/hwsd/hwsd_statements.py#L34) |  |
 | `above_s_ok` | function | `above_s_ok` | [tests/hwsd/test_a_hwsd_ref.py:107](../../tests/hwsd/test_a_hwsd_ref.py#L107) |  |
@@ -4996,3 +4996,4 @@
 | `history` | method | `SequenceLayout.history` | [src/topo_pilot/contracts/layout.py:63](../../src/topo_pilot/contracts/layout.py#L63) | The history seen at position ``p``: ``w_1..w_p`` (empty for ``p = 0``), int64. |
 | `history` | function | `history` | [tests/hwsb/test_b_e4path.py:176](../../tests/hwsb/test_b_e4path.py#L176) |  |
 | `history_digests` | function | `history_digests` | [tools/x4_circle_history/scores.py:49](../../tools/x4_circle_history/scores.py#L49) |  |
+| `history_generator` | function | `history_generator` | [tools/c1prime/c1_data.py:23](../../tools/c1prime/c1_data.py#L23) |  |

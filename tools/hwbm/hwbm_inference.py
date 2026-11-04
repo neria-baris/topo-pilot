@@ -24,7 +24,7 @@ from c1_records import C1GateFailure
 
 SEALED_FILE = "SEALED_VALIDATION.json"
 OPENED_FILE = "SEALED_OPENED.json"
-NUM_CERT_PATH = Path(__file__).resolve().parent / "num_cert.json"
+NUM_CERT_FILE = "num_cert.json"  # in <store>/stages/JB1/, written by J-B1 (never in the repo)
 HWBM_SEALED_KEYS = ("means", "signed_effects", "model_comparisons", "estimate", "theta_hat")
 Z80 = 0.8416212335729143  # Phi^-1(0.80)
 
@@ -176,10 +176,29 @@ def load_num_cert(path: Path) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def load_certified(store: Path) -> dict:
+    """The J-B1 table <store>/stages/JB1/num_cert.json, its sha256 checked against the JB1
+    STAGE_COMPLETE record (outputs and num_cert_sha256); any absence or mismatch is
+    INCONCLUSIVE/NUMERICAL."""
+    d = Path(store) / "stages" / "JB1"
+    bad = "INCONCLUSIVE/NUMERICAL"
+    try:
+        rec = json.loads((d / "STAGE_COMPLETE.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise C1GateFailure(bad, f"JB1 stage record unreadable: {exc!r}") from exc
+    f = d / NUM_CERT_FILE
+    sha = hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else None
+    want = (rec.get("outputs") or {}).get(NUM_CERT_FILE)
+    if sha is None or want != sha or rec.get("num_cert_sha256") != sha:
+        raise C1GateFailure(bad, "NUM-CERT table absent or its sha256 differs from the JB1 record")
+    return load_num_cert(f)
+
+
 def eps_for(stat_name: str, ctx: dict) -> float:
-    """Certified bound of a statistic; ctx = {"table": loaded table or None}."""
+    """Certified bound of a statistic; ctx = {"table": the loaded table} (see load_certified)."""
     table = ctx.get("table") if ctx else None
-    table = table if table is not None else load_num_cert(NUM_CERT_PATH)
+    if table is None:
+        raise C1GateFailure("INCONCLUSIVE/NUMERICAL", "NUM-CERT table not loaded")
     eps = table.get("eps", {})
     if stat_name not in eps or not np.isfinite(eps[stat_name]):
         fam = est.ESTIMANDS[stat_name].family if stat_name in est.ESTIMANDS else "unknown"

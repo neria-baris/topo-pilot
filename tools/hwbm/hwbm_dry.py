@@ -160,6 +160,9 @@ def run_chain(job: str, scenario: int, store: Path, sigma: float = 2.5, stages=C
                                           if scenario == 9 else _o_gates_from(store))
         rec = jobs.run_stage(_ctx(job, stage, store, n=N["test"]), env)
         out["stages"][stage] = rec
+        if stage == "JB1" and not rec.get("failed"):  # later stages read the certified bounds
+            table = jobs.inf.load_certified(store)
+            env["eps_for"] = lambda name, t=table: jobs.inf.eps_for(name, {"table": t})
         if rec.get("failed") or (stage == "E1" and scenario == 6):
             break
     return out
@@ -260,7 +263,8 @@ def _s11(job, root):
     cls = meter_adapter.classify_stop(why, "RUN")
     jobs.atomic_json(out / "VOID.json", {"job": job, "stage": "E1", "attempt_suffix": "",
                                          "cpu_s": 5.0, "reason": why, "status": cls})
-    rerun = jobs.run_stage(_ctx(job, "REL", store, "STAGES"), {"registry": lambda v: {}})
+    stub = {"registry": lambda v: {"status": "PASS"}}
+    rerun = jobs.run_stage(_ctx(job, "REL", store, "STAGES"), stub)
     ok = cls == "VOID/WATCHDOG" and not (out / "STAGE_COMPLETE.json").exists() and \
         not rerun.get("failed")
     return {"outcome": cls, "pass": bool(ok)}

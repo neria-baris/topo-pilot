@@ -8,6 +8,7 @@ unchanged. The real-root adapters that bind these functions are in hwbm_real_gat
 
 from __future__ import annotations  # noqa: I001
 
+import contextlib
 import hashlib
 import json
 import time
@@ -35,6 +36,38 @@ E2_ORDER = ("REL", "H2F", "T-PRE", "SUP", "END")
 REAL_E1 = ("G0", "H1", "H2", "ORC", "CF", "CR", "KC-R", "SUP")  # env["gates"] keys E1 needs
 REAL_E2 = ("H2F", "T-PRE")
 SCOPE = {"G0": "all", "REL": "all", "KC-R": "all"}  # every other gate: that world's cohort
+
+
+class WorldFailures:
+    """D 8.1 failure scope for the per-world loops of ID_REG1, E1 and E2. A C1GateFailure whose
+    gate was just logged FAIL with scope "world" drops that world's cohort (recorded with scope
+    "world:<tag>") and the other worlds continue; any other failure (scope "all", unlogged,
+    shared code) propagates and stops the stage. `finish` stops the stage when no world is left."""
+
+    def __init__(self, log):
+        self.log, self.items = log, []
+
+    @contextlib.contextmanager
+    def guard(self, tag):
+        try:
+            yield
+        except C1GateFailure as exc:
+            last = self.log.last
+            if not (last and last[1] == "FAIL" and last[2] == exc.status and last[3] == "world"):
+                raise
+            self.items.append({"world": tag, "gate": last[0], "status": exc.status,
+                               "reason": str(exc.reason)[:500], "scope": f"world:{tag}"})
+            self.log.last = None
+
+    def finish(self, out, n_worlds) -> list:
+        if self.items:
+            reg_json = Path(out) / "world_failures.json"
+            reg_json.write_text(json.dumps(self.items, indent=1, sort_keys=True) + "\n", "utf-8")
+        if self.items and len(self.items) >= n_worlds:
+            first = self.items[0]
+            raise C1GateFailure(first["status"], f"every world failed; first: {first['world']} "
+                                f"{first['gate']}: {first['reason']}")
+        return self.items
 
 
 def require(ctx, env, log, names) -> None:

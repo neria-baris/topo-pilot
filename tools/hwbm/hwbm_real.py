@@ -308,7 +308,7 @@ class RealEnv:
 
     def eps_for(self, name) -> float:
         if self._table is None:
-            self._table = inf.load_num_cert(inf.NUM_CERT_PATH)
+            self._table = inf.load_certified(self.ctx.store)
         return inf.eps_for(name, {"table": self._table})
 
     def registry(self, version) -> dict:

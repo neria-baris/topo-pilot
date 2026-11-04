@@ -50,6 +50,7 @@ class Gates:
 
     def __init__(self, ctx: StageContext, out: Path):
         self.ctx, self.path, self.names, self.t0 = ctx, out / "gates.jsonl", [], time.process_time()
+        self.last = None  # (gate, status, outcome, scope) of the latest line
 
     def add(self, gate, status="PASS", outcome=None, world=None, model=None, scope="all",
             values=None, inputs=None):
@@ -61,3 +62,4 @@ class Gates:
         with self.path.open("a", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps(rec, sort_keys=True, default=float) + "\n")
         self.names.append(gate)
+        self.last = (gate, status, outcome, scope)

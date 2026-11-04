@@ -49,88 +49,41 @@ from hwbm_registry import (  # noqa: F401
     world_process,
 )
 from hwbm_s0 import gate as s0_gate
+from hwbm_stage_o import O_NAMES, stage_O  # noqa: F401
 
 from topo_pilot.contracts import SeedTree
 
+PF_BASETEMP_ROOT = Path("X:/Downloads/hwbm-pytest")  # outside the root and topo-scratch (F-1)
 STAGES = ("JB1", "O", "JB2", "KC", "ID_REG1", "E1", "REL", "E2", "EXPORT")
-
-# ------------------------------------------------------------------------------------------ stage O
-def _o_world(env, tag, n, log):
-    p = env["proc"](tag)
-    canons = {r: env["sample"](tag, r, n, 0) for r in ("oracle_fit", "oracle_feas")}
-    fit, feas = (inf.oracle_rowset(p, canons[r]) for r in ("oracle_fit", "oracle_feas"))
-    ok = env["identity"](tag)
-    log.add("O-0", "PASS" if ok else "FAIL", world=tag)
-    if not ok:
-        cfg.fail("FAIL_TECHNICAL/IDENTITY", f"O-0 {tag}")
-    log.add("O-1", world=tag, values=orc.check_multiplier_against_T(p["T"], p["p"]))
-    orc.check_stochastic(feas["q"])
-    ids = [env["ids"](tag, r, n, 0) for r in canons]
-    coll = len(reg._digest_set((canons["oracle_fit"], ids[0]))[0]
-               & reg._digest_set((canons["oracle_feas"], ids[1]))[0])
-    if coll:
-        cfg.fail("FAIL_TECHNICAL/LINEAGE", f"O-8 {tag}: {coll} collisions")
-    log.add("O-8", world=tag, values={"collisions": coll})
-    ref = iv.oracle_reference(feas["b32"], p["T"], p["E"], 1.0 + cfg.DOSE, 1.0 - cfg.DOSE)
-    mask = iv.eligibility(ref["q_plus"], ref["q_nat"], ref["q_minus"], feas["kappa"],
-                          ref["feasible"])
-    rows, d2 = inf.oracle_stage_rows(fit, feas, ref, mask)
-    return rows, d2, mask
-
-
-O_NAMES = ("Omega_2", "Omega_3", "S_1", "S_2", "S_3", "H_2", "H_3", "kappa_E", "Delta")
-
-
-def stage_O(ctx, env, log) -> dict:
-    n = env.get("n_oracle", cfg.ROWS["oracle_feas"])
-    per = {tag: _o_world(env, tag, n, log) for tag in env["worlds"]}
-
-    def theta(tag, idx):
-        rows, d2, mask = per[tag]
-        v = [rows[k][idx].mean() for k in O_NAMES[:-1]]
-        return np.array(v + [d2[idx].sum() / max(mask[idx].sum(), 1)])
-
-    hat, boot = [], []
-    for tag in env["worlds"]:
-        rng = SeedTree(cfg.MASTERS["oracle"]).generator("boot", cfg.SCOPE, cfg.world_key(tag))
-        hat.append(theta(tag, np.arange(n)))
-        boot.append(inf.bootstrap_theta(lambda idx, t=tag: theta(t, idx), n,
-                                        env.get("B", cfg.B_ORC), rng))
-    hat, boot = np.concatenate(hat), np.hstack(boot)
-    eps = np.array([env["eps_for"](f"{t}:{k}") for t in env["worlds"] for k in O_NAMES])
-    bd = inf.simultaneous_bounds(hat, boot, eps, alpha=0.05)
-    res, J, any_ok = {}, len(O_NAMES), False
-    for i, tag in enumerate(env["worlds"]):
-        sl = slice(i * J, (i + 1) * J)
-        os_ = {k: {"lower": bd["lower"][sl][j], "upper": bd["upper"][sl][j]}
-               for j, k in enumerate(O_NAMES)}
-        for k in (2, 3):
-            j = O_NAMES.index(f"H_{k}")
-            os_[f"h_{k}"] = bd["c_alpha"] * bd["se"][sl][j] * np.sqrt(n / 32768.0) + eps[sl][j]
-        g = dec.oracle_gates(os_, {"M": cfg.M_MARGIN})
-        res[tag] = {"maps_sha256": gt.maps_sha256(), "gates": g,
-                    "stats": {k: {a: float(b) for a, b in v.items()}
-                              for k, v in os_.items() if isinstance(v, dict)}}
-        any_ok = any_ok or g["O-2"]
-        for gate in ("O-2", "O-3", "O-4", "O-6"):
-            ok = bool(g[gate])
-            log.add(gate, "PASS" if ok else "FAIL",
-                    None if ok else "INCONCLUSIVE/ORACLE_UNIDENTIFIABLE", world=tag, scope="world")
-        log.add("O-5", values={str(k): v for k, v in g["O-5"].items()}, world=tag, scope="world")
-    atomic_json(stage_dir(ctx) / "oracle_stats.json", res)
-    if not any_ok:
-        cfg.fail("INCONCLUSIVE/ORACLE_UNIDENTIFIABLE", "O-2 failed in every world: stop and report")
-    return {"outputs": ["oracle_stats.json"], "n_star": None}
-
 
 # ------------------------------------------------------------------------- suites, KC, ID+REG1
 def _suite(ctx, env, log, which):
     run = env.get("suite")
-    rc = run(which) if run else subprocess.call(
-        [sys.executable, "-m", "pytest", "tests/hwbm", "-q", "-x", "-p", "no:cacheprovider",
-         "--basetemp", str(ctx.store.parent / "test_hwbm-basetemp")], cwd=cfg.REPO)
+    if run:
+        rc = run(which)
+    else:
+        bt = PF_BASETEMP_ROOT / f"test_hwbm-{ctx.job_id}{ctx.attempt_suffix}"
+        PF_BASETEMP_ROOT.mkdir(parents=True, exist_ok=True)
+        gate_pf({"files": [], "root": str(ctx.store.parent), "basetemps": [str(bt)]})
+        rc = subprocess.call(
+            [sys.executable, "-m", "pytest", "tests/hwbm", "-q", "-x", "-p", "no:cacheprovider",
+             "--basetemp", str(bt)], cwd=cfg.REPO)
     log.add("PF", "PASS" if rc == 0 else "FAIL", None if rc == 0 else "INVALID")
     return {"outputs": [], "n_star": None} if rc == 0 else cfg.fail("INVALID", f"{which}: rc {rc}")
+
+
+def stage_JB1(ctx, env, log) -> dict:
+    """Oracle-phase suites, then the NUM-CERT table (D 8, 14): written to <store>/stages/JB1/
+    num_cert.json, its sha256 in the stage record. Nothing is written into the repo."""
+    _suite(ctx, env, log, "JB1")
+    import hwbm_numcert as nc  # lazy: imports hwbm_dry's environments
+
+    table = env["num_cert"]() if "num_cert" in env else nc.compute(_model_sets)  # env: tests only
+    atomic_json(stage_dir(ctx) / inf.NUM_CERT_FILE, table)
+    sha = sha256_file(stage_dir(ctx) / inf.NUM_CERT_FILE)
+    log.add("NUM-CERT", values={"sha256": sha, "n_bounds": len(table["eps"]),
+                                "omitted": table["omitted_nonfinite"]})
+    return {"outputs": [inf.NUM_CERT_FILE], "n_star": None, "num_cert_sha256": sha}
 
 
 def stage_KC(ctx, env, log) -> dict:
@@ -147,23 +100,39 @@ def stage_KC(ctx, env, log) -> dict:
     return {"outputs": [], "n_star": None}
 
 
+def _registry_pass(env, log, version, gate) -> dict:
+    """Build/check the registry; any status other than PASS is the stage's failure (F-8)."""
+    man = env["registry"](version)
+    st = man.get("status")
+    if gate != "REL" or st != "PASS":  # REL's own line is written by the stage on success
+        log.add(gate, "PASS" if st == "PASS" else "FAIL", None if st == "PASS" else st,
+                values={"status": st})
+    if st != "PASS":
+        cfg.fail(st if st in cfg.STATUSES else reg.INCOMPLETE, f"{version} status {st!r}")
+    return man
+
+
 def stage_ID_REG1(ctx, env, log) -> dict:
+    wf = gt.WorldFailures(log)
     for tag in env["worlds"]:
-        ok = env["identity"](tag)
-        log.add("H1", "PASS" if ok else "FAIL", world=tag, scope="world")
-        if not ok:
-            cfg.fail("FAIL_TECHNICAL/IDENTITY", f"H1 {tag}")
-    log.add("REG1", values={"status": env["registry"]("K-REG1").get("status")})
+        with wf.guard(tag):
+            ok = env["identity"](tag)
+            log.add("H1", "PASS" if ok else "FAIL", None if ok else "FAIL_TECHNICAL/IDENTITY",
+                    world=tag, scope="world")
+            if not ok:
+                cfg.fail("FAIL_TECHNICAL/IDENTITY", f"H1 {tag}")
+    failures = wf.finish(stage_dir(ctx), len(env["worlds"]))
+    _registry_pass(env, log, "K-REG1", "REG1")
     ref = env["registry_ref"]("K-REG1") if "registry_ref" in env else None
-    return {"outputs": [], "n_star": None, "registry": ref}
+    return {"outputs": [], "n_star": None, "registry": ref, "world_failures": failures}
 
 
 def stage_REL(ctx, env, log) -> dict:
     if not ctx.release.get("accept"):
         cfg.fail("INCONCLUSIVE/AUTHORITY", "REL: coordinator ACCEPT absent")
-    st = env["registry"]("K-REG2").get("status")
+    man = _registry_pass(env, log, "K-REG2", "REL")
     if gt.run(ctx, env, log, "REL") is None:  # real env: ACCEPT, N*, REG2 sha, worker session
-        log.add("REL", values={"status": st})
+        log.add("REL", values={"status": man.get("status")})
     ref = env["registry_ref"]("K-REG2") if "registry_ref" in env else None
     return {"outputs": [], "n_star": ctx.release.get("N"), "registry": ref}
 
@@ -185,37 +154,49 @@ def _model_sets(env, tag, k, roles):
     return out, carrier, head
 
 
+def _e1_world(ctx, env, log, tag, rows):
+    """One world of E1: its gates and every learned model's validation statistics."""
+    key, hats, boots, names = cfg.world_key(tag), [], [], []
+    for name in ("H1", "H2", "ORC"):
+        gt.run(ctx, env, log, name, tag, *(() if name == "H1" else (rows,)), world=tag)
+    for k in env["models"][tag]:
+        if env["learning"](tag, k) != "PASS":
+            log.add("LRN", "FAIL", "INCONCLUSIVE/NOT_LEARNED", tag, k, "model")
+            continue
+        sets, carrier, head = _model_sets(env, tag, k, (("cal", rows["cal"]), ("val", rows["val"])))
+        cal, val = sets["cal"], sets["val"]
+        gt.run(ctx, env, log, "CF", tag, k, sets, world=tag, model=k)
+        gt.run(ctx, env, log, "CR", carrier, val["md"]["a"], world=tag, model=k)
+        gauge = car.fit_gauge(cal["c"], cal["md"]["phi"], cal["md"]["supported"])
+        agree = car.chart_agreement(val["c"], val["md"]["phi"], val["md"]["supported"], gauge)
+        ok = agree >= cfg.CFID_MIN
+        why = None if ok else "INCONCLUSIVE/CARRIER_UNAVAILABLE"
+        log.add("CFID", "PASS" if ok else "FAIL", why, tag, k, "world", {"agreement": agree})
+        if not ok:
+            cfg.fail("INCONCLUSIVE/CARRIER_UNAVAILABLE", f"CFID {tag}/{k}")
+        gt.run(ctx, env, log, "KC-R", tag, k, carrier, head, world=tag, model=k)
+        gt.run(ctx, env, log, "SUP", tag, k, cal, val, carrier, world=tag, model=k)
+        rng = SeedTree(cfg.MASTERS["valprec"]).generator("boot", cfg.SCOPE, key)
+        out = known.run_pipeline(cal, val, rng, env.get("B_val", cfg.B_VAL))
+        hats.append(out["theta"])
+        boots.append(out["boot"])
+        names += [f"{tag}:{k}:{s}" for s in est.STAT_ORDER]
+    return hats, boots, names
+
+
 def stage_E1(ctx, env, log, worlds=None) -> dict:
     rows = dict(env.get("rows", cfg.ROWS))
     gt.require(ctx, env, log, gt.REAL_E1)  # real env: every gate wired, else FAIL_TECHNICAL
     gt.run(ctx, env, log, "G0")
-    hats, boots, names = [], [], []
-    for tag in worlds or env["worlds"]:
-        key = cfg.world_key(tag)
-        for name in ("H1", "H2", "ORC"):
-            gt.run(ctx, env, log, name, tag, *(() if name == "H1" else (rows,)), world=tag)
-        for k in env["models"][tag]:
-            if env["learning"](tag, k) != "PASS":
-                log.add("LRN", "FAIL", "INCONCLUSIVE/NOT_LEARNED", tag, k, "model")
-                continue
-            sets, carrier, head = _model_sets(env, tag, k,
-                                              (("cal", rows["cal"]), ("val", rows["val"])))
-            cal, val = sets["cal"], sets["val"]
-            gt.run(ctx, env, log, "CF", tag, k, sets, world=tag, model=k)
-            gt.run(ctx, env, log, "CR", carrier, val["md"]["a"], world=tag, model=k)
-            gauge = car.fit_gauge(cal["c"], cal["md"]["phi"], cal["md"]["supported"])
-            agree = car.chart_agreement(val["c"], val["md"]["phi"], val["md"]["supported"], gauge)
-            ok = agree >= cfg.CFID_MIN
-            log.add("CFID", "PASS" if ok else "FAIL", world=tag, model=k, scope="world",
-                    values={"agreement": agree})
-            if not ok:
-                cfg.fail("INCONCLUSIVE/CARRIER_UNAVAILABLE", f"CFID {tag}/{k}")
-            gt.run(ctx, env, log, "KC-R", tag, k, carrier, head, world=tag, model=k)
-            gt.run(ctx, env, log, "SUP", tag, k, cal, val, carrier, world=tag, model=k)
-            rng = SeedTree(cfg.MASTERS["valprec"]).generator("boot", cfg.SCOPE, key)
-            out = known.run_pipeline(cal, val, rng, env.get("B_val", cfg.B_VAL))
-            hats.append(out["theta"]), boots.append(out["boot"])
-            names += [f"{tag}:{k}:{s}" for s in est.STAT_ORDER]
+    hats, boots, names, wf = [], [], [], gt.WorldFailures(log)
+    todo = tuple(worlds or env["worlds"])
+    for tag in todo:
+        with wf.guard(tag):  # a world-scope gate failure drops this world's cohort only (D 8.1)
+            h, b, n = _e1_world(ctx, env, log, tag, rows)
+            hats += h
+            boots += b
+            names += n
+    failures = wf.finish(stage_dir(ctx), len(todo))
     if not hats:
         cfg.fail("INCONCLUSIVE/NOT_LEARNED", "no model reached P1")
     hat, boot = np.concatenate(hats), np.hstack(boots)
@@ -236,7 +217,8 @@ def stage_E1(ctx, env, log, worlds=None) -> dict:
     sha = inf.write_sealed_hwbm(ctx.store, {
         "protocol_sha256": ctx.release.get("protocol_sha256", ""),
         "means": dict(zip(names, hat)), "signed_effects": {}, "model_comparisons": {}})
-    return {"outputs": ["p1.json"], "n_star": rung["N_star"], "sealed_sha256": sha}
+    return {"outputs": ["p1.json"], "n_star": rung["N_star"], "sealed_sha256": sha,
+            "world_failures": failures}
 
 
 def stage_E2(ctx, env, log, n_star=None) -> dict:
@@ -245,29 +227,42 @@ def stage_E2(ctx, env, log, n_star=None) -> dict:
         cfg.fail("INVALID", "E2 needs N* from the release")
     nt, rows, recs = env.get("n_test", n_star), dict(env.get("rows", cfg.ROWS)), {}
     gt.require(ctx, env, log, gt.REAL_E2)
+    wf = gt.WorldFailures(log)
     for tag in env["worlds"]:
-        key, p = cfg.world_key(tag), env["proc"](tag)
-        gt.run(ctx, env, log, "H2F", tag, nt, world=tag)
-        for k in env["models"][tag]:
-            sets, carrier, head = _model_sets(env, tag, k, (("cal", rows["cal"]), ("test", nt)))
-            tst, cal = sets["test"], sets["cal"]
-            gt.run(ctx, env, log, "T-PRE", tag, k, tst, rows["val"], world=tag, model=k)
-            fit = sup.fit_support(cal["a"], cal["canon"][:, 31])
-            ref = iv.oracle_reference(tst["orc"]["b32"], p["T"], p["E"], 1 + cfg.DOSE, 1 - cfg.DOSE)
-            frames = pl.placebo_frames(carrier.B1, cfg.MASTERS["placebo"], key, str(k))
-            ir = sup.intervention_rows(
-                tst["a"], carrier, tst["c"], tst["canon"][:, 31], ref, tst["kappa"], frames,
-                lambda rep, t=tag, kk=k: env["logits"](t, kk, rep), head, fit)
-            st = ir["support"]["status"]
-            log.add("SUP", "PASS" if st == "PASS" else "FAIL", None if st == "PASS" else st,
-                    tag, k, "model")
-            rng = SeedTree(cfg.MASTERS["endpoint"]).generator("boot", cfg.SCOPE, key)
-            out = known.run_pipeline(cal, tst, rng, env.get("B_end", cfg.B_END),
-                                     interv=ir["interv"])
-            recs[(tag, k)] = (out, ir)
+        with wf.guard(tag):  # a world-scope gate failure drops this world's cohort only (D 8.1)
+            recs.update(_e2_world(ctx, env, log, tag, nt, rows))
+    failures = wf.finish(stage_dir(ctx), len(env["worlds"]))
     keys = list(recs)
     hat = np.concatenate([recs[x][0]["theta"] for x in keys])
     eps = np.array([env["eps_for"](s) for _ in keys for s in est.STAT_ORDER])
+    return _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures)
+
+
+def _e2_world(ctx, env, log, tag, nt, rows) -> dict:
+    """One world of E2: H2F, then per model T-PRE, the intervention rows and the pipeline."""
+    key, p, recs = cfg.world_key(tag), env["proc"](tag), {}
+    gt.run(ctx, env, log, "H2F", tag, nt, world=tag)
+    for k in env["models"][tag]:
+        sets, carrier, head = _model_sets(env, tag, k, (("cal", rows["cal"]), ("test", nt)))
+        tst, cal = sets["test"], sets["cal"]
+        gt.run(ctx, env, log, "T-PRE", tag, k, tst, rows["val"], world=tag, model=k)
+        fit = sup.fit_support(cal["a"], cal["canon"][:, 31])
+        ref = iv.oracle_reference(tst["orc"]["b32"], p["T"], p["E"], 1 + cfg.DOSE, 1 - cfg.DOSE)
+        frames = pl.placebo_frames(carrier.B1, cfg.MASTERS["placebo"], key, str(k))
+        ir = sup.intervention_rows(
+            tst["a"], carrier, tst["c"], tst["canon"][:, 31], ref, tst["kappa"], frames,
+            lambda rep, t=tag, kk=k: env["logits"](t, kk, rep), head, fit)
+        st = ir["support"]["status"]
+        log.add("SUP", "PASS" if st == "PASS" else "FAIL", None if st == "PASS" else st,
+                tag, k, "model")
+        rng = SeedTree(cfg.MASTERS["endpoint"]).generator("boot", cfg.SCOPE, key)
+        out = known.run_pipeline(cal, tst, rng, env.get("B_end", cfg.B_END),
+                                 interv=ir["interv"])
+        recs[(tag, k)] = (out, ir)
+    return recs
+
+
+def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures) -> dict:
     bd = inf.simultaneous_bounds(hat, np.hstack([recs[x][0]["boot"] for x in keys]), eps,
                                  alpha=0.05)
     J, outcomes = len(est.STAT_ORDER), {}
@@ -285,7 +280,8 @@ def stage_E2(ctx, env, log, n_star=None) -> dict:
     sealed = inf.open_sealed(ctx.store, True)
     log.add("END", values={"n_star": nt})
     outs = [f.name for f in stage_dir(ctx).glob("outcome_*.json")]
-    return {"outputs": outs, "n_star": nt, "outcomes": outcomes, **sealed}
+    return {"outputs": outs, "n_star": nt, "outcomes": outcomes, "world_failures": failures,
+            **sealed}
 
 
 def stage_export(ctx, env, log) -> dict:
@@ -311,7 +307,7 @@ def run_stage(ctx: StageContext, env: dict) -> dict:
     out = stage_dir(ctx)
     out.mkdir(parents=True, exist_ok=True)
     log, t0, started = Gates(ctx, out), time.process_time(), _now()
-    fns = {"JB1": lambda: _suite(ctx, env, log, "JB1"), "JB2": lambda: _suite(ctx, env, log, "JB2"),
+    fns = {"JB1": lambda: stage_JB1(ctx, env, log), "JB2": lambda: _suite(ctx, env, log, "JB2"),
            "O": lambda: stage_O(ctx, env, log), "KC": lambda: stage_KC(ctx, env, log),
            "ID_REG1": lambda: stage_ID_REG1(ctx, env, log), "E1": lambda: stage_E1(ctx, env, log),
            "REL": lambda: stage_REL(ctx, env, log), "E2": lambda: stage_E2(ctx, env, log),
@@ -337,6 +333,8 @@ def run_stage(ctx: StageContext, env: dict) -> dict:
                      "memory_cap_scope": "job (winjob.JobMemoryLimit, enforced)"},
            "n_star": res.get("n_star"), "registry": res.get("registry"),
            "sealed_sha256": res.get("sealed_sha256"),
+           "num_cert_sha256": res.get("num_cert_sha256"),
+           "world_failures": res.get("world_failures") or [],
            "opened_sha256": res.get("opened_sha256"), "started_utc": started,
            "ended_utc": _now()}
     atomic_json(out / "STAGE_COMPLETE.json", rec)

@@ -15,6 +15,7 @@
 
 - `import hwbm_probes` -> [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 19, via same directory)
 - `from c1_records import C1GateFailure` -> [tools/c1prime/c1_records.py](../c1prime/c1_records.py.md) (line 21, via unique basename)
+- `import hwbm_numties` -> [tools/hwbm/hwbm_numties.py](hwbm_numties.py.md) (line 153, via same directory) (inside a function)
 
 ### External (third-party)
 

@@ -2,7 +2,8 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
-| `_2d` | function | `_2d` | [tools/hwbm/hwbm_numbound.py:39](../../tools/hwbm/hwbm_numbound.py#L39) |  |
+| `_2d` | function | `_2d` | [tools/hwbm/hwbm_numblocks.py:22](../../tools/hwbm/hwbm_numblocks.py#L22) |  |
+| `_2d` | function | `_2d` | [tools/hwbm/hwbm_numbound.py:42](../../tools/hwbm/hwbm_numbound.py#L42) |  |
 | `__add__` | method | `Sym.__add__` | [tools/c1prime/c1_bounds.py:125](../../tools/c1prime/c1_bounds.py#L125) |  |
 | `__call__` | method | `Axis.__call__` | [reports/he_summary/charts.py:102](../../reports/he_summary/charts.py#L102) |  |
 | `__call__` | method | `CheckpointSaver.__call__` | [tools/hwsb/hwsb_train.py:134](../../tools/hwsb/hwsb_train.py#L134) |  |
@@ -444,6 +445,7 @@
 | `_canonical_tokens` | function | `_canonical_tokens` | [tests/circle_history/test_builder_e2e.py:64](../../tests/circle_history/test_builder_e2e.py#L64) |  |
 | `_cap` | function | `_cap` | [tools/code_index/pathval.py:35](../../tools/code_index/pathval.py#L35) |  |
 | `_capped_eta` | function | `_capped_eta` | [tools/hwbm/hwbm_known.py:74](../../tools/hwbm/hwbm_known.py#L74) | eta Newton of the capped moment; non-convergence is a technical failure (D section 4). |
+| `_case` | function | `_case` | [tests/hwbm/test_m_near_ties.py:32](../../tests/hwbm/test_m_near_ties.py#L32) | Exact symmetric ties: p+ a permutation of p0 on even rows, q+ a permutation of q0 on |
 | `_case_ok` | function | `_case_ok` | [tools/hwsd/hwsd_dry.py:166](../../tools/hwsd/hwsd_dry.py#L166) |  |
 | `_cases` | function | `_cases` | [tools/x6_stage0/x6_exact.py:290](../../tools/x6_stage0/x6_exact.py#L290) |  |
 | `_cat` | function | `_cat` | [tests/c2_nd/test_a_family.py:56](../../tests/c2_nd/test_a_family.py#L56) | §2.3 table (N-R, N-M): returns the one declared category, else INC(/NUMERICAL). |
@@ -719,6 +721,7 @@
 | `_digest_set` | function | `_digest_set` | [tools/hwbm/hwbm_registry.py:195](../../tools/hwbm/hwbm_registry.py#L195) |  |
 | `_digests` | function | `_digests` | [tests/c2_readout/test_b_registry.py:93](../../tests/c2_readout/test_b_registry.py#L93) |  |
 | `_dir` | function | `_dir` | [tests/contracts/test_store.py:65](../../tests/contracts/test_store.py#L65) |  |
+| `_dir` | function | `_dir` | [tests/hwbm/test_m_near_ties.py:23](../../tests/hwbm/test_m_near_ties.py#L23) |  |
 | `_dir` | function | `_dir` | [tools/hwsb/hwsb_dry.py:94](../../tools/hwsb/hwsb_dry.py#L94) |  |
 | `_dir` | function | `_dir` | [tools/x6_stage1/x6s1_stage_post.py:69](../../tools/x6_stage1/x6s1_stage_post.py#L69) |  |
 | `_direct_entropy` | function | `_direct_entropy` | [tests/hws/test_b_exact.py:119](../../tests/hws/test_b_exact.py#L119) |  |
@@ -837,7 +840,7 @@
 | `_eq` | function | `_eq` | [tools/c2_nd/nd_stage_base.py:49](../../tools/c2_nd/nd_stage_base.py#L49) |  |
 | `_eq` | function | `_eq` | [tools/c2_readout/c2_driver.py:144](../../tools/c2_readout/c2_driver.py#L144) |  |
 | `_equidistant_chart` | function | `_equidistant_chart` | [tests/circle_history/test_builder_v25.py:243](../../tests/circle_history/test_builder_v25.py#L243) |  |
-| `_err` | function | `_err` | [tools/hwbm/hwbm_numbound.py:281](../../tools/hwbm/hwbm_numbound.py#L281) |  |
+| `_err` | function | `_err` | [tools/hwbm/hwbm_numbound.py:214](../../tools/hwbm/hwbm_numbound.py#L214) |  |
 | `_eta_fun` | function | `_eta_fun` | [tools/hwbm/hwbm_oracle.py:143](../../tools/hwbm/hwbm_oracle.py#L143) |  |
 | `_eta_targets` | function | `_eta_targets` | [tests/hwbm/test_numcert_a.py:109](../../tests/hwbm/test_numcert_a.py#L109) |  |
 | `_ev` | function | `_ev` | [tests/x6zc/test_x6zc_dryrun.py:145](../../tests/x6zc/test_x6zc_dryrun.py#L145) |  |
@@ -1174,6 +1177,7 @@
 | `_guard_attrs` | function | `_guard_attrs` | [tests/hwsu/test_b_u2_records.py:219](../../tests/hwsu/test_b_u2_records.py#L219) |  |
 | `_guard_factory` | function | `_guard_factory` | [tools/x4_circle_history/live_context.py:79](../../tools/x4_circle_history/live_context.py#L79) |  |
 | `_guarded` | function | `_guarded` | [tools/hws/hws_worlds.py:233](../../tools/hws/hws_worlds.py#L233) |  |
+| `_H` | function | `_H` | [tests/hwbm/test_m_near_ties.py:28](../../tests/hwbm/test_m_near_ties.py#L28) |  |
 | `_H` | function | `_H` | [tests/hws/test_b_oracle.py:55](../../tests/hws/test_b_oracle.py#L55) |  |
 | `_h` | function | `_h` | [tools/hwsu/hwsu_dry.py:59](../../tools/hwsu/hwsu_dry.py#L59) |  |
 | `_h` | function | `_h` | [tools/x6_stage1/X6S1_colab.ipynb:21](../../tools/x6_stage1/X6S1_colab.ipynb#L21) |  |
@@ -1551,7 +1555,7 @@
 | `_mean` | function | `_mean` | [tools/x6_stage0/x6_run.py:51](../../tools/x6_stage0/x6_run.py#L51) |  |
 | `_mean` | function | `_mean` | [tools/x6_stage1/x6s1_eval.py:253](../../tools/x6_stage1/x6s1_eval.py#L253) |  |
 | `_mean` | function | `_mean` | [tools/x6_stage1/x6s1_stage_post.py:73](../../tools/x6_stage1/x6s1_stage_post.py#L73) |  |
-| `_mean_bound` | function | `_mean_bound` | [tools/hwbm/hwbm_numbound.py:299](../../tools/hwbm/hwbm_numbound.py#L299) |  |
+| `_mean_bound` | function | `_mean_bound` | [tools/hwbm/hwbm_numbound.py:232](../../tools/hwbm/hwbm_numbound.py#L232) |  |
 | `_means` | function | `_means` | [tools/hwsg/hwsg_oracle.py:190](../../tools/hwsg/hwsg_oracle.py#L190) |  |
 | `_means` | function | `_means` | [tools/k4b/k4b_stats.py:179](../../tools/k4b/k4b_stats.py#L179) |  |
 | `_med` | function | `_med` | [tools/c1prime/c1_gates.py:82](../../tools/c1prime/c1_gates.py#L82) |  |
@@ -1910,6 +1914,7 @@
 | `_plant` | function | `_plant` | [tests/hwsu/test_b_u2_audit.py:33](../../tests/hwsu/test_b_u2_audit.py#L33) |  |
 | `_plant` | function | `_plant` | [tools/c2_nd/nd_dry.py:111](../../tools/c2_nd/nd_dry.py#L111) | The head: least squares of the oracle's named log-predictive on y, split into the code |
 | `_plant_failing_audit` | function | `_plant_failing_audit` | [tests/hwsc/test_b_train_hold.py:300](../../tests/hwsc/test_b_train_hold.py#L300) |  |
+| `_plant_mode_gap` | function | `_plant_mode_gap` | [tests/hwbm/test_m_near_ties.py:48](../../tests/hwbm/test_m_near_ties.py#L48) | Second-largest entry set to max - factor * b (b = 2 max err): an ambiguous argmax. |
 | `_planted` | function | `_planted` | [tests/c2_readout/test_a_gls.py:105](../../tests/c2_readout/test_a_gls.py#L105) | An oblique projector in the metric V: every G1 identity except self-adjointness holds. |
 | `_planted` | function | `_planted` | [tests/experiment/test_s7.py:192](../../tests/experiment/test_s7.py#L192) |  |
 | `_planted` | function | `_planted` | [tests/hwbm/test_a_carrier_probes.py:14](../../tests/hwbm/test_a_carrier_probes.py#L14) |  |
@@ -2044,7 +2049,7 @@
 | `_rank_mod_p` | function | `_rank_mod_p` | [tests/world/test_world.py:30](../../tests/world/test_world.py#L30) |  |
 | `_ratio` | function | `_ratio` | [tools/c2_readout/c2_attrib.py:319](../../tools/c2_readout/c2_attrib.py#L319) |  |
 | `_ratio` | function | `_ratio` | [tools/hwbm/hwbm_estimands.py:171](../../tools/hwbm/hwbm_estimands.py#L171) |  |
-| `_ratio` | function | `_ratio` | [tools/hwbm/hwbm_numbound.py:286](../../tools/hwbm/hwbm_numbound.py#L286) |  |
+| `_ratio` | function | `_ratio` | [tools/hwbm/hwbm_numbound.py:219](../../tools/hwbm/hwbm_numbound.py#L219) |  |
 | `_ratio` | function | `_ratio` | [tools/k4b/k4b_stats.py:207](../../tools/k4b/k4b_stats.py#L207) |  |
 | `_ratio` | function | `_ratio` | [tools/x6zc/x6zc_decide.py:49](../../tools/x6zc/x6zc_decide.py#L49) |  |
 | `_ratio_status` | function | `_ratio_status` | [tests/hwsg/test_a_ratio.py:161](../../tests/hwsg/test_a_ratio.py#L161) |  |
@@ -2097,6 +2102,7 @@
 | `_recs` | function | `_recs` | [tests/hwsd/test_b_registry_build.py:117](../../tests/hwsd/test_b_registry_build.py#L117) |  |
 | `_recs` | function | `_recs` | [tools/hws/hws_select.py:76](../../tools/hws/hws_select.py#L76) |  |
 | `_redo` | function | `_redo` | [tests/c2_readout/test_b_registry.py:76](../../tests/c2_readout/test_b_registry.py#L76) |  |
+| `_ref` | function | `_ref` | [tests/hwbm/test_m_near_ties.py:60](../../tests/hwbm/test_m_near_ties.py#L60) | Exact arithmetic on the float operands: strict entropy order, unique argmax. |
 | `_ref` | function | `_ref` | [tools/c2_readout/c2_stats.py:125](../../tools/c2_readout/c2_stats.py#L125) | The §2.5 steps in order; fills `o` (Decimal values as str). |
 | `_ref_arm` | function | `_ref_arm` | [tests/d2a/test_b_rules_flags.py:107](../../tests/d2a/test_b_rules_flags.py#L107) |  |
 | `_ref_belief` | function | `_ref_belief` | [tests/hws/test_b_oracle.py:210](../../tests/hws/test_b_oracle.py#L210) | Independent suffix filter: restart from pi, emit first, transition between emissions. |
@@ -2289,6 +2295,7 @@
 | `_run` | method | `StoreResolver._run` | [src/topo_pilot/experiment/x4_inputs.py:103](../../src/topo_pilot/experiment/x4_inputs.py#L103) |  |
 | `_run` | method | `X4Job._run` | [src/topo_pilot/experiment/x4.py:164](../../src/topo_pilot/experiment/x4.py#L164) |  |
 | `_run` | function | `_run` | [tests/dataset/test_stage.py:17](../../tests/dataset/test_stage.py#L17) |  |
+| `_run` | function | `_run` | [tests/hwbm/test_m_near_ties.py:75](../../tests/hwbm/test_m_near_ties.py#L75) |  |
 | `_run` | function | `_run` | [tests/hws/test_b_kc1.py:166](../../tests/hws/test_b_kc1.py#L166) |  |
 | `_run` | function | `_run` | [tests/hwsu/test_b_of_driver.py:85](../../tests/hwsu/test_b_of_driver.py#L85) |  |
 | `_run` | function | `_run` | [tests/learner/test_checkpoint.py:33](../../tests/learner/test_checkpoint.py#L33) |  |
@@ -2390,7 +2397,7 @@
 | `_segment_only_f` | function | `_segment_only_f` | [tests/x6_stage1/test_a_pairs.py:350](../../tests/x6_stage1/test_a_pairs.py#L350) | Any rational function of the segment tokens alone (no cue, no prefix). |
 | `_segments` | function | `_segments` | [tools/x2a_stage0/x2a_ph.py:47](../../tools/x2a_stage0/x2a_ph.py#L47) |  |
 | `_sel` | function | `_sel` | [tools/hwbm/hwbm_estimands.py:166](../../tools/hwbm/hwbm_estimands.py#L166) |  |
-| `_sel` | function | `_sel` | [tools/hwbm/hwbm_numbound.py:276](../../tools/hwbm/hwbm_numbound.py#L276) |  |
+| `_sel` | function | `_sel` | [tools/hwbm/hwbm_numbound.py:209](../../tools/hwbm/hwbm_numbound.py#L209) |  |
 | `_sel_state` | function | `_sel_state` | [tests/hws/test_a_outcomes.py:116](../../tests/hws/test_a_outcomes.py#L116) |  |
 | `_select_rows` | method | `ActivationExtractor._select_rows` | [src/topo_pilot/activations/_extractor.py:71](../../src/topo_pilot/activations/_extractor.py#L71) |  |
 | `_selected_fill` | function | `_selected_fill` | [tools/hws/hws_select.py:245](../../tools/hws/hws_select.py#L245) |  |
@@ -2999,7 +3006,8 @@
 | `A_hat` | function | `A_hat` | [tools/c1prime/c1_endpoint.py:28](../../tools/c1prime/c1_endpoint.py#L28) | C4: Delta = z+ - z-, A = 0.5 * osum_v(d_v * Delta_v) (canonical order, caller-gathered). |
 | `A_logsoftmax` | function | `A_logsoftmax` | [tools/c1prime/c1_endpoint.py:50](../../tools/c1prime/c1_endpoint.py#L50) | The log-softmax definition (secondary quantities and checks only). |
 | `a_rad` | function | `a_rad` | [tools/hwbm/hwbm_intervention.py:67](../../tools/hwbm/hwbm_intervention.py#L67) |  |
-| `a_rad_bound` | function | `a_rad_bound` | [tools/hwbm/hwbm_numbound.py:216](../../tools/hwbm/hwbm_numbound.py#L216) | hwbm_intervention.a_rad (sum dp.d / sum d.d over the eligible rows). |
+| `a_rad_bound` | function | `a_rad_bound` | [tools/hwbm/hwbm_numbound.py:148](../../tools/hwbm/hwbm_numbound.py#L148) | hwbm_intervention.a_rad (sum dp.d / sum d.d over the eligible rows). |
+| `a_rad_elig_terms` | function | `a_rad_elig_terms` | [tools/hwbm/hwbm_numties.py:117](../../tools/hwbm/hwbm_numties.py#L117) | Max \|row term\| of A_rad and of A_rad - mean A_p over the rows (for one flipped |
 | `above_s` | function | `above_s` | [tests/hwsd/test_a_hwsd_ref.py:99](../../tests/hwsd/test_a_hwsd_ref.py#L99) |  |
 | `above_s` | function | `above_s` | [tools/hwsd/hwsd_statements.py:34](../../tools/hwsd/hwsd_statements.py#L34) |  |
 | `above_s_ok` | function | `above_s_ok` | [tests/hwsd/test_a_hwsd_ref.py:107](../../tests/hwsd/test_a_hwsd_ref.py#L107) |  |
@@ -3100,6 +3108,7 @@
 | `archive_stale_lock` | function | `archive_stale_lock` | [tools/hwbm/hwbm_registry.py:282](../../tools/hwbm/hwbm_registry.py#L282) | G0 stale-lock attestation (D 8.1): move <store>/<name> (a RUN.lock or OPERATION_ACTIVE.json |
 | `archive_superseded` | function | `archive_superseded` | [tools/x4_circle_history/freeze_bind.py:108](../../tools/x4_circle_history/freeze_bind.py#L108) | Keep an existing FREEZE.json as freezes/FREEZE_superseded_NN.json (exclusive create). |
 | `archived_wall` | function | `archived_wall` | [tools/hwsd/hwsd_score.py:227](../../tools/hwsd/hwsd_score.py#L227) |  |
+| `argmax_band` | function | `argmax_band` | [tools/hwbm/hwbm_numties.py:57](../../tools/hwbm/hwbm_numties.py#L57) | (index: lowest within 2b of the max, unique: tied set of size 1, ambiguous) per row; |
 | `args_str` | function | `args_str` | [tools/code_index/pyinfo.py:27](../../tools/code_index/pyinfo.py#L27) |  |
 | `argument_less` | function | `argument_less` | [tools/hwsu/hwsu_bind.py:59](../../tools/hwsu/hwsu_bind.py#L59) | Calls of the accepted conditional-read functions without their explicit arguments. |
 | `argv` | function | `argv` | [tests/hwsb/test_b_meter_law.py:138](../../tests/hwsb/test_b_meter_law.py#L138) |  |
@@ -4027,7 +4036,7 @@
 | `Diagrams` | class | `Diagrams` | [src/topo_pilot/contracts/_schemas_results.py:124](../../src/topo_pilot/contracts/_schemas_results.py#L124) | Persistence diagrams: ``rows: [n, 4] float64`` with columns (dim, birth, death, censored). |
 | `diagrams` | method | `PersistenceComputer.diagrams` | [src/topo_pilot/topology/persistence.py:176](../../src/topo_pilot/topology/persistence.py#L176) | Compute the diagrams of ``D`` (see class docstring); never crashes on a timeout. |
 | `dicts` | function | `dicts` | [tests/k4b/test_b_registry_fixes.py:182](../../tests/k4b/test_b_registry_fixes.py#L182) |  |
-| `diff_err` | function | `diff_err` | [tools/hwbm/hwbm_numbound.py:128](../../tools/hwbm/hwbm_numbound.py#L128) |  |
+| `diff_err` | function | `diff_err` | [tools/hwbm/hwbm_numbound.py:131](../../tools/hwbm/hwbm_numbound.py#L131) |  |
 | `DiffBounds` | class | `DiffBounds` | [src/topo_pilot/analysis/x5_endpoint.py:35](../../src/topo_pilot/analysis/x5_endpoint.py#L35) | Bounds on ``Delta = tau(curved) - tau(flat)``; ``*_strict`` marks open bounds. |
 | `difference_bounds` | function | `difference_bounds` | [src/topo_pilot/analysis/x5_endpoint.py:94](../../src/topo_pilot/analysis/x5_endpoint.py#L94) | ``low = Lc - Uf``, ``high = Uc - Lf``; lowers are finite, so never NaN. |
 | `dig` | function | `dig` | [tests/k4b/test_b_registry.py:43](../../tests/k4b/test_b_registry.py#L43) |  |
@@ -4088,7 +4097,7 @@
 | `dot` | function | `dot` | [tests/k4b/test_b_endpoint.py:54](../../tests/k4b/test_b_endpoint.py#L54) |  |
 | `dot` | function | `dot` | [tests/x6_stage1/test_a_designed.py:89](../../tests/x6_stage1/test_a_designed.py#L89) |  |
 | `dot` | function | `dot` | [tests/x6_stage1/test_a_pairs.py:149](../../tests/x6_stage1/test_a_pairs.py#L149) |  |
-| `dot_rows_err` | function | `dot_rows_err` | [tools/hwbm/hwbm_numbound.py:138](../../tools/hwbm/hwbm_numbound.py#L138) | Per-row error of sum_k x_k y_k. |
+| `dot_rows_err` | function | `dot_rows_err` | [tools/hwbm/hwbm_numbound.py:141](../../tools/hwbm/hwbm_numbound.py#L141) | Per-row error of sum_k x_k y_k. |
 | `download_cmd` | method | `SSHExecutor.download_cmd` | [src/topo_pilot/executors/ssh.py:88](../../src/topo_pilot/executors/ssh.py#L88) | ``scp`` of ``outputs_<job>.tar.gz`` back to ``dest``. |
 | `dr1` | function | `dr1` | [tools/hws/hws_known.py:148](../../tools/hws/hws_known.py#L148) |  |
 | `dr10` | function | `dr10` | [tools/hws/hws_dry.py:113](../../tools/hws/hws_dry.py#L113) |  |
@@ -4221,7 +4230,7 @@
 | `e0_table` | function | `e0_table` | [src/topo_pilot/experiment/report.py:37](../../src/topo_pilot/experiment/report.py#L37) | Markdown lines: graph cycles vs surface holes, and S per world and metric. |
 | `e1_steps` | function | `e1_steps` | [tools/hwsc/hwsc_driver.py:164](../../tools/hwsc/hwsc_driver.py#L164) |  |
 | `e1_steps` | function | `e1_steps` | [tools/hwsg/hwsg_jobs.py:120](../../tools/hwsg/hwsg_jobs.py#L120) |  |
-| `e1_support` | function | `e1_support` | [tools/hwbm/hwbm_support.py:99](../../tools/hwbm/hwbm_support.py#L99) | E1 SUP gate on VAL: the same arms and per-arm cap as `intervention_rows`, built from |
+| `e1_support` | function | `e1_support` | [tools/hwbm/hwbm_support.py:101](../../tools/hwbm/hwbm_support.py#L101) | E1 SUP gate on VAL: the same arms and per-arm cap as `intervention_rows`, built from |
 | `e2_check` | function | `e2_check` | [tools/hws/hws_worlds.py:315](../../tools/hws/hws_worlds.py#L315) |  |
 | `e2_context` | function | `e2_context` | [tools/hwsc/hwsc_jobs.py:34](../../tools/hwsc/hwsc_jobs.py#L34) | Release-B context exactly as k4b_fresh.main assembles it (identity re-checked first). |
 | `e3a` | function | `e3a` | [tools/x6_stage1/x6s1_stage_post.py:218](../../tools/x6_stage1/x6s1_stage_post.py#L218) |  |
@@ -4252,8 +4261,9 @@
 | `eighth_neighbour` | function | `eighth_neighbour` | [tests/circle_history/test_chart.py:69](../../tests/circle_history/test_chart.py#L69) |  |
 | `eligibility` | function | `eligibility` | [tools/c1prime/c1_driver.py:182](../../tools/c1prime/c1_driver.py#L182) |  |
 | `eligibility` | function | `eligibility` | [tools/c2_readout/c2_oracle.py:156](../../tools/c2_readout/c2_oracle.py#L156) | E_x (c1_oracle.eligible); E_y = Y_def, s(H^Y) <= s_max, finite log-evidence of H, H^Y. |
-| `eligibility` | function | `eligibility` | [tools/hwbm/hwbm_intervention.py:54](../../tools/hwbm/hwbm_intervention.py#L54) |  |
+| `eligibility` | function | `eligibility` | [tools/hwbm/hwbm_intervention.py:54](../../tools/hwbm/hwbm_intervention.py#L54) | Entropy order, unique common mode, kappa > TAU0, decided in the certified tie band |
 | `eligibility` | function | `eligibility` | [tools/hws/hws_select.py:41](../../tools/hws/hws_select.py#L41) |  |
+| `eligibility_band` | function | `eligibility_band` | [tools/hwbm/hwbm_numties.py:85](../../tools/hwbm/hwbm_numties.py#L85) | (eligible mask, ambiguous rows) of hwbm_intervention.eligibility; kappa is an exact |
 | `eligible` | function | `eligible` | [tools/c1prime/c1_oracle.py:187](../../tools/c1prime/c1_oracle.py#L187) |  |
 | `eligible_fraction` | function | `eligible_fraction` | [tools/c1prime/c1_oracle.py:192](../../tools/c1prime/c1_oracle.py#L192) |  |
 | `emis` | function | `emis` | [tests/x6_stage0/test_x6_stage0.py:92](../../tests/x6_stage0/test_x6_stage0.py#L92) |  |
@@ -4311,9 +4321,11 @@
 | `ensure_proc` | function | `ensure_proc` | [tools/hwsu/u2/hwsu_gates.py:79](../../tools/hwsu/u2/hwsu_gates.py#L79) |  |
 | `entries_with_extremes` | function | `entries_with_extremes` | [tests/hwsb/test_a_enclosure_proof.py:288](../../tests/hwsb/test_a_enclosure_proof.py#L288) |  |
 | `entropy_agreement` | function | `entropy_agreement` | [tools/hwbm/hwbm_intervention.py:80](../../tools/hwbm/hwbm_intervention.py#L80) |  |
+| `entropy_and_err` | function | `entropy_and_err` | [tools/hwbm/hwbm_numties.py:39](../../tools/hwbm/hwbm_numties.py#L39) | H = -sum p log p and its bound: gamma_{K+3} sum\|p log p\| + sum dp \|log p + 1\|. |
 | `entropy_b` | function | `entropy_b` | [tools/x2a_stage0/x2a_mc.py:30](../../tools/x2a_stage0/x2a_mc.py#L30) |  |
 | `entropy_decimal` | function | `entropy_decimal` | [tools/x6_stage0/x6_dp.py:94](../../tools/x6_stage0/x6_dp.py#L94) |  |
 | `entropy_diff` | function | `entropy_diff` | [tools/hws/hws_stats.py:111](../../tools/hws/hws_stats.py#L111) |  |
+| `entropy_order` | function | `entropy_order` | [tools/hwbm/hwbm_numties.py:68](../../tools/hwbm/hwbm_numties.py#L68) | (H+ < H0 < H-, ambiguous) under the band. |
 | `entropy_rows` | function | `entropy_rows` | [tools/hws/hws_oracle.py:87](../../tools/hws/hws_oracle.py#L87) |  |
 | `entry` | function | `entry` | [src/topo_pilot/executors/entry.py:85](../../src/topo_pilot/executors/entry.py#L85) | Run the job described by ``job_json``; return 0 on success, 1 after recording a failure. |
 | `entry` | function | `entry` | [tests/hwsc/test_a_decision.py:189](../../tests/hwsc/test_a_decision.py#L189) |  |
@@ -4354,7 +4366,7 @@
 | `est_loss` | function | `est_loss` | [tests/hwsd/test_a_hwsd_ref.py:284](../../tests/hwsd/test_a_hwsd_ref.py#L284) |  |
 | `EstimandSpec` | class | `EstimandSpec` | [tools/hwbm/hwbm_estimands.py:27](../../tools/hwbm/hwbm_estimands.py#L27) |  |
 | `eta` | function | `eta` | [tools/x6_stage0/x6_model.py:120](../../tools/x6_stage0/x6_model.py#L120) |  |
-| `eta_bound` | function | `eta_bound` | [tools/hwbm/hwbm_numbound.py:199](../../tools/hwbm/hwbm_numbound.py#L199) | eta Newton (hwbm_oracle.max_ent_eta): \|eta - eta*\| <= \|\|C^-1\|\| (\|m(eta) - t\| + err(m)), |
+| `eta_bound` | function | `eta_bound` | [tools/hwbm/hwbm_numblocks.py:81](../../tools/hwbm/hwbm_numblocks.py#L81) | eta Newton (hwbm_oracle.max_ent_eta): \|eta - eta*\| <= \|\|C^-1\|\| (\|m(eta) - t\| + err(m)), |
 | `Euclidean` | class | `Euclidean` | [src/topo_pilot/topology/metrics.py:69](../../src/topo_pilot/topology/metrics.py#L69) | Euclidean distance ``\|\|x - y\|\|_2``. |
 | `euler_characteristic` | method | `CubicalComplex.euler_characteristic` | [src/topo_pilot/world/complex.py:196](../../src/topo_pilot/world/complex.py#L196) | ``sum_k (-1)^k n_k``. |
 | `ev` | function | `ev` | [tests/x6_stage1/test_a_rules.py:178](../../tests/x6_stage1/test_a_rules.py#L178) |  |
@@ -4667,6 +4679,7 @@
 | `frac` | function | `frac` | [tools/x6zc/x6zc_const.py:33](../../tools/x6zc/x6zc_const.py#L33) |  |
 | `frac_beyond` | function | `frac_beyond` | [tools/c1prime/c1_gates.py:61](../../tools/c1prime/c1_gates.py#L61) |  |
 | `fraction_filter` | function | `fraction_filter` | [tools/x6_stage0/x6_exact.py:40](../../tools/x6_stage0/x6_exact.py#L40) |  |
+| `fraction_row_errs` | function | `fraction_row_errs` | [tools/hwbm/hwbm_numties.py:104](../../tools/hwbm/hwbm_numties.py#L104) | Per-row errors of the fraction rows of hwbm_estimands.row_arrays: 1 on an ambiguous row, |
 | `frames` | function | `frames` | [tests/hwbm/test_b_patching.py:151](../../tests/hwbm/test_b_patching.py#L151) |  |
 | `free_files` | function | `free_files` | [tests/k4b/test_b_store_reader.py:75](../../tests/k4b/test_b_store_reader.py#L75) | Category (c): not history files, ignored. |
 | `freeze` | function | `freeze` | [tools/c1prime/c1_freeze.py:113](../../tools/c1prime/c1_freeze.py#L113) |  |
@@ -4767,7 +4780,7 @@
 | `gamma` | function | `gamma` | [tests/c1prime/test_a_oracle_named.py:90](../../tests/c1prime/test_a_oracle_named.py#L90) |  |
 | `gamma` | function | `gamma` | [tests/k4b/test_a_decision.py:49](../../tests/k4b/test_a_decision.py#L49) |  |
 | `gamma` | function | `gamma` | [tools/c1prime/c1_cert.py:29](../../tools/c1prime/c1_cert.py#L29) |  |
-| `gamma` | function | `gamma` | [tools/hwbm/hwbm_numbound.py:29](../../tools/hwbm/hwbm_numbound.py#L29) |  |
+| `gamma` | function | `gamma` | [tools/hwbm/hwbm_numblocks.py:17](../../tools/hwbm/hwbm_numblocks.py#L17) |  |
 | `gamma` | function | `gamma` | [tools/x6_stage1/x6s1_eval.py:384](../../tools/x6_stage1/x6s1_eval.py#L384) | gamma_m (§2.8; descriptive; R-0081-1): beta = sum<p_c - q_Parikh,c, d> / sum \|\|d\|\|^2 with |
 | `gamma_digits` | function | `gamma_digits` | [tools/x4_circle_history/error_bound.py:47](../../tools/x4_circle_history/error_bound.py#L47) |  |
 | `gap` | function | `gap` | [tests/oracle_profile/test_oracle_profile.py:89](../../tests/oracle_profile/test_oracle_profile.py#L89) | max_s \|values[s] - fracs[s]\| computed exactly, returned as float. |
@@ -4870,6 +4883,7 @@
 | `GridCenters` | class | `GridCenters` | [src/topo_pilot/process/centers.py:47](../../src/topo_pilot/process/centers.py#L47) | Core grid: ``c_ab = (0.5 + 2a, 0.5 + 2b)``, ``a, b in 0..sqrt(V)-1``, index ``j = a*k + b``. |
 | `GridEvent` | class | `GridEvent` | [src/topo_pilot/analysis/x5_endpoint.py:21](../../src/topo_pilot/analysis/x5_endpoint.py#L21) | Observed: ``tau = lower = upper = t_j``. Censored: ``tau None``, ``lower = grid[-3]`` |
 | `groups` | function | `groups` | [tools/code_index/render_deps.py:30](../../tools/code_index/render_deps.py#L30) | Entry-point groups: name -> root files. |
+| `gt_band` | function | `gt_band` | [tools/hwbm/hwbm_numties.py:51](../../tools/hwbm/hwbm_numties.py#L51) | (decision of m > 0, ambiguous) under the band. |
 | `guard` | method | `RunControls.guard` | [src/topo_pilot/experiment/x5g1_controls.py:64](../../src/topo_pilot/experiment/x5g1_controls.py#L64) |  |
 | `guard` | method | `WorldFailures.guard` | [tools/hwbm/hwbm_gates.py:51](../../tools/hwbm/hwbm_gates.py#L51) |  |
 | `guard` | function | `guard` | [tests/hwsb/test_b_records.py:244](../../tests/hwsb/test_b_records.py#L244) |  |
@@ -4983,18 +4997,3 @@
 | `history_digests` | function | `history_digests` | [tools/x4_circle_history/scores.py:49](../../tools/x4_circle_history/scores.py#L49) |  |
 | `history_generator` | function | `history_generator` | [tools/c1prime/c1_data.py:23](../../tools/c1prime/c1_data.py#L23) |  |
 | `history_generator` | function | `history_generator` | [tools/c2_nd/nd_data.py:42](../../tools/c2_nd/nd_data.py#L42) |  |
-| `history_generator` | function | `history_generator` | [tools/c2_readout/c2_data.py:37](../../tools/c2_readout/c2_data.py#L37) |  |
-| `history_generator` | function | `history_generator` | [tools/hws/hws_oracle.py:27](../../tools/hws/hws_oracle.py#L27) |  |
-| `history_generator` | function | `history_generator` | [tools/k4b/k4b_data.py:74](../../tools/k4b/k4b_data.py#L74) |  |
-| `history_hex` | function | `history_hex` | [tools/x4_circle_history/reference_cache.py:45](../../tools/x4_circle_history/reference_cache.py#L45) | int64-bytes hex per row; integer dtype, shape [n, 32] and nonnegative checked first. |
-| `history_index_hashes` | function | `history_index_hashes` | [tools/c1prime_registry/c1_registry_sources.py:267](../../tools/c1prime_registry/c1_registry_sources.py#L267) |  |
-| `history_index_ids` | function | `history_index_ids` | [tools/c1prime_registry/c1_registry_sources.py:192](../../tools/c1prime_registry/c1_registry_sources.py#L192) | history_id -> sequence_id over every HistoryIndex (identity columns only). |
-| `history_inventory` | function | `history_inventory` | [tools/hwsb/hwsb_registry.py:94](../../tools/hwsb/hwsb_registry.py#L94) | {relpath: sha256} of every file under artifacts/ObservationSet/, hist/, superseded/. |
-| `history_law` | function | `history_law` | [tests/k4b/test_a_lemma_t.py:60](../../tests/k4b/test_a_lemma_t.py#L60) | {w: (P(w), full posterior, suffix posterior restarted at pi, r = m_L - m_K)}. |
-| `history_table` | function | `history_table` | [tools/c1prime/c1_data.py:52](../../tools/c1prime/c1_data.py#L52) |  |
-| `history_table` | function | `history_table` | [tools/c2_readout/c2_data.py:115](../../tools/c2_readout/c2_data.py#L115) | Canonical tokens, ids, panels, k_Y, Y_def and the four digest columns ("" where H^Y is |
-| `history_table` | function | `history_table` | [tools/hwsu/hwsu_pairs.py:129](../../tools/hwsu/hwsu_pairs.py#L129) |  |
-| `history_table` | function | `history_table` | [tools/k4b/k4b_data.py:125](../../tools/k4b/k4b_data.py#L125) | Rows in ascending sequence_id; landmarks (cal, val), ref rows and decoder panels (cal). |
-| `HistoryIndex` | class | `HistoryIndex` | [src/topo_pilot/contracts/_schemas_data.py:97](../../src/topo_pilot/contracts/_schemas_data.py#L97) | Analysis histories, one per trajectory, grouped into disjoint panels. |
-| `hit` | method | `_Forbidden.hit` | [tools/hwsc/hwsc_bind.py:175](../../tools/hwsc/hwsc_bind.py#L175) |  |
-| `hit` | method | `_Forbidden.hit` | [tools/hwsg/hwsg_bind.py:167](../../tools/hwsg/hwsg_bind.py#L167) |  |

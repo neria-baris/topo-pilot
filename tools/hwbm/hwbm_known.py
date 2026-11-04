@@ -122,10 +122,10 @@ def _cx(d, D):
     z, mh, r = car.moment_estimate(D, d["c"], d["zmed"])
     t1 = dict(d["tier1"])
     t1[8] = orc.harmonic_basis(mh, 3)
+    eta_c = orc.max_ent_eta(orc.cap_moment(d["mu1"]))[0]
     cx = {"c": d["c"], "r": r, "a_perp": d["a_perp"], "n_coord": d["n_coord"], "tier1": t1,
           "tier2": d["tier2"], "mu1": d["mu1"],
-          "maxent_mk": {k: orc.maxent_moments(orc.max_ent_eta(orc.cap_moment(d["mu1"]))[0], k)[:, k - 1]
-                        for k in (2, 3)}}
+          "maxent_mk": {k: orc.maxent_moments(eta_c, k)[:, k - 1] for k in (2, 3)}}
     return cx
 
 
@@ -169,7 +169,8 @@ def _labels(out: dict) -> set:
                     ("precision_parameter_compatible", "PRECISION_PARAMETER_COMPATIBLE"),
                     ("angle_only_within_margin", "ANGLE_ONLY_WITHIN_MARGIN"),
                     ("confound_associated_radius", "CONFOUND_ASSOCIATED_RADIUS"),
-                    ("few_harmonics", "FEW_HARMONICS"), ("certainty_elsewhere", "CERTAINTY_ELSEWHERE")):
+                    ("few_harmonics", "FEW_HARMONICS"),
+                    ("certainty_elsewhere", "CERTAINTY_ELSEWHERE")):
         if f[k]:
             lab.add(name)
     if not f["specific"]:
@@ -191,7 +192,8 @@ _KS = {
     "KS6": (dict(code="angle", extra="perp"), {"ANGLE_ONLY_WITHIN_MARGIN", "CERTAINTY_ELSEWHERE"},
             set()),
     "KS7": (dict(code="moment", zeta=1.0), set(), {"FEW_HARMONICS"}),
-    "KS8": (dict(code="moment", kmax=0.0), set(), {"ANGLE_ONLY_WITHIN_MARGIN", "MOMENT_COMPATIBLE"}),
+    "KS8": (dict(code="moment", kmax=0.0), set(),
+            {"ANGLE_ONLY_WITHIN_MARGIN", "MOMENT_COMPATIBLE"}),
     "KS9": (dict(code="moment"), {"UNDERPOWERED"}, set()),
     "KS10": (dict(code="moment", extra="t2"), {"SPECIFICITY_NOT_ESTABLISHED"}, set()),
 }
@@ -201,7 +203,8 @@ def _extra(kind):
     if kind == "mu2":  # nearby coordinates carry the second-harmonic excess of the belief
         return lambda d, rng: {"n_coord": np.column_stack((d["mu2"].real, d["mu2"].imag)) * 4.0}
     if kind == "perp":  # certainty lives in the complement only
-        return lambda d, rng: {"a_perp": np.column_stack((d["kappa"], rng.normal(size=len(d["kappa"]))))}
+        return lambda d, rng: {"a_perp": np.column_stack(
+            (d["kappa"], rng.normal(size=len(d["kappa"]))))}
     if kind == "t2":  # radius driven by a Tier-2 functional that tracks kappa
         return lambda d, rng: {"tier2": {"t": d["kappa"] + 0.0 * rng.normal(size=len(d["kappa"]))}}
     return None
@@ -236,12 +239,6 @@ def _ki_rows(rng, m, n, perp_scale):
     return c, c @ m.B1.T + perp
 
 
-def _arms(m, a, c, Wp, dose, rng):
-    ap, am = iv.dose_states(a, m.a0, m.B1, c, dose)
-    return ap, am, ln.softmax(m.patched_logits(None, "resid_post_3", ap)), \
-        ln.softmax(m.patched_logits(None, "resid_post_3", am))
-
-
 def make_ki(case: str, rng: np.random.Generator, n: int) -> KnownCase:
     return KnownCase(case, {"seed_rows": n, "rng_state": rng.bit_generator.state}, case,
                      {"case": case}, {"closed_form": 1e-9, "zero": 1e-12})
@@ -261,27 +258,29 @@ def _run_ki(kc: KnownCase) -> dict:
     lin = case in ("KI1", "KI4")  # near-linear LayerNorm (large eps), pure carrier readout
     eps = {"KI5": 1e-3, "KI2d": 1e-6}.get(case, 100.0 if lin else 1.0)
     m = _ki_model(rng, zero_head=case == "KI2a", flip=case == "KI4", eps=eps, zero_beta=lin)
-    scale = {"KI5": 0.2, "KI2d": 1.5}.get(case, 0.0 if lin else 3.0)
-    c, a = _ki_rows(rng, m, n, scale)
+    c, a = _ki_rows(rng, m, n, {"KI5": 0.2, "KI2d": 1.5}.get(case, 0.0 if lin else 3.0))
     if case in ("KI2b", "KI2c", "KI2d", "KI3"):
         m = PlantedModel(ln.annihilating_head(m.W_U, m.gamma, m.B1), m.gamma, m.beta, m.eps,
                          m.B1, m.a0)
-    ap, am, pp, pm = _arms(m, a, c, None, dose, rng)
+
+    def PL(site, rep):  # noqa: N802
+        return m.patched_logits(None, site, rep)
+
+    ap, am = iv.dose_states(a, m.a0, m.B1, c, dose)
+    pp, pm = ln.softmax(PL("resid_post_3", ap)), ln.softmax(PL("resid_post_3", am))
     if case == "KI6":
-        a0_, _ = iv.dose_states(a, m.a0, m.B1, c, 0.0)
-        p0 = m.patched_logits(None, "resid_post_3", a0_)
-        return _check("bitwise natural", np.array_equal(p0, m.patched_logits(None, "resid_post_3", a)),
-                      "dose 0 logits")
+        a_same, _ = iv.dose_states(a, m.a0, m.B1, c, 0.0)
+        return _check("bitwise natural", np.array_equal(PL("resid_post_3", a_same),
+                                                        PL("resid_post_3", a)), "dose 0 logits")
     zq = rng.normal(size=(n, 36)) * 2
-    qp, qm = ln.softmax((1 + dose) * zq), ln.softmax((1 - dose) * zq)
     mask = np.ones(n, bool)
-    A = iv.a_rad(pp, pm, qp, qm, mask)
-    if case in ("KI2a",):
-        return _check("|A_rad| <= 1e-12", abs(A) <= kc.tolerance["zero"], A)
+    A = iv.a_rad(pp, pm, ln.softmax((1 + dose) * zq), ln.softmax((1 - dose) * zq), mask)
+    tol = kc.tolerance
+    if case == "KI2a":
+        return _check("|A_rad| <= 1e-12", abs(A) <= tol["zero"], A)
     if case in ("KI2b", "KI2d", "KI5"):
-        wp = m.W_U
-        cf = ln.ln_mediated_logits(wp, a, ap, m.gamma, m.beta, m.eps)
-        rel = ln.relative_agreement(m.patched_logits(None, "resid_post_3", ap), cf)
+        rel = ln.relative_agreement(PL("resid_post_3", ap), ln.ln_mediated_logits(
+            m.W_U, a, ap, m.gamma, m.beta, m.eps))
         if case == "KI2d":
             sg = ln.sigma(ap, m.eps) / ln.sigma(a, m.eps)
             ok = rel <= 1e-9 and np.ptp(sg) >= 0.05 * np.mean(sg) and abs(A) > 1e-6
@@ -289,23 +288,22 @@ def _run_ki(kc: KnownCase) -> dict:
         if case == "KI5":
             cfn = ln.closed_form_logits(ap, m.W_U, m.gamma, m.beta, m.eps)
             return _check("attenuation equals closed form",
-                          ln.relative_agreement(m.patched_logits(None, "resid_post_3", ap), cfn) <= 1e-9, rel)
-        return _check("LN-mediated closed form", rel <= kc.tolerance["closed_form"], rel)
+                          ln.relative_agreement(PL("resid_post_3", ap), cfn) <= 1e-9, rel)
+        return _check("LN-mediated closed form", rel <= tol["closed_form"], rel)
     if case == "KI2c":
         u = ln.ln_out(a, m.gamma, m.beta, m.eps)
         J = np.eye(a.shape[1]) - 1.0 / a.shape[1]
         dl = ln.direct_ln_patch_delta(m.gamma, J, m.B1, c, ln.sigma(a, m.eps), dose)
-        r = m.patched_logits(None, "ln_final_out", u + dl) - m.patched_logits(None, "ln_final_out", u - dl)
-        return _check("|A_rad| <= 1e-12", float(np.abs(r).max()) <= kc.tolerance["zero"], float(np.abs(r).max()))
-    # KI1 / KI3 / KI4: boot the response classification
-    z = m.patched_logits(None, "resid_post_3", a)
+        worst = float(np.abs(PL("ln_final_out", u + dl) - PL("ln_final_out", u - dl)).max())
+        return _check("|A_rad| <= 1e-12", worst <= tol["zero"], worst)
+    z = PL("resid_post_3", a)  # KI1 / KI3 / KI4
     ref = -z if case == "KI4" else z  # the oracle's concentration direction (unflipped head)
     qp, qm = ln.softmax((1 + dose) * ref), ln.softmax((1 - dose) * ref)
-    d_eff = iv.a_rad(pp, pm, qp, qm, mask)
+    d_eff, p0 = iv.a_rad(pp, pm, qp, qm, mask), ln.softmax(z)
     if case == "KI1":
-        return _check("RADIAL_CONCENTRATION_RESPONSE",
-                      d_eff > cfg.A_RAD_MIN and iv.entropy_agreement(pp, ln.softmax(z), pm, mask) > cfg.ENT_MIN
-                      and iv.mode_retention(pp, ln.softmax(z), pm, mask) > cfg.MODE_MIN, d_eff)
+        ok = (d_eff > cfg.A_RAD_MIN and iv.entropy_agreement(pp, p0, pm, mask) > cfg.ENT_MIN
+              and iv.mode_retention(pp, p0, pm, mask) > cfg.MODE_MIN)
+        return _check("RADIAL_CONCENTRATION_RESPONSE", ok, d_eff)
     if case == "KI4":
         return _check("A_rad < 0", d_eff < 0, d_eff)
     return _check("no radial specificity", d_eff < cfg.A_RAD_MIN, d_eff)  # KI3
@@ -323,7 +321,8 @@ def _run_kp() -> dict:
     Q = pl.placebo_frames(B6, cfg.MASTERS["placebo"], "KP", "m", 2)[0]
     a = rng.normal(size=(3, 2)) @ B6.T  # (a - a0) inside span(B1): zero projection
     arms = pl.placebo_arms(a, np.zeros(6), B6, np.ones((3, 2)), Q, cfg.DOSE)
-    ok = rank_ok and arms["fallback"].all() and pl.placebo_degenerate(pl.fallback_rate(arms["fallback"][None]))
+    rate = pl.fallback_rate(arms["fallback"][None])
+    ok = rank_ok and arms["fallback"].all() and pl.placebo_degenerate(rate)
     return _check("fallback and rank check", ok, {"rank_check": rank_ok})
 
 
@@ -369,8 +368,8 @@ def kc_r(model64, basis: dict, B1: np.ndarray, rows: dict, policy) -> dict:
     kr1 = ln.relative_agreement(got, cf)
     J = np.eye(a3.shape[1]) - 1.0 / a3.shape[1]
     dl = ln.direct_ln_patch_delta(basis["gamma"], J, B1, c, ln.sigma(a3, basis["ln_eps"]), cfg.DOSE)
-    nat = iv.patched_logits_at(edit, rows["inputs"], "ln_final_out", u, policy, "kc_r")
-    kr2 = float(np.abs(iv.patched_logits_at(edit, rows["inputs"], "ln_final_out", u + dl, policy, "kc_r") - nat).max())
+    at = lambda rep: iv.patched_logits_at(edit, rows["inputs"], "ln_final_out", rep, policy, "kc_r")  # noqa: E731
+    kr2 = float(np.abs(at(u + dl) - at(u)).max())
     return {"KR1": {"pass": kr1 <= 1e-9, "value": kr1}, "KR2": {"pass": kr2 <= 1e-12, "value": kr2}}
 
 
@@ -388,7 +387,8 @@ def kr3(cal: dict, val: dict, rng: np.random.Generator, draws: int = 200) -> dic
     mb, mf = (prb.select_and_fit(np.hstack(x), cal["kappa"][:, None], plan)
               for x in ((ph[0],), (ph[0], r[0])))
     lb = est.row_loss(val["kappa"][:, None], prb.clip_unit(prb.predict(mb, ph[1])))
-    lf = est.row_loss(val["kappa"][:, None], prb.clip_unit(prb.predict(mf, np.hstack((ph[1], r[1])))))
+    pf = prb.predict(mf, np.hstack((ph[1], r[1])))
+    lf = est.row_loss(val["kappa"][:, None], prb.clip_unit(pf))
     g = est.increment(lb, lf, V)
     bs = np.array([g[idx].mean() for idx in inf.index_stream(len(g), draws, rng)])
     lower = float(g.mean() - 1.645 * bs.std(ddof=1))

@@ -222,3 +222,106 @@ def test_run_all_returns_eleven_scenarios(tmp_path):
     res = run(tmp_path, "all")
     s = res.get("scenarios", res)
     assert len(s) == 11
+
+
+# ---------------- job 0276: confound_tier1 toys, KC-R twin, eta non-convergence ----------------
+def _tier1_toy(n=3, seed=5):
+    import hwbm_oracle as orc
+
+    r = np.random.default_rng(seed)
+    d = cfg.D_MODEL
+    canon = r.integers(0, 36, size=(n, 32)).astype(np.uint8)
+    return orc, canon, r.normal(size=(n, d)), r.normal(size=d), r.normal(size=(n, d)), \
+        np.abs(r.normal(size=n)) + 0.5, r.uniform(0, 2 * np.pi, n)
+
+
+def test_confound_tier1_constant_history_toy():
+    orc, _, a, a0, ap, sg, mh = _tier1_toy()
+    canon = np.full((3, 32), 7, dtype=np.uint8)
+    out = orc.confound_tier1(canon, a, a0, ap, sg, mh)
+    assert sorted(out) == list(range(1, 9))
+    expect = np.zeros(36)
+    expect[7] = 1.0
+    assert np.array_equal(out[3], np.tile(expect, (3, 1)))  # freq_full is one-hot
+    assert np.array_equal(out[5][:, 7], np.zeros(3))  # recency zero for that symbol
+    assert np.array_equal(out[5][:, 0], np.full(3, 32.0))  # never seen: cap
+    assert np.array_equal(out[7], np.full((3, 1), 32.0))  # no label change: cap
+
+
+def test_confound_tier1_seam_recency_toy():
+    orc, _, a, a0, ap, sg, mh = _tier1_toy()
+    canon = np.full((3, 32), 7, dtype=np.uint8)  # label 1 throughout
+    canon[0, :31], canon[0, 31] = 35, 0  # label 5 then 0 at the last step
+    canon[1, :30], canon[1, 30:] = 0, 35  # 0 -> 5 change at position 30, last symbol after it
+    out = orc.confound_tier1(canon, a, a0, ap, sg, mh)
+    assert out[7][0, 0] == 0.0 and out[7][1, 0] == 1.0 and out[7][2, 0] == 32.0
+
+
+def test_confound_tier1_norms_and_phase_basis_toy():
+    orc, canon, a, a0, ap, sg, mh = _tier1_toy()
+    out = orc.confound_tier1(canon, a, a0, ap, sg, mh)
+    assert out[6].shape == (3, 4)
+    assert np.allclose(out[6][:, 0], np.linalg.norm(a, axis=1), rtol=1e-14)
+    assert np.allclose(out[6][:, 1], np.linalg.norm(a - a0, axis=1), rtol=1e-14)
+    assert np.allclose(out[6][:, 2], np.linalg.norm(ap, axis=1), rtol=1e-14)
+    assert np.array_equal(out[6][:, 3], sg)
+    assert out[8].shape == (3, 6)
+    assert np.allclose(out[8][:, 0], np.cos(mh)) and np.allclose(out[8][:, 5], np.sin(3 * mh))
+    assert out[1].shape == (3, 36) and out[2].shape == (3, 144) and out[4].shape == (3, 108)
+
+
+def test_confound_tier1_shape_mismatch_raises():
+    orc, canon, a, a0, ap, sg, mh = _tier1_toy()
+    with pytest.raises(ValueError):
+        orc.confound_tier1(canon, a[:2], a0, ap, sg, mh)
+    with pytest.raises(ValueError):
+        orc.confound_tier1(canon, a, a0, ap, sg[:2], mh)
+
+
+def test_kc_r_on_planted_twin_passes(monkeypatch):
+    """KC-R through the production kc_r with c2_model replaced by the planted final stage."""
+    import types
+
+    import torch
+
+    d = cfg.D_MODEL
+    rng = np.random.default_rng(11)
+    B1 = np.linalg.qr(rng.normal(size=(d, 2)))[0] * 2.0
+    gamma, beta = rng.uniform(0.8, 1.2, d), rng.normal(size=d) * 0.1
+    pm = known.PlantedModel(rng.normal(size=(36, d)), gamma, beta, 1e-5, B1, np.zeros(d))
+
+    class Net:
+        def __init__(self, W):
+            self.unembed = types.SimpleNamespace(weight=types.SimpleNamespace(
+                data=torch.as_tensor(W)))
+
+    net = Net(pm.W_U)
+
+    def acts3(model, inputs):
+        return pm.activations3(inputs)
+
+    def patched(model, inputs, site, rep, policy, kind):
+        m = known.PlantedModel(model.unembed.weight.data.numpy(), gamma, beta, 1e-5, B1,
+                               np.zeros(d))
+        return m.patched_logits(inputs, site, rep)
+
+    import c2_model
+
+    monkeypatch.setattr(c2_model, "activations3", acts3)
+    monkeypatch.setattr(c2_model, "patched_logits", patched)
+    inputs = rng.normal(size=(40, d)) * 1.5 + 0.7
+    basis = {"WU": pm.W_U, "gamma": gamma, "beta": beta, "ln_eps": 1e-5}
+    out = known.kc_r(net, basis, B1, {"inputs": inputs}, None)
+    assert out["KR1"]["pass"] and out["KR2"]["pass"]
+    assert out["KR1"]["value"] <= 1e-9 and out["KR2"]["value"] <= 1e-12
+
+
+def test_beliefs_eta_nonconvergence_is_technical_failure(monkeypatch):
+    nc = lambda mu, *a, **k: (np.zeros((len(mu), 2)), np.zeros(len(mu), bool), None)  # noqa: E731
+    monkeypatch.setattr(known.orc, "max_ent_eta", nc)
+    with pytest.raises(C1GateFailure) as e:
+        known._beliefs(np.random.default_rng(0), 5)
+    assert e.value.status == "FAIL_TECHNICAL/NUMERICAL"
+    with pytest.raises(C1GateFailure) as e:
+        known._capped_eta(np.array([0.1 + 0j]))
+    assert e.value.status == "FAIL_TECHNICAL/NUMERICAL"

@@ -244,33 +244,49 @@ def _o_sets(r: dict) -> dict:
 
 def oracle_stage_rows(fit: dict, feas: dict, ref: dict, mask: np.ndarray) -> tuple:
     """Per-row arrays of the stage-O statistics (maps fitted on oracle-fit, scored on oracle-feas):
-    Omega_2, Omega_3, S_1..S_3, H_2, H_3, kappa_E and the displacement d2."""
+    Omega_2, Omega_3, S_1..S_3, H_2, H_3, kappa_E and the displacement d2; the per-row
+    a-posteriori errors (R-0294-1) under "err:<name>" (read by hwbm_numbound.theta_o_bound)."""
     import hwbm_carrier as car
+    import hwbm_numbound as nb
     import hwbm_probes as prb
 
     tf, tt = _o_targets(fit), _o_targets(feas)
     sf, st, plan = _o_sets(fit), _o_sets(feas), prb.make_plan(len(fit["canon"]))
     V = {k: est.variance_norm(v) for k, v in tf.items()}
+    dV = {k: nb.variance_norm_err(v) for k, v in tf.items()}
     if min(V.values()) < est.V_MIN:
         raise C1GateFailure("INCONCLUSIVE/ORACLE_UNIDENTIFIABLE",
                             f"stage O: target variance below 1e-10 {V}")
     d2 = np.where(mask, np.nan_to_num(np.sum((ref["q_plus"] - ref["q_minus"]) ** 2, axis=1)), 0.0)
 
-    def loss(tg, nm):
-        return est.row_loss(tt[tg], prb.predict(prb.select_and_fit(sf[nm], tf[tg], plan), st[nm]))
+    def loss(tg, nm):  # (row loss, its error)
+        m = prb.select_and_fit(sf[nm], tf[tg], plan)
+        F = prb.predict(m, st[nm])
+        return est.row_loss(tt[tg], F), nb.row_loss_err(tt[tg], F, nb.predict_err(m, st[nm]))
 
     codes = {"cK": lambda r: np.column_stack((np.cos(r["psibar"]), np.sin(r["psibar"]))),
              "cm": lambda r: _o_targets(r)["mu1"], "ce": lambda r: r["eta"]}
+    def nloss(tg, X, Dm):  # (row loss / V, its error) for the fixed map X @ Dm^T
+        F = X @ Dm.T
+        lv, dl = est.row_loss(tt[tg], F), nb.row_loss_err(tt[tg], F, nb.linear_err(X, Dm))
+        return lv / V[tg], nb.norm_loss_err(lv, dl, V[tg], dV[tg])
+
     e1, ep = {}, {}
     for k, f in codes.items():
         Dm, Dn = car.fit_D(f(fit), fit["mu"][:, 0]), car.fit_D_eta(f(fit), fit["eta"])
-        e1[k] = est.row_loss(tt["mu1"], f(feas) @ Dm.T) / V["mu1"]
-        ep[k] = est.row_loss(tt["eta"], f(feas) @ Dn.T) / V["eta"]
-    kp = V["kappa"]
-    rows = {"Omega_2": est.increment(loss("kappa", "Cstar"), loss("kappa", "Cstar_kappa"), kp),
-            "Omega_3": est.increment(loss("kappa", "psi"), loss("kappa", "psi_kappa"), kp),
-            "S_1": e1["cK"] - e1["cm"], "S_2": ep["cm"] - e1["cm"], "S_3": e1["ce"] - ep["ce"],
-            "kappa_E": mask.astype(float)}
+        e1[k], ep[k] = nloss("mu1", f(feas), Dm), nloss("eta", f(feas), Dn)
+    kp, rows = V["kappa"], {}
+    for nm, (b, f) in (("Omega_2", ("Cstar", "Cstar_kappa")), ("Omega_3", ("psi", "psi_kappa"))):
+        (lb, eb), (lf, ef) = loss("kappa", b), loss("kappa", f)
+        rows[nm] = est.increment(lb, lf, kp)
+        rows[f"err:{nm}"] = nb.increment_err(lb, eb, lf, ef, kp, dV["kappa"])
+    for nm, (x, y) in (("S_1", (e1["cK"], e1["cm"])), ("S_2", (ep["cm"], e1["cm"])),
+                       ("S_3", (e1["ce"], ep["ce"]))):
+        rows[nm], rows[f"err:{nm}"] = x[0] - y[0], nb.diff_err(x[0], x[1], y[0], y[1])
+    rows["kappa_E"] = mask.astype(float)
     for k in (2, 3):
-        rows[f"H_{k}"] = loss(f"mu{k}", f"B{k}") / V[f"mu{k}"]
+        lv, dl = loss(f"mu{k}", f"B{k}")
+        rows[f"H_{k}"] = lv / V[f"mu{k}"]
+        rows[f"err:H_{k}"] = nb.norm_loss_err(lv, dl, V[f"mu{k}"], dV[f"mu{k}"])
+    rows["err:Delta"] = nb.gamma(ref["q_plus"].shape[1] + 3) * d2
     return rows, d2

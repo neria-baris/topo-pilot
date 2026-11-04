@@ -14,6 +14,7 @@ import hwbm_decide as dec
 import hwbm_gates as gt
 import hwbm_inference as inf
 import hwbm_intervention as iv
+import hwbm_numbound as nb
 import hwbm_oracle as orc
 import hwbm_registry as reg
 import numpy as np
@@ -63,7 +64,16 @@ def stage_O(ctx, env, log) -> dict:
         boot.append(inf.bootstrap_theta(lambda idx, t=tag: theta_o(per, t, idx), n,
                                         env.get("B", cfg.B_ORC), rng))
     hat, boot = np.concatenate(hat), np.hstack(boot)
-    eps = np.array([env["eps_for"](k) for _ in env["worlds"] for k in O_NAMES])
+    # R-0294-1: eps_used = max(table, eps_run). The O statistics are shared oracle code (D 8.1
+    # l.161): one above the limit M/100 stops stage O in all worlds, INCONCLUSIVE/NUMERICAL.
+    run = np.concatenate([nb.theta_o_bound(per, tag) for tag in env["worlds"]])
+    eps = np.maximum([env["eps_for"](k) for _ in env["worlds"] for k in O_NAMES], run)
+    over = {f"{t}:{k}": float(r) for (t, k), r in zip(
+        [(t, k) for t in env["worlds"] for k in O_NAMES], run) if not r <= nb.limit()}
+    if over:
+        log.add("NUM-CERT", "FAIL", "INCONCLUSIVE/NUMERICAL", scope="all",
+                values={"eps_run_over_limit": over, "limit": nb.limit()})
+        cfg.fail("INCONCLUSIVE/NUMERICAL", f"stage O: eps_run above M/100 {over}")
     bd = inf.simultaneous_bounds(hat, boot, eps, alpha=0.05)
     res, J, any_ok = {}, len(O_NAMES), False
     for i, tag in enumerate(env["worlds"]):

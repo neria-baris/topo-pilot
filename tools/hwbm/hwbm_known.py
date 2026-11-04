@@ -19,6 +19,7 @@ import hwbm_estimands as est
 import hwbm_inference as inf
 import hwbm_intervention as iv
 import hwbm_ln as ln
+import hwbm_numbound as nb
 import hwbm_oracle as orc
 import hwbm_placebo as pl
 import hwbm_probes as prb
@@ -155,19 +156,23 @@ def run_pipeline(cal: dict, tst: dict, rng, B: int = 200, *, eps=None, interv=No
             for sn in (s.base, s.full):
                 if (s.target, sn) not in maps:
                     maps[(s.target, sn)] = prb.select_and_fit(sc[sn], tc[s.target], plan)
-    rows = est.row_arrays({"maps": maps, "D": D, "D_eta": Dn, "V": V},
-                          {"sets": st, "c": tst["c"], "targets": tt, "interv": interv})
+    frozen = {"maps": maps, "D": D, "D_eta": Dn, "V": V}
+    trows = {"sets": st, "c": tst["c"], "targets": tt, "interv": interv}
+    rows = est.row_arrays(frozen, trows)
     n = len(tst["c"])
     hat = est.theta_from_rows(rows, V, None)
+    # R-0294-1: the run-time bound from the operands used; eps_used = max(table, eps_run)
+    dV = {k: nb.variance_norm_err(v) for k, v in tc.items()}
+    eps_run = nb.theta_bound(rows, V, None, nb.rows_err(frozen, trows, dV))
     boot = inf.bootstrap_theta(lambda idx: est.theta_from_rows(rows, V, idx), n, B, rng)
-    bd = inf.simultaneous_bounds(hat, boot, np.zeros_like(hat) if eps is None else eps,
+    bd = inf.simultaneous_bounds(hat, boot, np.maximum(0.0 if eps is None else eps, eps_run),
                                  alpha=0.05)
     stats = {nm: {"estimate": float(hat[i]), "lower": float(bd["lower"][i]),
                   "upper": float(bd["upper"][i])} for i, nm in enumerate(est.STAT_ORDER)}
     cls = dec.classify_model(stats, GATES if gates is None else gates,
                              O_GATES if o_gates is None else o_gates, {"M": M})
     return {"stats": stats, "theta": hat, "V": V, "classification": cls, "boot": boot,
-            "n": n, "flag": bd["flag"]}
+            "n": n, "flag": bd["flag"], "eps_run": eps_run}
 
 
 def _labels(out: dict) -> set:

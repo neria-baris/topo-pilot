@@ -25,6 +25,7 @@ import hwbm_inference as inf
 import hwbm_intervention as iv
 import hwbm_known as known
 import hwbm_ln as ln
+import hwbm_numbound as nb
 import hwbm_oracle as orc
 import hwbm_placebo as pl
 import hwbm_registry as reg
@@ -156,7 +157,7 @@ def _model_sets(env, tag, k, roles):
 
 def _e1_world(ctx, env, log, tag, rows):
     """One world of E1: its gates and every learned model's validation statistics."""
-    key, hats, boots, names = cfg.world_key(tag), [], [], []
+    key, hats, boots, names, runs = cfg.world_key(tag), [], [], [], {}
     for name in ("H1", "H2", "ORC"):
         gt.run(ctx, env, log, name, tag, *(() if name == "H1" else (rows,)), world=tag)
     for k in env["models"][tag]:
@@ -181,36 +182,30 @@ def _e1_world(ctx, env, log, tag, rows):
         hats.append(out["theta"])
         boots.append(out["boot"])
         names += [f"{tag}:{k}:{s}" for s in est.STAT_ORDER]
-    return hats, boots, names
+        runs.update(zip(names[-len(est.STAT_ORDER):], out["eps_run"]))
+    return hats, boots, names, runs
 
 
-def _scoped_eps(env, names) -> tuple:
-    """({name: eps}, numerical families). A statistic with no certified bound (inf.NoBound) makes
-    its whole family INCONCLUSIVE/NUMERICAL: every statistic of that family gets eps = inf, so no
-    interval or rung of it can support a claim; the other families are unchanged."""
-    eps, bad = {}, set()
-    for n in names:
-        bare = n.split(":")[-1]
-        try:
-            eps[n] = float(env["eps_for"](bare))
-        except inf.NoBound:
-            eps[n] = float("inf")
-            bad.add(est.ESTIMANDS[bare].family)
-    for n in names:
-        if est.ESTIMANDS[n.split(":")[-1]].family in bad:
-            eps[n] = float("inf")
-    return eps, sorted(bad)
+_scoped_eps = nb.scoped_eps  # eps_used = max(table, eps_run); NoBound or > M/100: family only
+
+
+def _log_numerical(log, numerical, run) -> None:
+    if numerical:
+        log.add("NUM-CERT", "FAIL", "INCONCLUSIVE/NUMERICAL", scope="family",
+                values={"families": numerical, "eps_run_over_limit": nb.over_limit(run),
+                        "limit": nb.limit()})
 
 
 def stage_E1(ctx, env, log, worlds=None) -> dict:
     rows = dict(env.get("rows", cfg.ROWS))
     gt.require(ctx, env, log, gt.REAL_E1)  # real env: every gate wired, else FAIL_TECHNICAL
     gt.run(ctx, env, log, "G0")
-    hats, boots, names, wf = [], [], [], gt.WorldFailures(log)
+    hats, boots, names, runs, wf = [], [], [], {}, gt.WorldFailures(log)
     todo = tuple(worlds or env["worlds"])
     for tag in todo:
         with wf.guard(tag):  # a world-scope gate failure drops this world's cohort only (D 8.1)
-            h, b, n = _e1_world(ctx, env, log, tag, rows)
+            h, b, n, r = _e1_world(ctx, env, log, tag, rows)
+            runs.update(r)
             hats += h
             boots += b
             names += n
@@ -220,10 +215,8 @@ def stage_E1(ctx, env, log, worlds=None) -> dict:
     hat, boot = np.concatenate(hats), np.hstack(boots)
     rep = inf.centred_val_report(boot, hat)
     se = dict(zip(names, rep["se_V"]))
-    eps, numerical = _scoped_eps(env, names)
-    if numerical:
-        log.add("NUM-CERT", "FAIL", "INCONCLUSIVE/NUMERICAL", scope="family",
-                values={"families": numerical})
+    eps, numerical = _scoped_eps(env, names, runs)
+    _log_numerical(log, numerical, runs)
     fams = {}
     for n in names:
         fams.setdefault(est.ESTIMANDS[n.split(":")[-1]].family, []).append(n)
@@ -258,11 +251,11 @@ def stage_E2(ctx, env, log, n_star=None) -> dict:
     failures = wf.finish(stage_dir(ctx), len(env["worlds"]))
     keys = list(recs)
     hat = np.concatenate([recs[x][0]["theta"] for x in keys])
-    eps_by, numerical = _scoped_eps(env, list(est.STAT_ORDER))
-    if numerical:
-        log.add("NUM-CERT", "FAIL", "INCONCLUSIVE/NUMERICAL", scope="family",
-                values={"families": numerical})
-    eps = np.array([eps_by[s] for _ in keys for s in est.STAT_ORDER])
+    names = [f"{t}:{k}:{s}" for t, k in keys for s in est.STAT_ORDER]
+    runs = {nm: r for nm, r in zip(names, np.concatenate([recs[x][0]["eps_run"] for x in keys]))}
+    eps_by, numerical = _scoped_eps(env, names, runs)
+    _log_numerical(log, numerical, runs)
+    eps = np.array([eps_by[nm] for nm in names])
     return _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical)
 
 

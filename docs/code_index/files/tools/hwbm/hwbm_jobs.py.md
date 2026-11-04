@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_jobs.py](../../../../../tools/hwbm/hwbm_jobs.py)
 - Kind: python
-- Lines: 373
+- Lines: 371
 
 ## Module docstring
 
@@ -29,8 +29,10 @@
 - `from hwbm_records import Gates, StageContext, _now, atomic_json, sha256_file, stage_dir` -> [tools/hwbm/hwbm_records.py](hwbm_records.py.md) (line 34, via same directory)
 - `from hwbm_registry import data_generator, end_gate, gate_pf, gate_s0, sample_role, t_pre, world_process` -> [tools/hwbm/hwbm_registry.py](hwbm_registry.py.md) (line 42, via same directory)
 - `from hwbm_s0 import gate` -> [tools/hwbm/hwbm_s0.py](hwbm_s0.py.md) (line 51, via same directory)
-- `from topo_pilot.contracts import SeedTree` -> [src/topo_pilot/contracts/__init__.py](../../src/topo_pilot/contracts/__init__.py.md) (line 53, via package root)
-- `import hwbm_dry` -> [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 364, via same directory) (inside a function)
+- `from hwbm_stage_o import O_NAMES, stage_O` -> [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 52, via same directory)
+- `from topo_pilot.contracts import SeedTree` -> [src/topo_pilot/contracts/__init__.py](../../src/topo_pilot/contracts/__init__.py.md) (line 54, via package root)
+- `import hwbm_numcert` -> [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 79, via same directory) (inside a function)
+- `import hwbm_dry` -> [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 362, via same directory) (inside a function)
 
 ### External (third-party)
 
@@ -70,21 +72,24 @@
 
 ## Top-level constants
 
-- `O_NAMES`
+- `PF_BASETEMP_ROOT`
 - `STAGES`
 
 ## Classes and functions
 
-- **function `_o_world`** [L58-78]: `def _o_world(env, tag, n, log)`
-- **function `stage_O`** [L84-123]: `def stage_O(ctx, env, log) -> dict`
-- **function `_suite`** [L127-133]: `def _suite(ctx, env, log, which)`
-- **function `stage_KC`** [L136-147]: `def stage_KC(ctx, env, log) -> dict`
-- **function `stage_ID_REG1`** [L150-158]: `def stage_ID_REG1(ctx, env, log) -> dict`
-- **function `stage_REL`** [L161-168]: `def stage_REL(ctx, env, log) -> dict`
-- **function `_model_sets`** [L172-185]: `def _model_sets(env, tag, k, roles)` - Carrier fitted on the first role (CAL; CR gate) and the row sets of every role.
-- **function `stage_E1`** [L188-239]: `def stage_E1(ctx, env, log, worlds=None) -> dict`
-- **function `stage_E2`** [L242-288]: `def stage_E2(ctx, env, log, n_star=None) -> dict`
-- **function `stage_export`** [L291-302]: `def stage_export(ctx, env, log) -> dict`
-- **function `run_stage`** [L306-343]: `def run_stage(ctx: StageContext, env: dict) -> dict` - Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared
-- **function `main`** [L346-369]: `def main(argv: list) -> int`
+- **function `_suite`** [L60-72]: `def _suite(ctx, env, log, which)`
+- **function `stage_JB1`** [L75-86]: `def stage_JB1(ctx, env, log) -> dict` - Oracle-phase suites, then the NUM-CERT table (D 8, 14): written to <store>/stages/JB1/
+- **function `stage_KC`** [L89-100]: `def stage_KC(ctx, env, log) -> dict`
+- **function `_registry_pass`** [L103-112]: `def _registry_pass(env, log, version, gate) -> dict` - Build/check the registry; any status other than PASS is the stage's failure (F-8).
+- **function `stage_ID_REG1`** [L115-127]: `def stage_ID_REG1(ctx, env, log) -> dict`
+- **function `stage_REL`** [L130-137]: `def stage_REL(ctx, env, log) -> dict`
+- **function `_model_sets`** [L141-154]: `def _model_sets(env, tag, k, roles)` - Carrier fitted on the first role (CAL; CR gate) and the row sets of every role.
+- **function `_e1_world`** [L157-184]: `def _e1_world(ctx, env, log, tag, rows)` - One world of E1: its gates and every learned model's validation statistics.
+- **function `stage_E1`** [L187-221]: `def stage_E1(ctx, env, log, worlds=None) -> dict`
+- **function `stage_E2`** [L224-238]: `def stage_E2(ctx, env, log, n_star=None) -> dict`
+- **function `_e2_world`** [L241-262]: `def _e2_world(ctx, env, log, tag, nt, rows) -> dict` - One world of E2: H2F, then per model T-PRE, the intervention rows and the pipeline.
+- **function `_e2_endpoint`** [L265-284]: `def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures) -> dict`
+- **function `stage_export`** [L287-298]: `def stage_export(ctx, env, log) -> dict`
+- **function `run_stage`** [L302-341]: `def run_stage(ctx: StageContext, env: dict) -> dict` - Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared
+- **function `main`** [L344-367]: `def main(argv: list) -> int`
 

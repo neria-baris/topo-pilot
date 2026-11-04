@@ -52,8 +52,9 @@
 
 - [tests/hwbm/test_b_patching.py](../../tests/hwbm/test_b_patching.py.md) (line 18, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 24, import)
-- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 23, import)
+- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 24, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 31, import)
+- [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 26, import)
 
 ## Top-level constants
 

@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_registry.py](../../../../../tools/hwbm/hwbm_registry.py)
 - Kind: python
-- Lines: 288
+- Lines: 330
 
 ## Module docstring
 
@@ -61,11 +61,12 @@
 
 - [tests/hwbm/test_b_lineage.py](../../tests/hwbm/test_b_lineage.py.md) (line 16, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 23, import)
-- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 21, import)
+- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 22, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 30, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 42, import)
 - [tools/hwbm/hwbm_real.py](hwbm_real.py.md) (line 28, import)
 - [tools/hwbm/hwbm_real_gates.py](hwbm_real_gates.py.md) (line 13, import)
+- [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 18, import)
 
 ## Top-level constants
 
@@ -77,27 +78,30 @@
 - `STORE_NAME`
 - `TEXT_SUFFIXES`
 - `VERSIONS`
+- `_REG_DIGESTS`
 
 ## Classes and functions
 
 - **function `own_draw`** [L42-47]: `def own_draw(path) -> bool` - .../hwbm-store/worlds/<w>/stages/S3|S7/HIST_*.npz (copy of the hwsg_config._own_draw
 - **function `certificate_inv`** [L50-59]: `def certificate_inv(inv: dict) -> dict` - The inventory without the own store's E1/E2 draw tables (hwsg_config.certificate_inv
-- **function `_top_names`** [L62-63]: `def _top_names(p: Path) -> list`
-- **function `inventory_table`** [L66-68]: `def inventory_table(root: Path) -> dict` - Contract form: the frozen table and the topo-scratch location are module constants.
-- **function `inventory_check`** [L71-92]: `def inventory_check(root: Path, scratch: Path, table_path: Path) -> dict` - Every top-level folder of root and of topo-scratch must be covered by name in the frozen
-- **function `source_archive`** [L95-105]: `def source_archive(archive: Path) -> dict` - Digests of history arrays under topo-archive through the inherited token reader.
-- **function `hwbm_sources`** [L108-134]: `def hwbm_sources(root, scratch, worlds) -> dict` - The sources_fn override for hwsg_registry.build: hwsg-store through its obligation,
-- **function `build_registry`** [L137-150]: `def build_registry(version: str, out_dir, root, scratch, worlds, extra=None) -> dict`
-- **function `_digest_set`** [L153-156]: `def _digest_set(t) -> tuple`
-- **function `separation`** [L159-171]: `def separation(reg, tables_by_world: dict) -> dict` - hwsg_registry.separation_g plus the within-HWBM disjointness of the roles of each world
-- **function `_rel_exclude`** [L174-182]: `def _rel_exclude(root: Path, e) -> str` - An excluded path is given relative to tree_root or absolute (then made relative).
-- **function `namespace_search`** [L185-210]: `def namespace_search(tree_root: Path, tokens: Iterable[str], exclude: Iterable[str]) -> list` - Whole-token search of tools, src and tests under tree_root (not .git, not the public
-- **function `gate_s0`** [L214-220]: `def gate_s0(freeze: dict, request: dict) -> dict`
-- **function `gate_pf`** [L223-230]: `def gate_pf(paths: dict) -> dict`
-- **function `t_pre`** [L233-237]: `def t_pre(fn, rows512) -> dict`
-- **function `archive_stale_lock`** [L240-262]: `def archive_stale_lock(store: Path, name: str, attested_by: str, reason: str) -> Path` - G0 stale-lock attestation (D 8.1): move <store>/<name> (a RUN.lock or OPERATION_ACTIVE.json
-- **function `end_gate`** [L265-269]: `def end_gate(endpoint: dict) -> dict`
-- **function `world_process`** [L272-273]: `def world_process(tag: str) -> tuple`
-- **function `data_generator`** [L276-277]: `def data_generator(split, world_key, role, block) -> np.random.Generator`
-- **function `sample_role`** [L280-288]: `def sample_role(T, E_canon, pi, tag: str, role: str, n: int, block: int = 0) -> tuple` - One HMMSampler.sample on the role stream; rows in ascending sequence-ID order.
+- **function `own_store_class`** [L65-79]: `def own_store_class(path) -> str | None` - What an array under hwbm-store is: a draw table (own_draw), a registry digest file
+- **function `inventory_own`** [L82-101]: `def inventory_own(root, readers) -> dict` - hwsg_registry.inventory_g with hwbm-store treated as this study's own store: its violation
+- **function `_top_names`** [L104-105]: `def _top_names(p: Path) -> list`
+- **function `inventory_table`** [L108-110]: `def inventory_table(root: Path) -> dict` - Contract form: the frozen table and the topo-scratch location are module constants.
+- **function `inventory_check`** [L113-134]: `def inventory_check(root: Path, scratch: Path, table_path: Path) -> dict` - Every top-level folder of root and of topo-scratch must be covered by name in the frozen
+- **function `source_archive`** [L137-147]: `def source_archive(archive: Path) -> dict` - Digests of history arrays under topo-archive through the inherited token reader.
+- **function `hwbm_sources`** [L150-176]: `def hwbm_sources(root, scratch, worlds) -> dict` - The sources_fn override for hwsg_registry.build: hwsg-store through its obligation,
+- **function `build_registry`** [L179-192]: `def build_registry(version: str, out_dir, root, scratch, worlds, extra=None) -> dict`
+- **function `_digest_set`** [L195-198]: `def _digest_set(t) -> tuple`
+- **function `separation`** [L201-213]: `def separation(reg, tables_by_world: dict) -> dict` - hwsg_registry.separation_g plus the within-HWBM disjointness of the roles of each world
+- **function `_rel_exclude`** [L216-224]: `def _rel_exclude(root: Path, e) -> str` - An excluded path is given relative to tree_root or absolute (then made relative).
+- **function `namespace_search`** [L227-252]: `def namespace_search(tree_root: Path, tokens: Iterable[str], exclude: Iterable[str]) -> list` - Whole-token search of tools, src and tests under tree_root (not .git, not the public
+- **function `gate_s0`** [L256-262]: `def gate_s0(freeze: dict, request: dict) -> dict`
+- **function `gate_pf`** [L265-272]: `def gate_pf(paths: dict) -> dict`
+- **function `t_pre`** [L275-279]: `def t_pre(fn, rows512) -> dict`
+- **function `archive_stale_lock`** [L282-304]: `def archive_stale_lock(store: Path, name: str, attested_by: str, reason: str) -> Path` - G0 stale-lock attestation (D 8.1): move <store>/<name> (a RUN.lock or OPERATION_ACTIVE.json
+- **function `end_gate`** [L307-311]: `def end_gate(endpoint: dict) -> dict`
+- **function `world_process`** [L314-315]: `def world_process(tag: str) -> tuple`
+- **function `data_generator`** [L318-319]: `def data_generator(split, world_key, role, block) -> np.random.Generator`
+- **function `sample_role`** [L322-330]: `def sample_role(T, E_canon, pi, tag: str, role: str, n: int, block: int = 0) -> tuple` - One HMMSampler.sample on the role stream; rows in ascending sequence-ID order.
 

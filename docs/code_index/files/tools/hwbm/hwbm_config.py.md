@@ -59,7 +59,7 @@
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 15, import)
 - [tools/hwbm/hwbm_dry_mem.py](hwbm_dry_mem.py.md) (line 15, import)
 - [tools/hwbm/hwbm_freeze.py](hwbm_freeze.py.md) (line 14, import)
-- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 17, import)
+- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 18, import)
 - [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 17, import)
 - [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 9, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 17, import)
@@ -67,6 +67,7 @@
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 13, import)
 - [tools/hwbm/hwbm_ln.py](hwbm_ln.py.md) (line 9, import)
 - [tools/hwbm/hwbm_meter.py](hwbm_meter.py.md) (line 20, import)
+- [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 18, import)
 - [tools/hwbm/hwbm_oracle.py](hwbm_oracle.py.md) (line 21, import)
 - [tools/hwbm/hwbm_placebo.py](hwbm_placebo.py.md) (line 7, import)
 - [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 13, import)
@@ -76,6 +77,7 @@
 - [tools/hwbm/hwbm_registry.py](hwbm_registry.py.md) (line 18, import)
 - [tools/hwbm/hwbm_release.py](hwbm_release.py.md) (line 13, import)
 - [tools/hwbm/hwbm_s0.py](hwbm_s0.py.md) (line 21, import)
+- [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 10, import)
 - [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 12, import)
 
 ## Top-level constants

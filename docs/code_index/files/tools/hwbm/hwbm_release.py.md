@@ -45,7 +45,7 @@
 
 ## Imported by
 
-- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 22, import)
+- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 23, import)
 - [tools/hwbm/hwbm_real.py](hwbm_real.py.md) (line 29, import)
 - [tools/hwbm/hwbm_real_gates.py](hwbm_real_gates.py.md) (line 14, import)
 

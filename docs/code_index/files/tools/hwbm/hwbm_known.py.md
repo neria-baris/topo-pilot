@@ -56,6 +56,7 @@
 - [tests/hwbm/test_b_endtoend.py](../../tests/hwbm/test_b_endtoend.py.md) (line 18, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 19, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 26, import)
+- [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 23, import)
 - [tools/hwbm/hwbm_real_gates.py](hwbm_real_gates.py.md) (line 83, import)
 
 ## Top-level constants

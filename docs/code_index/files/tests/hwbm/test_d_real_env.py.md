@@ -2,7 +2,7 @@
 
 - Source: [tests/hwbm/test_d_real_env.py](../../../../../tests/hwbm/test_d_real_env.py)
 - Kind: python
-- Lines: 349
+- Lines: 356
 
 ## Module docstring
 
@@ -26,7 +26,7 @@
 
 - `__future__` (lines 5)
 - `builtins` (lines 82)
-- `hashlib` (lines 7)
+- `hashlib` (lines 7, 323)
 - `json` (lines 8)
 - `pathlib` (lines 10)
 - `sys` (lines 9)
@@ -84,6 +84,6 @@
 - **test `test_chart_fidelity_runs_c0_val_gate_on_landmark_rows_one_model`** [L295-301]: `def test_chart_fidelity_runs_c0_val_gate_on_landmark_rows_one_model(tmp_path, monkeypatch)`
 - **test `test_chart_fidelity_failure_is_chart_unavailable`** [L304-308]: `def test_chart_fidelity_failure_is_chart_unavailable(tmp_path, monkeypatch)`
 - **test `test_o_gates_read_the_stage_o_record_with_integer_harmonic_keys`** [L312-319]: `def test_o_gates_read_the_stage_o_record_with_integer_harmonic_keys(tmp_path)`
-- **test `test_eps_for_needs_the_certified_table_and_never_invents_a_bound`** [L322-331]: `def test_eps_for_needs_the_certified_table_and_never_invents_a_bound(tmp_path, monkeypatch)`
-- **test `test_registry_passes_root_scratch_all_hwsg_worlds_and_reg2_role_tables`** [L334-349]: `def test_registry_passes_root_scratch_all_hwsg_worlds_and_reg2_role_tables(tmp_path, monkeypatch)`
+- **test `test_eps_for_needs_the_certified_table_and_never_invents_a_bound`** [L322-338]: `def test_eps_for_needs_the_certified_table_and_never_invents_a_bound(tmp_path, monkeypatch)`
+- **test `test_registry_passes_root_scratch_all_hwsg_worlds_and_reg2_role_tables`** [L341-356]: `def test_registry_passes_root_scratch_all_hwsg_worlds_and_reg2_role_tables(tmp_path, monkeypatch)`
 

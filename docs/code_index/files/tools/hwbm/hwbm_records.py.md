@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_records.py](../../../../../tools/hwbm/hwbm_records.py)
 - Kind: python
-- Lines: 63
+- Lines: 65
 
 ## Module docstring
 
@@ -49,6 +49,7 @@
 ## Imported by
 
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 34, import)
+- [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 20, import)
 
 ## Top-level constants
 
@@ -61,7 +62,7 @@
 - **function `atomic_json`** [L33-36]: `def atomic_json(path: Path, obj) -> None`
 - **function `sha256_file`** [L39-40]: `def sha256_file(p: Path) -> str`
 - **function `stage_dir`** [L43-45]: `def stage_dir(ctx: StageContext) -> Path`
-- **class `Gates`** [L48-63] - One gates.jsonl line per gate (append, flushed at once).
-- **method `Gates.__init__`** [L51-52]: `def __init__(self, ctx: StageContext, out: Path)`
-- **method `Gates.add`** [L54-63]: `def add(self, gate, status='PASS', outcome=None, world=None, model=None, scope='all', values=None, inputs=None)`
+- **class `Gates`** [L48-65] - One gates.jsonl line per gate (append, flushed at once).
+- **method `Gates.__init__`** [L51-53]: `def __init__(self, ctx: StageContext, out: Path)`
+- **method `Gates.add`** [L55-65]: `def add(self, gate, status='PASS', outcome=None, world=None, model=None, scope='all', values=None, inputs=None)`
 

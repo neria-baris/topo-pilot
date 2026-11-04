@@ -46,6 +46,7 @@
 - [tests/hwbm/test_b_patching.py](../../tests/hwbm/test_b_patching.py.md) (line 15, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 21, import)
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 17, import)
+- [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 13, import)
 
 ## Top-level constants
 

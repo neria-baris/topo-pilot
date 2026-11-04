@@ -48,6 +48,7 @@
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 22, import)
 - [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 12, import)
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 18, import)
+- [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 21, import)
 
 ## Top-level constants
 

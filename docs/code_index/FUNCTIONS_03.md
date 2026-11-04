@@ -2,6 +2,34 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
+| `test_grid_event_rejects_none_incomplete_curve` | test | `test_grid_event_rejects_none_incomplete_curve` | [tests/analysis/test_x5_endpoint.py:184](../../tests/analysis/test_x5_endpoint.py#L184) |  |
+| `test_grid_event_short_grid` | test | `test_grid_event_short_grid` | [tests/analysis/test_x5_endpoint.py:191](../../tests/analysis/test_x5_endpoint.py#L191) |  |
+| `test_grid_event_small_custom_grids` | test | `test_grid_event_small_custom_grids` | [tests/analysis/test_x5_endpoint.py:148](../../tests/analysis/test_x5_endpoint.py#L148) |  |
+| `test_grid_has_225_worlds_in_the_stated_order` | test | `test_grid_has_225_worlds_in_the_stated_order` | [tests/hws/test_b_worlds.py:78](../../tests/hws/test_b_worlds.py#L78) |  |
+| `test_guard_admits_stage3_and_ignores_other_pools` | test | `test_guard_admits_stage3_and_ignores_other_pools` | [tests/d2a/test_a_world.py:230](../../tests/d2a/test_a_world.py#L230) |  |
+| `test_guard_exception_propagates` | test | `test_guard_exception_propagates` | [tests/circle_history/test_cochain_lift.py:270](../../tests/circle_history/test_cochain_lift.py#L270) |  |
+| `test_guard_raises_before_any_open` | test | `test_guard_raises_before_any_open` | [tests/hwsg/test_b_guard.py:72](../../tests/hwsg/test_b_guard.py#L72) |  |
+| `test_guard_raises_before_any_open` | test | `test_guard_raises_before_any_open` | [tests/hwsu/test_b_of_config.py:255](../../tests/hwsu/test_b_of_config.py#L255) |  |
+| `test_guard_reads_dispatch_metadata` | test | `test_guard_reads_dispatch_metadata` | [tests/hwsc/test_b_guard_meter.py:139](../../tests/hwsc/test_b_guard_meter.py#L139) |  |
+| `test_guard_refuses_before_any_open` | test | `test_guard_refuses_before_any_open` | [tests/hwsc/test_b_guard_meter.py:126](../../tests/hwsc/test_b_guard_meter.py#L126) |  |
+| `test_guard_refuses_before_any_open` | test | `test_guard_refuses_before_any_open` | [tests/hwsd/test_b_guard_search.py:99](../../tests/hwsd/test_b_guard_search.py#L99) |  |
+| `test_h0_star` | test | `test_h0_star` | [tests/x2a_stage0/test_x2a_stage0_ph.py:274](../../tests/x2a_stage0/test_x2a_stage0_ph.py#L274) |  |
+| `test_h2_clean_pass_and_keys` | test | `test_h2_clean_pass_and_keys` | [tests/hwsc/test_b_streams.py:274](../../tests/hwsc/test_b_streams.py#L274) |  |
+| `test_h2_cross_split_collision_is_lineage` | test | `test_h2_cross_split_collision_is_lineage` | [tests/hwsc/test_b_streams.py:288](../../tests/hwsc/test_b_streams.py#L288) |  |
+| `test_h2_d2a_predicate_row_is_incomplete` | test | `test_h2_d2a_predicate_row_is_incomplete` | [tests/hwsc/test_b_streams.py:305](../../tests/hwsc/test_b_streams.py#L305) |  |
+| `test_h2_duplicates_counted_and_kept` | test | `test_h2_duplicates_counted_and_kept` | [tests/hwsc/test_b_streams.py:313](../../tests/hwsc/test_b_streams.py#L313) |  |
+| `test_h2_fresh_clean_pass` | test | `test_h2_fresh_clean_pass` | [tests/hwsc/test_b_registry2.py:354](../../tests/hwsc/test_b_registry2.py#L354) |  |
+| `test_h2_fresh_interrupted_reservation_stops` | test | `test_h2_fresh_interrupted_reservation_stops` | [tests/hwsc/test_b_registry2.py:367](../../tests/hwsc/test_b_registry2.py#L367) |  |
+| `test_h2_fresh_test_digest_in_k_reg2_is_lineage` | test | `test_h2_fresh_test_digest_in_k_reg2_is_lineage` | [tests/hwsc/test_b_registry2.py:360](../../tests/hwsc/test_b_registry2.py#L360) |  |
+| `test_h2_planted_registry_digest_is_lineage` | test | `test_h2_planted_registry_digest_is_lineage` | [tests/hwsc/test_b_streams.py:282](../../tests/hwsc/test_b_streams.py#L282) |  |
+| `test_h2_seq_id_overlaps_are_lineage` | test | `test_h2_seq_id_overlaps_are_lineage` | [tests/hwsc/test_b_streams.py:297](../../tests/hwsc/test_b_streams.py#L297) |  |
+| `test_h3_compare_branches_and_zero_posterior_entries` | test | `test_h3_compare_branches_and_zero_posterior_entries` | [tests/c1prime/test_a_oracle.py:270](../../tests/c1prime/test_a_oracle.py#L270) |  |
+| `test_h4_class` | test | `test_h4_class` | [tests/experiment/test_s6_rules.py:23](../../tests/experiment/test_s6_rules.py#L23) |  |
+| `test_h4_failed_gate_or_no_rise_is_inconclusive` | test | `test_h4_failed_gate_or_no_rise_is_inconclusive` | [tests/experiment/test_s6_rules.py:37](../../tests/experiment/test_s6_rules.py#L37) |  |
+| `test_h4_rejected_by_any_violation_with_gates_passed` | test | `test_h4_rejected_by_any_violation_with_gates_passed` | [tests/experiment/test_s6_rules.py:33](../../tests/experiment/test_s6_rules.py#L33) |  |
+| `test_h4_supported_needs_all_three_consistent` | test | `test_h4_supported_needs_all_three_consistent` | [tests/experiment/test_s6_rules.py:27](../../tests/experiment/test_s6_rules.py#L27) |  |
+| `test_h5_guard` | test | `test_h5_guard` | [tests/c1prime/test_b_cert_guards.py:157](../../tests/c1prime/test_b_cert_guards.py#L157) |  |
+| `test_h5_pass_headroom_and_guard_band` | test | `test_h5_pass_headroom_and_guard_band` | [tests/c1prime/test_b_precision.py:158](../../tests/c1prime/test_b_precision.py#L158) |  |
 | `test_h5_wrapper_index_stream_equals_bootstrap_profile` | test | `test_h5_wrapper_index_stream_equals_bootstrap_profile` | [tests/c1prime/test_b_inference.py:165](../../tests/c1prime/test_b_inference.py#L165) |  |
 | `test_h5_wrapper_uses_the_tree_kernel_on_real_valued_data` | test | `test_h5_wrapper_uses_the_tree_kernel_on_real_valued_data` | [tests/c1prime/test_b_inference.py:175](../../tests/c1prime/test_b_inference.py#L175) |  |
 | `test_h_star_closed_forms_and_chain_identity` | test | `test_h_star_closed_forms_and_chain_identity` | [tests/d1_seam/test_d1_seam.py:248](../../tests/d1_seam/test_d1_seam.py#L248) |  |
@@ -76,6 +104,8 @@
 | `test_hooks_downstream_are_after_the_patch` | test | `test_hooks_downstream_are_after_the_patch` | [tests/learner/test_patch.py:162](../../tests/learner/test_patch.py#L162) |  |
 | `test_horizon_outside_2_3_is_invalid_config` | test | `test_horizon_outside_2_3_is_invalid_config` | [tests/learner/test_multihorizon.py:172](../../tests/learner/test_multihorizon.py#L172) |  |
 | `test_hwbm_sources_unresolved_store_is_registry_incomplete` | test | `test_hwbm_sources_unresolved_store_is_registry_incomplete` | [tests/hwbm/test_b_lineage.py:164](../../tests/hwbm/test_b_lineage.py#L164) |  |
+| `test_hwbm_store_is_the_own_store_in_the_registry_inventory` | test | `test_hwbm_store_is_the_own_store_in_the_registry_inventory` | [tests/hwbm/test_j_prelaunch.py:197](../../tests/hwbm/test_j_prelaunch.py#L197) |  |
+| `test_hwbm_store_unclassified_array_fails_closed` | test | `test_hwbm_store_unclassified_array_fails_closed` | [tests/hwbm/test_j_prelaunch.py:210](../../tests/hwbm/test_j_prelaunch.py#L210) |  |
 | `test_hws_collisions_are_reported_not_gating` | test | `test_hws_collisions_are_reported_not_gating` | [tests/hwsb/test_b_streams.py:393](../../tests/hwsb/test_b_streams.py#L393) |  |
 | `test_hwsc_like_store_sealed_never_opened_and_unassigned_array` | test | `test_hwsc_like_store_sealed_never_opened_and_unassigned_array` | [tests/hwsg/test_b_registry.py:191](../../tests/hwsg/test_b_registry.py#L191) |  |
 | `test_hwsc_plan_fields` | test | `test_hwsc_plan_fields` | [tests/hwsc/test_b_streams.py:55](../../tests/hwsc/test_b_streams.py#L55) |  |
@@ -106,6 +136,7 @@
 | `test_iat_reducible` | test | `test_iat_reducible` | [tests/analysis/test_x5_kernel.py:191](../../tests/analysis/test_x5_kernel.py#L191) |  |
 | `test_iat_two_state_hand_value` | test | `test_iat_two_state_hand_value` | [tests/analysis/test_x5_kernel.py:146](../../tests/analysis/test_x5_kernel.py#L146) |  |
 | `test_iat_two_state_p01_is_nine` | test | `test_iat_two_state_p01_is_nine` | [tests/analysis/test_x5_kernel.py:153](../../tests/analysis/test_x5_kernel.py#L153) |  |
+| `test_id_reg1_h1_failure_drops_only_that_world` | test | `test_id_reg1_h1_failure_drops_only_that_world` | [tests/hwbm/test_j_prelaunch.py:292](../../tests/hwbm/test_j_prelaunch.py#L292) |  |
 | `test_identical_emission_has_no_beyond_k_information` | test | `test_identical_emission_has_no_beyond_k_information` | [tests/hws/test_b_oracle.py:263](../../tests/hws/test_b_oracle.py#L263) |  |
 | `test_identical_observation_sets_in_both_stores` | test | `test_identical_observation_sets_in_both_stores` | [tests/hwsb/test_b_e4path.py:112](../../tests/hwsb/test_b_e4path.py#L112) |  |
 | `test_identity_c_checkpoint_id_differs_from_contract` | test | `test_identity_c_checkpoint_id_differs_from_contract` | [tests/hwsu/test_b_u2_binding.py:163](../../tests/hwsu/test_b_u2_binding.py#L163) |  |
@@ -209,6 +240,7 @@
 | `test_isqrt_zero` | test | `test_isqrt_zero` | [tests/k4b/test_a_lemma_n.py:64](../../tests/k4b/test_a_lemma_n.py#L64) |  |
 | `test_j9_fragments_classify_declarations` | test | `test_j9_fragments_classify_declarations` | [tests/hwsd/test_b_guard_search.py:229](../../tests/hwsd/test_b_guard_search.py#L229) |  |
 | `test_j9_tokens_elsewhere_are_unclassified` | test | `test_j9_tokens_elsewhere_are_unclassified` | [tests/hwsd/test_b_guard_search.py:239](../../tests/hwsd/test_b_guard_search.py#L239) |  |
+| `test_jb1_writes_the_certified_table_into_the_store_only` | test | `test_jb1_writes_the_certified_table_into_the_store_only` | [tests/hwbm/test_j_prelaunch.py:125](../../tests/hwbm/test_j_prelaunch.py#L125) |  |
 | `test_jensen_bias_at_most_root_variance` | test | `test_jensen_bias_at_most_root_variance` | [tests/oracle_profile/test_oracle_profile_kernels.py:170](../../tests/oracle_profile/test_oracle_profile_kernels.py#L170) |  |
 | `test_job_paths_and_placement` | test | `test_job_paths_and_placement` | [tests/hwsc/test_b_guard_meter.py:277](../../tests/hwsc/test_b_guard_meter.py#L277) |  |
 | `test_job_paths_and_placement` | test | `test_job_paths_and_placement` | [tests/hwsd/test_b_records_meter.py:334](../../tests/hwsd/test_b_records_meter.py#L334) |  |
@@ -489,6 +521,7 @@
 | `test_lnscale_split_is_exact` | test | `test_lnscale_split_is_exact` | [tests/c2_nd/test_a_identity.py:178](../../tests/c2_nd/test_a_identity.py#L178) |  |
 | `test_load_cache_rejects_a_different_expected_identity` | test | `test_load_cache_rejects_a_different_expected_identity` | [tests/circle_history/test_reference_cache.py:164](../../tests/circle_history/test_reference_cache.py#L164) |  |
 | `test_load_cache_rejects_every_mutation` | test | `test_load_cache_rejects_every_mutation` | [tests/circle_history/test_reference_cache.py:157](../../tests/circle_history/test_reference_cache.py#L157) |  |
+| `test_load_certified_checks_the_sha_against_the_jb1_record` | test | `test_load_certified_checks_the_sha_against_the_jb1_record` | [tests/hwbm/test_j_prelaunch.py:140](../../tests/hwbm/test_j_prelaunch.py#L140) |  |
 | `test_load_config_malformed_json` | test | `test_load_config_malformed_json` | [tests/experiment/test_x5g1t_config_checks.py:265](../../tests/experiment/test_x5g1t_config_checks.py#L265) |  |
 | `test_load_config_missing_key` | test | `test_load_config_missing_key` | [tests/experiment/test_x5g1t_config_checks.py:244](../../tests/experiment/test_x5g1t_config_checks.py#L244) |  |
 | `test_load_config_unknown_key` | test | `test_load_config_unknown_key` | [tests/experiment/test_x5g1t_config_checks.py:238](../../tests/experiment/test_x5g1t_config_checks.py#L238) |  |
@@ -986,6 +1019,7 @@
 | `test_other_models_meta_fails_on_every_model_bound_field` | test | `test_other_models_meta_fails_on_every_model_bound_field` | [tests/k4b/test_b_h1_meta.py:236](../../tests/k4b/test_b_h1_meta.py#L236) | 2718's complete meta checked against 1729's expectation: id, run_key, seed, payload. |
 | `test_other_relevant_limit_blocking_prevents_clear` | test | `test_other_relevant_limit_blocking_prevents_clear` | [tests/experiment/test_x5g1t_usage.py:262](../../tests/experiment/test_x5g1t_usage.py#L262) |  |
 | `test_other_stage_failures_keep_code_and_message` | test | `test_other_stage_failures_keep_code_and_message` | [tests/c1prime/test_a_exceptions.py:137](../../tests/c1prime/test_a_exceptions.py#L137) |  |
+| `test_other_stores_violations_are_kept` | test | `test_other_stores_violations_are_kept` | [tests/hwbm/test_j_prelaunch.py:228](../../tests/hwbm/test_j_prelaunch.py#L228) |  |
 | `test_OUT_is_exact` | test | `test_OUT_is_exact` | [tests/c1prime/test_b_cert_guards.py:91](../../tests/c1prime/test_b_cert_guards.py#L91) |  |
 | `test_out_of_code_and_excluded_direction_fixtures` | test | `test_out_of_code_and_excluded_direction_fixtures` | [tests/c2_readout/test_a_scope.py:177](../../tests/c2_readout/test_a_scope.py#L177) |  |
 | `test_out_of_order_gates_are_refused` | test | `test_out_of_order_gates_are_refused` | [tests/c2_readout/test_b_policy.py:121](../../tests/c2_readout/test_b_policy.py#L121) |  |
@@ -1242,6 +1276,9 @@
 | `test_prefix_dependent_field_is_nonzero` | test | `test_prefix_dependent_field_is_nonzero` | [tests/k4b/test_a_prop1.py:159](../../tests/k4b/test_a_prop1.py#L159) |  |
 | `test_prefix_invariance_of_qstar` | test | `test_prefix_invariance_of_qstar` | [tests/x6_stage1/test_a_designed.py:146](../../tests/x6_stage1/test_a_designed.py#L146) |  |
 | `test_prefix_permuted_and_p4_rows` | test | `test_prefix_permuted_and_p4_rows` | [tests/hws/test_b_oracle.py:273](../../tests/hws/test_b_oracle.py#L273) |  |
+| `test_prepare_store_creates_ledger_and_lock_idempotently` | test | `test_prepare_store_creates_ledger_and_lock_idempotently` | [tests/hwbm/test_j_prelaunch.py:48](../../tests/hwbm/test_j_prelaunch.py#L48) |  |
+| `test_prepare_store_never_overwrites_another_sessions_lock` | test | `test_prepare_store_never_overwrites_another_sessions_lock` | [tests/hwbm/test_j_prelaunch.py:65](../../tests/hwbm/test_j_prelaunch.py#L65) |  |
+| `test_prepared_store_passes_the_inherited_ledger_and_lock_checks` | test | `test_prepared_store_passes_the_inherited_ledger_and_lock_checks` | [tests/hwbm/test_j_prelaunch.py:79](../../tests/hwbm/test_j_prelaunch.py#L79) |  |
 | `test_prerequisite_dict_and_binding` | test | `test_prerequisite_dict_and_binding` | [tests/c1prime/test_a_gates.py:72](../../tests/c1prime/test_a_gates.py#L72) |  |
 | `test_primary_coordinates_basis_and_isometry` | test | `test_primary_coordinates_basis_and_isometry` | [tests/c1prime/test_b_frames.py:106](../../tests/c1prime/test_b_frames.py#L106) |  |
 | `test_primitive_class_bfs_not_dfs_order` | test | `test_primitive_class_bfs_not_dfs_order` | [tests/circle_history/test_cochain.py:179](../../tests/circle_history/test_cochain.py#L179) |  |
@@ -1572,12 +1609,14 @@
 | `test_registry_names` | test | `test_registry_names` | [tests/topology/test_metrics.py:17](../../tests/topology/test_metrics.py#L17) |  |
 | `test_registry_never_touches_hwsg_store_by_default` | test | `test_registry_never_touches_hwsg_store_by_default` | [tests/hwbm/test_b_lineage.py:192](../../tests/hwbm/test_b_lineage.py#L192) |  |
 | `test_registry_npz_with_extra_key_fails_closed` | test | `test_registry_npz_with_extra_key_fails_closed` | [tests/hwsc/test_r_0178_dry_store_rule.py:84](../../tests/hwsc/test_r_0178_dry_store_rule.py#L84) |  |
-| `test_registry_passes_root_scratch_all_hwsg_worlds_and_reg2_role_tables` | test | `test_registry_passes_root_scratch_all_hwsg_worlds_and_reg2_role_tables` | [tests/hwbm/test_d_real_env.py:334](../../tests/hwbm/test_d_real_env.py#L334) |  |
+| `test_registry_pass_completes_the_stage` | test | `test_registry_pass_completes_the_stage` | [tests/hwbm/test_j_prelaunch.py:264](../../tests/hwbm/test_j_prelaunch.py#L264) |  |
+| `test_registry_passes_root_scratch_all_hwsg_worlds_and_reg2_role_tables` | test | `test_registry_passes_root_scratch_all_hwsg_worlds_and_reg2_role_tables` | [tests/hwbm/test_d_real_env.py:341](../../tests/hwbm/test_d_real_env.py#L341) |  |
 | `test_registry_risk_boundary` | test | `test_registry_risk_boundary` | [tests/hwsc/test_a_ladder.py:232](../../tests/hwsc/test_a_ladder.py#L232) |  |
 | `test_registry_risk_d_exact` | test | `test_registry_risk_d_exact` | [tests/hwsd/test_b_data.py:175](../../tests/hwsd/test_b_data.py#L175) |  |
 | `test_registry_risk_desk_value` | test | `test_registry_risk_desk_value` | [tests/hwsc/test_a_ladder.py:225](../../tests/hwsc/test_a_ladder.py#L225) |  |
 | `test_registry_risk_exact_rationals` | test | `test_registry_risk_exact_rationals` | [tests/hwsu/test_b_of_obligation.py:266](../../tests/hwsu/test_b_of_obligation.py#L266) |  |
 | `test_registry_risk_value_exact` | test | `test_registry_risk_value_exact` | [tests/hwsc/test_a_ladder.py:215](../../tests/hwsc/test_a_ladder.py#L215) |  |
+| `test_registry_status_other_than_pass_fails_the_stage` | test | `test_registry_status_other_than_pass_fails_the_stage` | [tests/hwbm/test_j_prelaunch.py:249](../../tests/hwbm/test_j_prelaunch.py#L249) |  |
 | `test_registry_untouched_by_import_and_build` | test | `test_registry_untouched_by_import_and_build` | [tests/d1_seam/test_d1_seam.py:220](../../tests/d1_seam/test_d1_seam.py#L220) |  |
 | `test_registry_untouched_by_import_and_build` | test | `test_registry_untouched_by_import_and_build` | [tests/x2a_stage0/test_x2a_stage0.py:346](../../tests/x2a_stage0/test_x2a_stage0.py#L346) |  |
 | `test_regret_batch_invariant_and_training_flag_restored` | test | `test_regret_batch_invariant_and_training_flag_restored` | [tests/experiment/test_x5g1t_lineage_oracle.py:288](../../tests/experiment/test_x5g1t_lineage_oracle.py#L288) |  |
@@ -1655,8 +1694,8 @@
 | `test_retrain_route_refused_after_admission_or_any_local_evaluation` | test | `test_retrain_route_refused_after_admission_or_any_local_evaluation` | [tests/x6_stage1/test_b_chain_ops.py:244](../../tests/x6_stage1/test_b_chain_ops.py#L244) |  |
 | `test_returned_non_pass_dict_stops_the_cohort` | test | `test_returned_non_pass_dict_stops_the_cohort` | [tests/c1prime/test_a_exceptions.py:193](../../tests/c1prime/test_a_exceptions.py#L193) |  |
 | `test_returned_pass_dict_is_recorded_and_returned` | test | `test_returned_pass_dict_is_recorded_and_returned` | [tests/c1prime/test_a_exceptions.py:185](../../tests/c1prime/test_a_exceptions.py#L185) |  |
-| `test_reuse_files_are_stable_and_hashable` | test | `test_reuse_files_are_stable_and_hashable` | [tests/hwbm/test_i_s0.py:171](../../tests/hwbm/test_i_s0.py#L171) |  |
-| `test_reuse_files_cover_every_direct_outside_import` | test | `test_reuse_files_cover_every_direct_outside_import` | [tests/hwbm/test_i_s0.py:152](../../tests/hwbm/test_i_s0.py#L152) |  |
+| `test_reuse_files_are_stable_and_hashable` | test | `test_reuse_files_are_stable_and_hashable` | [tests/hwbm/test_i_s0.py:174](../../tests/hwbm/test_i_s0.py#L174) |  |
+| `test_reuse_files_cover_every_direct_outside_import` | test | `test_reuse_files_cover_every_direct_outside_import` | [tests/hwbm/test_i_s0.py:155](../../tests/hwbm/test_i_s0.py#L155) |  |
 | `test_reuse_sha256_u2_disjoint_from_phase1_table` | test | `test_reuse_sha256_u2_disjoint_from_phase1_table` | [tests/hwsu/test_b_u2_contract.py:94](../../tests/hwsu/test_b_u2_contract.py#L94) |  |
 | `test_reuse_verdict` | test | `test_reuse_verdict` | [tests/x6zc/test_x6zc_decide.py:273](../../tests/x6zc/test_x6zc_decide.py#L273) |  |
 | `test_reused_blob_hashes_equal_section_13_1_and_the_files` | test | `test_reused_blob_hashes_equal_section_13_1_and_the_files` | [tests/c2_readout/test_b_lineage.py:128](../../tests/c2_readout/test_b_lineage.py#L128) |  |
@@ -1669,7 +1708,9 @@
 | `test_rewrite_argv_appends_without_separator_and_does_not_mutate` | test | `test_rewrite_argv_appends_without_separator_and_does_not_mutate` | [tests/hwbm/test_b_meter.py:47](../../tests/hwbm/test_b_meter.py#L47) |  |
 | `test_rewrite_argv_finite_replaces_both_forms` | test | `test_rewrite_argv_finite_replaces_both_forms` | [tests/hwbm/test_b_meter.py:35](../../tests/hwbm/test_b_meter.py#L35) |  |
 | `test_rewrite_argv_forces_infinite_cpu_and_wall` | test | `test_rewrite_argv_forces_infinite_cpu_and_wall` | [tests/k4b/test_b_meter.py:83](../../tests/k4b/test_b_meter.py#L83) |  |
+| `test_rewrite_argv_leaves_the_child_command_untouched` | test | `test_rewrite_argv_leaves_the_child_command_untouched` | [tests/hwbm/test_j_prelaunch.py:28](../../tests/hwbm/test_j_prelaunch.py#L28) |  |
 | `test_rewrite_argv_refuses_nonfinite_or_nonpositive` | test | `test_rewrite_argv_refuses_nonfinite_or_nonpositive` | [tests/hwbm/test_b_meter.py:55](../../tests/hwbm/test_b_meter.py#L55) |  |
+| `test_rewrite_argv_without_separator_still_drops_and_appends` | test | `test_rewrite_argv_without_separator_still_drops_and_appends` | [tests/hwbm/test_j_prelaunch.py:42](../../tests/hwbm/test_j_prelaunch.py#L42) |  |
 | `test_rho_bar_ref_constants` | test | `test_rho_bar_ref_constants` | [tests/c1prime/test_b_cert_oracle.py:174](../../tests/c1prime/test_b_cert_oracle.py#L174) |  |
 | `test_rho_index_from_coordinates` | test | `test_rho_index_from_coordinates` | [tests/c1prime/test_a_oracle.py:125](../../tests/c1prime/test_a_oracle.py#L125) |  |
 | `test_rho_m_index_maps_on_the_full_grid` | test | `test_rho_m_index_maps_on_the_full_grid` | [tests/c2_readout/test_a_oracle.py:208](../../tests/c2_readout/test_a_oracle.py#L208) |  |
@@ -1771,8 +1812,8 @@
 | `test_run_metrics_and_probes_deferred` | test | `test_run_metrics_and_probes_deferred` | [tests/prediction/test_stage.py:70](../../tests/prediction/test_stage.py#L70) |  |
 | `test_run_oracle_is_bayesfilter_with_the_section_3_3_indices` | test | `test_run_oracle_is_bayesfilter_with_the_section_3_3_indices` | [tests/c1prime/test_a_oracle_named.py:101](../../tests/c1prime/test_a_oracle_named.py#L101) |  |
 | `test_run_skips_a_missing_gate_in_dry_and_fails_in_real` | test | `test_run_skips_a_missing_gate_in_dry_and_fails_in_real` | [tests/hwbm/test_e_gates.py:98](../../tests/hwbm/test_e_gates.py#L98) |  |
-| `test_run_stage_dry_without_a_freeze_skips_s0` | test | `test_run_stage_dry_without_a_freeze_skips_s0` | [tests/hwbm/test_i_s0.py:137](../../tests/hwbm/test_i_s0.py#L137) |  |
-| `test_run_stage_real_without_a_freeze_fails_first_with_invalid` | test | `test_run_stage_real_without_a_freeze_fails_first_with_invalid` | [tests/hwbm/test_i_s0.py:128](../../tests/hwbm/test_i_s0.py#L128) |  |
+| `test_run_stage_dry_without_a_freeze_skips_s0` | test | `test_run_stage_dry_without_a_freeze_skips_s0` | [tests/hwbm/test_i_s0.py:140](../../tests/hwbm/test_i_s0.py#L140) |  |
+| `test_run_stage_real_without_a_freeze_fails_first_with_invalid` | test | `test_run_stage_real_without_a_freeze_fails_first_with_invalid` | [tests/hwbm/test_i_s0.py:131](../../tests/hwbm/test_i_s0.py#L131) |  |
 | `test_run_stage_record_states_the_enforced_memory_cap` | test | `test_run_stage_record_states_the_enforced_memory_cap` | [tests/hwbm/test_h_freeze.py:144](../../tests/hwbm/test_h_freeze.py#L144) |  |
 | `test_run_train_existing_record_is_rerun` | test | `test_run_train_existing_record_is_rerun` | [tests/hwsc/test_b_train_hold.py:154](../../tests/hwsc/test_b_train_hold.py#L154) |  |
 | `test_run_train_nonfinite_loss` | test | `test_run_train_nonfinite_loss` | [tests/hwsc/test_b_train_hold.py:184](../../tests/hwsc/test_b_train_hold.py#L184) |  |
@@ -1796,8 +1837,8 @@
 | `test_runtime_state_wait_is_hold` | test | `test_runtime_state_wait_is_hold` | [tests/experiment/test_x5g1t_runtime.py:108](../../tests/experiment/test_x5g1t_runtime.py#L108) |  |
 | `test_s0_a_protocol_or_request_file_changed` | test | `test_s0_a_protocol_or_request_file_changed` | [tests/hwbm/test_i_s0.py:54](../../tests/hwbm/test_i_s0.py#L54) |  |
 | `test_s0_allowlist_admits_the_implementer_phase2_tests` | test | `test_s0_allowlist_admits_the_implementer_phase2_tests` | [tests/hwsu/test_impl_u2_review.py:119](../../tests/hwsu/test_impl_u2_review.py#L119) |  |
-| `test_s0_d_each_global_mismatch_is_invalid` | test | `test_s0_d_each_global_mismatch_is_invalid` | [tests/hwbm/test_i_s0.py:238](../../tests/hwbm/test_i_s0.py#L238) |  |
-| `test_s0_d_uses_the_real_process_globals_by_default` | test | `test_s0_d_uses_the_real_process_globals_by_default` | [tests/hwbm/test_i_s0.py:246](../../tests/hwbm/test_i_s0.py#L246) |  |
+| `test_s0_d_each_global_mismatch_is_invalid` | test | `test_s0_d_each_global_mismatch_is_invalid` | [tests/hwbm/test_i_s0.py:241](../../tests/hwbm/test_i_s0.py#L241) |  |
+| `test_s0_d_uses_the_real_process_globals_by_default` | test | `test_s0_d_uses_the_real_process_globals_by_default` | [tests/hwbm/test_i_s0.py:249](../../tests/hwbm/test_i_s0.py#L249) |  |
 | `test_s0_missing_freeze_is_invalid` | test | `test_s0_missing_freeze_is_invalid` | [tests/hwbm/test_i_s0.py:107](../../tests/hwbm/test_i_s0.py#L107) |  |
 | `test_s0_passes_on_a_consistent_freeze` | test | `test_s0_passes_on_a_consistent_freeze` | [tests/hwbm/test_i_s0.py:48](../../tests/hwbm/test_i_s0.py#L48) |  |
 | `test_s0_protected_path_changed_or_dirty_tree` | test | `test_s0_protected_path_changed_or_dirty_tree` | [tests/hwbm/test_i_s0.py:74](../../tests/hwbm/test_i_s0.py#L74) |  |
@@ -2077,14 +2118,15 @@
 | `test_stage_entry_repeats_are_allowed` | test | `test_stage_entry_repeats_are_allowed` | [tests/c2_nd/test_b_policy.py:95](../../tests/c2_nd/test_b_policy.py#L95) |  |
 | `test_stage_gates_and_required_pass_sets` | test | `test_stage_gates_and_required_pass_sets` | [tests/c1prime/test_a_gates.py:66](../../tests/c1prime/test_a_gates.py#L66) |  |
 | `test_stage_history_tables_are_sources_with_sha256` | test | `test_stage_history_tables_are_sources_with_sha256` | [tests/k4b/test_b_store_reader.py:160](../../tests/k4b/test_b_store_reader.py#L160) |  |
-| `test_stage_keys_early_stages_need_no_registry_and_later_ones_do` | test | `test_stage_keys_early_stages_need_no_registry_and_later_ones_do` | [tests/hwbm/test_i_s0.py:190](../../tests/hwbm/test_i_s0.py#L190) |  |
+| `test_stage_keys_early_stages_need_no_registry_and_later_ones_do` | test | `test_stage_keys_early_stages_need_no_registry_and_later_ones_do` | [tests/hwbm/test_i_s0.py:193](../../tests/hwbm/test_i_s0.py#L193) |  |
 | `test_stage_label_and_ceiling` | test | `test_stage_label_and_ceiling` | [tests/circle_history/test_builder_runtime.py:63](../../tests/circle_history/test_builder_runtime.py#L63) |  |
 | `test_stage_limiter_delegates_to_unchanged_global_limiter` | test | `test_stage_limiter_delegates_to_unchanged_global_limiter` | [tests/circle_history/test_builder_guards.py:51](../../tests/circle_history/test_builder_guards.py#L51) |  |
 | `test_stage_limiter_grows_with_supervisor_cpu` | test | `test_stage_limiter_grows_with_supervisor_cpu` | [tests/circle_history/test_builder_guards.py:41](../../tests/circle_history/test_builder_guards.py#L41) |  |
 | `test_stage_limiter_includes_supervisor_and_tail` | test | `test_stage_limiter_includes_supervisor_and_tail` | [tests/circle_history/test_builder_guards.py:30](../../tests/circle_history/test_builder_guards.py#L30) |  |
+| `test_stage_o_asks_for_bare_statistic_names` | test | `test_stage_o_asks_for_bare_statistic_names` | [tests/hwbm/test_j_prelaunch.py:160](../../tests/hwbm/test_j_prelaunch.py#L160) |  |
 | `test_stage_reads_observations_only_with_learner_policy` | test | `test_stage_reads_observations_only_with_learner_policy` | [tests/learner/test_checkpoint.py:82](../../tests/learner/test_checkpoint.py#L82) |  |
 | `test_stage_record_carries_the_registry_reference` | test | `test_stage_record_carries_the_registry_reference` | [tests/hwbm/test_g_release.py:117](../../tests/hwbm/test_g_release.py#L117) |  |
-| `test_stage_record_names_only_the_enforced_job_cap` | test | `test_stage_record_names_only_the_enforced_job_cap` | [tests/hwbm/test_i_s0.py:144](../../tests/hwbm/test_i_s0.py#L144) |  |
+| `test_stage_record_names_only_the_enforced_job_cap` | test | `test_stage_record_names_only_the_enforced_job_cap` | [tests/hwbm/test_i_s0.py:147](../../tests/hwbm/test_i_s0.py#L147) |  |
 | `test_stage_round_trip_and_lineage` | test | `test_stage_round_trip_and_lineage` | [tests/process/test_controls.py:156](../../tests/process/test_controls.py#L156) |  |
 | `test_stage_saves_expected_lineage_and_split_labels` | test | `test_stage_saves_expected_lineage_and_split_labels` | [tests/dataset/test_stage.py:59](../../tests/dataset/test_stage.py#L59) |  |
 | `test_stage_unknown_mode` | test | `test_stage_unknown_mode` | [tests/process/test_controls.py:180](../../tests/process/test_controls.py#L180) |  |
@@ -2182,6 +2224,7 @@
 | `test_suffix_only_readout_gives_zero_bitwise` | test | `test_suffix_only_readout_gives_zero_bitwise` | [tests/hwsu/test_a_u2_estimand.py:96](../../tests/hwsu/test_a_u2_estimand.py#L96) | Lemma P1: a readout that is a function of w29..w32 gives y1 == y2 on suffix-matched pairs. |
 | `test_suffix_oracle_bitwise_across_arms_and_correct` | test | `test_suffix_oracle_bitwise_across_arms_and_correct` | [tests/hwsu/test_a_of_oracle.py:99](../../tests/hwsu/test_a_of_oracle.py#L99) |  |
 | `test_suffix_posterior_error_paths` | test | `test_suffix_posterior_error_paths` | [tests/oracle_profile/test_oracle_profile_traps.py:246](../../tests/oracle_profile/test_oracle_profile_traps.py#L246) | Item 6. |
+| `test_suite_basetemp_is_outside_the_root_with_a_test_hwbm_component` | test | `test_suite_basetemp_is_outside_the_root_with_a_test_hwbm_component` | [tests/hwbm/test_j_prelaunch.py:99](../../tests/hwbm/test_j_prelaunch.py#L99) |  |
 | `test_summaries_hand_values` | test | `test_summaries_hand_values` | [tests/topology/test_persistence.py:185](../../tests/topology/test_persistence.py#L185) |  |
 | `test_summarize_three_run_reading` | test | `test_summarize_three_run_reading` | [tests/experiment/test_circ_audit.py:53](../../tests/experiment/test_circ_audit.py#L53) |  |
 | `test_summary_tree_mean_and_ddof1` | test | `test_summary_tree_mean_and_ddof1` | [tests/hws/test_a_stats.py:85](../../tests/hws/test_a_stats.py#L85) |  |
@@ -2571,9 +2614,9 @@
 | `test_warp_profile_hand_values_12x12` | test | `test_warp_profile_hand_values_12x12` | [tests/process/test_conductance.py:68](../../tests/process/test_conductance.py#L68) |  |
 | `test_warp_profile_rejects_abs_a_ge_1` | test | `test_warp_profile_rejects_abs_a_ge_1` | [tests/process/test_conductance.py:101](../../tests/process/test_conductance.py#L101) |  |
 | `test_warp_profile_rejects_ny_below_2` | test | `test_warp_profile_rejects_ny_below_2` | [tests/process/test_conductance.py:107](../../tests/process/test_conductance.py#L107) |  |
-| `test_watchdog_accepts_the_driver_stage_names` | test | `test_watchdog_accepts_the_driver_stage_names` | [tests/hwbm/test_i_s0.py:182](../../tests/hwbm/test_i_s0.py#L182) |  |
+| `test_watchdog_accepts_the_driver_stage_names` | test | `test_watchdog_accepts_the_driver_stage_names` | [tests/hwbm/test_i_s0.py:185](../../tests/hwbm/test_i_s0.py#L185) |  |
 | `test_watchdog_for_table` | test | `test_watchdog_for_table` | [tests/hwbm/test_b_meter.py:66](../../tests/hwbm/test_b_meter.py#L66) |  |
-| `test_watchdog_scales_e1_e2_by_the_world_count_only` | test | `test_watchdog_scales_e1_e2_by_the_world_count_only` | [tests/hwbm/test_i_s0.py:270](../../tests/hwbm/test_i_s0.py#L270) |  |
+| `test_watchdog_scales_e1_e2_by_the_world_count_only` | test | `test_watchdog_scales_e1_e2_by_the_world_count_only` | [tests/hwbm/test_i_s0.py:273](../../tests/hwbm/test_i_s0.py#L273) |  |
 | `test_wave_exception_closes_all_started_trees` | test | `test_wave_exception_closes_all_started_trees` | [tests/d2a/test_process_tree_repair.py:83](../../tests/d2a/test_process_tree_repair.py#L83) |  |
 | `test_wave_lease_rejects_path_components_before_creating_files` | test | `test_wave_lease_rejects_path_components_before_creating_files` | [tests/d2a/test_process_tree_repair.py:136](../../tests/d2a/test_process_tree_repair.py#L136) |  |
 | `test_wave_refuses_duplicate_training_before_launch` | test | `test_wave_refuses_duplicate_training_before_launch` | [tests/d2a/test_process_tree_repair.py:111](../../tests/d2a/test_process_tree_repair.py#L111) |  |
@@ -2735,6 +2778,7 @@
 | `text` | function | `text` | [tests/k4b/test_b_store_reader.py:56](../../tests/k4b/test_b_store_reader.py#L56) |  |
 | `theta` | function | `theta` | [tools/c2_readout/c2_stats.py:84](../../tools/c2_readout/c2_stats.py#L84) | theta_q = q u_D / (1 - q u_D), u_D = 1/2 10^(1 - p) at the active precision p. |
 | `theta_from_rows` | function | `theta_from_rows` | [tools/hwbm/hwbm_estimands.py:191](../../tools/hwbm/hwbm_estimands.py#L191) | The 28 statistics, in the fixed order of ESTIMANDS, on all rows (idx None) or the rows |
+| `theta_o` | function | `theta_o` | [tools/hwbm/hwbm_stage_o.py:50](../../tools/hwbm/hwbm_stage_o.py#L50) |  |
 | `threshold_arrays` | function | `threshold_arrays` | [tools/c2_readout/c2_attrib.py:260](../../tools/c2_readout/c2_attrib.py#L260) | Z010, Z050, Vabs, Vrand of one pair() result (x pair, E_x). |
 | `threshold_law` | function | `threshold_law` | [tools/x4_circle_history/process_law.py:147](../../tools/x4_circle_history/process_law.py#L147) | Exact law of j = min(#{i: c'_i <= u}, V-1) for u on the 2^-53 grid, c' clamped to [0, 1]. |
 | `through_oracle` | function | `through_oracle` | [tests/circle_history/test_builder_v24_stages.py:76](../../tests/circle_history/test_builder_v24_stages.py#L76) |  |
@@ -2982,7 +3026,7 @@
 | `verify_identity` | function | `verify_identity` | [tools/d2a/d2a_train.py:214](../../tools/d2a/d2a_train.py#L214) | Dispatch identities (ruling D6): request, task.json, task.md digest, RUN.lock session. |
 | `verify_input_hashes` | function | `verify_input_hashes` | [tools/x4_oracle_profile/inputs.py:42](../../tools/x4_oracle_profile/inputs.py#L42) |  |
 | `verify_parents` | function | `verify_parents` | [src/topo_pilot/experiment/x5g1_controls.py:94](../../src/topo_pilot/experiment/x5g1_controls.py#L94) | Failures for artifacts that are missing or whose payload_sha256 lacks the expected |
-| `verify_release` | function | `verify_release` | [tools/hwbm/hwbm_meter.py:122](../../tools/hwbm/hwbm_meter.py#L122) | k4b_release.verify_release; with protocol_sha256 given, that value replaces the K4b |
+| `verify_release` | function | `verify_release` | [tools/hwbm/hwbm_meter.py:151](../../tools/hwbm/hwbm_meter.py#L151) | k4b_release.verify_release; with protocol_sha256 given, that value replaces the K4b |
 | `verify_release` | function | `verify_release` | [tools/k4b/k4b_release.py:43](../../tools/k4b/k4b_release.py#L43) |  |
 | `verify_reservation` | function | `verify_reservation` | [tools/k4b/k4b_release.py:131](../../tools/k4b/k4b_release.py#L131) |  |
 | `verify_reservation_d` | function | `verify_reservation_d` | [tools/hwsd/hwsd_data.py:306](../../tools/hwsd/hwsd_data.py#L306) |  |
@@ -3021,7 +3065,7 @@
 | `walks` | function | `walks` | [tests/x6_stage1/test_a_pairs.py:119](../../tests/x6_stage1/test_a_pairs.py#L119) | Synthetic positive-probability histories: random walk, a random cue at the anchor. |
 | `WarmupCosine` | class | `WarmupCosine` | [src/topo_pilot/learner/trainer.py:45](../../src/topo_pilot/learner/trainer.py#L45) | LR multiplier after ``s`` finished updates (picklable, so scheduler state is plain data). |
 | `warp_profile` | function | `warp_profile` | [src/topo_pilot/process/conductance.py:28](../../src/topo_pilot/process/conductance.py#L28) | Warped circumference profile and horizontal edge lengths. |
-| `watchdog_for` | function | `watchdog_for` | [tools/hwbm/hwbm_meter.py:69](../../tools/hwbm/hwbm_meter.py#L69) | D 14 bound for one launch. The table is per attempt and, for E1/E2, per world; the launch |
+| `watchdog_for` | function | `watchdog_for` | [tools/hwbm/hwbm_meter.py:68](../../tools/hwbm/hwbm_meter.py#L68) | D 14 bound for one launch. The table is per attempt and, for E1/E2, per world; the launch |
 | `wave_lease` | function | `wave_lease` | [tools/d2a/process_tree.py:17](../../tools/d2a/process_tree.py#L17) | Exclusive wave lease; an abandoned lease is never silently cleared. |
 | `wave_main` | function | `wave_main` | [tools/d2a/d2a_train.py:317](../../tools/d2a/d2a_train.py#L317) |  |
 | `wcounts` | function | `wcounts` | [tests/k4b/test_a_width_b4.py:57](../../tests/k4b/test_a_width_b4.py#L57) |  |
@@ -3070,11 +3114,12 @@
 | `world_key` | function | `world_key` | [tools/hws/hws_worlds.py:72](../../tools/hws/hws_worlds.py#L72) |  |
 | `world_look` | function | `world_look` | [tools/hws/hws_oracle.py:162](../../tools/hws/hws_oracle.py#L162) |  |
 | `world_ph` | function | `world_ph` | [src/topo_pilot/experiment/s1.py:49](../../src/topo_pilot/experiment/s1.py#L49) | Diagrams (H0, H1) of the world's ``dist`` or ``dist_graph`` and the scale s (q95). |
-| `world_process` | function | `world_process` | [tools/hwbm/hwbm_registry.py:272](../../tools/hwbm/hwbm_registry.py#L272) |  |
+| `world_process` | function | `world_process` | [tools/hwbm/hwbm_registry.py:314](../../tools/hwbm/hwbm_registry.py#L314) |  |
 | `world_record` | function | `world_record` | [tools/hws/hws_driver.py:173](../../tools/hws/hws_driver.py#L173) | One world-look: sample once, keep the tokens, aggregate, null rule, write the record. |
 | `WorldBuilder` | class | `WorldBuilder` | [src/topo_pilot/world/registry.py:15](../../src/topo_pilot/world/registry.py#L15) | Builds a :class:`WorldSpec` for one family. |
 | `WorldConfig` | class | `WorldConfig` | [src/topo_pilot/world/config.py:10](../../src/topo_pilot/world/config.py#L10) | Configuration of a latent world. |
 | `WorldDef` | class | `WorldDef` | [tools/hwsg/hwsg_config.py:115](../../tools/hwsg/hwsg_config.py#L115) |  |
+| `WorldFailures` | class | `WorldFailures` | [tools/hwbm/hwbm_gates.py:41](../../tools/hwbm/hwbm_gates.py#L41) | D 8.1 failure scope for the per-world loops of ID_REG1, E1 and E2. A C1GateFailure whose |
 | `WorldSpec` | class | `WorldSpec` | [src/topo_pilot/contracts/_schemas_world.py:22](../../src/topo_pilot/contracts/_schemas_world.py#L22) | A latent world: states, the cubical complex defining the surface, metrics, homology. |
 | `WorldStage` | class | `WorldStage` | [src/topo_pilot/world/stage.py:16](../../src/topo_pilot/world/stage.py#L16) | Build and persist a world (deterministic; no RNG, empty seed map, no parents). |
 | `wrap` | function | `wrap` | [tests/analysis/test_sensitivity_circular.py:40](../../tests/analysis/test_sensitivity_circular.py#L40) | Wrap angles to (-pi, pi]. |

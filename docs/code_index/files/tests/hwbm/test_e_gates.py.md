@@ -53,7 +53,7 @@
 
 - [tests/hwbm/test_g_release.py](test_g_release.py.md) (line 17, import)
 - [tests/hwbm/test_h_freeze.py](test_h_freeze.py.md) (line 16, import)
-- [tests/hwbm/test_i_s0.py](test_i_s0.py.md) (line 200, import)
+- [tests/hwbm/test_i_s0.py](test_i_s0.py.md) (line 203, import)
 
 ## Top-level constants
 

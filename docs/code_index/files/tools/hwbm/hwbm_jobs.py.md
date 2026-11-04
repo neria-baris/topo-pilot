@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_jobs.py](../../../../../tools/hwbm/hwbm_jobs.py)
 - Kind: python
-- Lines: 367
+- Lines: 370
 
 ## Module docstring
 
@@ -16,6 +16,7 @@
 - `import hwbm_carrier` -> [tools/hwbm/hwbm_carrier.py](hwbm_carrier.py.md) (line 20, via same directory)
 - `import hwbm_decide` -> [tools/hwbm/hwbm_decide.py](hwbm_decide.py.md) (line 21, via same directory)
 - `import hwbm_estimands` -> [tools/hwbm/hwbm_estimands.py](hwbm_estimands.py.md) (line 22, via same directory)
+- `import hwbm_gates` -> [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 23, via same directory)
 - `import hwbm_inference` -> [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 24, via same directory)
 - `import hwbm_intervention` -> [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 25, via same directory)
 - `import hwbm_known` -> [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 26, via same directory)
@@ -25,14 +26,13 @@
 - `import hwbm_registry` -> [tools/hwbm/hwbm_registry.py](hwbm_registry.py.md) (line 30, via same directory)
 - `import hwbm_support` -> [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 31, via same directory)
 - `from c1_records import C1GateFailure` -> [tools/c1prime/c1_records.py](../c1prime/c1_records.py.md) (line 33, via unique basename)
+- `from hwbm_records import Gates, StageContext, _now, atomic_json, sha256_file, stage_dir` -> [tools/hwbm/hwbm_records.py](hwbm_records.py.md) (line 34, via same directory)
 - `from hwbm_registry import data_generator, end_gate, gate_pf, gate_s0, sample_role, t_pre, world_process` -> [tools/hwbm/hwbm_registry.py](hwbm_registry.py.md) (line 42, via same directory)
 - `from topo_pilot.contracts import SeedTree` -> [src/topo_pilot/contracts/__init__.py](../../src/topo_pilot/contracts/__init__.py.md) (line 52, via package root)
-- `import hwbm_dry` -> [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 358, via same directory) (inside a function)
+- `import hwbm_dry` -> [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 361, via same directory) (inside a function)
 
 ### External (third-party)
 
-- `hwbm_gates` (lines 23)
-- `hwbm_records` (lines 34)
 - `numpy` (lines 32)
 
 ### Standard library
@@ -77,12 +77,12 @@
 - **function `stage_O`** [L83-122]: `def stage_O(ctx, env, log) -> dict`
 - **function `_suite`** [L126-132]: `def _suite(ctx, env, log, which)`
 - **function `stage_KC`** [L135-146]: `def stage_KC(ctx, env, log) -> dict`
-- **function `stage_ID_REG1`** [L149-156]: `def stage_ID_REG1(ctx, env, log) -> dict`
-- **function `stage_REL`** [L159-165]: `def stage_REL(ctx, env, log) -> dict`
-- **function `_model_sets`** [L169-182]: `def _model_sets(env, tag, k, roles)` - Carrier fitted on the first role (CAL; CR gate) and the row sets of every role.
-- **function `stage_E1`** [L185-236]: `def stage_E1(ctx, env, log, worlds=None) -> dict`
-- **function `stage_E2`** [L239-285]: `def stage_E2(ctx, env, log, n_star=None) -> dict`
-- **function `stage_export`** [L288-299]: `def stage_export(ctx, env, log) -> dict`
-- **function `run_stage`** [L303-337]: `def run_stage(ctx: StageContext, env: dict) -> dict` - Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared
-- **function `main`** [L340-363]: `def main(argv: list) -> int`
+- **function `stage_ID_REG1`** [L149-157]: `def stage_ID_REG1(ctx, env, log) -> dict`
+- **function `stage_REL`** [L160-167]: `def stage_REL(ctx, env, log) -> dict`
+- **function `_model_sets`** [L171-184]: `def _model_sets(env, tag, k, roles)` - Carrier fitted on the first role (CAL; CR gate) and the row sets of every role.
+- **function `stage_E1`** [L187-238]: `def stage_E1(ctx, env, log, worlds=None) -> dict`
+- **function `stage_E2`** [L241-287]: `def stage_E2(ctx, env, log, n_star=None) -> dict`
+- **function `stage_export`** [L290-301]: `def stage_export(ctx, env, log) -> dict`
+- **function `run_stage`** [L305-340]: `def run_stage(ctx: StageContext, env: dict) -> dict` - Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared
+- **function `main`** [L343-366]: `def main(argv: list) -> int`
 

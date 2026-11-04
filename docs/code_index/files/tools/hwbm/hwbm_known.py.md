@@ -24,10 +24,10 @@
 - `import hwbm_placebo` -> [tools/hwbm/hwbm_placebo.py](hwbm_placebo.py.md) (line 23, via same directory)
 - `import hwbm_probes` -> [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 24, via same directory)
 - `from c1_records import C1GateFailure` -> [tools/c1prime/c1_records.py](../c1prime/c1_records.py.md) (line 26, via unique basename)
+- `from hwbm_kcr import kc_r, kr3` -> [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 27, via same directory)
 
 ### External (third-party)
 
-- `hwbm_kcr` (lines 27)
 - `numpy` (lines 25)
 
 ### Standard library
@@ -56,6 +56,7 @@
 - [tests/hwbm/test_b_endtoend.py](../../tests/hwbm/test_b_endtoend.py.md) (line 18, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 19, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 26, import)
+- [tools/hwbm/hwbm_real_gates.py](hwbm_real_gates.py.md) (line 87, import)
 
 ## Top-level constants
 

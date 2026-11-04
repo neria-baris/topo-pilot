@@ -48,7 +48,7 @@
 ## Imported by
 
 - [tests/hwsg/test_impl_review.py](../../tests/hwsg/test_impl_review.py.md) (line 12, import)
-- [tools/hwbm/hwbm_real.py](../hwbm/hwbm_real.py.md) (line 33, import)
+- [tools/hwbm/hwbm_real.py](../hwbm/hwbm_real.py.md) (line 34, import)
 - [tools/hwsg/hwsg_bind.py](hwsg_bind.py.md) (line 42, import)
 - [tools/hwsg/hwsg_dry2.py](hwsg_dry2.py.md) (line 8, import)
 - [tools/hwsg/hwsg_jobs.py](hwsg_jobs.py.md) (line 8, import)

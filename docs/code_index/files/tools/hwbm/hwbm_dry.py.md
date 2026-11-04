@@ -56,7 +56,7 @@
 ## Imported by
 
 - [tests/hwbm/test_b_endtoend.py](../../tests/hwbm/test_b_endtoend.py.md) (line 16, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 358, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 361, import)
 
 ## Top-level constants
 

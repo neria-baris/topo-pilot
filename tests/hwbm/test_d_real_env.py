@@ -320,11 +320,18 @@ def test_o_gates_read_the_stage_o_record_with_integer_harmonic_keys(tmp_path):
 
 
 def test_eps_for_needs_the_certified_table_and_never_invents_a_bound(tmp_path, monkeypatch):
-    inf = hb("hwbm_inference")
-    monkeypatch.setattr(inf, "NUM_CERT_PATH", tmp_path / "num_cert.json")
+    import hashlib
+
+    env = make(tmp_path)
     with raises_gate("INCONCLUSIVE/NUMERICAL"):
-        make(tmp_path).eps_for("G_R")
-    (tmp_path / "num_cert.json").write_text(json.dumps({"eps": {"G_R": 1e-9}}), "utf-8")
+        env.eps_for("G_R")  # no JB1 record in the store yet
+    d = env.ctx.store / "stages" / "JB1"
+    d.mkdir(parents=True)
+    body = json.dumps({"eps": {"G_R": 1e-9}}).encode()
+    (d / "num_cert.json").write_bytes(body)
+    sha = hashlib.sha256(body).hexdigest()
+    (d / "STAGE_COMPLETE.json").write_text(json.dumps(
+        {"outputs": {"num_cert.json": sha}, "num_cert_sha256": sha}), "utf-8")
     env = make(tmp_path)
     assert env.eps_for("G_R") == 1e-9
     with raises_gate("INCONCLUSIVE/NUMERICAL"):

@@ -118,6 +118,9 @@ def test_stub_git_skips_only_the_diff_check(frozen):
     assert out["git_checked"] is False
 
 
+STUB_CERT = {"eps": {}, "omitted_nonfinite": []}
+
+
 def _ctx(tmp_path, dry, release):
     jobs = hb("hwbm_jobs")
     store = tmp_path / "st"
@@ -137,13 +140,13 @@ def test_run_stage_real_without_a_freeze_fails_first_with_invalid(tmp_path):
 def test_run_stage_dry_without_a_freeze_skips_s0(tmp_path):
     jobs = hb("hwbm_jobs")
     ctx = _ctx(tmp_path, True, {})
-    rec = jobs.run_stage(ctx, {"suite": lambda which: 0})
+    rec = jobs.run_stage(ctx, {"suite": lambda which: 0, "num_cert": lambda: STUB_CERT})
     assert not rec.get("failed") and "S0" not in rec["gates"]
 
 
 def test_stage_record_names_only_the_enforced_job_cap(tmp_path):
     jobs = hb("hwbm_jobs")
-    rec = jobs.run_stage(_ctx(tmp_path, True, {}), {"suite": lambda which: 0})
+    rec = jobs.run_stage(_ctx(tmp_path, True, {}), {"suite": lambda which: 0, "num_cert": lambda: STUB_CERT})
     assert rec["meter"]["memory_cap"] == 12 * 1024**3
     assert not [k for k in rec["meter"] if "process" in k]
 

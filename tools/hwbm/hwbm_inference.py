@@ -10,6 +10,7 @@ from __future__ import annotations  # noqa: I001
 import hashlib
 import json
 import math
+import warnings
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
@@ -49,7 +50,8 @@ def simultaneous_bounds(theta_hat: np.ndarray, boot: np.ndarray, eps: np.ndarray
     max_j |T_j^b| over the non-excluded coordinates; se_j < 1e-12 (or non-finite) coordinates are
     excluded, get theta_hat +- eps_j and flag SE_ZERO."""
     hat, boot, eps = (np.asarray(x, dtype=np.float64) for x in (theta_hat, boot, eps))
-    with np.errstate(invalid="ignore"):
+    with np.errstate(invalid="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
         se = np.nanstd(boot, axis=0, ddof=1)
     use = np.isfinite(hat) & (se >= 1e-12)
     T = np.abs(boot[:, use] - hat[use]) / se[use]
@@ -64,7 +66,9 @@ def centred_val_report(boot_val: np.ndarray, theta_hat_val: np.ndarray) -> dict:
     never leaves this function."""
     boot = np.asarray(boot_val, dtype=np.float64)
     hat = np.asarray(theta_hat_val, dtype=np.float64)
-    se = np.nanstd(boot, axis=0, ddof=1)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        se = np.nanstd(boot, axis=0, ddof=1)
     use = np.isfinite(hat) & (se >= 1e-12)
     T = np.abs(boot[:, use] - hat[use]) / se[use]
     c = _q(np.nanmax(T, axis=1), 0.95) if use.any() else 0.0

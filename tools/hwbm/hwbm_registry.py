@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import re
+import time
 from collections.abc import Iterable
 from itertools import combinations
 from pathlib import Path
@@ -234,6 +235,31 @@ def t_pre(fn, rows512) -> dict:
     if a.shape != b.shape or a.tobytes() != b.tobytes():
         raise C1GateFailure("FAIL_TECHNICAL/DETERMINISM", "T-PRE: 512 VAL rows not bitwise equal")
     return {"ok": True}
+
+
+def archive_stale_lock(store: Path, name: str, attested_by: str, reason: str) -> Path:
+    """G0 stale-lock attestation (D 8.1): move <store>/<name> (a RUN.lock or OPERATION_ACTIVE.json
+    judged stale by the coordinator) into <store>/logs/ with an exclusive, non-overwriting name
+    and a sidecar record carrying its sha256; the content is preserved, never deleted."""
+    store = Path(store)
+    lock = store / name
+    if not lock.is_file():
+        raise C1GateFailure("INCONCLUSIVE/AUTHORITY", f"G0: no lock {name} to attest in {store}")
+    raw = lock.read_bytes()
+    logs = store / "logs"
+    logs.mkdir(exist_ok=True)
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    dest = logs / f"{name}.STALE_{stamp}"
+    n = 0
+    while dest.exists():
+        n += 1
+        dest = logs / f"{name}.STALE_{stamp}_{n}"
+    note = {"archived_from": lock.name, "sha256": hashlib.sha256(raw).hexdigest(),
+            "attested_by": str(attested_by), "reason": str(reason), "utc": stamp}
+    with open(str(dest) + ".attest.json", "x", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(note, sort_keys=True) + "\n")
+    os.replace(lock, dest)  # a move: the bytes survive in logs/
+    return dest
 
 
 def end_gate(endpoint: dict) -> dict:

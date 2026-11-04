@@ -94,52 +94,49 @@ def cap_moment(mu1: np.ndarray) -> np.ndarray:
 
 
 def _damped_newton(fun, target, x0, tol, max_iter, bound=1e3):
-    """Per-row damped Newton on fun(x) = target; fun returns (value[n,2], jac[n,2,2]).
-    Backtracking on the residual norm; rows leaving |x| > bound are abandoned (not converged)."""
+    """Per-row damped Newton on fun(x, idx) = target[idx]; fun returns (value[k,2], jac[k,2,2])
+    for the rows idx. Backtracking on the residual norm; rows that leave |x| > bound, have a
+    singular Jacobian or stall (no decrease after 30 halvings) are abandoned (not converged)."""
     x, tgt = x0.copy(), np.asarray(target, dtype=np.float64)
     n = x.shape[0]
-    val, jac = fun(x)
+    val, jac = fun(x, np.arange(n))
     res = np.linalg.norm(val - tgt, axis=1)
     iters = np.zeros(n, dtype=np.int64)
     dead = np.zeros(n, dtype=bool)
     for _ in range(max_iter):
-        act = (res > tol) & ~dead
-        if not act.any():
+        idx = np.flatnonzero((res > tol) & ~dead)
+        if idx.size == 0:
             break
-        idx = np.flatnonzero(act)
         J, r0 = jac[idx].copy(), val[idx] - tgt[idx]
         J[:, 0, 0] += 1e-13  # rank-deficient Jacobians (collinear support) stay solvable
         J[:, 1, 1] += 1e-13
         det = J[:, 0, 0] * J[:, 1, 1] - J[:, 0, 1] * J[:, 1, 0]
         sing = ~(np.abs(det) > 1e-300)
-        dead[idx[sing]] = True
         dsafe = np.where(sing, 1.0, det)
         step = np.column_stack(((J[:, 1, 1] * r0[:, 0] - J[:, 0, 1] * r0[:, 1]) / dsafe,
                                 (-J[:, 1, 0] * r0[:, 0] + J[:, 0, 0] * r0[:, 1]) / dsafe))
-        t = np.ones(idx.size)
-        for _bt in range(40):
-            xn = x[idx] - t[:, None] * step
-            vn, jn = fun_rows(fun, x, idx, xn)
-            rn = np.linalg.norm(vn - tgt[idx], axis=1)
-            bad = ~(rn < res[idx]) & (res[idx] > tol)
-            if not bad.any():
+        t, todo = np.ones(idx.size), np.arange(idx.size)
+        xn, vn, jn = np.empty((idx.size, 2)), np.empty((idx.size, 2)), np.empty((idx.size, 2, 2))
+        rn = np.full(idx.size, np.inf)
+        for _bt in range(30):
+            xt = x[idx[todo]] - t[todo, None] * step[todo]
+            v, j = fun(xt, idx[todo])
+            r = np.linalg.norm(v - tgt[idx[todo]], axis=1)
+            xn[todo], vn[todo], jn[todo], rn[todo] = xt, v, j, r
+            todo = todo[~(r < res[idx[todo]]) & (res[idx[todo]] > tol)]
+            if todo.size == 0:
                 break
-            t = np.where(bad, t * 0.5, t)
-        x[idx] = xn
-        val[idx], jac[idx], res[idx] = vn, jn, rn
-        iters[idx] += 1
+            t[todo] *= 0.5
+        good = (rn < res[idx]) & ~sing
+        dead[idx[~good]] = True
+        gi = idx[good]
+        x[gi], val[gi], jac[gi], res[gi] = xn[good], vn[good], jn[good], rn[good]
+        iters[gi] += 1
         dead |= np.abs(x).max(axis=1) > bound
     return x, (res <= tol) & ~dead, iters
 
 
-def fun_rows(fun, x, idx, xn):
-    full = x.copy()
-    full[idx] = xn
-    v, j = fun(full)
-    return v[idx], j[idx]
-
-
-def _eta_fun(eta):
+def _eta_fun(eta, idx=None):
     logits = eta @ U.T
     p = np.exp(logits - logits.max(axis=1, keepdims=True))
     p /= p.sum(axis=1, keepdims=True)
@@ -167,28 +164,28 @@ def _iproj_batch(B: np.ndarray, s: float, tol: float, max_iter: int):
     n = B.shape[0]
     B3 = B.reshape(n, NX, NX)  # [n, x, y]
     m = B3.sum(axis=1)  # axial marginal [n, y]
-    mu1 = B3.sum(axis=2) @ U  # [n, 2]
-    tgt = s * mu1
+    tgt = s * (B3.sum(axis=2) @ U)
+    U2 = (U[:, :, None] * U[:, None, :]).reshape(NX, 4)
 
-    def weights(lam):
+    def weights(lam, idx):
         lg = lam @ U.T
-        e = np.exp(lg - lg.max(axis=1, keepdims=True))[:, :, None]
-        w = B3 * e
+        w = B3[idx] * np.exp(lg - lg.max(axis=1, keepdims=True))[:, :, None]
         z = w.sum(axis=1, keepdims=True)
         return np.where(z > 0, w / np.where(z > 0, z, 1.0), 0.0)
 
-    def fun(lam):
-        w = weights(lam)  # [n, x, y], conditional on y
-        by = w * m[:, None, :]
-        mean = by.sum(axis=2) @ U
-        ey = np.einsum("nxy,xk->nyk", w, U)
-        eyy = np.einsum("nxy,xk->nyk", w, (U[:, :, None] * U[:, None, :]).reshape(NX, 4))
-        cov = eyy.reshape(n, NX, 2, 2) - ey[:, :, :, None] * ey[:, :, None, :]
-        return mean, np.einsum("ny,nyij->nij", m, cov)
+    def fun(lam, idx):
+        w, my = weights(lam, idx), m[idx]  # w: [k, x, y] conditional on y
+        wt = w.transpose(0, 2, 1)
+        ey, eyy = wt @ U, wt @ U2  # [k, y, 2], [k, y, 4]
+        mean = np.einsum("ky,kyc->kc", my, ey)
+        second = np.einsum("ky,kyc->kc", my, eyy).reshape(-1, 2, 2)
+        outer = np.einsum("ky,kya,kyb->kab", my, ey, ey)
+        return mean, second - outer
 
     lam, conv, iters = _damped_newton(fun, tgt, np.zeros((n, 2)), tol, max_iter)
-    bs = (weights(lam) * m[:, None, :]).reshape(n, cfg.N_STATES)
-    res = np.linalg.norm(fun(lam)[0] - tgt, axis=1)
+    allrows = np.arange(n)
+    bs = (weights(lam, allrows) * m[:, None, :]).reshape(n, cfg.N_STATES)
+    res = np.linalg.norm(fun(lam, allrows)[0] - tgt, axis=1)
     return bs, conv, res, iters
 
 

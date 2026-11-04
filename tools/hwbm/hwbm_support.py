@@ -59,3 +59,35 @@ def support_gate(fit: dict, w32: np.ndarray, nat: np.ndarray, arms: dict, mask: 
     return {"F_D": f_d, "cap": float(cap), "cap_exact": str(cap), "arms": out,
             "dose_ok": dose_ok, "placebo_unsupported": unsupported,
             "status": "PASS" if dose_ok else SUPPORT}
+
+
+def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, fit) -> dict:
+    """Arms, patched-versus-closed-form agreement, the eligible mask, the p arrays for the
+    estimands and the support gate. logits_fn(rep) -> patched logits at (resid_post_3, 32);
+    head = {"WU","gamma","beta","eps"}; ref = oracle_reference output; frames = placebo frames."""
+    import hwbm_intervention as iv
+    import hwbm_ln as ln
+    import hwbm_placebo as pl
+
+    d, B1, a0 = cfg.DOSE, carrier.B1, carrier.a0
+    ap, am = iv.dose_states(a, a0, B1, c, d)
+    soft = lambda rep: ln.softmax(logits_fn(rep))  # noqa: E731
+    for rep in (ap, am):
+        cf = ln.closed_form_logits(rep, head["WU"], head["gamma"], head["beta"], head["eps"])
+        if ln.relative_agreement(logits_fn(rep), cf) > 1e-9:
+            raise C1GateFailure("FAIL_TECHNICAL/NUMERICAL", "patched logits differ from closed form")
+    mask = iv.eligibility(ref["q_plus"], ref["q_nat"], ref["q_minus"], kappa, ref["feasible"])
+    arms, ppl, pmi, fb = {"a_plus": ap, "a_minus": am}, [], [], []
+    for p, Q in enumerate(frames, 1):
+        pa = pl.placebo_arms(a, a0, B1, c, Q, d)
+        arms[f"pl{p}_plus"], arms[f"pl{p}_minus"] = pa["plus"], pa["minus"]
+        ppl.append(soft(pa["plus"])), pmi.append(soft(pa["minus"])), fb.append(pa["fallback"][mask])
+    for tag, rep in zip(("plus", "minus"), iv.phase_arm(a, a0, B1, c, d)):
+        arms[f"phase_{tag}"] = rep
+    rate = pl.fallback_rate(np.array(fb)) if mask.any() else 0.0
+    gate = support_gate(fit, w32, a, arms, mask)
+    interv = {"p_plus": soft(ap), "p_nat": soft(a), "p_minus": soft(am), "q_plus": ref["q_plus"],
+              "q_minus": ref["q_minus"], "mask": mask, "p_pl_plus": np.array(ppl),
+              "p_pl_minus": np.array(pmi)}
+    return {"interv": interv, "support": gate, "fallback_rate": rate,
+            "degenerate": pl.placebo_degenerate(rate)}

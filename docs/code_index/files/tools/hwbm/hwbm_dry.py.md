@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_dry.py](../../../../../tools/hwbm/hwbm_dry.py)
 - Kind: python
-- Lines: 286
+- Lines: 291
 
 ## Module docstring
 
@@ -61,7 +61,9 @@
 ## Top-level constants
 
 - `A_MIX`
+- `CHAIN`
 - `D`
+- `FULL`
 - `N`
 - `ROLE_ID`
 - `SCEN`
@@ -75,14 +77,14 @@
 - **function `real_env`** [L128-131]: `def real_env(ctx) -> dict`
 - **function `_ctx`** [L134-136]: `def _ctx(job, stage, store, suffix='', n=None)`
 - **function `_o_gates_from`** [L139-143]: `def _o_gates_from(store) -> dict`
-- **function `run_chain`** [L146-160]: `def run_chain(job: str, scenario: int, store: Path, sigma: float = 2.5) -> dict` - O -> E1 -> E2 with the actual stage driver; endpoints computed.
-- **function `_flags`** [L163-165]: `def _flags(store) -> dict`
-- **function `_scenario_chain`** [L168-184]: `def _scenario_chain(job, s, root) -> dict`
-- **function `_s5`** [L187-193]: `def _s5(job, root)`
-- **function `_s7`** [L196-210]: `def _s7(job, root)`
-- **function `_s8`** [L213-231]: `def _s8(job, root)`
-- **function `_s10`** [L234-247]: `def _s10(job, root)`
-- **function `_s11`** [L250-261]: `def _s11(job, root)`
-- **function `run_dry`** [L264-282]: `def run_dry(job_id: str, scenario, scratch_root: Path, rng_master: int) -> dict`
-- **function `cleanup`** [L285-286]: `def cleanup(root: Path) -> None`
+- **function `run_chain`** [L150-165]: `def run_chain(job: str, scenario: int, store: Path, sigma: float = 2.5, stages=CHAIN) -> dict` - The stages (default O -> E1 -> REL -> E2 -> export) with the actual stage driver;
+- **function `_flags`** [L168-170]: `def _flags(store) -> dict`
+- **function `_scenario_chain`** [L173-189]: `def _scenario_chain(job, s, root, full=False) -> dict`
+- **function `_s5`** [L192-198]: `def _s5(job, root)`
+- **function `_s7`** [L201-215]: `def _s7(job, root)`
+- **function `_s8`** [L218-236]: `def _s8(job, root)`
+- **function `_s10`** [L239-252]: `def _s10(job, root)`
+- **function `_s11`** [L255-266]: `def _s11(job, root)`
+- **function `run_dry`** [L269-287]: `def run_dry(job_id: str, scenario, scratch_root: Path, rng_master: int, full: bool = False) -> dict`
+- **function `cleanup`** [L290-291]: `def cleanup(root: Path) -> None`
 

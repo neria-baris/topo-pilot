@@ -48,7 +48,7 @@
 
 ## Imported by
 
-- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 214, import)
+- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 213, import)
 - [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 224, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 20, import)
 - [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 11, import)

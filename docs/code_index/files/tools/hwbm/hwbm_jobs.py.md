@@ -65,6 +65,7 @@
 
 - [tests/hwbm/test_b_endtoend.py](../../tests/hwbm/test_b_endtoend.py.md) (line 17, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 18, import)
+- [tools/hwbm/hwbm_dry_mem.py](hwbm_dry_mem.py.md) (line 18, import)
 
 ## Top-level constants
 

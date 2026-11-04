@@ -2,6 +2,7 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
+| `test_headroom_below_threshold_fails` | test | `test_headroom_below_threshold_fails` | [tests/hwsg/test_a_selection.py:189](../../tests/hwsg/test_a_selection.py#L189) |  |
 | `test_headroom_threshold_equality_passes` | test | `test_headroom_threshold_equality_passes` | [tests/hwsg/test_a_selection.py:183](../../tests/hwsg/test_a_selection.py#L183) |  |
 | `test_heads_read_ln_final_out_and_forward_returns_requested_hooks` | test | `test_heads_read_ln_final_out_and_forward_returns_requested_hooks` | [tests/learner/test_multihorizon.py:151](../../tests/learner/test_multihorizon.py#L151) |  |
 | `test_held_and_continued_run_equals_unheld_run_bitwise` | test | `test_held_and_continued_run_equals_unheld_run_bitwise` | [tests/hwsb/test_b_hold.py:170](../../tests/hwsb/test_b_hold.py#L170) |  |
@@ -1495,6 +1496,7 @@
 | `test_record_outcome_refuses_overwrite` | test | `test_record_outcome_refuses_overwrite` | [tests/experiment/test_x5g1t_runtime_boundary.py:90](../../tests/experiment/test_x5g1t_runtime_boundary.py#L90) |  |
 | `test_record_published_only_after_checkpoint_verifies` | test | `test_record_published_only_after_checkpoint_verifies` | [tests/x6_stage1/test_b_train_chain.py:386](../../tests/x6_stage1/test_b_train_chain.py#L386) |  |
 | `test_recorded_technical_failure_beats_everything` | test | `test_recorded_technical_failure_beats_everything` | [tests/hwsb/test_a_outcomes.py:112](../../tests/hwsb/test_a_outcomes.py#L112) |  |
+| `test_ref_rows_is_a_registered_config_constant_used_by_the_decimal_reference` | test | `test_ref_rows_is_a_registered_config_constant_used_by_the_decimal_reference` | [tests/hwbm/test_e_gates.py:332](../../tests/hwbm/test_e_gates.py#L332) |  |
 | `test_reference_boundary_construction` | test | `test_reference_boundary_construction` | [tests/hwsb/test_a_learning.py:146](../../tests/hwsb/test_a_learning.py#L146) |  |
 | `test_reference_boundary_sd_exists` | test | `test_reference_boundary_sd_exists` | [tests/hwsb/test_a_ladder.py:248](../../tests/hwsb/test_a_ladder.py#L248) |  |
 | `test_reference_cache_reader_keeps_only_32_symbol_entries` | test | `test_reference_cache_reader_keeps_only_32_symbol_entries` | [tests/c1prime_registry/test_registry_builder.py:38](../../tests/c1prime_registry/test_registry_builder.py#L38) |  |
@@ -1553,7 +1555,7 @@
 | `test_rejection_before_sampler_leaves_no_study_root` | test | `test_rejection_before_sampler_leaves_no_study_root` | [tests/experiment/test_x5g1t_config_checks.py:294](../../tests/experiment/test_x5g1t_config_checks.py#L294) | Rejection happens before any sampler/model: spies record nothing, study root absent. |
 | `test_rel_agree_at_the_relative_boundary` | test | `test_rel_agree_at_the_relative_boundary` | [tests/c1prime/test_a_oracle.py:225](../../tests/c1prime/test_a_oracle.py#L225) | 9007 * 2^-52 < 2e-12 < 9008 * 2^-52 (exact rationals). |
 | `test_rel_and_e2_run_rel_h2f_and_t_pre_before_the_intervention_support` | test | `test_rel_and_e2_run_rel_h2f_and_t_pre_before_the_intervention_support` | [tests/hwbm/test_e_gates.py:67](../../tests/hwbm/test_e_gates.py#L67) |  |
-| `test_rel_gate_binds_accept_rung_reg2_sha_and_worker_session` | test | `test_rel_gate_binds_accept_rung_reg2_sha_and_worker_session` | [tests/hwbm/test_e_gates.py:305](../../tests/hwbm/test_e_gates.py#L305) |  |
+| `test_rel_gate_validates_release_a_and_checks_the_built_manifest_against_its_record` | test | `test_rel_gate_validates_release_a_and_checks_the_built_manifest_against_its_record` | [tests/hwbm/test_e_gates.py:305](../../tests/hwbm/test_e_gates.py#L305) |  |
 | `test_relaxed_thresholds_reach_precision_and_export` | test | `test_relaxed_thresholds_reach_precision_and_export` | [tests/circle_history/test_builder_e2e.py:182](../../tests/circle_history/test_builder_e2e.py#L182) |  |
 | `test_release_accepts_exact_binding` | test | `test_release_accepts_exact_binding` | [tests/circle_history/test_builder_runtime.py:129](../../tests/circle_history/test_builder_runtime.py#L129) |  |
 | `test_release_barrier` | test | `test_release_barrier` | [tests/hwsg/test_b_records.py:129](../../tests/hwsg/test_b_records.py#L129) |  |
@@ -3014,7 +3016,7 @@
 | `world_id` | function | `world_id` | [src/topo_pilot/experiment/s2.py:55](../../src/topo_pilot/experiment/s2.py#L55) | The unique WorldSpec of ``family`` with the configured dims and metric. |
 | `world_identity` | function | `world_identity` | [tools/x4_oracle_profile/inputs.py:93](../../tools/x4_oracle_profile/inputs.py#L93) | 12x12 cylinder (x periodic) from coords; stored edges and T support match that lattice. |
 | `world_kernels` | function | `world_kernels` | [tools/d2a/d2a_world.py:86](../../tools/d2a/d2a_world.py#L86) | Per-block filters: ``T_C``, ``T_M`` (``T_C`` twice for CC), ``E``, ``mu_C``, ``mu_M``. |
-| `world_key` | function | `world_key` | [tools/hwbm/hwbm_config.py:91](../../tools/hwbm/hwbm_config.py#L91) | The WorldDef.key of a registered world (w* is hwsg_config.W_STAR); hi and w0 are out. |
+| `world_key` | function | `world_key` | [tools/hwbm/hwbm_config.py:92](../../tools/hwbm/hwbm_config.py#L92) | The WorldDef.key of a registered world (w* is hwsg_config.W_STAR); hi and w0 are out. |
 | `world_key` | function | `world_key` | [tools/hws/hws_worlds.py:72](../../tools/hws/hws_worlds.py#L72) |  |
 | `world_look` | function | `world_look` | [tools/hws/hws_oracle.py:162](../../tools/hws/hws_oracle.py#L162) |  |
 | `world_ph` | function | `world_ph` | [src/topo_pilot/experiment/s1.py:49](../../src/topo_pilot/experiment/s1.py#L49) | Diagrams (H0, H1) of the world's ``dist`` or ``dist_graph`` and the scale s (q95). |

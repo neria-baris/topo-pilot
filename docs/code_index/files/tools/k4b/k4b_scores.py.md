@@ -56,7 +56,7 @@
 - [tests/k4b/test_a_theorem_a.py](../../tests/k4b/test_a_theorem_a.py.md) (line 238, import)
 - [tests/k4b/test_b_endpoint.py](../../tests/k4b/test_b_endpoint.py.md) (line 30, import)
 - [tests/k4b/test_b_flow.py](../../tests/k4b/test_b_flow.py.md) (line 28, import)
-- [tools/hwbm/hwbm_gates.py](../hwbm/hwbm_gates.py.md) (line 193, import)
+- [tools/hwbm/hwbm_gates.py](../hwbm/hwbm_gates.py.md) (line 192, import)
 - [tools/hwbm/hwbm_kcr.py](../hwbm/hwbm_kcr.py.md) (line 18, import)
 - [tools/hws/hws_known.py](../hws/hws_known.py.md) (line 22, import)
 - [tools/hws/hws_oracle.py](../hws/hws_oracle.py.md) (line 11, import)

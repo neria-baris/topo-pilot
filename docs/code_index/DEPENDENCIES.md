@@ -1822,13 +1822,16 @@ Edge counts are file-to-file edges between different subpackages.
 - <- tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py
 ### `tools/hwbm/hwbm_config.py`
 - -> tools/c1prime/c1_records.py, tools/hwsg/hwsg_config.py, tools/k4b/k4b_decoder.py
-- <- tests/hwbm/test_b_endtoend.py, tests/hwbm/test_b_lineage.py, tests/hwbm/test_b_meter.py, tests/hwbm/test_b_patching.py, tests/hwbm/test_b_sealing.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_meter.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_placebo.py, tools/hwbm/hwbm_probes.py, tools/hwbm/hwbm_readonly.py, tools/hwbm/hwbm_real.py, tools/hwbm/hwbm_real_gates.py, tools/hwbm/hwbm_registry.py, tools/hwbm/hwbm_release.py, tools/hwbm/hwbm_support.py
+- <- tests/hwbm/test_b_endtoend.py, tests/hwbm/test_b_lineage.py, tests/hwbm/test_b_meter.py, tests/hwbm/test_b_patching.py, tests/hwbm/test_b_sealing.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_dry_mem.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_meter.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_placebo.py, tools/hwbm/hwbm_probes.py, tools/hwbm/hwbm_readonly.py, tools/hwbm/hwbm_real.py, tools/hwbm/hwbm_real_gates.py, tools/hwbm/hwbm_registry.py, tools/hwbm/hwbm_release.py, tools/hwbm/hwbm_support.py
 ### `tools/hwbm/hwbm_decide.py`
 - -> tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_estimands.py
 - <- tests/hwbm/test_b_patching.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_known.py
 ### `tools/hwbm/hwbm_dry.py`
 - -> src/topo_pilot/contracts/__init__.py, src/topo_pilot/dataset/__init__.py, tools/c1prime/c1_records.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_meter.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_real.py, tools/hwbm/hwbm_registry.py, tools/hwbm/hwbm_support.py, tools/hws/hws_worlds.py
 - <- tests/hwbm/test_b_endtoend.py, tools/hwbm/hwbm_jobs.py
+### `tools/hwbm/hwbm_dry_mem.py`
+- -> tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_jobs.py
+- <- none
 ### `tools/hwbm/hwbm_estimands.py`
 - -> tools/c1prime/c1_records.py, tools/hwbm/hwbm_probes.py
 - <- tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py
@@ -1843,7 +1846,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- tests/hwbm/test_b_patching.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_support.py
 ### `tools/hwbm/hwbm_jobs.py`
 - -> src/topo_pilot/contracts/__init__.py, tools/c1prime/c1_records.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_placebo.py, tools/hwbm/hwbm_records.py, tools/hwbm/hwbm_registry.py, tools/hwbm/hwbm_support.py
-- <- tests/hwbm/test_b_endtoend.py, tools/hwbm/hwbm_dry.py
+- <- tests/hwbm/test_b_endtoend.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_dry_mem.py
 ### `tools/hwbm/hwbm_kcr.py`
 - -> tools/c2_readout/c2_model.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_probes.py, tools/k4b/k4b_scores.py
 - <- tools/hwbm/hwbm_known.py
@@ -18683,6 +18686,9 @@ tools/hwbm/hwbm_dry.py
     tools/hwbm/hwbm_registry.py (see above)
     tools/hwbm/hwbm_support.py (see above)
     tools/hws/hws_worlds.py (see above)
+tools/hwbm/hwbm_dry_mem.py
+    tools/hwbm/hwbm_config.py (see above)
+    tools/hwbm/hwbm_jobs.py (see above)
 tools/hwbm/hwbm_estimands.py (see above)
 tools/hwbm/hwbm_gates.py (see above)
 tools/hwbm/hwbm_inference.py (see above)

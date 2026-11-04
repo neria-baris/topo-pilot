@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_real_gates.py](../../../../../tools/hwbm/hwbm_real_gates.py)
 - Kind: python
-- Lines: 128
+- Lines: 125
 
 ## Module docstring
 
@@ -20,7 +20,7 @@
 - `import hwbm_release` -> [tools/hwbm/hwbm_release.py](hwbm_release.py.md) (line 14, via same directory)
 - `from c1_records import C1GateFailure` -> [tools/c1prime/c1_records.py](../c1prime/c1_records.py.md) (line 16, via unique basename)
 - `import hws_exact` -> [tools/hws/hws_exact.py](../hws/hws_exact.py.md) (line 32, via unique basename) (inside a function)
-- `import hwbm_known` -> [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 87, via same directory) (inside a function)
+- `import hwbm_known` -> [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 83, via same directory) (inside a function)
 
 ### External (third-party)
 
@@ -30,7 +30,7 @@
 
 - `__future__` (lines 5)
 - `json` (lines 7)
-- `os` (lines 118)
+- `os` (lines 114)
 
 ### Unresolved internal-looking imports
 
@@ -58,21 +58,20 @@
 
 ## Classes and functions
 
-- **class `RealGates`** [L21-127]
+- **class `RealGates`** [L21-124]
 - **method `RealGates.__init__`** [L22-25]: `def __init__(self, env)`
 - **method `RealGates._table`** [L28-29]: `def _table(self, tag, role, n)`
 - **method `RealGates._p_d2a`** [L31-35]: `def _p_d2a(self, tag) -> float`
 - **method `RealGates.o_record`** [L37-40]: `def o_record(self, tag) -> dict`
 - **method `RealGates.load_registry`** [L42-45]: `def load_registry(self, which)` - The registry named by the release (`kreg1` / `kreg2`): path and sha256 from the
-- **method `RealGates.reg_sha`** [L47-49]: `def reg_sha(self, version) -> str` - sha256 of the manifest this stage just built (the path the stage record carries).
-- **method `RealGates.g0`** [L52-57]: `def g0(self)`
-- **method `RealGates.h1`** [L59-62]: `def h1(self, tag)`
-- **method `RealGates.h2`** [L64-67]: `def h2(self, tag, rows)`
-- **method `RealGates.orc`** [L69-74]: `def orc(self, tag, rows)`
-- **method `RealGates.cf`** [L76-84]: `def cf(self, tag, k, sets)`
-- **method `RealGates.kc_r`** [L86-94]: `def kc_r(self, tag, k, carrier, head)`
-- **method `RealGates.h2f`** [L97-102]: `def h2f(self, tag, n)`
-- **method `RealGates.t_pre`** [L104-114]: `def t_pre(self, tag, k, tst, rows_val)`
-- **method `RealGates.rel`** [L117-121]: `def rel(self)`
-- **method `RealGates.table`** [L123-127]: `def table(self) -> dict`
+- **method `RealGates.g0`** [L48-53]: `def g0(self)`
+- **method `RealGates.h1`** [L55-58]: `def h1(self, tag)`
+- **method `RealGates.h2`** [L60-63]: `def h2(self, tag, rows)`
+- **method `RealGates.orc`** [L65-70]: `def orc(self, tag, rows)`
+- **method `RealGates.cf`** [L72-80]: `def cf(self, tag, k, sets)`
+- **method `RealGates.kc_r`** [L82-90]: `def kc_r(self, tag, k, carrier, head)`
+- **method `RealGates.h2f`** [L93-98]: `def h2f(self, tag, n)`
+- **method `RealGates.t_pre`** [L100-110]: `def t_pre(self, tag, k, tst, rows_val)`
+- **method `RealGates.rel`** [L113-118]: `def rel(self)`
+- **method `RealGates.table`** [L120-124]: `def table(self) -> dict`
 

@@ -1,20 +1,20 @@
 {
  "counts": {
   "classes": 355,
-  "code files": 804,
+  "code files": 805,
   "dynamic imports, dynamic expression or unresolved": 55,
   "dynamic imports, internal": 77,
   "dynamic imports, stdlib/external literal": 2,
-  "files indexed": 1225,
-  "functions and methods (incl. tests)": 12018,
+  "files indexed": 1226,
+  "functions and methods (incl. tests)": 12020,
   "import cycles (strongly connected components)": 18,
   "import statements, external": 1108,
   "import statements, internal ambiguous": 6,
-  "import statements, internal resolved": 4327,
+  "import statements, internal resolved": 4329,
   "import statements, internal unresolved": 0,
-  "import statements, standard library": 3714,
-  "internal edges (file to file, with kind and line)": 4422,
-  "python files": 803
+  "import statements, standard library": 3723,
+  "internal edges (file to file, with kind and line)": 4424,
+  "python files": 804
  },
  "cycles": [
   [
@@ -16495,6 +16495,18 @@
    25
   ],
   [
+   "tools/hwbm/hwbm_dry_mem.py",
+   "tools/hwbm/hwbm_config.py",
+   "import",
+   15
+  ],
+  [
+   "tools/hwbm/hwbm_dry_mem.py",
+   "tools/hwbm/hwbm_jobs.py",
+   "import",
+   18
+  ],
+  [
    "tools/hwbm/hwbm_estimands.py",
    "tools/c1prime/c1_records.py",
    "import",
@@ -16510,7 +16522,7 @@
    "tools/hwbm/hwbm_gates.py",
    "tools/c1prime/c1_oracle.py",
    "import",
-   149
+   148
   ],
   [
    "tools/hwbm/hwbm_gates.py",
@@ -16522,7 +16534,7 @@
    "tools/hwbm/hwbm_gates.py",
    "tools/hwbm/hwbm_carrier.py",
    "import",
-   214
+   213
   ],
   [
    "tools/hwbm/hwbm_gates.py",
@@ -16534,7 +16546,7 @@
    "tools/hwbm/hwbm_gates.py",
    "tools/hwbm/hwbm_intervention.py",
    "import",
-   226
+   225
   ],
   [
    "tools/hwbm/hwbm_gates.py",
@@ -16546,7 +16558,7 @@
    "tools/hwbm/hwbm_gates.py",
    "tools/hwbm/hwbm_placebo.py",
    "import",
-   227
+   226
   ],
   [
    "tools/hwbm/hwbm_gates.py",
@@ -16570,13 +16582,13 @@
    "tools/hwbm/hwbm_gates.py",
    "tools/k4b/k4b_cert.py",
    "import",
-   192
+   191
   ],
   [
    "tools/hwbm/hwbm_gates.py",
    "tools/k4b/k4b_scores.py",
    "import",
-   193
+   192
   ],
   [
    "tools/hwbm/hwbm_inference.py",
@@ -17248,7 +17260,7 @@
    "tools/hwbm/hwbm_real_gates.py",
    "tools/hwbm/hwbm_known.py",
    "import",
-   87
+   83
   ],
   [
    "tools/hwbm/hwbm_real_gates.py",
@@ -30584,9 +30596,9 @@
   },
   "tests/hwbm/test_e_gates.py": {
    "kind": "python",
-   "lines": 333,
+   "lines": 354,
    "purpose": "Job 0280 tests: the real gate chain, the CF extension certificate, the read-only content-address",
-   "sha256": "0d173aaf1face9fd303cc85cb646f48f03ddd8c5c318faabca15801d0099af80"
+   "sha256": "ceec316b9e062257455d19447d91d8a94134b68b91e3962a57a7562b14e6250a"
   },
   "tests/hwbm/test_f_readonly_adapters.py": {
    "kind": "python",
@@ -32456,9 +32468,9 @@
   },
   "tools/hwbm/API_CONTRACT.md": {
    "kind": "markdown",
-   "lines": 430,
+   "lines": 431,
    "purpose": "HWBM API contract (job 0265)",
-   "sha256": "d476f8f11795ba3ec6272cce8ad3648c737ddf4aae92dadc3db6ea3d25cb4269"
+   "sha256": "5637c670b284e738116b64e4b22ccf2b37f6f583bf9840fa443d3a46a3a948ff"
   },
   "tools/hwbm/hwbm_carrier.py": {
    "kind": "python",
@@ -32468,9 +32480,9 @@
   },
   "tools/hwbm/hwbm_config.py": {
    "kind": "python",
-   "lines": 143,
+   "lines": 144,
    "purpose": "HWBM configuration: constants, margins, seeds, world/model tables, error constructors",
-   "sha256": "ce382136149a18567fcbae940ee149175bf25ed3e637c5612dd8ac48cfa71bcf"
+   "sha256": "3cfe90e8ea1c133186375271526558df5dbd3463d731ea7a15bef9d00ab2ff71"
   },
   "tools/hwbm/hwbm_decide.py": {
    "kind": "python",
@@ -32480,9 +32492,15 @@
   },
   "tools/hwbm/hwbm_dry.py": {
    "kind": "python",
-   "lines": 286,
+   "lines": 291,
    "purpose": "HWBM synthetic dry run, scenarios 1-11 (API_CONTRACT.md section 18; design D section 10).",
-   "sha256": "d0f274cba40ab7537fd463fc241c063a40bfd302440ebf258904798b2db0f239"
+   "sha256": "1b9a599faff3aef9b0add19a82171486a7fecc08807dd8832b3685f853d03729"
+  },
+  "tools/hwbm/hwbm_dry_mem.py": {
+   "kind": "python",
+   "lines": 61,
+   "purpose": "Run one dry HWBM stage in this process and report its peak committed memory (job 0282).",
+   "sha256": "65587f187918622a7a3034a4184b062d743cc5a7c475e2f1426200432f5a7511"
   },
   "tools/hwbm/hwbm_estimands.py": {
    "kind": "python",
@@ -32492,9 +32510,9 @@
   },
   "tools/hwbm/hwbm_gates.py": {
    "kind": "python",
-   "lines": 257,
+   "lines": 259,
    "purpose": "HWBM gate chain (job 0280; design D section 14, gate table lines 141-163, job order line 255).",
-   "sha256": "fab7312e3dd7ac7fd8a8b91b6610bd1857887987faa1686f3ba9f400050d5395"
+   "sha256": "8e79914947487a18d5b4782d939b88580b6976e93a14cd17a11c335cc5de2de1"
   },
   "tools/hwbm/hwbm_inference.py": {
    "kind": "python",
@@ -32570,9 +32588,9 @@
   },
   "tools/hwbm/hwbm_real_gates.py": {
    "kind": "python",
-   "lines": 128,
+   "lines": 125,
    "purpose": "Real-root adapters of the HWBM gate chain (job 0280): bind the pure gate functions of hwbm_gates",
-   "sha256": "5af26fd5f93298e3cc595f0dfdff47482917fac0936764e693483ce0dec6c6ef"
+   "sha256": "c9f8b7a9c8defa308879e1a2d740b29c0c410078f1f238d5354f60850162a50f"
   },
   "tools/hwbm/hwbm_records.py": {
    "kind": "python",
@@ -134061,6 +134079,21 @@
       "tests/hwbm/test_a_common.py"
      ],
      "top": "test_a_common"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 333,
+     "module": "",
+     "names": [
+      "inspect"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "inspect"
     }
    ],
    "symbols": [
@@ -134365,22 +134398,32 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 315,
+     "end": 329,
      "kind": "test",
-     "name": "test_rel_gate_binds_accept_rung_reg2_sha_and_worker_session",
-     "qual": "test_rel_gate_binds_accept_rung_reg2_sha_and_worker_session",
-     "sig": "def test_rel_gate_binds_accept_rung_reg2_sha_and_worker_session()",
+     "name": "test_rel_gate_validates_release_a_and_checks_the_built_manifest_against_its_record",
+     "qual": "test_rel_gate_validates_release_a_and_checks_the_built_manifest_against_its_record",
+     "sig": "def test_rel_gate_validates_release_a_and_checks_the_built_manifest_against_its_record()",
      "start": 305
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 333,
+     "end": 336,
+     "kind": "test",
+     "name": "test_ref_rows_is_a_registered_config_constant_used_by_the_decimal_reference",
+     "qual": "test_ref_rows_is_a_registered_config_constant_used_by_the_decimal_reference",
+     "sig": "def test_ref_rows_is_a_registered_config_constant_used_by_the_decimal_reference()",
+     "start": 332
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 354,
      "kind": "test",
      "name": "test_extension_certificate_covers_all_rows_and_shares_references_across_models",
      "qual": "test_extension_certificate_covers_all_rows_and_shares_references_across_models",
      "sig": "def test_extension_certificate_covers_all_rows_and_shares_references_across_models()",
-     "start": 318
+     "start": 339
     }
    ],
    "syspath": [
@@ -241009,6 +241052,7 @@
     "OUTPUT_CAP",
     "POWER",
     "PRECEDENCE",
+    "REF_ROWS",
     "REPO",
     "RESERVATIONS",
     "RIDGE_GRID",
@@ -241177,12 +241221,12 @@
     {
      "decorators": [],
      "doc": "The WorldDef.key of a registered world (w* is hwsg_config.W_STAR); hi and w0 are out.",
-     "end": 97,
+     "end": 98,
      "kind": "function",
      "name": "world_key",
      "qual": "world_key",
      "sig": "def world_key(tag: str) -> str",
-     "start": 91
+     "start": 92
     },
     {
      "bases": [],
@@ -241190,51 +241234,51 @@
       "dataclasses.dataclass(frozen=True)"
      ],
      "doc": "",
-     "end": 105,
+     "end": 106,
      "kind": "class",
      "name": "ModelId",
      "qual": "ModelId",
-     "start": 101
+     "start": 102
     },
     {
      "decorators": [],
      "doc": "The nine step-5000 models: w* 620301-3, lo 620611-3, mid 620621-3 (D section 2).",
-     "end": 118,
+     "end": 119,
      "kind": "function",
      "name": "model_table",
      "qual": "model_table",
      "sig": "def model_table() -> tuple[ModelId, ...]",
-     "start": 111
+     "start": 112
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 124,
+     "end": 125,
      "kind": "function",
      "name": "seed_for",
      "qual": "seed_for",
      "sig": "def seed_for(role: str) -> int",
-     "start": 121
+     "start": 122
     },
     {
      "decorators": [],
      "doc": "True for names or integers belonging to HWSUS (hwsus-, RES-HWSUS-, 640201-640220,",
-     "end": 137,
+     "end": 138,
      "kind": "function",
      "name": "hwsus_forbidden",
      "qual": "hwsus_forbidden",
      "sig": "def hwsus_forbidden(token: str) -> bool",
-     "start": 127
+     "start": 128
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 143,
+     "end": 144,
      "kind": "function",
      "name": "fail",
      "qual": "fail",
      "sig": "def fail(status: str, reason: str) -> NoReturn",
-     "start": 140
+     "start": 141
     }
    ],
    "syspath": [
@@ -241487,7 +241531,9 @@
   "tools/hwbm/hwbm_dry.py": {
    "constants": [
     "A_MIX",
+    "CHAIN",
     "D",
+    "FULL",
     "N",
     "ROLE_ID",
     "SCEN",
@@ -241859,103 +241905,289 @@
     },
     {
      "decorators": [],
-     "doc": "O -> E1 -> E2 with the actual stage driver; endpoints computed.",
-     "end": 160,
+     "doc": "The stages (default O -> E1 -> REL -> E2 -> export) with the actual stage driver;",
+     "end": 165,
      "kind": "function",
      "name": "run_chain",
      "qual": "run_chain",
-     "sig": "def run_chain(job: str, scenario: int, store: Path, sigma: float = 2.5) -> dict",
-     "start": 146
+     "sig": "def run_chain(job: str, scenario: int, store: Path, sigma: float = 2.5, stages=CHAIN) -> dict",
+     "start": 150
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 165,
+     "end": 170,
      "kind": "function",
      "name": "_flags",
      "qual": "_flags",
      "sig": "def _flags(store) -> dict",
-     "start": 163
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 184,
-     "kind": "function",
-     "name": "_scenario_chain",
-     "qual": "_scenario_chain",
-     "sig": "def _scenario_chain(job, s, root) -> dict",
      "start": 168
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 193,
+     "end": 189,
+     "kind": "function",
+     "name": "_scenario_chain",
+     "qual": "_scenario_chain",
+     "sig": "def _scenario_chain(job, s, root, full=False) -> dict",
+     "start": 173
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 198,
      "kind": "function",
      "name": "_s5",
      "qual": "_s5",
      "sig": "def _s5(job, root)",
-     "start": 187
+     "start": 192
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 210,
+     "end": 215,
      "kind": "function",
      "name": "_s7",
      "qual": "_s7",
      "sig": "def _s7(job, root)",
-     "start": 196
+     "start": 201
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 231,
+     "end": 236,
      "kind": "function",
      "name": "_s8",
      "qual": "_s8",
      "sig": "def _s8(job, root)",
-     "start": 213
+     "start": 218
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 247,
+     "end": 252,
      "kind": "function",
      "name": "_s10",
      "qual": "_s10",
      "sig": "def _s10(job, root)",
-     "start": 234
+     "start": 239
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 261,
+     "end": 266,
      "kind": "function",
      "name": "_s11",
      "qual": "_s11",
      "sig": "def _s11(job, root)",
-     "start": 250
+     "start": 255
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 282,
+     "end": 287,
      "kind": "function",
      "name": "run_dry",
      "qual": "run_dry",
-     "sig": "def run_dry(job_id: str, scenario, scratch_root: Path, rng_master: int) -> dict",
-     "start": 264
+     "sig": "def run_dry(job_id: str, scenario, scratch_root: Path, rng_master: int, full: bool = False) -> dict",
+     "start": 269
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 286,
+     "end": 291,
      "kind": "function",
      "name": "cleanup",
      "qual": "cleanup",
      "sig": "def cleanup(root: Path) -> None",
-     "start": 285
+     "start": 290
+    }
+   ],
+   "syspath": []
+  },
+  "tools/hwbm/hwbm_dry_mem.py": {
+   "constants": [],
+   "doc": "Run one dry HWBM stage in this process and report its peak committed memory (job 0282).",
+   "doc1": "Run one dry HWBM stage in this process and report its peak committed memory (job 0282).",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
+     "module": "",
+     "names": [
+      "time"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "time"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 13,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 15,
+     "module": "",
+     "names": [
+      "hwbm_config"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_config.py"
+     ],
+     "top": "hwbm_config"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 18,
+     "module": "",
+     "names": [
+      "hwbm_jobs"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_jobs.py"
+     ],
+     "top": "hwbm_jobs"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 23,
+     "module": "",
+     "names": [
+      "resource"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "resource"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 27,
+     "module": "",
+     "names": [
+      "ctypes"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "ctypes"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 28,
+     "module": "ctypes",
+     "names": [
+      "wintypes"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "ctypes"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 46,
+     "kind": "function",
+     "name": "peak_bytes",
+     "qual": "peak_bytes",
+     "sig": "def peak_bytes() -> tuple",
+     "start": 21
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 57,
+     "kind": "function",
+     "name": "main",
+     "qual": "main",
+     "sig": "def main(argv: list) -> int",
+     "start": 49
     }
    ],
    "syspath": []
@@ -242207,7 +242439,6 @@
     "MISSING",
     "REAL_E1",
     "REAL_E2",
-    "REF_ROWS",
     "RISK_CAP",
     "SCOPE"
    ],
@@ -242429,7 +242660,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 149,
+     "line": 148,
      "module": "",
      "names": [
       "c1_oracle"
@@ -242446,7 +242677,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 192,
+     "line": 191,
      "module": "",
      "names": [
       "k4b_cert"
@@ -242463,7 +242694,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 193,
+     "line": 192,
      "module": "",
      "names": [
       "k4b_scores"
@@ -242480,7 +242711,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 214,
+     "line": 213,
      "module": "",
      "names": [
       "hwbm_carrier"
@@ -242497,7 +242728,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 226,
+     "line": 225,
      "module": "",
      "names": [
       "hwbm_intervention"
@@ -242514,7 +242745,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 227,
+     "line": 226,
      "module": "",
      "names": [
       "hwbm_placebo"
@@ -242530,152 +242761,152 @@
     {
      "decorators": [],
      "doc": "Real env: every named gate must be wired before any work starts, else FAIL_TECHNICAL.",
-     "end": 49,
+     "end": 48,
      "kind": "function",
      "name": "require",
      "qual": "require",
      "sig": "def require(ctx, env, log, names) -> None",
-     "start": 41
+     "start": 40
     },
     {
      "decorators": [],
      "doc": "Run gate `name` and write its gates.jsonl line (PASS, or FAIL with the status). A dry env",
-     "end": 70,
+     "end": 69,
      "kind": "function",
      "name": "run",
      "qual": "run",
      "sig": "def run(ctx, env, log, name, *args, world=None, model=None, **kw)",
-     "start": 52
+     "start": 51
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 75,
+     "end": 74,
      "kind": "function",
      "name": "_sha",
      "qual": "_sha",
      "sig": "def _sha(p) -> str",
-     "start": 74
+     "start": 73
     },
     {
      "decorators": [],
      "doc": "RUN.lock present, or OPERATION_ACTIVE.json not {\"state\": \"idle\"} (or unreadable).",
-     "end": 92,
+     "end": 91,
      "kind": "function",
      "name": "live_locks",
      "qual": "live_locks",
      "sig": "def live_locks(stores) -> list",
-     "start": 78
+     "start": 77
     },
     {
      "decorators": [],
      "doc": "AUTHORITY: release schema hwbm-release-v1; addenda 25, 26, 43, 44, 47 by sha256; FREEZE;",
-     "end": 116,
+     "end": 115,
      "kind": "function",
      "name": "g0",
      "qual": "g0",
      "sig": "def g0(release: dict, stores, hits, attempt_suffix=None) -> dict",
-     "start": 95
+     "start": 94
     },
     {
      "decorators": [],
      "doc": "H2 / H2F: tables (canon, ids) or HIST-form disjoint from `registry` and from each other",
-     "end": 133,
+     "end": 132,
      "kind": "function",
      "name": "lineage",
      "qual": "lineage",
      "sig": "def lineage(registry, tables_by_world: dict, p_d2a: dict) -> dict",
-     "start": 120
+     "start": 119
     },
     {
      "decorators": [],
      "doc": "Digest of the oracle index maps (circular and axial cell of each state, unit circle).",
-     "end": 143,
+     "end": 142,
      "kind": "function",
      "name": "maps_sha256",
      "qual": "maps_sha256",
      "sig": "def maps_sha256() -> str",
-     "start": 137
+     "start": 136
     },
     {
      "decorators": [],
      "doc": "Decimal (80 digits, c1_oracle.decimal_reference, exact Decimal(float) inputs) predictive",
-     "end": 153,
+     "end": 152,
      "kind": "function",
      "name": "decimal_reference_q",
      "qual": "decimal_reference_q",
-     "sig": "def decimal_reference_q(T, E, pi, canon, k: int = REF_ROWS) -> np.ndarray",
-     "start": 146
+     "sig": "def decimal_reference_q(T, E, pi, canon, k: int = cfg.REF_ROWS) -> np.ndarray",
+     "start": 145
     },
     {
      "decorators": [],
-     "doc": "(q for all rows, Decimal reference q for the first REF_ROWS rows).",
-     "end": 158,
+     "doc": "(q for all rows, Decimal reference q for the first cfg.REF_ROWS rows).",
+     "end": 157,
      "kind": "function",
      "name": "oracle_with_reference",
      "qual": "oracle_with_reference",
      "sig": "def oracle_with_reference(T, E, pi, canon) -> tuple",
-     "start": 156
+     "start": 155
     },
     {
      "decorators": [],
      "doc": "ORC: maps bound to the O record, stochastic sums <= 1e-12 on every row, Decimal reference",
-     "end": 173,
+     "end": 172,
      "kind": "function",
      "name": "orc_gate",
      "qual": "orc_gate",
      "sig": "def orc_gate(rows: dict, record_maps) -> dict",
-     "start": 161
+     "start": 160
     },
     {
      "decorators": [],
      "doc": "T-PRE: oracle on all TEST rows and frozen maps bound (ORC form), then the bitwise",
-     "end": 181,
+     "end": 180,
      "kind": "function",
      "name": "t_pre_gate",
      "qual": "t_pre_gate",
      "sig": "def t_pre_gate(rows: dict, record_maps, fn, rows512) -> dict",
-     "start": 176
+     "start": 175
     },
     {
      "decorators": [],
      "doc": "The CF extension certificate: the frozen k4b row bounds (Fraction references and",
-     "end": 209,
+     "end": 208,
      "kind": "function",
      "name": "extension_certificate",
      "qual": "extension_certificate",
      "sig": "def extension_certificate(raw: dict, canon, ext, k4b_scores=None, k4b_cert=None, cache=None) -> dict",
-     "start": 185
+     "start": 184
     },
     {
      "decorators": [],
      "doc": "CR: cond <= 1e8, sigma ratio >= 1e-6 (re-checked), carrier identities <= 1e-10 on VAL.",
-     "end": 219,
+     "end": 218,
      "kind": "function",
      "name": "cr_gate",
      "qual": "cr_gate",
      "sig": "def cr_gate(carrier, a_val) -> dict",
-     "start": 212
+     "start": 211
     },
     {
      "decorators": [],
      "doc": "SUP at resid_post_3 on VAL, per arm, from states only. A dose arm outside the N2 support",
-     "end": 240,
+     "end": 239,
      "kind": "function",
      "name": "sup_e1",
      "qual": "sup_e1",
      "sig": "def sup_e1(proc: dict, key: str, k, cal: dict, val: dict, carrier) -> dict",
-     "start": 223
+     "start": 222
     },
     {
      "decorators": [],
-     "doc": "REL: coordinator ACCEPT; the release binds N* (a TEST rung), the REG2 sha256 and the worker",
-     "end": 257,
+     "doc": "REL validates release A only (the coordinator makes release B from this stage's record):",
+     "end": 259,
      "kind": "function",
      "name": "rel_gate",
      "qual": "rel_gate",
-     "sig": "def rel_gate(release: dict, worker_session: str, reg2_sha: str, live_session=None) -> dict",
-     "start": 243
+     "sig": "def rel_gate(release: dict, worker_session: str, built: dict, store, live_session=None) -> dict",
+     "start": 242
     }
    ],
    "syspath": []
@@ -247428,7 +247659,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 87,
+     "line": 83,
      "module": "",
      "names": [
       "hwbm_known"
@@ -247445,7 +247676,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 118,
+     "line": 114,
      "module": "",
      "names": [
       "os"
@@ -247460,7 +247691,7 @@
      "bases": [],
      "decorators": [],
      "doc": "",
-     "end": 127,
+     "end": 124,
      "kind": "class",
      "name": "RealGates",
      "qual": "RealGates",
@@ -247518,113 +247749,103 @@
     },
     {
      "decorators": [],
-     "doc": "sha256 of the manifest this stage just built (the path the stage record carries).",
-     "end": 49,
-     "kind": "method",
-     "name": "reg_sha",
-     "qual": "RealGates.reg_sha",
-     "sig": "def reg_sha(self, version) -> str",
-     "start": 47
-    },
-    {
-     "decorators": [],
      "doc": "",
-     "end": 57,
+     "end": 53,
      "kind": "method",
      "name": "g0",
      "qual": "RealGates.g0",
      "sig": "def g0(self)",
-     "start": 52
+     "start": 48
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 62,
+     "end": 58,
      "kind": "method",
      "name": "h1",
      "qual": "RealGates.h1",
      "sig": "def h1(self, tag)",
-     "start": 59
+     "start": 55
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 67,
+     "end": 63,
      "kind": "method",
      "name": "h2",
      "qual": "RealGates.h2",
      "sig": "def h2(self, tag, rows)",
-     "start": 64
+     "start": 60
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 74,
+     "end": 70,
      "kind": "method",
      "name": "orc",
      "qual": "RealGates.orc",
      "sig": "def orc(self, tag, rows)",
-     "start": 69
+     "start": 65
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 84,
+     "end": 80,
      "kind": "method",
      "name": "cf",
      "qual": "RealGates.cf",
      "sig": "def cf(self, tag, k, sets)",
-     "start": 76
+     "start": 72
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 94,
+     "end": 90,
      "kind": "method",
      "name": "kc_r",
      "qual": "RealGates.kc_r",
      "sig": "def kc_r(self, tag, k, carrier, head)",
-     "start": 86
+     "start": 82
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 102,
+     "end": 98,
      "kind": "method",
      "name": "h2f",
      "qual": "RealGates.h2f",
      "sig": "def h2f(self, tag, n)",
-     "start": 97
+     "start": 93
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 114,
+     "end": 110,
      "kind": "method",
      "name": "t_pre",
      "qual": "RealGates.t_pre",
      "sig": "def t_pre(self, tag, k, tst, rows_val)",
-     "start": 104
+     "start": 100
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 121,
+     "end": 118,
      "kind": "method",
      "name": "rel",
      "qual": "RealGates.rel",
      "sig": "def rel(self)",
-     "start": 117
+     "start": 113
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 127,
+     "end": 124,
      "kind": "method",
      "name": "table",
      "qual": "RealGates.table",
      "sig": "def table(self) -> dict",
-     "start": 123
+     "start": 120
     }
    ],
    "syspath": []
@@ -327194,5 +327415,5 @@
    ]
   }
  },
- "sources_digest": "7817852f450d76739ca8b4d0b5af208b31f6a72863c8c14afe16acc012107ff8"
+ "sources_digest": "9d86405ec0d4f5e05b459b7d2a55bef54d06250d93332ede875754d8e144d909"
 }

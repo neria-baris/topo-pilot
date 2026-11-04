@@ -2,7 +2,7 @@
 
 - Source: [tests/hwbm/test_e_gates.py](../../../../../tests/hwbm/test_e_gates.py)
 - Kind: python
-- Lines: 333
+- Lines: 354
 
 ## Module docstring
 
@@ -27,6 +27,7 @@
 - `dataclasses` (lines 7)
 - `fractions` (lines 12)
 - `hashlib` (lines 8)
+- `inspect` (lines 333)
 - `json` (lines 9)
 - `pathlib` (lines 13)
 - `sys` (lines 10)
@@ -88,6 +89,7 @@
 - **test `test_extension_certificate_passes_at_the_cap_and_is_chart_unavailable_above_it`** [L264-271]: `def test_extension_certificate_passes_at_the_cap_and_is_chart_unavailable_above_it()`
 - **test `test_cr_gate_rechecks_rank_ratio_and_identities`** [L274-282]: `def test_cr_gate_rechecks_rank_ratio_and_identities()`
 - **test `test_sup_e1_reports_a_failing_dose_arm_as_support_outcome_without_stopping`** [L286-302]: `def test_sup_e1_reports_a_failing_dose_arm_as_support_outcome_without_stopping(monkeypatch)`
-- **test `test_rel_gate_binds_accept_rung_reg2_sha_and_worker_session`** [L305-315]: `def test_rel_gate_binds_accept_rung_reg2_sha_and_worker_session()`
-- **test `test_extension_certificate_covers_all_rows_and_shares_references_across_models`** [L318-333]: `def test_extension_certificate_covers_all_rows_and_shares_references_across_models()`
+- **test `test_rel_gate_validates_release_a_and_checks_the_built_manifest_against_its_record`** [L305-329]: `def test_rel_gate_validates_release_a_and_checks_the_built_manifest_against_its_record()`
+- **test `test_ref_rows_is_a_registered_config_constant_used_by_the_decimal_reference`** [L332-336]: `def test_ref_rows_is_a_registered_config_constant_used_by_the_decimal_reference()`
+- **test `test_extension_certificate_covers_all_rows_and_shares_references_across_models`** [L339-354]: `def test_extension_certificate_covers_all_rows_and_shares_references_across_models()`
 

@@ -166,7 +166,7 @@ def _flags(store) -> dict:
 def _scenario_chain(job, s, root) -> dict:
     store = root / f"s{s}"
     store.mkdir()
-    res = run_chain(job, s, store)
+    run_chain(job, s, store)
     need = SCEN[s][1]
     outs = _flags(store)
     got = {n: {k for k, v in o["flags"].items() if v} for n, o in outs.items()}

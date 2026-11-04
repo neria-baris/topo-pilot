@@ -302,17 +302,38 @@ def test_sup_e1_reports_a_failing_dose_arm_as_support_outcome_without_stopping(m
     assert "_outcome" not in gt.sup_e1({"T": 0, "E": 0}, "k", 3, cal, val, car)
 
 
-def test_rel_gate_binds_accept_rung_reg2_sha_and_worker_session():
+def test_rel_gate_validates_release_a_and_checks_the_built_manifest_against_its_record():
     gt = hb("hwbm_gates")
-    rel = _g0_release(Path(tempfile.mkdtemp()))
-    assert gt.rel_gate(rel, "s1", "aa" * 32)["n_star"] == 8192
-    for r, sha, ses, live in ((dict(rel, accept=False), "aa" * 32, "s1", None),
-                              (dict(rel, N=4096), "aa" * 32, "s1", None),
-                              (rel, "bb", "s1", None), (rel, "", "s1", None),
-                              (dict(rel, worker_session=""), "aa" * 32, "", None),
-                              (rel, "aa" * 32, "s1", "other")):
+    d = Path(tempfile.mkdtemp())
+    rel = {k: v for k, v in _g0_release(d).items() if not k.startswith("kreg2")}  # release A
+    (d / "registry").mkdir()
+    f = d / "registry" / "K-REG2.json"
+    f.write_bytes(b"{}")
+    built = {"version": "K-REG2", "path": "registry/K-REG2.json",
+             "sha256": hashlib.sha256(b"{}").hexdigest()}
+    out = gt.rel_gate(rel, "s1", built, d)
+    assert out == {"n_star": 8192, "kreg2_path": built["path"], "kreg2_sha256": built["sha256"]}
+    bad = (dict(rel, accept=False), dict(rel, N=4096), dict(rel, worker_session=""),
+           {k: v for k, v in rel.items() if k != "kreg1_path"})
+    for r in bad:
         with raises_gate("INCONCLUSIVE/AUTHORITY"):
-            gt.rel_gate(r, ses, sha, live)
+            gt.rel_gate(r, "s1", built, d)
+    for b2, ses, live in ((dict(built, sha256="0" * 64), "s1", None),
+                          (dict(built, path="registry/none.json"), "s1", None),
+                          (dict(built, version="K-REG1"), "s1", None),
+                          (built, "", None), (built, "s1", "other")):
+        with raises_gate("INCONCLUSIVE/AUTHORITY"):
+            gt.rel_gate(rel, ses, b2, d, live)
+    f.write_bytes(b"{ }")  # the manifest changed after REL recorded it
+    with raises_gate("INCONCLUSIVE/AUTHORITY"):
+        gt.rel_gate(rel, "s1", built, d)
+
+
+def test_ref_rows_is_a_registered_config_constant_used_by_the_decimal_reference():
+    import inspect
+
+    assert hb("hwbm_config").REF_ROWS == 64
+    assert "cfg.REF_ROWS" in inspect.getsource(hb("hwbm_gates").decimal_reference_q)
 
 
 def test_extension_certificate_covers_all_rows_and_shares_references_across_models():

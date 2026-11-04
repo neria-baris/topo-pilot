@@ -75,7 +75,7 @@ def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, f
     for rep in (ap, am):
         cf = ln.closed_form_logits(rep, head["WU"], head["gamma"], head["beta"], head["eps"])
         if ln.relative_agreement(logits_fn(rep), cf) > 1e-9:
-            raise C1GateFailure("FAIL_TECHNICAL/NUMERICAL", "patched logits differ from closed form")
+            raise C1GateFailure("FAIL_TECHNICAL/NUMERICAL", "patched/closed-form differ")
     mask = iv.eligibility(ref["q_plus"], ref["q_nat"], ref["q_minus"], kappa, ref["feasible"])
     arms, ppl, pmi, fb = {"a_plus": ap, "a_minus": am}, [], [], []
     for p, Q in enumerate(frames, 1):

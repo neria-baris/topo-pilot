@@ -2,7 +2,7 @@
 
 Excluded by project rule (public research summary, for external readers only): `00_READ_ME_FIRST_Research_Summary_So_Far/`, `docs/research_summary/`. These paths are never opened or indexed.
 
-The generated index itself (`docs/code_index/`) is not indexed. 1243 tracked files; 821 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 1244 tracked files; 822 code files (linked to their pages).
 
 ## (repo root)
 
@@ -959,7 +959,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 1243 tracked fil
 | [test_j_prelaunch.py](files/tests/hwbm/test_j_prelaunch.py.md) | python | 367 lines | Job 0292 tests: the pre-launch findings F-1, F-3 to F-8, F-10, F-11 (job 0291 review). |
 | [test_k_scoped_numerical.py](files/tests/hwbm/test_k_scoped_numerical.py.md) | python | 156 lines | Job 0293 tests: NUM-CERT attempt suffix (OQ-4) and family-scoped numerical failure (OQ-5). |
 | [test_l_runtime_bound.py](files/tests/hwbm/test_l_runtime_bound.py.md) | python | 389 lines | Job 0296 tests: the NUM-CERT run-time a-posteriori bound and the executability limit |
-| [test_m_near_ties.py](files/tests/hwbm/test_m_near_ties.py.md) | python | 126 lines | Job 0299 tests: the near-tie bound of the fraction statistics (ruling 5, jobs/0296/review.md). |
+| [test_m_near_ties.py](files/tests/hwbm/test_m_near_ties.py.md) | python | 175 lines | Jobs 0299/0300 tests: the certified tie band of the fraction statistics (ruling R-0299-1). |
 | [test_numcert_a.py](files/tests/hwbm/test_numcert_a.py.md) | python | 635 lines | Job 0294 (verifier A): NUM-CERT bounds against 60-digit references (mpmath). |
 | [test_numcert_b.py](files/tests/hwbm/test_numcert_b.py.md) | python | 577 lines | Job 0295, verifier B: the NUM-CERT bounds against high-precision references. |
 
@@ -1431,15 +1431,16 @@ The generated index itself (`docs/code_index/`) is not indexed. 1243 tracked fil
 | [hwbm_freeze.py](files/tools/hwbm/hwbm_freeze.py.md) | python | 92 lines | HWBM execution-freeze writer (job 0283; pattern: hwsg_records.freeze_g). |
 | [hwbm_gates.py](files/tools/hwbm/hwbm_gates.py.md) | python | 292 lines | HWBM gate chain (job 0280; design D section 14, gate table lines 141-163, job order line 255). |
 | [hwbm_inference.py](files/tools/hwbm/hwbm_inference.py.md) | python | 295 lines | HWBM inference: paired bootstrap, simultaneous bounds, the P1 ladder and sealing |
-| [hwbm_intervention.py](files/tools/hwbm/hwbm_intervention.py.md) | python | 120 lines | HWBM intervention: doses, oracle reference, eligibility, A_rad, entropy agreement, mode |
+| [hwbm_intervention.py](files/tools/hwbm/hwbm_intervention.py.md) | python | 124 lines | HWBM intervention: doses, oracle reference, eligibility, A_rad, entropy agreement, mode |
 | [hwbm_jobs.py](files/tools/hwbm/hwbm_jobs.py.md) | python | 393 lines | HWBM stage drivers and stage records (API_CONTRACT.md section 17; design D sections 8, 9, 14). |
 | [hwbm_kcr.py](files/tools/hwbm/hwbm_kcr.py.md) | python | 65 lines | HWBM real-activation known cases KR1-KR3 (moved verbatim out of hwbm_known to keep every |
 | [hwbm_known.py](files/tools/hwbm/hwbm_known.py.md) | python | 367 lines | HWBM known cases: deterministic synthetic fixtures KS1-KS10, KI1-KI6, KP1 and the real-activation |
 | [hwbm_ln.py](files/tools/hwbm/hwbm_ln.py.md) | python | 67 lines | HWBM LayerNorm closed form of the final stage and the carrier-annihilating head |
 | [hwbm_meter.py](files/tools/hwbm/hwbm_meter.py.md) | python | 224 lines | HWBM meter adapter (versioned, RC-10; API_CONTRACT.md section 16; design D section 14). |
-| [hwbm_numbound.py](files/tools/hwbm/hwbm_numbound.py.md) | python | 392 lines | HWBM run-time a-posteriori rounding-error bounds (ruling R-0294-1; design D 7.1 l.119, 8, 8.1). |
+| [hwbm_numblocks.py](files/tools/hwbm/hwbm_numblocks.py.md) | python | 95 lines | HWBM building-block a-posteriori bounds (split out of hwbm_numbound for the 400-line rule): |
+| [hwbm_numbound.py](files/tools/hwbm/hwbm_numbound.py.md) | python | 331 lines | HWBM run-time a-posteriori rounding-error bounds (ruling R-0294-1; design D 7.1 l.119, 8, 8.1). |
 | [hwbm_numcert.py](files/tools/hwbm/hwbm_numcert.py.md) | python | 115 lines | HWBM NUM-CERT (design D section 8 gate table, section 14): the numerical error bound epsilon_j of |
-| [hwbm_numties.py](files/tools/hwbm/hwbm_numties.py.md) | python | 68 lines | HWBM near-tie bound of the fraction statistics (ruling 5 of jobs/0296/review.md, job 0299). |
+| [hwbm_numties.py](files/tools/hwbm/hwbm_numties.py.md) | python | 132 lines | HWBM certified tie band of the discrete comparisons (ruling R-0299-1, job 0300). |
 | [hwbm_oracle.py](files/tools/hwbm/hwbm_oracle.py.md) | python | 321 lines | HWBM oracle quantities: cell marginal, Fourier moments, max-ent eta, I-projection, polygon cap, |
 | [hwbm_placebo.py](files/tools/hwbm/hwbm_placebo.py.md) | python | 58 lines | HWBM placebo planes: rank-two frames orthogonal to the carrier and the matched-length arms |
 | [hwbm_probes.py](files/tools/hwbm/hwbm_probes.py.md) | python | 173 lines | HWBM probes: contiguous CAL folds, ridge with CV over the registered grid, projections of the |

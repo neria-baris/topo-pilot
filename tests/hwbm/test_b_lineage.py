@@ -190,7 +190,7 @@ def test_build_registry_version_vocabulary(tmp_path):
 
 
 def test_registry_never_touches_hwsg_store_by_default():
-    for _, fname, fn in inspect.getmembers(reg, inspect.isfunction):
+    for fname, fn in inspect.getmembers(reg, inspect.isfunction):
         if fn.__module__ != "hwbm_registry":
             continue
         for pname, p in inspect.signature(fn).parameters.items():

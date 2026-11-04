@@ -63,20 +63,23 @@ def _stats(**kw):
     return base
 
 
-GATES = {g: True for g in ("CFID", "SUP", "LRN", "O-2", "O-3", "O-4", "O-5", "O-6")}
+# gates: scalar pass flags plus the precedence list; o_gates: the documented oracle_gates() shape
+# (hwbm_decide.classify_model docstring; O-5 per harmonic, O-6 the licence tier).
+GATES = {"outcomes": [], "CFID": True, "SUP": True}
+OG = {"O-2": True, "O-3": True, "O-4": True, "O-5": {2: True, 3: True}, "O-6": "high-coverage"}
 
 
 def test_classify_moment_compatible():
     d = hb("hwbm_decide")
     st = _stats(G_RC=iv(0.03, 0.02, 0.04), G_R=iv(0.03, 0.02, 0.04), E1=iv(0.05, 0.02, 0.08))
-    res = d.classify_model(st, dict(GATES), dict(GATES), {"M": M})
+    res = d.classify_model(st, dict(GATES), dict(OG), {"M": M})
     assert flag(res, "moment_compatible") is True
 
 
 def test_classify_angle_only_within_margin():
     d = hb("hwbm_decide")
     st = _stats(G_RC=iv(0.0, -0.002, 0.005), G_R=iv(0.0, -0.002, 0.005))
-    res = d.classify_model(st, dict(GATES), dict(GATES), {"M": M})
+    res = d.classify_model(st, dict(GATES), dict(OG), {"M": M})
     assert flag(res, "angle_only_within_margin") is True
     assert flag(res, "moment_compatible") is False
 
@@ -84,7 +87,7 @@ def test_classify_angle_only_within_margin():
 def test_classify_confound_group():
     d = hb("hwbm_decide")
     st = _stats(G_RC=iv(0.0, -0.002, 0.008), I_3=iv(0.05, 0.03, 0.07))
-    res = d.classify_model(st, dict(GATES), dict(GATES), {"M": M})
+    res = d.classify_model(st, dict(GATES), dict(OG), {"M": M})
     assert flag(res, "confound_associated_radius") is True
     assert list(res["groups"]) == [3]
 
@@ -92,7 +95,7 @@ def test_classify_confound_group():
 def test_classify_positive_below_margin_is_not_positive_class():
     d = hb("hwbm_decide")
     st = _stats(G_RC=iv(0.01, 0.004, 0.03), G_R=iv(0.01, 0.004, 0.03))
-    res = d.classify_model(st, dict(GATES), dict(GATES), {"M": M})
+    res = d.classify_model(st, dict(GATES), dict(OG), {"M": M})
     assert flag(res, "moment_compatible") is False
     assert flag(res, "radial_belief_information") is False
 
@@ -101,8 +104,12 @@ def test_classify_precedence_suppresses_scientific_vector():
     d = hb("hwbm_decide")
     st = _stats(G_RC=iv(0.03, 0.02, 0.04), G_R=iv(0.03, 0.02, 0.04), E1=iv(0.05, 0.02, 0.08))
     bad = dict(GATES, CFID=False)
-    res = d.classify_model(st, bad, dict(GATES), {"M": M})
+    res = d.classify_model(st, bad, dict(OG), {"M": M})
     assert flag(res, "moment_compatible") is False
+    hard = dict(GATES, outcomes=["INCONCLUSIVE/SUPPORT", "FAIL_TECHNICAL/IDENTITY"])
+    res = d.classify_model(st, hard, dict(OG), {"M": M})
+    assert res["gate_outcome"] == "FAIL_TECHNICAL/IDENTITY"
+    assert not any(res["flags"].values()) and res["groups"] == []
 
 
 def test_classify_deterministic_no_mutation():
@@ -110,10 +117,10 @@ def test_classify_deterministic_no_mutation():
     import copy
 
     st = _stats(G_RC=iv(0.03, 0.02, 0.04), G_R=iv(0.03, 0.02, 0.04), E1=iv(0.05, 0.02, 0.08))
-    s0, g0 = copy.deepcopy(st), copy.deepcopy(GATES)
-    a = d.classify_model(st, GATES, GATES, {"M": M})
-    b = d.classify_model(st, GATES, GATES, {"M": M})
-    assert a == b and st == s0 and GATES == g0
+    s0, g0, o0 = copy.deepcopy(st), copy.deepcopy(GATES), copy.deepcopy(OG)
+    a = d.classify_model(st, GATES, OG, {"M": M})
+    b = d.classify_model(st, GATES, OG, {"M": M})
+    assert a == b and st == s0 and GATES == g0 and OG == o0
 
 
 def test_world_claim():
@@ -130,12 +137,16 @@ def test_world_claim():
 
 def test_cross_world():
     d = hb("hwbm_decide")
-    c = {"claim": True}
+    # inputs are world_claim() outputs (contract section 13)
+    c = d.world_claim([{"k": "A"}] * 3, "k")
+    none = d.world_claim([{"k": "A"}, {"k": "B"}, {"k": "C"}], "k")
     r = d.cross_world({"w*": c, "lo": c, "mid": c}, "k")
-    assert "ALL_THREE_WORLDS" in str(r) or "all three" in str(r).lower()
-    r = d.cross_world({"w*": c, "lo": c, "mid": {}}, "k")
-    assert "ALL_THREE_WORLDS" not in str(r)
+    assert r["status"] == "ALL_THREE_WORLDS"
+    r = d.cross_world({"w*": c, "lo": c, "mid": none}, "k")  # annotation only
+    assert r["status"] == "WSTAR_AND_ONE"
     assert "universal" not in str(r).lower()
+    r = d.cross_world({"w*": none, "lo": c, "mid": c}, "k")
+    assert r["status"] == "NONE"
 
 
 def test_causal_sentence():

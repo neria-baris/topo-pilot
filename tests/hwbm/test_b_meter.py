@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import json
 import math
 import os
 import subprocess
@@ -290,6 +291,8 @@ WRAPPER = textwrap.dedent('''
     for m in (hwbm_config, hwbm_meter):
         m.STORE = store
     hwbm_meter.STORE_TEMP = str(store)
+    import controls  # the real control mailboxes are not this test's subject
+    controls.classify_all = lambda *a, **k: (controls.CONTINUE, "test")
     def fake(path, kind, task, session, freeze_path=None):
         return {{"job_id": "0272-wd", "task_sha256": "{task}", "worker_session": "{sess}", "kind": kind or "A"}}
     import k4b_release
@@ -308,6 +311,12 @@ def _alive(pid):
 def test_runaway_process_tree_is_killed_with_void_watchdog(tmp_path):
     store = tmp_path / "hwbm-store"
     store.mkdir()
+    # the inherited meter needs the pre-created ledger and the lock owned by the worker session
+    (store / "cpu_ledger.json").write_text(json.dumps(
+        {"schema": "x4-oracle-profile-ledger-v1", "cumulative_cpu_s": 0.0,
+         "cumulative_measured_cpu_s": 0.0, "cumulative_tail_allowance_s": 0.0, "entries": []}),
+        encoding="utf-8")
+    (store / "RUN.lock").write_text(json.dumps({"session": SESSION}), encoding="utf-8")
     work = tmp_path / "work"
     work.mkdir()
     (work / "runaway.py").write_text(RUNAWAY, encoding="utf-8")
@@ -327,7 +336,7 @@ def test_runaway_process_tree_is_killed_with_void_watchdog(tmp_path):
     ledger = store / "cpu_ledger.json"
     assert ledger.exists(), proc.stderr
     text = ledger.read_text(encoding="utf-8")
-    assert "per-run CPU limit" in text
+    assert "per-run CPU limit" in text, (proc.stdout, proc.stderr)
     assert hm.classify_stop("per-run CPU limit 3.0", "RUN") == "VOID/WATCHDOG"
     assert not list(store.rglob("STAGE_COMPLETE.json"))
     pidfile = work / "grandchild.pid"

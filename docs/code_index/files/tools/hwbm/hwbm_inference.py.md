@@ -56,9 +56,9 @@
 ## Imported by
 
 - [tests/hwbm/test_b_sealing.py](../../tests/hwbm/test_b_sealing.py.md) (line 16, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 27, import)
-- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 20, import)
-- [tools/hwbm/hwbm_real.py](hwbm_real.py.md) (line 25, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 24, import)
+- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 19, import)
+- [tools/hwbm/hwbm_real.py](hwbm_real.py.md) (line 26, import)
 
 ## Top-level constants
 

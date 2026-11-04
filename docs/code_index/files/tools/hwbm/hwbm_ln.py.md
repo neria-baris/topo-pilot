@@ -44,8 +44,8 @@
 - [tests/hwbm/test_b_endtoend.py](../../tests/hwbm/test_b_endtoend.py.md) (line 84, import)
 - [tests/hwbm/test_b_ln.py](../../tests/hwbm/test_b_ln.py.md) (line 13, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 20, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 30, import)
-- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 22, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 27, import)
+- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 21, import)
 - [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 69, import)
 
 ## Top-level constants

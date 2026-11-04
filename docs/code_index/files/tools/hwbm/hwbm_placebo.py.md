@@ -45,9 +45,10 @@
 ## Imported by
 
 - [tests/hwbm/test_b_patching.py](../../tests/hwbm/test_b_patching.py.md) (line 17, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 32, import)
-- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 24, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 29, import)
+- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 23, import)
 - [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 70, import)
+- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 103, import)
 
 ## Top-level constants
 

@@ -51,8 +51,8 @@
 - [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 193, import)
 - [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 212, import)
 - [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 13, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 31, import)
-- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 23, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 28, import)
+- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 22, import)
 - [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 17, import)
 
 ## Top-level constants

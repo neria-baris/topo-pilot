@@ -1,19 +1,19 @@
 {
  "counts": {
-  "classes": 350,
+  "classes": 348,
   "code files": 795,
   "dynamic imports, dynamic expression or unresolved": 55,
   "dynamic imports, internal": 77,
   "dynamic imports, stdlib/external literal": 2,
   "files indexed": 1216,
-  "functions and methods (incl. tests)": 11927,
+  "functions and methods (incl. tests)": 11916,
   "import cycles (strongly connected components)": 18,
-  "import statements, external": 1098,
+  "import statements, external": 1103,
   "import statements, internal ambiguous": 6,
-  "import statements, internal resolved": 4278,
+  "import statements, internal resolved": 4277,
   "import statements, internal unresolved": 0,
-  "import statements, standard library": 3675,
-  "internal edges (file to file, with kind and line)": 4373,
+  "import statements, standard library": 3671,
+  "internal edges (file to file, with kind and line)": 4372,
   "python files": 794
  },
  "cycles": [
@@ -7642,7 +7642,7 @@
    "tests/hwbm/test_d_real_env.py",
    "src/topo_pilot/contracts/__init__.py",
    "import",
-   123
+   124
   ],
   [
    "tests/hwbm/test_d_real_env.py",
@@ -16540,175 +16540,163 @@
    "tools/hwbm/hwbm_jobs.py",
    "src/topo_pilot/contracts/__init__.py",
    "import",
-   47
+   52
   ],
   [
    "tools/hwbm/hwbm_jobs.py",
    "tools/c1prime/c1_records.py",
-   "import",
-   36
-  ],
-  [
-   "tools/hwbm/hwbm_jobs.py",
-   "tools/hwbm/hwbm_carrier.py",
-   "import",
-   24
-  ],
-  [
-   "tools/hwbm/hwbm_jobs.py",
-   "tools/hwbm/hwbm_config.py",
-   "import",
-   21
-  ],
-  [
-   "tools/hwbm/hwbm_jobs.py",
-   "tools/hwbm/hwbm_decide.py",
-   "import",
-   25
-  ],
-  [
-   "tools/hwbm/hwbm_jobs.py",
-   "tools/hwbm/hwbm_dry.py",
-   "import",
-   391
-  ],
-  [
-   "tools/hwbm/hwbm_jobs.py",
-   "tools/hwbm/hwbm_estimands.py",
-   "import",
-   26
-  ],
-  [
-   "tools/hwbm/hwbm_jobs.py",
-   "tools/hwbm/hwbm_inference.py",
-   "import",
-   27
-  ],
-  [
-   "tools/hwbm/hwbm_jobs.py",
-   "tools/hwbm/hwbm_intervention.py",
-   "import",
-   28
-  ],
-  [
-   "tools/hwbm/hwbm_jobs.py",
-   "tools/hwbm/hwbm_known.py",
-   "import",
-   29
-  ],
-  [
-   "tools/hwbm/hwbm_jobs.py",
-   "tools/hwbm/hwbm_ln.py",
-   "import",
-   30
-  ],
-  [
-   "tools/hwbm/hwbm_jobs.py",
-   "tools/hwbm/hwbm_oracle.py",
-   "import",
-   31
-  ],
-  [
-   "tools/hwbm/hwbm_jobs.py",
-   "tools/hwbm/hwbm_placebo.py",
-   "import",
-   32
-  ],
-  [
-   "tools/hwbm/hwbm_jobs.py",
-   "tools/hwbm/hwbm_registry.py",
    "import",
    33
   ],
   [
    "tools/hwbm/hwbm_jobs.py",
+   "tools/hwbm/hwbm_carrier.py",
+   "import",
+   20
+  ],
+  [
+   "tools/hwbm/hwbm_jobs.py",
+   "tools/hwbm/hwbm_config.py",
+   "import",
+   17
+  ],
+  [
+   "tools/hwbm/hwbm_jobs.py",
+   "tools/hwbm/hwbm_decide.py",
+   "import",
+   21
+  ],
+  [
+   "tools/hwbm/hwbm_jobs.py",
+   "tools/hwbm/hwbm_dry.py",
+   "import",
+   358
+  ],
+  [
+   "tools/hwbm/hwbm_jobs.py",
+   "tools/hwbm/hwbm_estimands.py",
+   "import",
+   22
+  ],
+  [
+   "tools/hwbm/hwbm_jobs.py",
+   "tools/hwbm/hwbm_inference.py",
+   "import",
+   24
+  ],
+  [
+   "tools/hwbm/hwbm_jobs.py",
+   "tools/hwbm/hwbm_intervention.py",
+   "import",
+   25
+  ],
+  [
+   "tools/hwbm/hwbm_jobs.py",
+   "tools/hwbm/hwbm_known.py",
+   "import",
+   26
+  ],
+  [
+   "tools/hwbm/hwbm_jobs.py",
+   "tools/hwbm/hwbm_ln.py",
+   "import",
+   27
+  ],
+  [
+   "tools/hwbm/hwbm_jobs.py",
+   "tools/hwbm/hwbm_oracle.py",
+   "import",
+   28
+  ],
+  [
+   "tools/hwbm/hwbm_jobs.py",
+   "tools/hwbm/hwbm_placebo.py",
+   "import",
+   29
+  ],
+  [
+   "tools/hwbm/hwbm_jobs.py",
    "tools/hwbm/hwbm_registry.py",
    "import",
-   37
+   30
+  ],
+  [
+   "tools/hwbm/hwbm_jobs.py",
+   "tools/hwbm/hwbm_registry.py",
+   "import",
+   42
   ],
   [
    "tools/hwbm/hwbm_jobs.py",
    "tools/hwbm/hwbm_support.py",
    "import",
-   34
+   31
   ],
   [
    "tools/hwbm/hwbm_known.py",
    "tools/c1prime/c1_records.py",
    "import",
-   28
-  ],
-  [
-   "tools/hwbm/hwbm_known.py",
-   "tools/c2_readout/c2_model.py",
-   "import",
-   368
+   26
   ],
   [
    "tools/hwbm/hwbm_known.py",
    "tools/hwbm/hwbm_carrier.py",
    "import",
-   17
+   16
   ],
   [
    "tools/hwbm/hwbm_known.py",
    "tools/hwbm/hwbm_config.py",
    "import",
-   14
+   13
   ],
   [
    "tools/hwbm/hwbm_known.py",
    "tools/hwbm/hwbm_decide.py",
    "import",
-   18
+   17
   ],
   [
    "tools/hwbm/hwbm_known.py",
    "tools/hwbm/hwbm_estimands.py",
    "import",
-   19
+   18
   ],
   [
    "tools/hwbm/hwbm_known.py",
    "tools/hwbm/hwbm_inference.py",
    "import",
-   20
+   19
   ],
   [
    "tools/hwbm/hwbm_known.py",
    "tools/hwbm/hwbm_intervention.py",
    "import",
-   21
+   20
   ],
   [
    "tools/hwbm/hwbm_known.py",
    "tools/hwbm/hwbm_ln.py",
    "import",
-   22
+   21
   ],
   [
    "tools/hwbm/hwbm_known.py",
    "tools/hwbm/hwbm_oracle.py",
    "import",
-   23
+   22
   ],
   [
    "tools/hwbm/hwbm_known.py",
    "tools/hwbm/hwbm_placebo.py",
    "import",
-   24
+   23
   ],
   [
    "tools/hwbm/hwbm_known.py",
    "tools/hwbm/hwbm_probes.py",
    "import",
-   25
-  ],
-  [
-   "tools/hwbm/hwbm_known.py",
-   "tools/k4b/k4b_scores.py",
-   "import",
-   26
+   24
   ],
   [
    "tools/hwbm/hwbm_ln.py",
@@ -16828,37 +16816,31 @@
    "tools/hwbm/hwbm_real.py",
    "src/topo_pilot/contracts/__init__.py",
    "import",
-   38
+   39
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "src/topo_pilot/contracts/__init__.py",
    "import",
-   177
+   180
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/c1prime/c1_model.py",
    "import",
-   185
+   188
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/c1prime/c1_records.py",
    "import",
-   36
+   37
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/c2_readout/c2_model.py",
    "import",
-   218
-  ],
-  [
-   "tools/hwbm/hwbm_real.py",
-   "tools/c2_readout/c2_model.py",
-   "import",
-   232
+   221
   ],
   [
    "tools/hwbm/hwbm_real.py",
@@ -16868,19 +16850,19 @@
   ],
   [
    "tools/hwbm/hwbm_real.py",
+   "tools/c2_readout/c2_model.py",
+   "import",
+   250
+  ],
+  [
+   "tools/hwbm/hwbm_real.py",
    "tools/hwbm/hwbm_config.py",
    "import",
-   22
+   23
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/hwbm/hwbm_inference.py",
-   "import",
-   25
-  ],
-  [
-   "tools/hwbm/hwbm_real.py",
-   "tools/hwbm/hwbm_known.py",
    "import",
    26
   ],
@@ -16888,121 +16870,121 @@
    "tools/hwbm/hwbm_real.py",
    "tools/hwbm/hwbm_registry.py",
    "import",
-   27
+   28
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/hwsb/hwsb_eval.py",
    "import",
-   253
+   262
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/hwsc/hwsc_config.py",
    "import",
-   28
+   29
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/hwsc/hwsc_data.py",
    "import",
-   29
+   30
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/hwsc/hwsc_gates.py",
    "import",
-   155
+   158
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/hwsg/hwsg_bind.py",
    "import",
-   30
+   31
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/hwsg/hwsg_config.py",
    "import",
-   31
+   32
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/hwsg/hwsg_handoff.py",
    "import",
-   32
+   33
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/hwsg/hwsg_oracle.py",
    "import",
-   33
+   34
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/k4b/k4b_charts.py",
    "import",
-   198
+   201
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/k4b/k4b_charts.py",
    "import",
-   219
+   222
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/k4b/k4b_charts.py",
    "import",
-   267
+   276
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/k4b/k4b_charts.py",
    "import",
-   281
+   290
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/k4b/k4b_config.py",
    "import",
-   156
+   159
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/k4b/k4b_config.py",
    "import",
-   212
+   215
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/k4b/k4b_data.py",
    "import",
-   220
+   223
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/k4b/k4b_data.py",
    "import",
-   282
+   291
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/k4b/k4b_driver.py",
    "import",
-   157
+   160
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/x4_circle_history/chart.py",
    "import",
-   197
+   200
   ],
   [
    "tools/hwbm/hwbm_real.py",
    "tools/x4_circle_history/stage_records.py",
    "import",
-   35
+   36
   ],
   [
    "tools/hwbm/hwbm_registry.py",
@@ -17090,6 +17072,12 @@
   ],
   [
    "tools/hwbm/hwbm_support.py",
+   "tools/hwbm/hwbm_intervention.py",
+   "import",
+   102
+  ],
+  [
+   "tools/hwbm/hwbm_support.py",
    "tools/hwbm/hwbm_ln.py",
    "import",
    69
@@ -17099,6 +17087,12 @@
    "tools/hwbm/hwbm_placebo.py",
    "import",
    70
+  ],
+  [
+   "tools/hwbm/hwbm_support.py",
+   "tools/hwbm/hwbm_placebo.py",
+   "import",
+   103
   ],
   [
    "tools/hws/hws_driver.py",
@@ -30284,9 +30278,9 @@
   },
   "tests/hwbm/test_d_real_env.py": {
    "kind": "python",
-   "lines": 391,
+   "lines": 349,
    "purpose": "Job 0278 tests: the real-root env wiring and the frozen inventory. No protected payload",
-   "sha256": "b78c8e9f1e32f0b765f8c7c6a9ae07c4e5c06920b3e69c469b06f95baeba9b23"
+   "sha256": "8d6750e0d6cb652cf11b7b8a609d218af1772a466dcd0fd2c42856d4845d15f5"
   },
   "tests/hws/AUTHORSHIP_A.md": {
    "kind": "markdown",
@@ -32144,9 +32138,9 @@
   },
   "tools/hwbm/API_CONTRACT.md": {
    "kind": "markdown",
-   "lines": 423,
+   "lines": 430,
    "purpose": "HWBM API contract (job 0265)",
-   "sha256": "776acba82345a5cbf62a4c141f966da61dc1184f6d4d6127d5e8acfe3e64a412"
+   "sha256": "d476f8f11795ba3ec6272cce8ad3648c737ddf4aae92dadc3db6ea3d25cb4269"
   },
   "tools/hwbm/hwbm_carrier.py": {
    "kind": "python",
@@ -32192,15 +32186,15 @@
   },
   "tools/hwbm/hwbm_jobs.py": {
    "kind": "python",
-   "lines": 400,
+   "lines": 367,
    "purpose": "HWBM stage drivers and stage records (API_CONTRACT.md section 17; design D sections 8, 9, 14).",
-   "sha256": "88079caee7f422a6ff4c3fbdd5fee8f34db701567c3fc039c37115eff7bae1a5"
+   "sha256": "004f3109db20f481a9299f841cb870634a6bfd26815b6667bf77495e4be9f4f8"
   },
   "tools/hwbm/hwbm_known.py": {
    "kind": "python",
-   "lines": 407,
+   "lines": 362,
    "purpose": "HWBM known cases: deterministic synthetic fixtures KS1-KS10, KI1-KI6, KP1 and the real-activation",
-   "sha256": "079727e8b23e0ab1a3b974b40132c08111e4e02d89cb476d325e3ab3ba89bafd"
+   "sha256": "8d1f91f590df81e773e95fe4a954cf82ba258af2443333b7f93fff7ede3e344b"
   },
   "tools/hwbm/hwbm_ln.py": {
    "kind": "python",
@@ -32234,9 +32228,9 @@
   },
   "tools/hwbm/hwbm_real.py": {
    "kind": "python",
-   "lines": 337,
+   "lines": 331,
    "purpose": "HWBM real-root env (job 0278; design D sections 2, 8, 12; API_CONTRACT.md section 17).",
-   "sha256": "7468e6b688accd4dda6a5df14763773225348c1d9bbbbbc53b28812b8a21715d"
+   "sha256": "9c6d88fd892e854351f2f40f826d43ad6e16f645562f56247d6887ece09bb918"
   },
   "tools/hwbm/hwbm_registry.py": {
    "kind": "python",
@@ -32246,9 +32240,9 @@
   },
   "tools/hwbm/hwbm_support.py": {
    "kind": "python",
-   "lines": 96,
+   "lines": 114,
    "purpose": "HWBM support screen: N2 references per arm, the exact-fraction cap and the per-arm gate",
-   "sha256": "715df2586cc2c30d9212706abfa893b69057f17c7bc1f547d5e609f3acd32aef"
+   "sha256": "adc500538ef5534b97c09297fbe75ad1f263a00c961b70f5156f9118dafbd5d0"
   },
   "tools/hwbm/registry_inventory.json": {
    "kind": "json",
@@ -133222,7 +133216,7 @@
      "how": "package root",
      "lazy": true,
      "level": 0,
-     "line": 123,
+     "line": 124,
      "module": "topo_pilot.contracts",
      "names": [
       "SeedTree"
@@ -133328,7 +133322,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 95,
+     "end": 96,
      "kind": "test",
      "name": "test_real_env_has_every_key_the_dry_env_has_and_reads_nothing",
      "qual": "test_real_env_has_every_key_the_dry_env_has_and_reads_nothing",
@@ -133338,232 +133332,192 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 100,
+     "end": 101,
      "kind": "test",
      "name": "test_dry_real_env_entry_point_returns_the_real_env",
      "qual": "test_dry_real_env_entry_point_returns_the_real_env",
      "sig": "def test_dry_real_env_entry_point_returns_the_real_env(tmp_path)",
-     "start": 98
+     "start": 99
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 107,
+     "end": 108,
      "kind": "test",
      "name": "test_world_models_are_the_nine_registered_seeds",
      "qual": "test_world_models_are_the_nine_registered_seeds",
      "sig": "def test_world_models_are_the_nine_registered_seeds(tmp_path)",
-     "start": 103
+     "start": 104
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 117,
+     "end": 118,
      "kind": "test",
      "name": "test_policy_gates_logit_kinds_by_stage",
      "qual": "test_policy_gates_logit_kinds_by_stage",
      "sig": "def test_policy_gates_logit_kinds_by_stage()",
-     "start": 111
+     "start": 112
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 132,
+     "end": 133,
      "kind": "test",
      "name": "test_checkpoint_expectation_uses_hwsg_scope_world_key_and_parent_checksum",
      "qual": "test_checkpoint_expectation_uses_hwsg_scope_world_key_and_parent_checksum",
      "sig": "def test_checkpoint_expectation_uses_hwsg_scope_world_key_and_parent_checksum()",
-     "start": 121
+     "start": 122
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 149,
+     "end": 150,
      "kind": "function",
      "name": "_parent_world",
      "qual": "_parent_world",
      "sig": "def _parent_world(tmp_path, tag='lo', bound=True)",
-     "start": 135
+     "start": 136
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 160,
+     "end": 161,
      "kind": "test",
      "name": "test_check_checkpoints_binds_train_records_then_meta",
      "qual": "test_check_checkpoints_binds_train_records_then_meta",
      "sig": "def test_check_checkpoints_binds_train_records_then_meta(tmp_path, monkeypatch)",
-     "start": 152
+     "start": 153
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 175,
+     "end": 176,
      "kind": "test",
      "name": "test_w_star_is_the_hwsc_store_with_its_own_scope_key_and_masters",
      "qual": "test_w_star_is_the_hwsc_store_with_its_own_scope_key_and_masters",
      "sig": "def test_w_star_is_the_hwsc_store_with_its_own_scope_key_and_masters(tmp_path, monkeypatch)",
-     "start": 163
+     "start": 164
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 188,
+     "end": 189,
      "kind": "test",
      "name": "test_check_checkpoints_refuses_unbound_record_and_meta_mismatch",
      "qual": "test_check_checkpoints_refuses_unbound_record_and_meta_mismatch",
      "sig": "def test_check_checkpoints_refuses_unbound_record_and_meta_mismatch(tmp_path, monkeypatch)",
-     "start": 178
+     "start": 179
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 200,
+     "end": 201,
      "kind": "function",
      "name": "_planted",
      "qual": "_planted",
      "sig": "def _planted(env, monkeypatch)",
-     "start": 192
+     "start": 193
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 215,
+     "end": 216,
      "kind": "test",
      "name": "test_proc_sample_and_ids_use_the_registered_role_stream",
      "qual": "test_proc_sample_and_ids_use_the_registered_role_stream",
      "sig": "def test_proc_sample_and_ids_use_the_registered_role_stream(tmp_path, monkeypatch)",
-     "start": 203
+     "start": 204
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 245,
+     "end": 246,
      "kind": "test",
      "name": "test_model_rows_uses_resid_post_3_and_the_production_chart_extension",
      "qual": "test_model_rows_uses_resid_post_3_and_the_production_chart_extension",
      "sig": "def test_model_rows_uses_resid_post_3_and_the_production_chart_extension(tmp_path, monkeypatch)",
-     "start": 218
+     "start": 219
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 266,
+     "end": 267,
      "kind": "test",
      "name": "test_logits_patch_at_resid_post_3_on_the_stage_role_rows",
      "qual": "test_logits_patch_at_resid_post_3_on_the_stage_role_rows",
      "sig": "def test_logits_patch_at_resid_post_3_on_the_stage_role_rows(tmp_path, monkeypatch)",
-     "start": 248
+     "start": 249
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 275,
+     "end": 276,
      "kind": "test",
      "name": "test_head_carries_the_readout_basis_and_ln_epsilon",
      "qual": "test_head_carries_the_readout_basis_and_ln_epsilon",
      "sig": "def test_head_carries_the_readout_basis_and_ln_epsilon(tmp_path, monkeypatch)",
-     "start": 269
+     "start": 270
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 291,
+     "end": 292,
      "kind": "function",
      "name": "_cf_setup",
      "qual": "_cf_setup",
      "sig": "def _cf_setup(env, monkeypatch, status)",
-     "start": 279
+     "start": 280
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 300,
+     "end": 301,
      "kind": "test",
      "name": "test_chart_fidelity_runs_c0_val_gate_on_landmark_rows_one_model",
      "qual": "test_chart_fidelity_runs_c0_val_gate_on_landmark_rows_one_model",
      "sig": "def test_chart_fidelity_runs_c0_val_gate_on_landmark_rows_one_model(tmp_path, monkeypatch)",
-     "start": 294
+     "start": 295
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 307,
+     "end": 308,
      "kind": "test",
      "name": "test_chart_fidelity_failure_is_chart_unavailable",
      "qual": "test_chart_fidelity_failure_is_chart_unavailable",
      "sig": "def test_chart_fidelity_failure_is_chart_unavailable(tmp_path, monkeypatch)",
-     "start": 303
+     "start": 304
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 320,
-     "kind": "function",
-     "name": "_hook_env",
-     "qual": "_hook_env",
-     "sig": "def _hook_env(tmp_path, monkeypatch, kc)",
-     "start": 310
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 328,
-     "kind": "test",
-     "name": "test_model_gates_logs_cf_cr_and_kc_r",
-     "qual": "test_model_gates_logs_cf_cr_and_kc_r",
-     "sig": "def test_model_gates_logs_cf_cr_and_kc_r(tmp_path, monkeypatch)",
-     "start": 323
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 337,
-     "kind": "test",
-     "name": "test_model_gates_kc_r_failure_is_known_case_failure",
-     "qual": "test_model_gates_kc_r_failure_is_known_case_failure",
-     "sig": "def test_model_gates_kc_r_failure_is_known_case_failure(tmp_path, monkeypatch)",
-     "start": 331
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 350,
-     "kind": "test",
-     "name": "test_stage_e1_calls_the_model_gates_hook_once_per_learned_model",
-     "qual": "test_stage_e1_calls_the_model_gates_hook_once_per_learned_model",
-     "sig": "def test_stage_e1_calls_the_model_gates_hook_once_per_learned_model(tmp_path)",
-     "start": 340
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 361,
+     "end": 319,
      "kind": "test",
      "name": "test_o_gates_read_the_stage_o_record_with_integer_harmonic_keys",
      "qual": "test_o_gates_read_the_stage_o_record_with_integer_harmonic_keys",
      "sig": "def test_o_gates_read_the_stage_o_record_with_integer_harmonic_keys(tmp_path)",
-     "start": 354
+     "start": 312
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 373,
+     "end": 331,
      "kind": "test",
      "name": "test_eps_for_needs_the_certified_table_and_never_invents_a_bound",
      "qual": "test_eps_for_needs_the_certified_table_and_never_invents_a_bound",
      "sig": "def test_eps_for_needs_the_certified_table_and_never_invents_a_bound(tmp_path, monkeypatch)",
-     "start": 364
+     "start": 322
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 391,
+     "end": 349,
      "kind": "test",
      "name": "test_registry_passes_root_scratch_all_hwsg_worlds_and_reg2_role_tables",
      "qual": "test_registry_passes_root_scratch_all_hwsg_worlds_and_reg2_role_tables",
      "sig": "def test_registry_passes_root_scratch_all_hwsg_worlds_and_reg2_role_tables(tmp_path, monkeypatch)",
-     "start": 376
+     "start": 334
     }
    ],
    "syspath": [
@@ -241566,36 +241520,6 @@
      "line": 11,
      "module": "",
      "names": [
-      "dataclasses"
-     ],
-     "status": "stdlib",
-     "targets": [],
-     "top": "dataclasses"
-    },
-    {
-     "candidates": [],
-     "form": "import",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 12,
-     "module": "",
-     "names": [
-      "hashlib"
-     ],
-     "status": "stdlib",
-     "targets": [],
-     "top": "hashlib"
-    },
-    {
-     "candidates": [],
-     "form": "import",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 13,
-     "module": "",
-     "names": [
       "json"
      ],
      "status": "stdlib",
@@ -241608,22 +241532,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 14,
-     "module": "",
-     "names": [
-      "os"
-     ],
-     "status": "stdlib",
-     "targets": [],
-     "top": "os"
-    },
-    {
-     "candidates": [],
-     "form": "import",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 15,
+     "line": 12,
      "module": "",
      "names": [
       "subprocess"
@@ -241638,7 +241547,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 16,
+     "line": 13,
      "module": "",
      "names": [
       "sys"
@@ -241653,7 +241562,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 17,
+     "line": 14,
      "module": "",
      "names": [
       "time"
@@ -241668,23 +241577,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 18,
-     "module": "datetime",
-     "names": [
-      "datetime",
-      "timezone"
-     ],
-     "status": "stdlib",
-     "targets": [],
-     "top": "datetime"
-    },
-    {
-     "candidates": [],
-     "form": "from",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 19,
+     "line": 15,
      "module": "pathlib",
      "names": [
       "Path"
@@ -241699,7 +241592,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 21,
+     "line": 17,
      "module": "",
      "names": [
       "hwbm_config"
@@ -241716,7 +241609,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 24,
+     "line": 20,
      "module": "",
      "names": [
       "hwbm_carrier"
@@ -241733,7 +241626,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 25,
+     "line": 21,
      "module": "",
      "names": [
       "hwbm_decide"
@@ -241750,7 +241643,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 26,
+     "line": 22,
      "module": "",
      "names": [
       "hwbm_estimands"
@@ -241764,10 +241657,25 @@
     {
      "candidates": [],
      "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 23,
+     "module": "",
+     "names": [
+      "hwbm_gates"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "hwbm_gates"
+    },
+    {
+     "candidates": [],
+     "form": "import",
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 27,
+     "line": 24,
      "module": "",
      "names": [
       "hwbm_inference"
@@ -241784,7 +241692,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 28,
+     "line": 25,
      "module": "",
      "names": [
       "hwbm_intervention"
@@ -241801,7 +241709,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 29,
+     "line": 26,
      "module": "",
      "names": [
       "hwbm_known"
@@ -241818,7 +241726,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 30,
+     "line": 27,
      "module": "",
      "names": [
       "hwbm_ln"
@@ -241835,7 +241743,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 31,
+     "line": 28,
      "module": "",
      "names": [
       "hwbm_oracle"
@@ -241852,7 +241760,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 32,
+     "line": 29,
      "module": "",
      "names": [
       "hwbm_placebo"
@@ -241869,7 +241777,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 33,
+     "line": 30,
      "module": "",
      "names": [
       "hwbm_registry"
@@ -241886,7 +241794,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 34,
+     "line": 31,
      "module": "",
      "names": [
       "hwbm_support"
@@ -241903,7 +241811,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 35,
+     "line": 32,
      "module": "",
      "names": [
       "numpy"
@@ -241918,7 +241826,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 36,
+     "line": 33,
      "module": "c1_records",
      "names": [
       "C1GateFailure"
@@ -241932,10 +241840,30 @@
     {
      "candidates": [],
      "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 34,
+     "module": "hwbm_records",
+     "names": [
+      "Gates",
+      "StageContext",
+      "_now",
+      "atomic_json",
+      "sha256_file",
+      "stage_dir"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "hwbm_records"
+    },
+    {
+     "candidates": [],
+     "form": "from",
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 37,
+     "line": 42,
      "module": "hwbm_registry",
      "names": [
       "data_generator",
@@ -241958,7 +241886,7 @@
      "how": "package root",
      "lazy": false,
      "level": 0,
-     "line": 47,
+     "line": 52,
      "module": "topo_pilot.contracts",
      "names": [
       "SeedTree"
@@ -241975,7 +241903,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 391,
+     "line": 358,
      "module": "",
      "names": [
       "hwbm_dry"
@@ -241989,206 +241917,124 @@
    ],
    "symbols": [
     {
-     "bases": [],
-     "decorators": [
-      "dataclasses.dataclass(frozen=True)"
-     ],
-     "doc": "",
-     "end": 62,
-     "kind": "class",
-     "name": "StageContext",
-     "qual": "StageContext",
-     "start": 52
-    },
-    {
      "decorators": [],
      "doc": "",
-     "end": 66,
-     "kind": "function",
-     "name": "_now",
-     "qual": "_now",
-     "sig": "def _now() -> str",
-     "start": 65
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 72,
-     "kind": "function",
-     "name": "atomic_json",
-     "qual": "atomic_json",
-     "sig": "def atomic_json(path: Path, obj) -> None",
-     "start": 69
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 76,
-     "kind": "function",
-     "name": "sha256_file",
-     "qual": "sha256_file",
-     "sig": "def sha256_file(p: Path) -> str",
-     "start": 75
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 81,
-     "kind": "function",
-     "name": "stage_dir",
-     "qual": "stage_dir",
-     "sig": "def stage_dir(ctx: StageContext) -> Path",
-     "start": 79
-    },
-    {
-     "bases": [],
-     "decorators": [],
-     "doc": "One gates.jsonl line per gate (append, flushed at once).",
-     "end": 99,
-     "kind": "class",
-     "name": "Gates",
-     "qual": "Gates",
-     "start": 84
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 88,
-     "kind": "method",
-     "name": "__init__",
-     "qual": "Gates.__init__",
-     "sig": "def __init__(self, ctx: StageContext, out: Path)",
-     "start": 87
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 99,
-     "kind": "method",
-     "name": "add",
-     "qual": "Gates.add",
-     "sig": "def add(self, gate, status='PASS', outcome=None, world=None, model=None, scope='all', values=None, inputs=None)",
-     "start": 90
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 123,
+     "end": 77,
      "kind": "function",
      "name": "_o_world",
      "qual": "_o_world",
      "sig": "def _o_world(env, tag, n, log)",
-     "start": 103
+     "start": 57
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 167,
+     "end": 122,
      "kind": "function",
      "name": "stage_O",
      "qual": "stage_O",
      "sig": "def stage_O(ctx, env, log) -> dict",
-     "start": 129
+     "start": 83
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 177,
+     "end": 132,
      "kind": "function",
      "name": "_suite",
      "qual": "_suite",
      "sig": "def _suite(ctx, env, log, which)",
-     "start": 171
+     "start": 126
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 191,
+     "end": 146,
      "kind": "function",
      "name": "stage_KC",
      "qual": "stage_KC",
      "sig": "def stage_KC(ctx, env, log) -> dict",
-     "start": 180
+     "start": 135
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 201,
+     "end": 156,
      "kind": "function",
      "name": "stage_ID_REG1",
      "qual": "stage_ID_REG1",
      "sig": "def stage_ID_REG1(ctx, env, log) -> dict",
-     "start": 194
+     "start": 149
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 208,
+     "end": 165,
      "kind": "function",
      "name": "stage_REL",
      "qual": "stage_REL",
      "sig": "def stage_REL(ctx, env, log) -> dict",
-     "start": 204
+     "start": 159
     },
     {
      "decorators": [],
      "doc": "Carrier fitted on the first role (CAL; CR gate) and the row sets of every role.",
-     "end": 225,
+     "end": 182,
      "kind": "function",
      "name": "_model_sets",
      "qual": "_model_sets",
      "sig": "def _model_sets(env, tag, k, roles)",
-     "start": 212
+     "start": 169
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 272,
+     "end": 236,
      "kind": "function",
      "name": "stage_E1",
      "qual": "stage_E1",
      "sig": "def stage_E1(ctx, env, log, worlds=None) -> dict",
-     "start": 228
+     "start": 185
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 318,
+     "end": 285,
      "kind": "function",
      "name": "stage_E2",
      "qual": "stage_E2",
      "sig": "def stage_E2(ctx, env, log, n_star=None) -> dict",
-     "start": 275
+     "start": 239
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 332,
+     "end": 299,
      "kind": "function",
      "name": "stage_export",
      "qual": "stage_export",
      "sig": "def stage_export(ctx, env, log) -> dict",
-     "start": 321
+     "start": 288
     },
     {
      "decorators": [],
      "doc": "Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared",
-     "end": 370,
+     "end": 337,
      "kind": "function",
      "name": "run_stage",
      "qual": "run_stage",
      "sig": "def run_stage(ctx: StageContext, env: dict) -> dict",
-     "start": 336
+     "start": 303
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 396,
+     "end": 363,
      "kind": "function",
      "name": "main",
      "qual": "main",
      "sig": "def main(argv: list) -> int",
-     "start": 373
+     "start": 340
     }
    ],
    "syspath": []
@@ -242230,21 +242076,6 @@
      "line": 11,
      "module": "",
      "names": [
-      "copy"
-     ],
-     "status": "stdlib",
-     "targets": [],
-     "top": "copy"
-    },
-    {
-     "candidates": [],
-     "form": "import",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 12,
-     "module": "",
-     "names": [
       "dataclasses"
      ],
      "status": "stdlib",
@@ -242257,7 +242088,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 14,
+     "line": 13,
      "module": "",
      "names": [
       "hwbm_config"
@@ -242274,7 +242105,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 17,
+     "line": 16,
      "module": "",
      "names": [
       "hwbm_carrier"
@@ -242291,7 +242122,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 18,
+     "line": 17,
      "module": "",
      "names": [
       "hwbm_decide"
@@ -242308,7 +242139,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 19,
+     "line": 18,
      "module": "",
      "names": [
       "hwbm_estimands"
@@ -242325,7 +242156,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 20,
+     "line": 19,
      "module": "",
      "names": [
       "hwbm_inference"
@@ -242342,7 +242173,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 21,
+     "line": 20,
      "module": "",
      "names": [
       "hwbm_intervention"
@@ -242359,7 +242190,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 22,
+     "line": 21,
      "module": "",
      "names": [
       "hwbm_ln"
@@ -242376,7 +242207,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 23,
+     "line": 22,
      "module": "",
      "names": [
       "hwbm_oracle"
@@ -242393,7 +242224,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 24,
+     "line": 23,
      "module": "",
      "names": [
       "hwbm_placebo"
@@ -242410,7 +242241,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 25,
+     "line": 24,
      "module": "",
      "names": [
       "hwbm_probes"
@@ -242424,27 +242255,10 @@
     {
      "candidates": [],
      "form": "import",
-     "how": "unique basename",
-     "lazy": false,
-     "level": 0,
-     "line": 26,
-     "module": "",
-     "names": [
-      "k4b_scores"
-     ],
-     "status": "internal",
-     "targets": [
-      "tools/k4b/k4b_scores.py"
-     ],
-     "top": "k4b_scores"
-    },
-    {
-     "candidates": [],
-     "form": "import",
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 27,
+     "line": 25,
      "module": "",
      "names": [
       "numpy"
@@ -242459,7 +242273,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 28,
+     "line": 26,
      "module": "c1_records",
      "names": [
       "C1GateFailure"
@@ -242472,20 +242286,19 @@
     },
     {
      "candidates": [],
-     "form": "import",
-     "how": "unique basename",
-     "lazy": true,
+     "form": "from",
+     "how": "",
+     "lazy": false,
      "level": 0,
-     "line": 368,
-     "module": "",
+     "line": 27,
+     "module": "hwbm_kcr",
      "names": [
-      "c2_model"
+      "kc_r",
+      "kr3"
      ],
-     "status": "internal",
-     "targets": [
-      "tools/c2_readout/c2_model.py"
-     ],
-     "top": "c2_model"
+     "status": "external",
+     "targets": [],
+     "top": "hwbm_kcr"
     }
    ],
    "symbols": [
@@ -242495,271 +242308,251 @@
       "dataclasses.dataclass"
      ],
      "doc": "",
-     "end": 42,
+     "end": 41,
      "kind": "class",
      "name": "KnownCase",
      "qual": "KnownCase",
-     "start": 37
+     "start": 36
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "Toy final stage with the c2_model interface: ln_final then a bias-free unembed.",
-     "end": 61,
+     "end": 60,
      "kind": "class",
      "name": "PlantedModel",
      "qual": "PlantedModel",
-     "start": 45
+     "start": 44
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 51,
+     "end": 50,
      "kind": "method",
      "name": "__init__",
      "qual": "PlantedModel.__init__",
      "sig": "def __init__(self, W_U, gamma, beta, eps, B1, a0)",
-     "start": 48
+     "start": 47
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 56,
+     "end": 55,
      "kind": "method",
      "name": "activations3",
      "qual": "PlantedModel.activations3",
      "sig": "def activations3(self, inputs) -> dict",
-     "start": 53
+     "start": 52
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 61,
+     "end": 60,
      "kind": "method",
      "name": "patched_logits",
      "qual": "PlantedModel.patched_logits",
      "sig": "def patched_logits(self, inputs, site, rep) -> np.ndarray",
-     "start": 58
+     "start": 57
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "",
-     "end": 70,
+     "end": 69,
      "kind": "class",
      "name": "PlantedChart",
      "qual": "PlantedChart",
+     "start": 63
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 65,
+     "kind": "method",
+     "name": "__init__",
+     "qual": "PlantedChart.__init__",
+     "sig": "def __init__(self, B1, a0)",
      "start": 64
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 66,
-     "kind": "method",
-     "name": "__init__",
-     "qual": "PlantedChart.__init__",
-     "sig": "def __init__(self, B1, a0)",
-     "start": 65
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 70,
+     "end": 69,
      "kind": "method",
      "name": "extend",
      "qual": "PlantedChart.extend",
      "sig": "def extend(self, rows) -> np.ndarray",
-     "start": 68
+     "start": 67
     },
     {
      "decorators": [],
      "doc": "eta Newton of the capped moment; non-convergence is a technical failure (D section 4).",
-     "end": 79,
+     "end": 78,
      "kind": "function",
      "name": "_capped_eta",
      "qual": "_capped_eta",
      "sig": "def _capped_eta(mu1) -> np.ndarray",
-     "start": 74
+     "start": 73
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 93,
+     "end": 92,
      "kind": "function",
      "name": "_beliefs",
      "qual": "_beliefs",
      "sig": "def _beliefs(rng, n, zeta=0.0, kmax=4.0)",
-     "start": 82
+     "start": 81
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 120,
+     "end": 119,
      "kind": "function",
      "name": "_rows",
      "qual": "_rows",
      "sig": "def _rows(rng, n, code, zeta=0.0, conf=False, kmax=4.0, extra=None)",
-     "start": 96
+     "start": 95
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 126,
+     "end": 125,
      "kind": "function",
      "name": "_targets",
      "qual": "_targets",
      "sig": "def _targets(d)",
-     "start": 123
+     "start": 122
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 137,
+     "end": 136,
      "kind": "function",
      "name": "_cx",
      "qual": "_cx",
      "sig": "def _cx(d, D)",
-     "start": 129
+     "start": 128
     },
     {
      "decorators": [],
      "doc": "Production functions on rows -> {\"stats\", \"theta\", \"V\", \"classification\"}; eps [28]",
-     "end": 171,
+     "end": 170,
      "kind": "function",
      "name": "run_pipeline",
      "qual": "run_pipeline",
      "sig": "def run_pipeline(cal: dict, tst: dict, rng, B: int = 200, *, eps=None, interv=None, gates=None, o_gates=None) -> dict",
-     "start": 140
+     "start": 139
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 189,
+     "end": 188,
      "kind": "function",
      "name": "_labels",
      "qual": "_labels",
      "sig": "def _labels(out: dict) -> set",
-     "start": 174
+     "start": 173
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 218,
+     "end": 217,
      "kind": "function",
      "name": "_extra",
      "qual": "_extra",
      "sig": "def _extra(kind)",
-     "start": 210
+     "start": 209
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 231,
+     "end": 230,
      "kind": "function",
      "name": "make_ks",
      "qual": "make_ks",
      "sig": "def make_ks(case: str, rng: np.random.Generator, n: int) -> KnownCase",
-     "start": 221
+     "start": 220
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 240,
+     "end": 239,
      "kind": "function",
      "name": "_ki_model",
      "qual": "_ki_model",
      "sig": "def _ki_model(rng, d=24, zero_head=False, flip=False, eps=1.0, zero_beta=False)",
-     "start": 235
+     "start": 234
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 247,
+     "end": 246,
      "kind": "function",
      "name": "_ki_rows",
      "qual": "_ki_rows",
      "sig": "def _ki_rows(rng, m, n, perp_scale)",
-     "start": 243
+     "start": 242
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 252,
+     "end": 251,
      "kind": "function",
      "name": "make_ki",
      "qual": "make_ki",
      "sig": "def make_ki(case: str, rng: np.random.Generator, n: int) -> KnownCase",
-     "start": 250
+     "start": 249
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 256,
+     "end": 255,
      "kind": "function",
      "name": "make_kp",
      "qual": "make_kp",
      "sig": "def make_kp() -> KnownCase",
-     "start": 255
+     "start": 254
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 260,
+     "end": 259,
      "kind": "function",
      "name": "_check",
      "qual": "_check",
      "sig": "def _check(name, ok, observed)",
-     "start": 259
+     "start": 258
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 317,
+     "end": 316,
      "kind": "function",
      "name": "_run_ki",
      "qual": "_run_ki",
      "sig": "def _run_ki(kc: KnownCase) -> dict",
-     "start": 263
+     "start": 262
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 334,
+     "end": 333,
      "kind": "function",
      "name": "_run_kp",
      "qual": "_run_kp",
      "sig": "def _run_kp() -> dict",
-     "start": 320
+     "start": 319
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 363,
+     "end": 362,
      "kind": "function",
      "name": "run_known_case",
      "qual": "run_known_case",
      "sig": "def run_known_case(kc: KnownCase) -> dict",
-     "start": 337
-    },
-    {
-     "decorators": [],
-     "doc": "KR1/KR2 (annihilating head patched at resid_post_3 / ln_final_out) on the real model.",
-     "end": 385,
-     "kind": "function",
-     "name": "kc_r",
-     "qual": "kc_r",
-     "sig": "def kc_r(model64, basis: dict, B1: np.ndarray, rows: dict, policy) -> dict",
-     "start": 366
-    },
-    {
-     "decorators": [],
-     "doc": "KR3: a carrier fitted on the SHA-phase decoy must not give a lower bound of the radius",
-     "end": 407,
-     "kind": "function",
-     "name": "kr3",
-     "qual": "kr3",
-     "sig": "def kr3(cal: dict, val: dict, rng: np.random.Generator, draws: int = 200) -> dict",
-     "start": 388
+     "start": 336
     }
    ],
    "syspath": []
@@ -244149,11 +243942,26 @@
     },
     {
      "candidates": [],
-     "form": "from",
+     "form": "import",
      "how": "",
      "lazy": false,
      "level": 0,
      "line": 20,
+     "module": "",
+     "names": [
+      "types"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "types"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 21,
      "module": "pathlib",
      "names": [
       "Path"
@@ -244168,7 +243976,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 22,
+     "line": 23,
      "module": "",
      "names": [
       "hwbm_config"
@@ -244185,7 +243993,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 25,
+     "line": 26,
      "module": "",
      "names": [
       "hwbm_inference"
@@ -244199,19 +244007,17 @@
     {
      "candidates": [],
      "form": "import",
-     "how": "same directory",
+     "how": "",
      "lazy": false,
      "level": 0,
-     "line": 26,
+     "line": 27,
      "module": "",
      "names": [
-      "hwbm_known"
+      "hwbm_readonly"
      ],
-     "status": "internal",
-     "targets": [
-      "tools/hwbm/hwbm_known.py"
-     ],
-     "top": "hwbm_known"
+     "status": "external",
+     "targets": [],
+     "top": "hwbm_readonly"
     },
     {
      "candidates": [],
@@ -244219,7 +244025,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 27,
+     "line": 28,
      "module": "",
      "names": [
       "hwbm_registry"
@@ -244236,7 +244042,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 28,
+     "line": 29,
      "module": "",
      "names": [
       "hwsc_config"
@@ -244253,7 +244059,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 29,
+     "line": 30,
      "module": "",
      "names": [
       "hwsc_data"
@@ -244270,7 +244076,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 30,
+     "line": 31,
      "module": "",
      "names": [
       "hwsg_bind"
@@ -244287,7 +244093,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 31,
+     "line": 32,
      "module": "",
      "names": [
       "hwsg_config"
@@ -244304,7 +244110,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 32,
+     "line": 33,
      "module": "",
      "names": [
       "hwsg_handoff"
@@ -244321,7 +244127,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 33,
+     "line": 34,
      "module": "",
      "names": [
       "hwsg_oracle"
@@ -244338,7 +244144,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 34,
+     "line": 35,
      "module": "",
      "names": [
       "numpy"
@@ -244353,7 +244159,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 35,
+     "line": 36,
      "module": "",
      "names": [
       "stage_records"
@@ -244370,7 +244176,7 @@
      "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 36,
+     "line": 37,
      "module": "c1_records",
      "names": [
       "C1GateFailure"
@@ -244387,7 +244193,7 @@
      "how": "package root",
      "lazy": false,
      "level": 0,
-     "line": 38,
+     "line": 39,
      "module": "topo_pilot.contracts",
      "names": [
       "SeedTree"
@@ -244404,7 +244210,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 155,
+     "line": 158,
      "module": "",
      "names": [
       "hwsc_gates"
@@ -244421,7 +244227,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 156,
+     "line": 159,
      "module": "",
      "names": [
       "k4b_config"
@@ -244438,7 +244244,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 157,
+     "line": 160,
      "module": "",
      "names": [
       "k4b_driver"
@@ -244455,7 +244261,7 @@
      "how": "package root",
      "lazy": true,
      "level": 0,
-     "line": 177,
+     "line": 180,
      "module": "topo_pilot.contracts",
      "names": [
       "Checkpoint"
@@ -244472,7 +244278,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 185,
+     "line": 188,
      "module": "",
      "names": [
       "c1_model"
@@ -244489,7 +244295,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 186,
+     "line": 189,
      "module": "",
      "names": [
       "torch"
@@ -244504,7 +244310,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 197,
+     "line": 200,
      "module": "",
      "names": [
       "chart"
@@ -244521,7 +244327,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 198,
+     "line": 201,
      "module": "",
      "names": [
       "k4b_charts"
@@ -244538,7 +244344,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 212,
+     "line": 215,
      "module": "",
      "names": [
       "k4b_config"
@@ -244555,7 +244361,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 218,
+     "line": 221,
      "module": "",
      "names": [
       "c2_model"
@@ -244572,7 +244378,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 219,
+     "line": 222,
      "module": "",
      "names": [
       "k4b_charts"
@@ -244589,7 +244395,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 220,
+     "line": 223,
      "module": "",
      "names": [
       "k4b_data"
@@ -244599,23 +244405,6 @@
       "tools/k4b/k4b_data.py"
      ],
      "top": "k4b_data"
-    },
-    {
-     "candidates": [],
-     "form": "import",
-     "how": "unique basename",
-     "lazy": true,
-     "level": 0,
-     "line": 232,
-     "module": "",
-     "names": [
-      "c2_model"
-     ],
-     "status": "internal",
-     "targets": [
-      "tools/c2_readout/c2_model.py"
-     ],
-     "top": "c2_model"
     },
     {
      "candidates": [],
@@ -244640,7 +244429,24 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 253,
+     "line": 250,
+     "module": "",
+     "names": [
+      "c2_model"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/c2_readout/c2_model.py"
+     ],
+     "top": "c2_model"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "unique basename",
+     "lazy": true,
+     "level": 0,
+     "line": 262,
      "module": "",
      "names": [
       "hwsb_eval"
@@ -244657,7 +244463,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 267,
+     "line": 276,
      "module": "",
      "names": [
       "k4b_charts"
@@ -244674,7 +244480,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 281,
+     "line": 290,
      "module": "",
      "names": [
       "k4b_charts"
@@ -244691,7 +244497,7 @@
      "how": "unique basename",
      "lazy": true,
      "level": 0,
-     "line": 282,
+     "line": 291,
      "module": "",
      "names": [
       "k4b_data"
@@ -244701,6 +244507,21 @@
       "tools/k4b/k4b_data.py"
      ],
      "top": "k4b_data"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 323,
+     "module": "hwbm_real_gates",
+     "names": [
+      "RealGates"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "hwbm_real_gates"
     }
    ],
    "symbols": [
@@ -244709,322 +244530,322 @@
       "contextlib.contextmanager"
      ],
      "doc": "hwsg_bind.process_code_g (six-field process of the hwsg worlds) on hwsc_data only, for the",
-     "end": 55,
+     "end": 56,
      "kind": "function",
      "name": "process_code_g",
      "qual": "process_code_g",
      "sig": "def process_code_g()",
-     "start": 47
+     "start": 48
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "The c2_model policy interface (`require(kind)`), keyed on the stage instead of the C2 gate",
-     "end": 69,
+     "end": 70,
      "kind": "class",
      "name": "HwbmPolicy",
      "qual": "HwbmPolicy",
-     "start": 58
+     "start": 59
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 63,
+     "end": 64,
      "kind": "method",
      "name": "__init__",
      "qual": "HwbmPolicy.__init__",
      "sig": "def __init__(self, stage: str)",
-     "start": 62
+     "start": 63
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 67,
+     "end": 68,
      "kind": "method",
      "name": "require",
      "qual": "HwbmPolicy.require",
      "sig": "def require(self, kind) -> None",
-     "start": 65
+     "start": 66
     },
     {
      "decorators": [],
      "doc": "(scope, world key) of the parent lineage: w* is the hwsc-v1 world, lo and mid are hwsg.",
-     "end": 76,
+     "end": 77,
      "kind": "function",
      "name": "scope_key",
      "qual": "scope_key",
      "sig": "def scope_key(tag: str) -> tuple",
-     "start": 72
+     "start": 73
     },
     {
      "decorators": [],
      "doc": "Expected checkpoint meta of a parent TRAIN record (hwsc_gates.expected_meta_c with the",
-     "end": 87,
+     "end": 88,
      "kind": "function",
      "name": "checkpoint_expectation",
      "qual": "checkpoint_expectation",
      "sig": "def checkpoint_expectation(tag: str, j: int, record: dict) -> dict",
-     "start": 79
+     "start": 80
     },
     {
      "bases": [],
      "decorators": [],
      "doc": "",
-     "end": 327,
+     "end": 319,
      "kind": "class",
      "name": "RealEnv",
      "qual": "RealEnv",
-     "start": 90
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 96,
-     "kind": "method",
-     "name": "__init__",
-     "qual": "RealEnv.__init__",
-     "sig": "def __init__(self, ctx, root=None)",
      "start": 91
     },
     {
      "decorators": [],
+     "doc": "",
+     "end": 97,
+     "kind": "method",
+     "name": "__init__",
+     "qual": "RealEnv.__init__",
+     "sig": "def __init__(self, ctx, root=None)",
+     "start": 92
+    },
+    {
+     "decorators": [],
      "doc": "Parent store directory of a world: hwsc-store itself for w*, hwsg-store/worlds/<key>.",
-     "end": 101,
+     "end": 102,
      "kind": "method",
      "name": "wdir",
      "qual": "RealEnv.wdir",
      "sig": "def wdir(self, tag) -> Path",
-     "start": 99
+     "start": 100
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 104,
+     "end": 105,
      "kind": "method",
      "name": "masters",
      "qual": "RealEnv.masters",
      "sig": "def masters(self, tag) -> tuple",
-     "start": 103
+     "start": 104
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 108,
+     "end": 109,
      "kind": "method",
      "name": "train_record",
      "qual": "RealEnv.train_record",
      "sig": "def train_record(self, tag, j) -> tuple",
-     "start": 106
+     "start": 107
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 120,
+     "end": 123,
      "kind": "method",
      "name": "proc",
      "qual": "RealEnv.proc",
      "sig": "def proc(self, tag) -> dict",
-     "start": 111
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 128,
-     "kind": "method",
-     "name": "_draw",
-     "qual": "RealEnv._draw",
-     "sig": "def _draw(self, tag, role, n, block)",
-     "start": 122
+     "start": 112
     },
     {
      "decorators": [],
      "doc": "",
      "end": 131,
      "kind": "method",
-     "name": "sample",
-     "qual": "RealEnv.sample",
-     "sig": "def sample(self, tag, role, n, block)",
-     "start": 130
+     "name": "_draw",
+     "qual": "RealEnv._draw",
+     "sig": "def _draw(self, tag, role, n, block)",
+     "start": 125
     },
     {
      "decorators": [],
      "doc": "",
      "end": 134,
      "kind": "method",
-     "name": "ids",
-     "qual": "RealEnv.ids",
-     "sig": "def ids(self, tag, role, n, block)",
+     "name": "sample",
+     "qual": "RealEnv.sample",
+     "sig": "def sample(self, tag, role, n, block)",
      "start": 133
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 150,
+     "end": 137,
+     "kind": "method",
+     "name": "ids",
+     "qual": "RealEnv.ids",
+     "sig": "def ids(self, tag, role, n, block)",
+     "start": 136
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 153,
      "kind": "method",
      "name": "identity",
      "qual": "RealEnv.identity",
      "sig": "def identity(self, tag) -> bool",
-     "start": 137
+     "start": 140
     },
     {
      "decorators": [],
      "doc": "Meta (id, step 5000, payload_sha256 = parent TRAIN_RECORD) before any state.pt load;",
-     "end": 172,
+     "end": 175,
      "kind": "method",
      "name": "check_checkpoints",
      "qual": "RealEnv.check_checkpoints",
      "sig": "def check_checkpoints(self, tag) -> dict",
-     "start": 152
+     "start": 155
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 182,
+     "end": 185,
      "kind": "method",
      "name": "_checkpoint",
      "qual": "RealEnv._checkpoint",
      "sig": "def _checkpoint(self, tag, j)",
-     "start": 175
+     "start": 178
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 192,
+     "end": 195,
      "kind": "method",
      "name": "_model",
      "qual": "RealEnv._model",
      "sig": "def _model(self, tag, j)",
-     "start": 184
+     "start": 187
     },
     {
      "decorators": [],
      "doc": "Frozen production charts of the parent world, re-hashed by require_frozen; no refit.",
-     "end": 209,
+     "end": 212,
      "kind": "method",
      "name": "production_charts",
      "qual": "RealEnv.production_charts",
      "sig": "def production_charts(self, tag) -> dict",
-     "start": 195
+     "start": 198
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 214,
+     "end": 217,
      "kind": "method",
      "name": "chart_cfg",
      "qual": "RealEnv.chart_cfg",
      "sig": "def chart_cfg(self) -> dict",
-     "start": 211
+     "start": 214
     },
     {
      "decorators": [],
      "doc": "a = resid_post_3 at position 32; phi, supported = production chart extension.",
-     "end": 229,
+     "end": 233,
      "kind": "method",
      "name": "model_rows",
      "qual": "RealEnv.model_rows",
      "sig": "def model_rows(self, tag, k, role, canon) -> dict",
-     "start": 216
+     "start": 219
+    },
+    {
+     "decorators": [],
+     "doc": "The production-chart extension of the first n rows of the latest `role` draw.",
+     "end": 238,
+     "kind": "method",
+     "name": "extension",
+     "qual": "RealEnv.extension",
+     "sig": "def extension(self, tag, k, role, n) -> types.SimpleNamespace",
+     "start": 235
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 236,
+     "end": 245,
      "kind": "method",
      "name": "head",
      "qual": "RealEnv.head",
      "sig": "def head(self, tag, k) -> dict",
-     "start": 231
+     "start": 240
     },
     {
      "decorators": [],
      "doc": "Patched logits at (resid_post_3, 32) on the rows of the latest draw of the stage's",
-     "end": 248,
+     "end": 257,
      "kind": "method",
      "name": "logits",
      "qual": "RealEnv.logits",
      "sig": "def logits(self, tag, k, rep) -> np.ndarray",
-     "start": 238
+     "start": 247
     },
     {
      "decorators": [],
      "doc": "hwsb_eval.b1 unchanged on the VAL draw (float32 model predictive vs the oracle).",
-     "end": 262,
+     "end": 271,
      "kind": "method",
      "name": "learning",
      "qual": "RealEnv.learning",
      "sig": "def learning(self, tag, k) -> str",
-     "start": 251
+     "start": 260
     },
     {
      "decorators": [],
      "doc": "Per-world hwbm chart workspace: the frozen parent chart files, copied and re-hashed by",
-     "end": 277,
+     "end": 286,
      "kind": "method",
      "name": "_cf_dir",
      "qual": "RealEnv._cf_dir",
      "sig": "def _cf_dir(self, tag) -> Path",
-     "start": 264
+     "start": 273
     },
     {
      "decorators": [],
      "doc": "CF: k4b_charts.c0_val_gate on the VAL landmark rows, one direct chart per model.",
-     "end": 289,
+     "end": 298,
      "kind": "method",
      "name": "chart_fidelity",
      "qual": "RealEnv.chart_fidelity",
      "sig": "def chart_fidelity(self, tag, k, val_a, val_ids) -> dict",
-     "start": 279
-    },
-    {
-     "decorators": [],
-     "doc": "E1 hook (after the carrier fit): CF, CR record, KC-R on the real model.",
-     "end": 306,
-     "kind": "method",
-     "name": "model_gates",
-     "qual": "RealEnv.model_gates",
-     "sig": "def model_gates(self, log, tag, k, sets, carrier, head) -> None",
-     "start": 291
+     "start": 288
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 313,
+     "end": 305,
      "kind": "method",
      "name": "o_gates",
      "qual": "RealEnv.o_gates",
      "sig": "def o_gates(self, tag) -> dict",
-     "start": 309
+     "start": 301
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 318,
+     "end": 310,
      "kind": "method",
      "name": "eps_for",
      "qual": "RealEnv.eps_for",
      "sig": "def eps_for(self, name) -> float",
-     "start": 315
+     "start": 307
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 327,
+     "end": 319,
      "kind": "method",
      "name": "registry",
      "qual": "RealEnv.registry",
      "sig": "def registry(self, version) -> dict",
-     "start": 320
+     "start": 312
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 336,
+     "end": 330,
      "kind": "function",
      "name": "real_env",
      "qual": "real_env",
      "sig": "def real_env(ctx, root=None) -> dict",
-     "start": 330
+     "start": 322
     }
    ],
    "syspath": []
@@ -245727,6 +245548,40 @@
       "tools/hwbm/hwbm_placebo.py"
      ],
      "top": "hwbm_placebo"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": true,
+     "level": 0,
+     "line": 102,
+     "module": "",
+     "names": [
+      "hwbm_intervention"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_intervention.py"
+     ],
+     "top": "hwbm_intervention"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": true,
+     "level": 0,
+     "line": 103,
+     "module": "",
+     "names": [
+      "hwbm_placebo"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_placebo.py"
+     ],
+     "top": "hwbm_placebo"
     }
    ],
    "symbols": [
@@ -245779,6 +245634,16 @@
      "qual": "intervention_rows",
      "sig": "def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, fit) -> dict",
      "start": 64
+    },
+    {
+     "decorators": [],
+     "doc": "E1 SUP gate on VAL: the same arms and per-arm cap as `intervention_rows`, built from",
+     "end": 114,
+     "kind": "function",
+     "name": "e1_support",
+     "qual": "e1_support",
+     "sig": "def e1_support(a, carrier, c, w32, ref, kappa, frames, fit) -> dict",
+     "start": 99
     }
    ],
    "syspath": []
@@ -324130,5 +323995,5 @@
    ]
   }
  },
- "sources_digest": "a1f7a0704def48224762851610cd3ae73336501a3840b1502ca9ee76cfacdd69"
+ "sources_digest": "5106c61cdec0cc42c14cffb7cd4f083e7f4412808adcaae8f3500235c9dc6cd0"
 }

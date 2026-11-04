@@ -47,7 +47,7 @@
 - [tools/hwbm/hwbm_estimands.py](hwbm_estimands.py.md) (line 19, import)
 - [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 213, import)
 - [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 225, import)
-- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 25, import)
+- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 24, import)
 
 ## Top-level constants
 

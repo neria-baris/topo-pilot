@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_support.py](../../../../../tools/hwbm/hwbm_support.py)
 - Kind: python
-- Lines: 96
+- Lines: 114
 
 ## Module docstring
 
@@ -20,6 +20,8 @@
 - `import hwbm_intervention` -> [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 68, via same directory) (inside a function)
 - `import hwbm_ln` -> [tools/hwbm/hwbm_ln.py](hwbm_ln.py.md) (line 69, via same directory) (inside a function)
 - `import hwbm_placebo` -> [tools/hwbm/hwbm_placebo.py](hwbm_placebo.py.md) (line 70, via same directory) (inside a function)
+- `import hwbm_intervention` -> [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 102, via same directory) (inside a function)
+- `import hwbm_placebo` -> [tools/hwbm/hwbm_placebo.py](hwbm_placebo.py.md) (line 103, via same directory) (inside a function)
 
 ### External (third-party)
 
@@ -50,7 +52,7 @@
 
 - [tests/hwbm/test_b_patching.py](../../tests/hwbm/test_b_patching.py.md) (line 18, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 24, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 34, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 31, import)
 
 ## Top-level constants
 
@@ -64,4 +66,5 @@
 - **function `_exact`** [L37-38]: `def _exact(x: float) -> Fraction`
 - **function `support_gate`** [L41-61]: `def support_gate(fit: dict, w32: np.ndarray, nat: np.ndarray, arms: dict, mask: np.ndarray) -> dict` - F_D = natural fraction on E; cap = max(1/20, F_D + 1/50) in exact Fractions; per-arm
 - **function `intervention_rows`** [L64-96]: `def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, fit) -> dict` - Arms, patched-versus-closed-form agreement, the eligible mask, the p arrays for the
+- **function `e1_support`** [L99-114]: `def e1_support(a, carrier, c, w32, ref, kappa, frames, fit) -> dict` - E1 SUP gate on VAL: the same arms and per-arm cap as `intervention_rows`, built from
 

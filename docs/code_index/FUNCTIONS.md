@@ -1,9 +1,9 @@
 # Function key
 
-12278 classes, functions and methods, alphabetical (case-insensitive).
+12265 classes, functions and methods, alphabetical (case-insensitive).
 
 | Page | First name | Last name | Entries |
 |---|---|---|---|
-| [FUNCTIONS_01.md](FUNCTIONS_01.md) | `__add__` | `integer_lift` | 4983 |
-| [FUNCTIONS_02.md](FUNCTIONS_02.md) | `integers` | `test_i3_v_k_identity_and_monotone` | 4256 |
-| [FUNCTIONS_03.md](FUNCTIONS_03.md) | `test_i_projection_constraints_random` | `zt` | 3039 |
+| [FUNCTIONS_01.md](FUNCTIONS_01.md) | `__add__` | `integers` | 4981 |
+| [FUNCTIONS_02.md](FUNCTIONS_02.md) | `integrated_autocorrelation` | `test_iat_reducible` | 4254 |
+| [FUNCTIONS_03.md](FUNCTIONS_03.md) | `test_iat_two_state_hand_value` | `zt` | 3030 |

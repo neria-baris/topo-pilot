@@ -947,7 +947,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 1216 tracked fil
 | [test_b_patching.py](files/tests/hwbm/test_b_patching.py.md) | python | 262 lines | Author B: dose states, radial intervention statistics, eligibility, placebo, support (sections 7, 9, 10). |
 | [test_b_sealing.py](files/tests/hwbm/test_b_sealing.py.md) | python | 119 lines | Author B: sealing and release ordering (contract sections 12, 19, 21). |
 | [test_c_followup.py](files/tests/hwbm/test_c_followup.py.md) | python | 234 lines | Job 0274 follow-up tests: CFID (ruling OQ-3), the seam functionals against the verified seam map |
-| [test_d_real_env.py](files/tests/hwbm/test_d_real_env.py.md) | python | 391 lines | Job 0278 tests: the real-root env wiring and the frozen inventory. No protected payload |
+| [test_d_real_env.py](files/tests/hwbm/test_d_real_env.py.md) | python | 349 lines | Job 0278 tests: the real-root env wiring and the frozen inventory. No protected payload |
 
 ## tests/hws/
 
@@ -1407,7 +1407,7 @@ The generated index itself (`docs/code_index/`) is not indexed. 1216 tracked fil
 
 | File | Kind | Size | Purpose |
 |---|---|---|---|
-| `API_CONTRACT.md` | markdown | 423 lines | HWBM API contract (job 0265) |
+| `API_CONTRACT.md` | markdown | 430 lines | HWBM API contract (job 0265) |
 | [hwbm_carrier.py](files/tools/hwbm/hwbm_carrier.py.md) | python | 189 lines | HWBM carrier: the two-dimensional chart-phase carrier, its coordinates, the moment maps D and |
 | [hwbm_config.py](files/tools/hwbm/hwbm_config.py.md) | python | 143 lines | HWBM configuration: constants, margins, seeds, world/model tables, error constructors |
 | [hwbm_decide.py](files/tools/hwbm/hwbm_decide.py.md) | python | 275 lines | HWBM decisions: form preference, the per-model outcome vector, precedence, failure scope, world |
@@ -1415,16 +1415,16 @@ The generated index itself (`docs/code_index/`) is not indexed. 1216 tracked fil
 | [hwbm_estimands.py](files/tools/hwbm/hwbm_estimands.py.md) | python | 204 lines | HWBM estimands: per-row losses and the 28-statistic vector Theta (API_CONTRACT.md section 11; |
 | [hwbm_inference.py](files/tools/hwbm/hwbm_inference.py.md) | python | 252 lines | HWBM inference: paired bootstrap, simultaneous bounds, the P1 ladder and sealing |
 | [hwbm_intervention.py](files/tools/hwbm/hwbm_intervention.py.md) | python | 120 lines | HWBM intervention: doses, oracle reference, eligibility, A_rad, entropy agreement, mode |
-| [hwbm_jobs.py](files/tools/hwbm/hwbm_jobs.py.md) | python | 400 lines | HWBM stage drivers and stage records (API_CONTRACT.md section 17; design D sections 8, 9, 14). |
-| [hwbm_known.py](files/tools/hwbm/hwbm_known.py.md) | python | 407 lines | HWBM known cases: deterministic synthetic fixtures KS1-KS10, KI1-KI6, KP1 and the real-activation |
+| [hwbm_jobs.py](files/tools/hwbm/hwbm_jobs.py.md) | python | 367 lines | HWBM stage drivers and stage records (API_CONTRACT.md section 17; design D sections 8, 9, 14). |
+| [hwbm_known.py](files/tools/hwbm/hwbm_known.py.md) | python | 362 lines | HWBM known cases: deterministic synthetic fixtures KS1-KS10, KI1-KI6, KP1 and the real-activation |
 | [hwbm_ln.py](files/tools/hwbm/hwbm_ln.py.md) | python | 67 lines | HWBM LayerNorm closed form of the final stage and the carrier-annihilating head |
 | [hwbm_meter.py](files/tools/hwbm/hwbm_meter.py.md) | python | 185 lines | HWBM meter adapter (versioned, RC-10; API_CONTRACT.md section 16; design D section 14). |
 | [hwbm_oracle.py](files/tools/hwbm/hwbm_oracle.py.md) | python | 321 lines | HWBM oracle quantities: cell marginal, Fourier moments, max-ent eta, I-projection, polygon cap, |
 | [hwbm_placebo.py](files/tools/hwbm/hwbm_placebo.py.md) | python | 58 lines | HWBM placebo planes: rank-two frames orthogonal to the carrier and the matched-length arms |
 | [hwbm_probes.py](files/tools/hwbm/hwbm_probes.py.md) | python | 173 lines | HWBM probes: contiguous CAL folds, ridge with CV over the registered grid, projections of the |
-| [hwbm_real.py](files/tools/hwbm/hwbm_real.py.md) | python | 337 lines | HWBM real-root env (job 0278; design D sections 2, 8, 12; API_CONTRACT.md section 17). |
+| [hwbm_real.py](files/tools/hwbm/hwbm_real.py.md) | python | 331 lines | HWBM real-root env (job 0278; design D sections 2, 8, 12; API_CONTRACT.md section 17). |
 | [hwbm_registry.py](files/tools/hwbm/hwbm_registry.py.md) | python | 288 lines | HWBM registry adapter: own-draw projection, the frozen folder inventory, the sources override |
-| [hwbm_support.py](files/tools/hwbm/hwbm_support.py.md) | python | 96 lines | HWBM support screen: N2 references per arm, the exact-fraction cap and the per-arm gate |
+| [hwbm_support.py](files/tools/hwbm/hwbm_support.py.md) | python | 114 lines | HWBM support screen: N2 references per arm, the exact-fraction cap and the per-arm gate |
 | `registry_inventory.json` | json | 402 lines |  |
 
 ## tools/hws/

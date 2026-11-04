@@ -61,9 +61,9 @@
 
 - [tests/hwbm/test_b_lineage.py](../../tests/hwbm/test_b_lineage.py.md) (line 16, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 23, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 33, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 37, import)
-- [tools/hwbm/hwbm_real.py](hwbm_real.py.md) (line 27, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 30, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 42, import)
+- [tools/hwbm/hwbm_real.py](hwbm_real.py.md) (line 28, import)
 
 ## Top-level constants
 

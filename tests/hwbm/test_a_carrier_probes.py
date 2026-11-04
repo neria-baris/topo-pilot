@@ -4,6 +4,10 @@ from __future__ import annotations  # noqa: I001
 
 import numpy as np
 import pytest
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_a_common import hb, raises_gate
 
 

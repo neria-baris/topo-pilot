@@ -39,9 +39,12 @@ def test_known_ks_cases_pass_and_are_computed(case):
     kc = known.make_ks(case, rng(11), 2048)
     res = known.run_known_case(kc)
     assert res["pass"] is True, res
-    assert res["observed"] == res["expected"] == kc.expected or case not in EXPECTED_KS
+    # documented shape: observed is the sorted label list the pipeline computed; expected is the
+    # required outcome string "+".join(required labels) (hwbm_known.make_ks)
+    assert res["expected"] == kc.expected
+    assert set(kc.expected.split("+")) - {"NONE"} <= set(res["observed"])
     if case in EXPECTED_KS:
-        assert EXPECTED_KS[case] in str(res["observed"])
+        assert EXPECTED_KS[case] in res["observed"]
 
 
 @pytest.mark.parametrize("case", KI)

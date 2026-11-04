@@ -89,5 +89,8 @@ def intervention_rows(a, carrier, c, w32, ref, kappa, frames, logits_fn, head, f
     interv = {"p_plus": soft(ap), "p_nat": soft(a), "p_minus": soft(am), "q_plus": ref["q_plus"],
               "q_minus": ref["q_minus"], "mask": mask, "p_pl_plus": np.array(ppl),
               "p_pl_minus": np.array(pmi)}
+    a_p = iv.placebo_effects(interv["p_pl_plus"], interv["p_pl_minus"],
+                             np.nan_to_num(ref["q_plus"] - ref["q_minus"]), mask)
     return {"interv": interv, "support": gate, "fallback_rate": rate,
+            "max_placebo": float(np.nanmax(a_p)) if mask.any() else float("nan"),
             "degenerate": pl.placebo_degenerate(rate)}

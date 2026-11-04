@@ -313,3 +313,13 @@ def ref_softmax(z):
 def ref_entropy(p):
     p = M(p)
     return -mp.fsum(v * mp.log(v) for v in p if v > 0)
+
+
+def errs(got, ref) -> np.ndarray:
+    """Elementwise |float64 - reference| as a float array (inf where a finite value meets nan)."""
+    got = np.asarray(got, dtype=np.float64)
+    ref = np.asarray(ref, dtype=object)
+    out = np.zeros(ref.shape)
+    for i, r in np.ndenumerate(ref):
+        out[i] = float("inf") if mp.isnan(r) else float(abs(mp.mpf(float(got[i])) - r))
+    return out

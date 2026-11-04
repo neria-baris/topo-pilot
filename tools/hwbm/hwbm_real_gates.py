@@ -44,10 +44,6 @@ class RealGates:
         release, nothing reconstructed from the store or the attempt suffix."""
         return rl.load_registry(self.ctx.store, self.ctx.release, which)
 
-    def reg_sha(self, version) -> str:
-        """sha256 of the manifest this stage just built (the path the stage record carries)."""
-        return self.r.registry_ref(version)["sha256"]
-
     # ------------------------------------------------------------------ E1 gates
     def g0(self):
         toks = [str(v) for v in (*cfg.MASTERS.values(), *range(640201, 640221),
@@ -117,7 +113,8 @@ class RealGates:
     def rel(self):
         import os
 
-        return gt.rel_gate(self.ctx.release, self.ctx.worker_session, self.reg_sha("K-REG2"),
+        return gt.rel_gate(self.ctx.release, self.ctx.worker_session,
+                           self.r.registry_ref("K-REG2"), self.ctx.store,
                            os.environ.get("WORKER_SESSION"))
 
     def table(self) -> dict:

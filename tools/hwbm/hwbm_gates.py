@@ -27,7 +27,6 @@ from c1_records import C1GateFailure
 MISSING = "FAIL_TECHNICAL"
 LINEAGE, ORACLE = "FAIL_TECHNICAL/LINEAGE", "FAIL_TECHNICAL/ORACLE"
 AUTH, CHART = "INCONCLUSIVE/AUTHORITY", "INCONCLUSIVE/CHART_UNAVAILABLE"
-REF_ROWS = 64  # Decimal reference rows per role (lowest sequence IDs); precision 80 digits
 EXT_CAP = Fraction(1, 10**4)  # k4b_config.CAP: extension certificate (design line 147)
 RISK_CAP = Fraction(1, 100)
 # Registered order (design lines 141-163). REG1 is the ID_REG1 stage; REL is the REL stage.
@@ -143,7 +142,7 @@ def maps_sha256() -> str:
     return h.hexdigest()
 
 
-def decimal_reference_q(T, E, pi, canon, k: int = REF_ROWS) -> np.ndarray:
+def decimal_reference_q(T, E, pi, canon, k: int = cfg.REF_ROWS) -> np.ndarray:
     """Decimal (80 digits, c1_oracle.decimal_reference, exact Decimal(float) inputs) predictive
     rows q32 for the first k rows, as float64: the ORC / T-PRE reference set."""
     import c1_oracle
@@ -154,7 +153,7 @@ def decimal_reference_q(T, E, pi, canon, k: int = REF_ROWS) -> np.ndarray:
 
 
 def oracle_with_reference(T, E, pi, canon) -> tuple:
-    """(q for all rows, Decimal reference q for the first REF_ROWS rows)."""
+    """(q for all rows, Decimal reference q for the first cfg.REF_ROWS rows)."""
     return orc.oracle_rows(T, E, pi, canon)["q"], decimal_reference_q(T, E, pi, canon)
 
 
@@ -240,18 +239,21 @@ def sup_e1(proc: dict, key: str, k, cal: dict, val: dict, carrier) -> dict:
     return out if g["status"] == "PASS" else dict(out, _outcome=g["status"])
 
 
-def rel_gate(release: dict, worker_session: str, reg2_sha: str, live_session=None) -> dict:
-    """REL: coordinator ACCEPT; the release binds N* (a TEST rung), the REG2 sha256 and the worker
-    session. Anything absent is INCONCLUSIVE/AUTHORITY and no TEST row is drawn."""
+def rel_gate(release: dict, worker_session: str, built: dict, store, live_session=None) -> dict:
+    """REL validates release A only (the coordinator makes release B from this stage's record):
+    ACCEPT, N* a TEST rung, the worker session; and the K-REG2 manifest this stage built must
+    still be at its recorded path and re-hash to its recorded sha256. Anything else is
+    INCONCLUSIVE/AUTHORITY and no TEST row is drawn."""
     if not release.get("accept"):
         raise C1GateFailure(AUTH, "REL: coordinator ACCEPT absent")
-    rl.validate(release, "REL")
+    rl.validate(release, "E1")
     if release.get("N") not in cfg.TEST_RUNGS:
         raise C1GateFailure(AUTH, f"REL: N* {release.get('N')!r} is not a registered rung")
-    if not reg2_sha or release.get("kreg2_sha256") != reg2_sha:
-        raise C1GateFailure(AUTH, "REL: release does not bind this K-REG2 sha256")
     if not worker_session or release.get("worker_session") != worker_session:
         raise C1GateFailure(AUTH, "REL: release does not bind the worker session")
     if live_session and live_session != worker_session:
         raise C1GateFailure(AUTH, "REL: running session differs from the bound worker session")
-    return {"n_star": release["N"], "kreg2_sha256": reg2_sha}
+    f = Path(store) / str(built.get("path", ""))
+    if built.get("version") != "K-REG2" or not f.is_file() or _sha(f) != built.get("sha256"):
+        raise C1GateFailure(AUTH, "REL: built K-REG2 manifest differs from its stage record")
+    return {"n_star": release["N"], "kreg2_path": built["path"], "kreg2_sha256": built["sha256"]}

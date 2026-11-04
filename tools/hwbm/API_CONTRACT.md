@@ -428,3 +428,4 @@ Tests live in `tests/hwbm/`, `test_a_*.py` and `test_b_*.py`; neither author see
 - The O record (`oracle_stats.json`) carries `maps_sha256` per world; `ORC` and `T-PRE` require the recomputed oracle maps digest to equal it.
 - Parent stores are opened with `hwbm_readonly.readonly_store`; process builders run through `check_process`: an absent, incomplete or altered spec is `FAIL_TECHNICAL/IDENTITY`, and no write reaches a parent store.
 - `kc_r` and `kr3` live in `hwbm_kcr` (re-exported by `hwbm_known`); stage records and the gate log live in `hwbm_records` (re-exported by `hwbm_jobs`).
+- (job 0282) REL validates release A only; it builds K-REG2, writes `registry_ref` into its stage record, and the gate re-hashes the built manifest against that record. The coordinator makes release B (`kreg2_path`, `kreg2_sha256`) from REL's stage record; H2F and E2 verify those. `REF_ROWS = 64` (config): the Decimal reference set is the 64 lowest-ID rows per role.

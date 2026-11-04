@@ -49,6 +49,7 @@ N_FOLDS: Final = 5
 ROWS: Final = {"oracle_fit": 8192, "oracle_feas": 8192, "cal": 8192, "val": 4096,
                "test_unit": 8192}
 TEST_RUNGS: Final = (8192, 16384, 32768)
+REF_ROWS: Final = 64  # Decimal reference rows per role: the 64 lowest sequence IDs (80 digits)
 B_END: Final = 20000
 B_VAL: Final = 2000
 B_ORC: Final = 20000

@@ -143,13 +143,18 @@ def _o_gates_from(store) -> dict:
             "O-6": g["O-6"]}
 
 
-def run_chain(job: str, scenario: int, store: Path, sigma: float = 2.5) -> dict:
-    """O -> E1 -> E2 with the actual stage driver; endpoints computed."""
+CHAIN = ("O", "E1", "REL", "E2", "EXPORT")  # the scenario-dependent stages
+FULL = ("JB1", "O", "JB2", "KC", "ID_REG1", "E1", "REL", "E2", "EXPORT")  # D section 14 order
+
+
+def run_chain(job: str, scenario: int, store: Path, sigma: float = 2.5, stages=CHAIN) -> dict:
+    """The stages (default O -> E1 -> REL -> E2 -> export) with the actual stage driver;
+    endpoints computed. The dry registry is the env stub: no registry is built or read."""
     env = dry_env(scenario, sigma)
     if scenario == 6:
         env["rows"] = {"cal": N["cal"], "val": 50}
     out = {"scenario": scenario, "stages": {}}
-    for stage in ("O", "E1", "E2"):
+    for stage in stages:
         if stage == "E2":
             env["o_gates"] = lambda tag: (dict(_o_gates_from(store), **{"O-4": False})
                                           if scenario == 9 else _o_gates_from(store))
@@ -165,10 +170,10 @@ def _flags(store) -> dict:
     return {f.name: json.loads(f.read_text("utf-8")) for f in sorted(d.glob("outcome_*.json"))}
 
 
-def _scenario_chain(job, s, root) -> dict:
+def _scenario_chain(job, s, root, full=False) -> dict:
     store = root / f"s{s}"
     store.mkdir()
-    run_chain(job, s, store)
+    run_chain(job, s, store, stages=FULL if full and s == 1 else CHAIN)
     need = SCEN[s][1]
     outs = _flags(store)
     got = {n: {k for k, v in o["flags"].items() if v} for n, o in outs.items()}
@@ -261,7 +266,7 @@ def _s11(job, root):
     return {"outcome": cls, "pass": bool(ok)}
 
 
-def run_dry(job_id: str, scenario, scratch_root: Path, rng_master: int) -> dict:
+def run_dry(job_id: str, scenario, scratch_root: Path, rng_master: int, full: bool = False) -> dict:
     if int(rng_master) != cfg.MASTERS["dry"]:
         raise C1GateFailure("INVALID", f"dry master must be {cfg.MASTERS['dry']}")
     root = Path(scratch_root) / f"hwbm-dry-{job_id}"
@@ -271,7 +276,7 @@ def run_dry(job_id: str, scenario, scratch_root: Path, rng_master: int) -> dict:
     res = {}
     try:
         for s in todo:
-            res[s] = fns[s](job_id, root) if s in fns else _scenario_chain(job_id, s, root)
+            res[s] = fns[s](job_id, root) if s in fns else _scenario_chain(job_id, s, root, full)
     finally:
         if scenario != "all" and len(todo) == 1 and todo[0] in res:
             res[todo[0]]["root"] = str(root)

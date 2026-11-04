@@ -198,7 +198,7 @@ def _s7(job, root):
     table = root / "table.json"
     table.write_text(json.dumps({"root": ["known"], "scratch": []}), "utf-8")
     env = {"worlds": (TAG,), "identity": lambda t: True,
-           "registry": lambda v: reg.inventory_table(r, r / "none", table) and {"status": "PASS"}}
+           "registry": lambda v: reg.inventory_check(r, r / "none", table) and {"status": "PASS"}}
     store = root / "s7"
     store.mkdir()
     first = jobs.run_stage(_ctx(job, "ID_REG1", store), env)

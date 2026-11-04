@@ -105,7 +105,7 @@ def make_limiter(op_marker, disk=k4b_meter_bind.disk_reason, legacy=None, clock=
     return k4b_meter_bind.make_limiter(op_marker, disk=disk, legacy=legacy, clock=clock)
 
 
-def child_env(job, base=None, store=STORE_TEMP) -> dict:
+def child_env(job, store, base=None) -> dict:
     env = dict(os.environ if base is None else base)
     tmp = f"{str(store).replace(chr(92), '/')}/tmp-{job}"
     env.update(TEMP=tmp, TMP=tmp, TMPDIR=tmp)

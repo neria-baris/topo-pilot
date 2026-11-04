@@ -168,9 +168,9 @@ def open_sealed(out: Path, endpoint_done: bool) -> dict:
 
 
 # ------------------------------------------------------------------------------------ NUM-CERT
-def load_num_cert(path: Path | None = None) -> dict:
+def load_num_cert(path: Path) -> dict:
     """The NUM-CERT table {"eps": {stat: bound}} written by J-B1; values are never invented."""
-    p = Path(path) if path is not None else NUM_CERT_PATH
+    p = Path(path)
     if not p.is_file():
         raise C1GateFailure("INCONCLUSIVE/NUMERICAL", f"NUM-CERT table {p.name} absent")
     return json.loads(p.read_text(encoding="utf-8"))
@@ -179,7 +179,7 @@ def load_num_cert(path: Path | None = None) -> dict:
 def eps_for(stat_name: str, ctx: dict) -> float:
     """Certified bound of a statistic; ctx = {"table": loaded table or None}."""
     table = ctx.get("table") if ctx else None
-    table = table if table is not None else load_num_cert()
+    table = table if table is not None else load_num_cert(NUM_CERT_PATH)
     eps = table.get("eps", {})
     if stat_name not in eps or not np.isfinite(eps[stat_name]):
         fam = est.ESTIMANDS[stat_name].family if stat_name in est.ESTIMANDS else "unknown"

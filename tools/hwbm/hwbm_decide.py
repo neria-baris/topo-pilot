@@ -152,7 +152,8 @@ def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> di
     kap = "representation" not in dis
     lo_r = kap and _lo(stats, "G_R", M) and _lo(stats, "G_RC", M)
     f = dict(flags0)
-    f["moment_compatible"] = bool(_up(stats, "E1", cfg.ADEQ) and cfid and lo_r and form != PRECISION)
+    f["moment_compatible"] = bool(
+        _up(stats, "E1", cfg.ADEQ) and cfid and lo_r and form != PRECISION)
     f["precision_parameter_compatible"] = bool(_up(stats, "E_prec", cfg.ADEQ) and form == PRECISION
                                                and cfid and lo_r)
     f["radial_belief_information"] = bool(kap and _lo(stats, "G_RC", M)

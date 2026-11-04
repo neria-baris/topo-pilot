@@ -91,15 +91,17 @@ def test_cf_adapter_adds_the_extension_certificate_to_chart_fidelity(tmp_path, m
     gt = hb("hwbm_gates")
     monkeypatch.setattr(env, "chart_fidelity", lambda *a: {"fidelity": 0.97, "resultant": 0.01})
     monkeypatch.setattr(env, "ids", lambda *a: np.arange(4))
-    monkeypatch.setattr(env, "extension", lambda *a: "ext")
+    rows = []
+    monkeypatch.setattr(env, "extension", lambda *a: rows.append(a[-1]) or "ext")
     monkeypatch.setattr(env, "proc", lambda tag: {"raw": "raw"})
     got = {}
-    monkeypatch.setattr(gt, "extension_certificate", lambda raw, canon, ext:
-                        got.update(raw=raw, ext=ext) or {"extension_max_B": 0.0})
+    monkeypatch.setattr(gt, "extension_certificate", lambda raw, canon, ext, cache=None:
+                        got.update(raw=raw, ext=ext, n=len(canon)) or {"extension_max_B": 0.0})
     sets = {"val": {"md": {"a": 0}, "canon": np.zeros((800, 32))}}
     out = g.cf("lo", 4, sets)
     assert out["fidelity"] == 0.97 and out["extension_max_B"] == 0.0
-    assert got == {"raw": "raw", "ext": "ext"}
+    assert got == {"raw": "raw", "ext": "ext", "n": 800}  # all VAL rows, not the PANEL
+    assert rows == [800]
 
 
 @pytest.mark.parametrize("ok", [True, False])

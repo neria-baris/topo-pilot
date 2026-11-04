@@ -8,6 +8,7 @@ import dataclasses
 import hashlib
 import json
 import sys
+import tempfile
 from fractions import Fraction
 from pathlib import Path
 
@@ -117,7 +118,14 @@ def _g0_release(tmp_path):
         f = tmp_path / f"add{n}.md"
         f.write_bytes(f"addendum {n}".encode())
         add[n] = {"path": str(f), "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
-    return {"addenda": add, "freeze_sha256": "ab" * 32, "protocol_sha256": "cd" * 32}
+    fz = tmp_path / "FREEZE.json"
+    fz.write_bytes(b"freeze")
+    return {"schema": "hwbm-release-v1", "addenda": add, "freeze_path": str(fz),
+            "freeze_sha256": hashlib.sha256(b"freeze").hexdigest(), "protocol_sha256": "cd" * 32,
+            "kreg1_path": "registry/K-REG1.json", "kreg1_sha256": "11" * 32,
+            "kreg1_certificate": "cert", "worker_session": "s1", "attempt_suffix": "",
+            "kreg2_path": "registry/K-REG2.json", "kreg2_sha256": "aa" * 32,
+            "accept": True, "N": 8192}
 
 
 def test_g0_passes_and_refuses_each_authority_defect(tmp_path):
@@ -125,7 +133,7 @@ def test_g0_passes_and_refuses_each_authority_defect(tmp_path):
     rel, store = _g0_release(tmp_path), tmp_path / "hwsg-store"
     store.mkdir()
     (store / "OPERATION_ACTIVE.json").write_text('{"stage": "REG2", "state": "idle"}')
-    assert gt.g0(rel, [store], [])["freeze_sha256"] == "ab" * 32
+    assert gt.g0(rel, [store], [])["freeze_sha256"] == rel["freeze_sha256"]
     bad = json.loads(json.dumps(rel))
     bad["addenda"]["43"]["sha256"] = "0" * 64
     for release, stores, hits in ((bad, [store], []), ({**rel, "freeze_sha256": ""}, [store], []),
@@ -296,12 +304,30 @@ def test_sup_e1_reports_a_failing_dose_arm_as_support_outcome_without_stopping(m
 
 def test_rel_gate_binds_accept_rung_reg2_sha_and_worker_session():
     gt = hb("hwbm_gates")
-    rel = {"accept": True, "N": 8192, "reg2_sha256": "aa", "worker_session": "s1"}
-    assert gt.rel_gate(rel, "s1", "aa")["n_star"] == 8192
-    for r, sha, ses, live in ((dict(rel, accept=False), "aa", "s1", None),
-                              (dict(rel, N=4096), "aa", "s1", None),
+    rel = _g0_release(Path(tempfile.mkdtemp()))
+    assert gt.rel_gate(rel, "s1", "aa" * 32)["n_star"] == 8192
+    for r, sha, ses, live in ((dict(rel, accept=False), "aa" * 32, "s1", None),
+                              (dict(rel, N=4096), "aa" * 32, "s1", None),
                               (rel, "bb", "s1", None), (rel, "", "s1", None),
-                              (dict(rel, worker_session=""), "aa", "", None),
-                              (rel, "aa", "s1", "other")):
+                              (dict(rel, worker_session=""), "aa" * 32, "", None),
+                              (rel, "aa" * 32, "s1", "other")):
         with raises_gate("INCONCLUSIVE/AUTHORITY"):
             gt.rel_gate(r, ses, sha, live)
+
+
+def test_extension_certificate_covers_all_rows_and_shares_references_across_models():
+    gt = hb("hwbm_gates")
+    raw = {"T": 0, "E_canon_shared": 0, "pi": 0, "features": 0, "coords": 0}
+    ext = type("E", (), {"phase": np.zeros(700), "supported": np.ones(700, bool)})()
+    calls, cache = [], {}
+
+    class Refs(_Scores):
+        @staticmethod
+        def oracle_moments(*a):
+            calls.append("m")
+            return {32: 0, 4: 0}
+
+    out = [gt.extension_certificate(raw, np.zeros((700, 32)), ext, Refs, _cert(Fraction(1, 10**6)),
+                                    cache) for _ in range(3)]
+    assert calls == ["m"] and out[0]["extension_rows"] == 700  # references built once per world
+    assert out[2]["extension_cpu_s"] >= 0

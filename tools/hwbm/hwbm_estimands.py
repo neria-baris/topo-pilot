@@ -150,11 +150,12 @@ def row_arrays(model_frozen: dict, test_rows: dict) -> dict:
         out["A_rad.num"], out["A_rad.den"] = np.sum(dp * d, axis=1), np.sum(d * d, axis=1)
         pp = np.nan_to_num(iv["p_pl_plus"] - iv["p_pl_minus"])
         out["A_pl.num"] = np.einsum("pnk,nk->pn", pp, d)
-        ent = lambda p: -np.sum(np.where(p > 0, p * np.log(np.where(p > 0, p, 1.0)), 0.0), 1)  # noqa: E731
-        hp, h0, hm = (ent(np.asarray(iv[k])) for k in ("p_plus", "p_nat", "p_minus"))
-        ap, a0, am = (np.asarray(iv[k]).argmax(axis=1) for k in ("p_plus", "p_nat", "p_minus"))
-        out["entropy_agreement.num"] = ((hp < h0) & (h0 < hm) & m).astype(np.float64)
-        out["mode_retention.num"] = ((am == a0) & (a0 == ap) & m).astype(np.float64)
+        import hwbm_numties as nt  # the certified tie band (R-0299-1)
+
+        ent, _a, mode, _b = nt.p_decisions(iv["p_plus"], iv["p_nat"], iv["p_minus"],
+                                            iv.get("dlogit"))
+        out["entropy_agreement.num"] = (ent & m).astype(np.float64)
+        out["mode_retention.num"] = (mode & m).astype(np.float64)
         out["entropy_agreement.den"] = out["mode_retention.den"] = m.astype(np.float64)
         out["coverage"] = m.astype(np.float64)
     bad = [k for k, v in out.items() if not np.all(np.isfinite(v))]

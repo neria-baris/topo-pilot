@@ -47,7 +47,7 @@
 - [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 34, import)
 - [tools/hwbm/hwbm_estimands.py](hwbm_estimands.py.md) (line 19, import)
 - [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 237, import)
-- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 251, import)
+- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 252, import)
 - [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 17, import)
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 25, import)
 

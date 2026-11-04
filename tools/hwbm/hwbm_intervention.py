@@ -52,12 +52,12 @@ def _unique_mode(q: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 def eligibility(q_plus, q_nat, q_minus, kappa, feasible) -> np.ndarray:
+    """Entropy order, unique common mode, kappa > TAU0, decided in the certified tie band
+    (R-0299-1: a margin within 2b of zero is an exact tie; hwbm_numties)."""
+    import hwbm_numties as nt
+
     with np.errstate(invalid="ignore"):
-        hp, h0, hm = (hws_oracle.entropy_rows(np.nan_to_num(q)) for q in (q_plus, q_nat, q_minus))
-        (ap, up), (a0, u0), (am, um) = (_unique_mode(np.nan_to_num(q))
-                                        for q in (q_plus, q_nat, q_minus))
-    return (np.asarray(feasible, dtype=bool) & (hp < h0) & (h0 < hm) & up & u0 & um
-            & (ap == a0) & (a0 == am) & (np.asarray(kappa) > cfg.TAU0))
+        return nt.eligibility_band(q_plus, q_nat, q_minus, kappa, feasible)[0]
 
 
 def coverage(mask: np.ndarray) -> float:
@@ -77,16 +77,20 @@ def _ent(*ps):
     return [hws_oracle.entropy_rows(np.asarray(p)) for p in ps]
 
 
-def entropy_agreement(p_plus, p_nat, p_minus, mask) -> float:
+def entropy_agreement(p_plus, p_nat, p_minus, mask, dlogit=None) -> float:
+    import hwbm_numties as nt  # the certified tie band (R-0299-1)
+
     m = np.asarray(mask, dtype=bool)
-    hp, h0, hm = _ent(p_plus, p_nat, p_minus)
-    return float(np.mean((hp < h0)[m] & (h0 < hm)[m])) if m.any() else float("nan")
+    ent = nt.p_decisions(p_plus, p_nat, p_minus, dlogit)[0]
+    return float(np.mean(ent[m])) if m.any() else float("nan")
 
 
-def mode_retention(p_plus, p_nat, p_minus, mask) -> float:
+def mode_retention(p_plus, p_nat, p_minus, mask, dlogit=None) -> float:
+    import hwbm_numties as nt  # the certified tie band (R-0299-1)
+
     m = np.asarray(mask, dtype=bool)
-    ap, a0, am = (np.asarray(p).argmax(axis=1) for p in (p_plus, p_nat, p_minus))
-    return float(np.mean(((am == a0) & (a0 == ap))[m])) if m.any() else float("nan")
+    mode = nt.p_decisions(p_plus, p_nat, p_minus, dlogit)[2]
+    return float(np.mean(mode[m])) if m.any() else float("nan")
 
 
 def placebo_effects(p_pl_plus, p_pl_minus, d, mask) -> np.ndarray:

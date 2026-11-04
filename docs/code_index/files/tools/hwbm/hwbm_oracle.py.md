@@ -56,7 +56,7 @@
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 29, import)
 - [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 16, import)
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 23, import)
-- [tools/hwbm/hwbm_numbound.py](hwbm_numbound.py.md) (line 202, import)
+- [tools/hwbm/hwbm_numblocks.py](hwbm_numblocks.py.md) (line 84, import)
 - [tools/hwbm/hwbm_probes.py](hwbm_probes.py.md) (line 17, import)
 - [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 18, import)
 

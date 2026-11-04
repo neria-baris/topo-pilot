@@ -69,10 +69,10 @@ def stage_O(ctx, env, log) -> dict:
     run = np.concatenate([nb.theta_o_bound(per, tag) for tag in env["worlds"]])
     eps = np.maximum([env["eps_for"](k) for _ in env["worlds"] for k in O_NAMES], run)
     over = {f"{t}:{k}": float(r) for (t, k), r in zip(
-        [(t, k) for t in env["worlds"] for k in O_NAMES], run) if not r <= nb.limit()}
+        [(t, k) for t in env["worlds"] for k in O_NAMES], run) if not r <= nb.nt.limit_for(k)}
     if over:
         log.add("NUM-CERT", "FAIL", "INCONCLUSIVE/NUMERICAL", scope="all",
-                values={"eps_run_over_limit": over, "limit": nb.limit()})
+                values={"eps_run_over_limit": over, "limit_M_over_100": nb.limit()})
         cfg.fail("INCONCLUSIVE/NUMERICAL", f"stage O: eps_run above M/100 {over}")
     bd = inf.simultaneous_bounds(hat, boot, eps, alpha=0.05)
     res, J, any_ok = {}, len(O_NAMES), False

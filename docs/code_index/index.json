@@ -1,20 +1,20 @@
 {
  "counts": {
   "classes": 358,
-  "code files": 819,
+  "code files": 822,
   "dynamic imports, dynamic expression or unresolved": 56,
   "dynamic imports, internal": 77,
   "dynamic imports, stdlib/external literal": 2,
-  "files indexed": 1241,
-  "functions and methods (incl. tests)": 12270,
+  "files indexed": 1244,
+  "functions and methods (incl. tests)": 12302,
   "import cycles (strongly connected components)": 19,
-  "import statements, external": 1132,
+  "import statements, external": 1136,
   "import statements, internal ambiguous": 6,
-  "import statements, internal resolved": 4385,
+  "import statements, internal resolved": 4397,
   "import statements, internal unresolved": 0,
-  "import statements, standard library": 3788,
-  "internal edges (file to file, with kind and line)": 4480,
-  "python files": 818
+  "import statements, standard library": 3793,
+  "internal edges (file to file, with kind and line)": 4492,
+  "python files": 821
  },
  "cycles": [
   [
@@ -7763,6 +7763,12 @@
    "tests/hwbm/test_a_common.py",
    "import",
    17
+  ],
+  [
+   "tests/hwbm/test_m_near_ties.py",
+   "tests/hwbm/test_a_common.py",
+   "import",
+   16
   ],
   [
    "tests/hwbm/test_numcert_a.py",
@@ -16646,6 +16652,12 @@
   ],
   [
    "tools/hwbm/hwbm_estimands.py",
+   "tools/hwbm/hwbm_numties.py",
+   "import",
+   153
+  ],
+  [
+   "tools/hwbm/hwbm_estimands.py",
    "tools/hwbm/hwbm_probes.py",
    "import",
    19
@@ -16778,6 +16790,12 @@
   ],
   [
    "tools/hwbm/hwbm_inference.py",
+   "tools/hwbm/hwbm_numties.py",
+   "import",
+   251
+  ],
+  [
+   "tools/hwbm/hwbm_inference.py",
    "tools/hwbm/hwbm_oracle.py",
    "import",
    217
@@ -16798,7 +16816,7 @@
    "tools/hwbm/hwbm_inference.py",
    "tools/hwbm/hwbm_probes.py",
    "import",
-   251
+   252
   ],
   [
    "tools/hwbm/hwbm_inference.py",
@@ -16823,6 +16841,24 @@
    "tools/hwbm/hwbm_config.py",
    "import",
    9
+  ],
+  [
+   "tools/hwbm/hwbm_intervention.py",
+   "tools/hwbm/hwbm_numties.py",
+   "import",
+   57
+  ],
+  [
+   "tools/hwbm/hwbm_intervention.py",
+   "tools/hwbm/hwbm_numties.py",
+   "import",
+   81
+  ],
+  [
+   "tools/hwbm/hwbm_intervention.py",
+   "tools/hwbm/hwbm_numties.py",
+   "import",
+   89
   ],
   [
    "tools/hwbm/hwbm_intervention.py",
@@ -17155,6 +17191,18 @@
    27
   ],
   [
+   "tools/hwbm/hwbm_numblocks.py",
+   "tools/hwbm/hwbm_config.py",
+   "import",
+   8
+  ],
+  [
+   "tools/hwbm/hwbm_numblocks.py",
+   "tools/hwbm/hwbm_oracle.py",
+   "import",
+   84
+  ],
+  [
    "tools/hwbm/hwbm_numbound.py",
    "tools/hwbm/hwbm_config.py",
    "import",
@@ -17170,19 +17218,25 @@
    "tools/hwbm/hwbm_numbound.py",
    "tools/hwbm/hwbm_inference.py",
    "import",
-   369
+   310
   ],
   [
    "tools/hwbm/hwbm_numbound.py",
-   "tools/hwbm/hwbm_oracle.py",
+   "tools/hwbm/hwbm_numblocks.py",
    "import",
-   202
+   25
+  ],
+  [
+   "tools/hwbm/hwbm_numbound.py",
+   "tools/hwbm/hwbm_numties.py",
+   "import",
+   23
   ],
   [
    "tools/hwbm/hwbm_numbound.py",
    "tools/hwbm/hwbm_stage_o.py",
    "import",
-   346
+   287
   ],
   [
    "tools/hwbm/hwbm_numcert.py",
@@ -17231,6 +17285,18 @@
    "tools/hwbm/hwbm_support.py",
    "import",
    26
+  ],
+  [
+   "tools/hwbm/hwbm_numties.py",
+   "tools/hwbm/hwbm_config.py",
+   "import",
+   15
+  ],
+  [
+   "tools/hwbm/hwbm_numties.py",
+   "tools/hwbm/hwbm_numblocks.py",
+   "import",
+   19
   ],
   [
    "tools/hwbm/hwbm_oracle.py",
@@ -17728,7 +17794,7 @@
    "tools/hwbm/hwbm_support.py",
    "tools/hwbm/hwbm_intervention.py",
    "import",
-   102
+   108
   ],
   [
    "tools/hwbm/hwbm_support.py",
@@ -17738,7 +17804,7 @@
   ],
   [
    "tools/hwbm/hwbm_support.py",
-   "tools/hwbm/hwbm_placebo.py",
+   "tools/hwbm/hwbm_numties.py",
    "import",
    70
   ],
@@ -17746,7 +17812,13 @@
    "tools/hwbm/hwbm_support.py",
    "tools/hwbm/hwbm_placebo.py",
    "import",
-   103
+   71
+  ],
+  [
+   "tools/hwbm/hwbm_support.py",
+   "tools/hwbm/hwbm_placebo.py",
+   "import",
+   109
   ],
   [
    "tools/hws/hws_driver.py",
@@ -31002,6 +31074,12 @@
    "purpose": "Job 0296 tests: the NUM-CERT run-time a-posteriori bound and the executability limit",
    "sha256": "76080f812d7370d79beedb8911fa34e1b50a66ff9ccf861174923a78a8e2606d"
   },
+  "tests/hwbm/test_m_near_ties.py": {
+   "kind": "python",
+   "lines": 283,
+   "purpose": "Jobs 0299/0300 tests: the certified tie band of the fraction statistics (ruling R-0299-1).",
+   "sha256": "ce6c4ac0c91e7e21d2b2bb2792a797cda04ed8049529308c40871d733aa34154"
+  },
   "tests/hwbm/test_numcert_a.py": {
    "kind": "python",
    "lines": 635,
@@ -32906,9 +32984,9 @@
   },
   "tools/hwbm/hwbm_estimands.py": {
    "kind": "python",
-   "lines": 204,
+   "lines": 205,
    "purpose": "HWBM estimands: per-row losses and the 28-statistic vector Theta (API_CONTRACT.md section 11;",
-   "sha256": "a8db25b580670670dee1d567e008469eb3379e8aa90a26d2fcc012f5e44c1871"
+   "sha256": "202299b0eac139bd2d7a84d80575f9bc38aaf995b5508e4e1282128a856c3275"
   },
   "tools/hwbm/hwbm_freeze.py": {
    "kind": "python",
@@ -32924,15 +33002,15 @@
   },
   "tools/hwbm/hwbm_inference.py": {
    "kind": "python",
-   "lines": 292,
+   "lines": 295,
    "purpose": "HWBM inference: paired bootstrap, simultaneous bounds, the P1 ladder and sealing",
-   "sha256": "0ba4965b427aff7fe84b6f026a72a1c9a1e3925d53f6231c72351542c073d185"
+   "sha256": "887105296a7ee7ab257f28f12f6899e9b9de654ccb5e7ae7923d4b688df85aa2"
   },
   "tools/hwbm/hwbm_intervention.py": {
    "kind": "python",
-   "lines": 120,
+   "lines": 124,
    "purpose": "HWBM intervention: doses, oracle reference, eligibility, A_rad, entropy agreement, mode",
-   "sha256": "c6ab9e69a5b600f3c406ee17a5b76c82d2cd615b56f3ca94b1fb539b40a10d87"
+   "sha256": "039bcfe27224694cfea3e012789c0ad369a155e53aa21b1aab8fdcbc7ea1ade9"
   },
   "tools/hwbm/hwbm_jobs.py": {
    "kind": "python",
@@ -32964,17 +33042,29 @@
    "purpose": "HWBM meter adapter (versioned, RC-10; API_CONTRACT.md section 16; design D section 14).",
    "sha256": "69b100a03dd45f72e1e0563d878ddf38fb5675924f33d2f034fa6858852ebb06"
   },
+  "tools/hwbm/hwbm_numblocks.py": {
+   "kind": "python",
+   "lines": 95,
+   "purpose": "HWBM building-block a-posteriori bounds (split out of hwbm_numbound for the 400-line rule):",
+   "sha256": "5bd4c0ed68f7efe414391c1013c7dec7994ab9234bbbaf04fb3608f445cc5821"
+  },
   "tools/hwbm/hwbm_numbound.py": {
    "kind": "python",
-   "lines": 390,
+   "lines": 332,
    "purpose": "HWBM run-time a-posteriori rounding-error bounds (ruling R-0294-1; design D 7.1 l.119, 8, 8.1).",
-   "sha256": "01c63a011a5d037d51c48fbe6b096d4952c7e9efbb4a158d2b46248f57712fe3"
+   "sha256": "b786d10b105255b8a5bc69a2b91ae46200f11fc80b7e1cd7154854700dcc7d35"
   },
   "tools/hwbm/hwbm_numcert.py": {
    "kind": "python",
    "lines": 115,
    "purpose": "HWBM NUM-CERT (design D section 8 gate table, section 14): the numerical error bound epsilon_j of",
    "sha256": "9d9ba95b626da8ed9a285f9d11e2021a2e4c556b0ea5c8180e6a9b04c9392389"
+  },
+  "tools/hwbm/hwbm_numties.py": {
+   "kind": "python",
+   "lines": 157,
+   "purpose": "HWBM certified tie band of the discrete comparisons (ruling R-0299-1, job 0300).",
+   "sha256": "dc4d5f9f56539812ad2cdaed4cfccfdbeb07b7515318ce9a6c57a91a57bea745"
   },
   "tools/hwbm/hwbm_oracle.py": {
    "kind": "python",
@@ -33040,13 +33130,13 @@
    "kind": "python",
    "lines": 99,
    "purpose": "HWBM stage O driver (split out of hwbm_jobs to keep every module within 400 lines).",
-   "sha256": "8397e2efcf1bd5d6030adbe34fb831a3e9597095831c065634730154c2c5794b"
+   "sha256": "16649de5414196473da58f581050e5280516831c7c5137c75b4b12fe8d34aca0"
   },
   "tools/hwbm/hwbm_support.py": {
    "kind": "python",
-   "lines": 114,
+   "lines": 120,
    "purpose": "HWBM support screen: N2 references per arm, the exact-fraction cap and the per-arm gate",
-   "sha256": "adc500538ef5534b97c09297fbe75ad1f263a00c961b70f5156f9118dafbd5d0"
+   "sha256": "4e488b774a468e5c1eadd25aeee769ad2f0f9f648617be7c3b30a1bfb22df0c4"
   },
   "tools/hwbm/registry_inventory.json": {
    "kind": "json",
@@ -137674,6 +137764,290 @@
      ],
      "expr": "str(Path(__file__).resolve().parent)",
      "line": 16
+    }
+   ]
+  },
+  "tests/hwbm/test_m_near_ties.py": {
+   "constants": [
+    "FR"
+   ],
+   "doc": "Jobs 0299/0300 tests: the certified tie band of the fraction statistics (ruling R-0299-1).\nExact ties of exact operands are decided as exact arithmetic decides them (strict inequality\nfalse, lowest index) and never counted; only ambiguous rows (|m^| in (b, 3b]) enter eps_run; the\nfraction statistics are executable up to M (1 % ambiguous rows); ambiguous eligibility rows\npropagate into A_rad and A_rad - mean A_p.",
+   "doc1": "Jobs 0299/0300 tests: the certified tie band of the fraction statistics (ruling R-0299-1).",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
+     "module": "",
+     "names": [
+      "mpmath"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "mpmath"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 13,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 16,
+     "module": "test_a_common",
+     "names": [
+      "hb"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/test_a_common.py"
+     ],
+     "top": "test_a_common"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 25,
+     "kind": "function",
+     "name": "_dir",
+     "qual": "_dir",
+     "sig": "def _dir(rng, n, k, conc)",
+     "start": 23
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 29,
+     "kind": "function",
+     "name": "_H",
+     "qual": "_H",
+     "sig": "def _H(row)",
+     "start": 28
+    },
+    {
+     "decorators": [],
+     "doc": "Exact symmetric ties: p+ a permutation of p0 on even rows, q+ a permutation of q0 on",
+     "end": 45,
+     "kind": "function",
+     "name": "_case",
+     "qual": "_case",
+     "sig": "def _case(seed=5)",
+     "start": 32
+    },
+    {
+     "decorators": [],
+     "doc": "Second-largest entry set to max - factor * b (b = 2 max err): an ambiguous argmax.",
+     "end": 57,
+     "kind": "function",
+     "name": "_plant_mode_gap",
+     "qual": "_plant_mode_gap",
+     "sig": "def _plant_mode_gap(q, rows, factor, err_fn)",
+     "start": 48
+    },
+    {
+     "decorators": [],
+     "doc": "Exact arithmetic on the float operands: strict entropy order, unique argmax.",
+     "end": 72,
+     "kind": "function",
+     "name": "_ref",
+     "qual": "_ref",
+     "sig": "def _ref(pp, p0, pm, qp, q0, qm, tau, kappa)",
+     "start": 60
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 94,
+     "kind": "function",
+     "name": "_run",
+     "qual": "_run",
+     "sig": "def _run(arrs, with_amb=True)",
+     "start": 75
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 105,
+     "kind": "test",
+     "name": "test_exact_symmetric_ties_are_decided_exactly_and_executable",
+     "qual": "test_exact_symmetric_ties_are_decided_exactly_and_executable",
+     "sig": "def test_exact_symmetric_ties_are_decided_exactly_and_executable()",
+     "start": 97
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 121,
+     "kind": "test",
+     "name": "test_planted_ambiguous_rows_counted_and_covered",
+     "qual": "test_planted_ambiguous_rows_counted_and_covered",
+     "sig": "def test_planted_ambiguous_rows_counted_and_covered()",
+     "start": 108
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 134,
+     "kind": "test",
+     "name": "test_one_percent_or_more_ambiguous_is_not_executable",
+     "qual": "test_one_percent_or_more_ambiguous_is_not_executable",
+     "sig": "def test_one_percent_or_more_ambiguous_is_not_executable()",
+     "start": 124
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 151,
+     "kind": "test",
+     "name": "test_eligibility_ambiguity_propagates_into_a_rad",
+     "qual": "test_eligibility_ambiguity_propagates_into_a_rad",
+     "sig": "def test_eligibility_ambiguity_propagates_into_a_rad()",
+     "start": 137
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 166,
+     "kind": "test",
+     "name": "test_band_primitives",
+     "qual": "test_band_primitives",
+     "sig": "def test_band_primitives()",
+     "start": 154
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 177,
+     "kind": "test",
+     "name": "test_kappa_e_ambiguous_rows_reach_theta_o_bound",
+     "qual": "test_kappa_e_ambiguous_rows_reach_theta_o_bound",
+     "sig": "def test_kappa_e_ambiguous_rows_reach_theta_o_bound()",
+     "start": 169
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 186,
+     "kind": "test",
+     "name": "test_logit_discrepancy_enlarges_dp",
+     "qual": "test_logit_discrepancy_enlarges_dp",
+     "sig": "def test_logit_discrepancy_enlarges_dp()",
+     "start": 181
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 214,
+     "kind": "test",
+     "name": "test_near_tie_1e10_with_1e9_discrepancy_is_never_silently_decided",
+     "qual": "test_near_tie_1e10_with_1e9_discrepancy_is_never_silently_decided",
+     "sig": "def test_near_tie_1e10_with_1e9_discrepancy_is_never_silently_decided()",
+     "start": 189
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 240,
+     "kind": "test",
+     "name": "test_dlogit_reaches_row_arrays_and_eps",
+     "qual": "test_dlogit_reaches_row_arrays_and_eps",
+     "sig": "def test_dlogit_reaches_row_arrays_and_eps()",
+     "start": 217
+    },
+    {
+     "decorators": [],
+     "doc": "Job 0301 finding: the A_rad toggle term of an ambiguous row that the mask currently",
+     "end": 267,
+     "kind": "test",
+     "name": "test_excluded_ambiguous_row_with_large_term_is_seen",
+     "qual": "test_excluded_ambiguous_row_with_large_term_is_seen",
+     "sig": "def test_excluded_ambiguous_row_with_large_term_is_seen()",
+     "start": 243
+    },
+    {
+     "decorators": [],
+     "doc": "Small D: removing/adding the ambiguous rows moves D a lot; the first-order k*term/D",
+     "end": 283,
+     "kind": "test",
+     "name": "test_exact_toggle_bound_small_denominator",
+     "qual": "test_exact_toggle_bound_small_denominator",
+     "sig": "def test_exact_toggle_bound_small_denominator()",
+     "start": 270
+    }
+   ],
+   "syspath": [
+    {
+     "dirs": [
+      "tests/hwbm"
+     ],
+     "expr": "str(Path(__file__).resolve().parent)",
+     "line": 15
     }
    ]
   },
@@ -246161,6 +246535,23 @@
       "tools/c1prime/c1_records.py"
      ],
      "top": "c1_records"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": true,
+     "level": 0,
+     "line": 153,
+     "module": "",
+     "names": [
+      "hwbm_numties"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numties.py"
+     ],
+     "top": "hwbm_numties"
     }
    ],
    "symbols": [
@@ -246259,7 +246650,7 @@
     {
      "decorators": [],
      "doc": "Per-row arrays from which every statistic is a function of means. model_frozen:",
-     "end": 163,
+     "end": 164,
      "kind": "function",
      "name": "row_arrays",
      "qual": "row_arrays",
@@ -246269,42 +246660,42 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 168,
+     "end": 169,
      "kind": "function",
      "name": "_sel",
      "qual": "_sel",
      "sig": "def _sel(x, idx)",
-     "start": 166
+     "start": 167
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 173,
+     "end": 174,
      "kind": "function",
      "name": "_ratio",
      "qual": "_ratio",
      "sig": "def _ratio(num, den, idx) -> float",
-     "start": 171
+     "start": 172
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 188,
+     "end": 189,
      "kind": "function",
      "name": "_stat",
      "qual": "_stat",
      "sig": "def _stat(s: EstimandSpec, rows: dict, V: dict, idx) -> float",
-     "start": 176
+     "start": 177
     },
     {
      "decorators": [],
      "doc": "The 28 statistics, in the fixed order of ESTIMANDS, on all rows (idx None) or the rows",
-     "end": 204,
+     "end": 205,
      "kind": "function",
      "name": "theta_from_rows",
      "qual": "theta_from_rows",
      "sig": "def theta_from_rows(rows: dict, V: dict, idx) -> np.ndarray",
-     "start": 191
+     "start": 192
     }
    ],
    "syspath": []
@@ -247365,6 +247756,23 @@
      "line": 251,
      "module": "",
      "names": [
+      "hwbm_numties"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numties.py"
+     ],
+     "top": "hwbm_numties"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": true,
+     "level": 0,
+     "line": 252,
+     "module": "",
+     "names": [
       "hwbm_probes"
      ],
      "status": "internal",
@@ -247590,7 +247998,7 @@
     {
      "decorators": [],
      "doc": "Per-row arrays of the stage-O statistics (maps fitted on oracle-fit, scored on oracle-feas):",
-     "end": 292,
+     "end": 295,
      "kind": "function",
      "name": "oracle_stage_rows",
      "qual": "oracle_stage_rows",
@@ -247723,6 +248131,57 @@
       "tools/c1prime/c1_records.py"
      ],
      "top": "c1_records"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": true,
+     "level": 0,
+     "line": 57,
+     "module": "",
+     "names": [
+      "hwbm_numties"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numties.py"
+     ],
+     "top": "hwbm_numties"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": true,
+     "level": 0,
+     "line": 81,
+     "module": "",
+     "names": [
+      "hwbm_numties"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numties.py"
+     ],
+     "top": "hwbm_numties"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": true,
+     "level": 0,
+     "line": 89,
+     "module": "",
+     "names": [
+      "hwbm_numties"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numties.py"
+     ],
+     "top": "hwbm_numties"
     }
    ],
    "symbols": [
@@ -247758,7 +248217,7 @@
     },
     {
      "decorators": [],
-     "doc": "",
+     "doc": "Entropy order, unique common mode, kappa > TAU0, decided in the certified tie band",
      "end": 60,
      "kind": "function",
      "name": "eligibility",
@@ -247799,52 +248258,52 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 83,
+     "end": 85,
      "kind": "function",
      "name": "entropy_agreement",
      "qual": "entropy_agreement",
-     "sig": "def entropy_agreement(p_plus, p_nat, p_minus, mask) -> float",
+     "sig": "def entropy_agreement(p_plus, p_nat, p_minus, mask, dlogit=None) -> float",
      "start": 80
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 89,
+     "end": 93,
      "kind": "function",
      "name": "mode_retention",
      "qual": "mode_retention",
-     "sig": "def mode_retention(p_plus, p_nat, p_minus, mask) -> float",
-     "start": 86
+     "sig": "def mode_retention(p_plus, p_nat, p_minus, mask, dlogit=None) -> float",
+     "start": 88
     },
     {
      "decorators": [],
      "doc": "A_p for p = 1..32 on the primary E; d = q_plus - q_minus [n, 36].",
-     "end": 98,
+     "end": 102,
      "kind": "function",
      "name": "placebo_effects",
      "qual": "placebo_effects",
      "sig": "def placebo_effects(p_pl_plus, p_pl_minus, d, mask) -> np.ndarray",
-     "start": 92
+     "start": 96
     },
     {
      "decorators": [],
      "doc": "Report-only: rotate c by t = 2 arcsin(dose/2) (chord = dose * |c|); returns the states",
-     "end": 110,
+     "end": 114,
      "kind": "function",
      "name": "phase_arm",
      "qual": "phase_arm",
      "sig": "def phase_arm(a, a0, B1, c, dose: float) -> tuple[np.ndarray, np.ndarray]",
-     "start": 101
+     "start": 105
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 120,
+     "end": 124,
      "kind": "function",
      "name": "patched_logits_at",
      "qual": "patched_logits_at",
      "sig": "def patched_logits_at(model64, inputs, site, rep, policy, kind) -> np.ndarray",
-     "start": 113
+     "start": 117
     }
    ],
    "syspath": []
@@ -249844,11 +250303,157 @@
    ],
    "syspath": []
   },
-  "tools/hwbm/hwbm_numbound.py": {
+  "tools/hwbm/hwbm_numblocks.py": {
    "constants": [
     "SAFETY",
     "U"
    ],
+   "doc": "HWBM building-block a-posteriori bounds (split out of hwbm_numbound for the 400-line rule):\nthe constants u, SAFETY, gamma_n, and the LN closed form, logits, LN-mediated logits, softmax and\neta Newton bounds (ruling R-0294-1 point 4). See hwbm_numbound for the model.",
+   "doc1": "HWBM building-block a-posteriori bounds (split out of hwbm_numbound for the 400-line rule):",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "",
+     "names": [
+      "hwbm_config"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_config.py"
+     ],
+     "top": "hwbm_config"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": true,
+     "level": 0,
+     "line": 84,
+     "module": "",
+     "names": [
+      "hwbm_oracle"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_oracle.py"
+     ],
+     "top": "hwbm_oracle"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 19,
+     "kind": "function",
+     "name": "gamma",
+     "qual": "gamma",
+     "sig": "def gamma(n: int) -> float",
+     "start": 17
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 24,
+     "kind": "function",
+     "name": "_2d",
+     "qual": "_2d",
+     "sig": "def _2d(x)",
+     "start": 22
+    },
+    {
+     "decorators": [],
+     "doc": "hwbm_ln.sigma and ln_out: centring (proportional to u |mean| / sigma), sigma, output.",
+     "end": 43,
+     "kind": "function",
+     "name": "ln_bound",
+     "qual": "ln_bound",
+     "sig": "def ln_bound(a, g, beta, eps) -> dict",
+     "start": 27
+    },
+    {
+     "decorators": [],
+     "doc": "hwbm_ln.closed_form_logits: ln_out(a) @ WU^T.",
+     "end": 50,
+     "kind": "function",
+     "name": "logits_bound",
+     "qual": "logits_bound",
+     "sig": "def logits_bound(a, WU, g, beta, eps) -> np.ndarray",
+     "start": 46
+    },
+    {
+     "decorators": [],
+     "doc": "hwbm_ln.ln_mediated_logits: Wp beta + (sigma(a)/sigma(a_pm)) Wp (u - beta).",
+     "end": 67,
+     "kind": "function",
+     "name": "ln_mediated_bound",
+     "qual": "ln_mediated_bound",
+     "sig": "def ln_mediated_bound(Wp, a, a_pm, g, beta, eps) -> np.ndarray",
+     "start": 53
+    },
+    {
+     "decorators": [],
+     "doc": "hwbm_ln.softmax with logits carrying the absolute error dz.",
+     "end": 78,
+     "kind": "function",
+     "name": "softmax_bound",
+     "qual": "softmax_bound",
+     "sig": "def softmax_bound(z, dz=0.0) -> np.ndarray",
+     "start": 70
+    },
+    {
+     "decorators": [],
+     "doc": "eta Newton (hwbm_oracle.max_ent_eta): |eta - eta*| <= ||C^-1|| (|m(eta) - t| + err(m)),",
+     "end": 95,
+     "kind": "function",
+     "name": "eta_bound",
+     "qual": "eta_bound",
+     "sig": "def eta_bound(eta, target) -> np.ndarray",
+     "start": 81
+    }
+   ],
+   "syspath": []
+  },
+  "tools/hwbm/hwbm_numbound.py": {
+   "constants": [],
    "doc": "HWBM run-time a-posteriori rounding-error bounds (ruling R-0294-1; design D 7.1 l.119, 8, 8.1).",
    "doc1": "HWBM run-time a-posteriori rounding-error bounds (ruling R-0294-1; design D 7.1 l.119, 8, 8.1).",
    "dynamic": [],
@@ -249906,10 +250511,27 @@
     {
      "candidates": [],
      "form": "import",
-     "how": "",
+     "how": "same directory",
      "lazy": false,
      "level": 0,
      "line": 23,
+     "module": "",
+     "names": [
+      "hwbm_numties"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numties.py"
+     ],
+     "top": "hwbm_numties"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 24,
      "module": "",
      "names": [
       "numpy"
@@ -249920,20 +250542,27 @@
     },
     {
      "candidates": [],
-     "form": "import",
+     "form": "from",
      "how": "same directory",
-     "lazy": true,
+     "lazy": false,
      "level": 0,
-     "line": 202,
-     "module": "",
+     "line": 25,
+     "module": "hwbm_numblocks",
      "names": [
-      "hwbm_oracle"
+      "SAFETY",
+      "U",
+      "eta_bound",
+      "gamma",
+      "ln_bound",
+      "ln_mediated_bound",
+      "logits_bound",
+      "softmax_bound"
      ],
      "status": "internal",
      "targets": [
-      "tools/hwbm/hwbm_oracle.py"
+      "tools/hwbm/hwbm_numblocks.py"
      ],
-     "top": "hwbm_oracle"
+     "top": "hwbm_numblocks"
     },
     {
      "candidates": [],
@@ -249941,7 +250570,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 346,
+     "line": 287,
      "module": "",
      "names": [
       "hwbm_stage_o"
@@ -249958,7 +250587,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 369,
+     "line": 310,
      "module": "",
      "names": [
       "hwbm_inference"
@@ -249973,293 +250602,233 @@
    "symbols": [
     {
      "decorators": [],
-     "doc": "",
-     "end": 31,
-     "kind": "function",
-     "name": "gamma",
-     "qual": "gamma",
-     "sig": "def gamma(n: int) -> float",
-     "start": 29
-    },
-    {
-     "decorators": [],
      "doc": "The executability limit M/100 (M read from the config).",
-     "end": 36,
+     "end": 39,
      "kind": "function",
      "name": "limit",
      "qual": "limit",
      "sig": "def limit() -> float",
-     "start": 34
+     "start": 37
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 41,
+     "end": 44,
      "kind": "function",
      "name": "_2d",
      "qual": "_2d",
      "sig": "def _2d(x)",
-     "start": 39
+     "start": 42
     },
     {
      "decorators": [],
      "doc": "Ridge prediction F = ((X - mean)/scale) @ W + b (hwbm_probes.predict), map as given.",
-     "end": 49,
+     "end": 52,
      "kind": "function",
      "name": "predict_err",
      "qual": "predict_err",
      "sig": "def predict_err(m, X) -> np.ndarray",
-     "start": 45
+     "start": 48
     },
     {
      "decorators": [],
      "doc": "|predict(m, X_new) - exact ridge prediction| for the map m = fit_ridge(X, Y, m.lam, std):",
-     "end": 71,
+     "end": 74,
      "kind": "function",
      "name": "ridge_fit_err",
      "qual": "ridge_fit_err",
      "sig": "def ridge_fit_err(X, Y, m, X_new) -> np.ndarray",
-     "start": 52
+     "start": 55
     },
     {
      "decorators": [],
      "doc": "F = c @ D^T.",
-     "end": 77,
+     "end": 80,
      "kind": "function",
      "name": "linear_err",
      "qual": "linear_err",
      "sig": "def linear_err(c, D) -> np.ndarray",
-     "start": 74
+     "start": 77
     },
     {
      "decorators": [],
      "doc": "Error after the projection of the prediction (disk for mu_k, simplex for pi, clip for",
-     "end": 91,
+     "end": 94,
      "kind": "function",
      "name": "project_err",
      "qual": "project_err",
      "sig": "def project_err(target: str, F, dF) -> np.ndarray",
-     "start": 80
+     "start": 83
     },
     {
      "decorators": [],
      "doc": "l = sum_k (Y_k - F_k)^2 with F carrying the absolute error dF.",
-     "end": 99,
+     "end": 102,
      "kind": "function",
      "name": "row_loss_err",
      "qual": "row_loss_err",
      "sig": "def row_loss_err(Y, F, dF) -> np.ndarray",
-     "start": 94
+     "start": 97
     },
     {
      "decorators": [],
      "doc": "hwbm_estimands.variance_norm: sum_j var(Y_j) (mean, centring, squares, sums).",
-     "end": 112,
+     "end": 115,
      "kind": "function",
      "name": "variance_norm_err",
      "qual": "variance_norm_err",
      "sig": "def variance_norm_err(Y) -> float",
-     "start": 102
+     "start": 105
     },
     {
      "decorators": [],
      "doc": "Per-row error of loss / V.",
-     "end": 118,
+     "end": 121,
      "kind": "function",
      "name": "norm_loss_err",
      "qual": "norm_loss_err",
      "sig": "def norm_loss_err(loss, dl, v: float, dv: float = 0.0) -> np.ndarray",
-     "start": 115
+     "start": 118
     },
     {
      "decorators": [],
      "doc": "Per-row error of (l_base - l_full) / V: from sum|operands|, not from the result.",
-     "end": 125,
+     "end": 128,
      "kind": "function",
      "name": "increment_err",
      "qual": "increment_err",
      "sig": "def increment_err(lb, dlb, lf, dlf, v: float, dv: float = 0.0) -> np.ndarray",
-     "start": 121
+     "start": 124
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 129,
+     "end": 132,
      "kind": "function",
      "name": "diff_err",
      "qual": "diff_err",
      "sig": "def diff_err(x, dx, y, dy) -> np.ndarray",
-     "start": 128
+     "start": 131
     },
     {
      "decorators": [],
      "doc": "d = q+ - q- (proportional to u max|q| when the operands carry errors).",
-     "end": 135,
+     "end": 138,
      "kind": "function",
      "name": "prob_diff_err",
      "qual": "prob_diff_err",
      "sig": "def prob_diff_err(q_plus, q_minus, dq_plus=0.0, dq_minus=0.0) -> np.ndarray",
-     "start": 132
+     "start": 135
     },
     {
      "decorators": [],
      "doc": "Per-row error of sum_k x_k y_k.",
-     "end": 142,
+     "end": 145,
      "kind": "function",
      "name": "dot_rows_err",
      "qual": "dot_rows_err",
      "sig": "def dot_rows_err(x, dx, y, dy) -> np.ndarray",
-     "start": 138
-    },
-    {
-     "decorators": [],
-     "doc": "hwbm_ln.sigma and ln_out: centring (proportional to u |mean| / sigma), sigma, output.",
-     "end": 161,
-     "kind": "function",
-     "name": "ln_bound",
-     "qual": "ln_bound",
-     "sig": "def ln_bound(a, g, beta, eps) -> dict",
-     "start": 145
-    },
-    {
-     "decorators": [],
-     "doc": "hwbm_ln.closed_form_logits: ln_out(a) @ WU^T.",
-     "end": 168,
-     "kind": "function",
-     "name": "logits_bound",
-     "qual": "logits_bound",
-     "sig": "def logits_bound(a, WU, g, beta, eps) -> np.ndarray",
-     "start": 164
-    },
-    {
-     "decorators": [],
-     "doc": "hwbm_ln.ln_mediated_logits: Wp beta + (sigma(a)/sigma(a_pm)) Wp (u - beta).",
-     "end": 185,
-     "kind": "function",
-     "name": "ln_mediated_bound",
-     "qual": "ln_mediated_bound",
-     "sig": "def ln_mediated_bound(Wp, a, a_pm, g, beta, eps) -> np.ndarray",
-     "start": 171
-    },
-    {
-     "decorators": [],
-     "doc": "hwbm_ln.softmax with logits carrying the absolute error dz.",
-     "end": 196,
-     "kind": "function",
-     "name": "softmax_bound",
-     "qual": "softmax_bound",
-     "sig": "def softmax_bound(z, dz=0.0) -> np.ndarray",
-     "start": 188
-    },
-    {
-     "decorators": [],
-     "doc": "eta Newton (hwbm_oracle.max_ent_eta): |eta - eta*| <= ||C^-1|| (|m(eta) - t| + err(m)),",
-     "end": 213,
-     "kind": "function",
-     "name": "eta_bound",
-     "qual": "eta_bound",
-     "sig": "def eta_bound(eta, target) -> np.ndarray",
-     "start": 199
+     "start": 141
     },
     {
      "decorators": [],
      "doc": "hwbm_intervention.a_rad (sum dp.d / sum d.d over the eligible rows).",
-     "end": 224,
+     "end": 156,
      "kind": "function",
      "name": "a_rad_bound",
      "qual": "a_rad_bound",
      "sig": "def a_rad_bound(p_plus, p_minus, q_plus, q_minus, mask) -> float",
-     "start": 216
+     "start": 148
     },
     {
      "decorators": [],
      "doc": "Per-row absolute errors of hwbm_estimands.row_arrays (same keys), from the frozen maps,",
-     "end": 272,
+     "end": 205,
      "kind": "function",
      "name": "rows_err",
      "qual": "rows_err",
      "sig": "def rows_err(frozen: dict, test_rows: dict, V_err: dict | None = None) -> dict",
-     "start": 228
+     "start": 160
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 278,
+     "end": 211,
      "kind": "function",
      "name": "_sel",
      "qual": "_sel",
      "sig": "def _sel(x, idx)",
-     "start": 276
+     "start": 209
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 283,
+     "end": 216,
      "kind": "function",
      "name": "_err",
      "qual": "_err",
      "sig": "def _err(row_err, key, x, idx)",
-     "start": 281
+     "start": 214
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 296,
+     "end": 229,
      "kind": "function",
      "name": "_ratio",
      "qual": "_ratio",
      "sig": "def _ratio(rows, row_err, name, idx) -> tuple",
-     "start": 286
+     "start": 219
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 300,
+     "end": 233,
      "kind": "function",
      "name": "_mean_bound",
      "qual": "_mean_bound",
      "sig": "def _mean_bound(x, ex) -> float",
-     "start": 299
+     "start": 232
     },
     {
      "decorators": [],
      "doc": "eps_run of the 28 statistics of hwbm_estimands.theta_from_rows (same rows, V, idx), in",
-     "end": 340,
+     "end": 281,
      "kind": "function",
      "name": "theta_bound",
      "qual": "theta_bound",
      "sig": "def theta_bound(rows: dict, V: dict, idx=None, row_err: dict | None = None, V_err: dict | None = None) -> np.ndarray",
-     "start": 303
+     "start": 236
     },
     {
      "decorators": [],
      "doc": "eps_run of the stage-O statistics (hwbm_stage_o.theta_o, O_NAMES order), SAFETY included;",
-     "end": 359,
+     "end": 300,
      "kind": "function",
      "name": "theta_o_bound",
      "qual": "theta_o_bound",
      "sig": "def theta_o_bound(per: dict, tag, idx=None) -> np.ndarray",
-     "start": 343
+     "start": 284
     },
     {
      "decorators": [],
      "doc": "({name: eps_used}, numerical families). eps_used =",
-     "end": 385,
+     "end": 326,
      "kind": "function",
      "name": "scoped_eps",
      "qual": "scoped_eps",
      "sig": "def scoped_eps(env, names, run: dict | None = None) -> tuple",
-     "start": 363
+     "start": 304
     },
     {
      "decorators": [],
-     "doc": "{name: eps_run} of the statistics that are not executable (eps_run > M/100, or nan).",
-     "end": 390,
+     "doc": "{name: eps_run} of the statistics that are not executable: eps_run (or nan) above M/100,",
+     "end": 332,
      "kind": "function",
      "name": "over_limit",
      "qual": "over_limit",
      "sig": "def over_limit(run: dict) -> dict",
-     "start": 388
+     "start": 329
     }
    ],
    "syspath": []
@@ -250516,6 +251085,227 @@
      "qual": "compute",
      "sig": "def compute(model_sets) -> dict",
      "start": 88
+    }
+   ],
+   "syspath": []
+  },
+  "tools/hwbm/hwbm_numties.py": {
+   "constants": [
+    "FRACTIONS",
+    "Q_TABLE_FLOOR"
+   ],
+   "doc": "HWBM certified tie band of the discrete comparisons (ruling R-0299-1, job 0300).",
+   "doc1": "HWBM certified tie band of the discrete comparisons (ruling R-0299-1, job 0300).",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 13,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 15,
+     "module": "",
+     "names": [
+      "hwbm_config"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_config.py"
+     ],
+     "top": "hwbm_config"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 18,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 19,
+     "module": "hwbm_numblocks",
+     "names": [
+      "SAFETY",
+      "gamma",
+      "softmax_bound"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numblocks.py"
+     ],
+     "top": "hwbm_numblocks"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "Softmax bound of p from p itself (z - z_max = log(p / p_max)) with the logit operand error",
+     "end": 34,
+     "kind": "function",
+     "name": "p_err",
+     "qual": "p_err",
+     "sig": "def p_err(p, dlogit=0.0) -> np.ndarray",
+     "start": 25
+    },
+    {
+     "decorators": [],
+     "doc": "q = b T E (non-negative sums: gamma_{2*144+2} q) plus the I-projection table floor.",
+     "end": 40,
+     "kind": "function",
+     "name": "q_err",
+     "qual": "q_err",
+     "sig": "def q_err(q) -> np.ndarray",
+     "start": 37
+    },
+    {
+     "decorators": [],
+     "doc": "H = -sum p log p and its bound: gamma_{K+3} sum|p log p| + sum dp |log p + 1|.",
+     "end": 52,
+     "kind": "function",
+     "name": "entropy_and_err",
+     "qual": "entropy_and_err",
+     "sig": "def entropy_and_err(p, dp=0.0) -> tuple",
+     "start": 43
+    },
+    {
+     "decorators": [],
+     "doc": "(decision of m > 0, ambiguous) under the band.",
+     "end": 58,
+     "kind": "function",
+     "name": "gt_band",
+     "qual": "gt_band",
+     "sig": "def gt_band(mhat, b) -> tuple",
+     "start": 55
+    },
+    {
+     "decorators": [],
+     "doc": "(index: lowest within 2b of the max, unique: tied set of size 1, ambiguous) per row;",
+     "end": 69,
+     "kind": "function",
+     "name": "argmax_band",
+     "qual": "argmax_band",
+     "sig": "def argmax_band(p, dp=0.0) -> tuple",
+     "start": 61
+    },
+    {
+     "decorators": [],
+     "doc": "(H+ < H0 < H-, ambiguous) under the band.",
+     "end": 77,
+     "kind": "function",
+     "name": "entropy_order",
+     "qual": "entropy_order",
+     "sig": "def entropy_order(p_plus, p_nat, p_minus, dps=(0.0, 0.0, 0.0)) -> tuple",
+     "start": 72
+    },
+    {
+     "decorators": [],
+     "doc": "(common banded argmax on the three arms [and unique on each], ambiguous).",
+     "end": 86,
+     "kind": "function",
+     "name": "mode_agree",
+     "qual": "mode_agree",
+     "sig": "def mode_agree(p_plus, p_nat, p_minus, dps=(0.0, 0.0, 0.0), unique=False) -> tuple",
+     "start": 80
+    },
+    {
+     "decorators": [],
+     "doc": "(eligible mask, ambiguous rows) of hwbm_intervention.eligibility; kappa is an exact",
+     "end": 97,
+     "kind": "function",
+     "name": "eligibility_band",
+     "qual": "eligibility_band",
+     "sig": "def eligibility_band(q_plus, q_nat, q_minus, kappa, feasible) -> tuple",
+     "start": 89
+    },
+    {
+     "decorators": [],
+     "doc": "(entropy order, its ambiguity, mode retention, its ambiguity) of the model p arrays with",
+     "end": 106,
+     "kind": "function",
+     "name": "p_decisions",
+     "qual": "p_decisions",
+     "sig": "def p_decisions(p_plus, p_nat, p_minus, dlogit=None) -> tuple",
+     "start": 100
+    },
+    {
+     "decorators": [],
+     "doc": "Per-row errors of the fraction rows of hwbm_estimands.row_arrays: 1 on an ambiguous row,",
+     "end": 119,
+     "kind": "function",
+     "name": "fraction_row_errs",
+     "qual": "fraction_row_errs",
+     "sig": "def fraction_row_errs(iv: dict, safety: float) -> dict",
+     "start": 109
+    },
+    {
+     "decorators": [],
+     "doc": "Per-row A_rad terms computed WITHOUT the eligibility mask (job 0302 fix of the 0301",
+     "end": 131,
+     "kind": "function",
+     "name": "_unmasked_terms",
+     "qual": "_unmasked_terms",
+     "sig": "def _unmasked_terms(iv: dict) -> dict",
+     "start": 122
+    },
+    {
+     "decorators": [],
+     "doc": "Over the ambiguous eligibility rows, whatever their current mask (unmasked terms of",
+     "end": 142,
+     "kind": "function",
+     "name": "a_rad_elig_terms",
+     "qual": "a_rad_elig_terms",
+     "sig": "def a_rad_elig_terms(row_err: dict, sel) -> dict",
+     "start": 134
+    },
+    {
+     "decorators": [],
+     "doc": "Exact bound of |N'/D' - N/D| when k rows toggle (each |num| <= maxnum, den <= maxden):",
+     "end": 150,
+     "kind": "function",
+     "name": "toggle_bound",
+     "qual": "toggle_bound",
+     "sig": "def toggle_bound(k: float, D: float, maxnum: float, maxden: float, theta: float) -> float",
+     "start": 145
+    },
+    {
+     "decorators": [],
+     "doc": "Fraction statistics: M (up to 1 % ambiguous rows); every other statistic: M/100.",
+     "end": 156,
+     "kind": "function",
+     "name": "limit_for",
+     "qual": "limit_for",
+     "sig": "def limit_for(name: str) -> float",
+     "start": 153
     }
    ],
    "syspath": []
@@ -254604,6 +255394,23 @@
      "line": 70,
      "module": "",
      "names": [
+      "hwbm_numties"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numties.py"
+     ],
+     "top": "hwbm_numties"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "same directory",
+     "lazy": true,
+     "level": 0,
+     "line": 71,
+     "module": "",
+     "names": [
       "hwbm_placebo"
      ],
      "status": "internal",
@@ -254618,7 +255425,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 102,
+     "line": 108,
      "module": "",
      "names": [
       "hwbm_intervention"
@@ -254635,7 +255442,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 103,
+     "line": 109,
      "module": "",
      "names": [
       "hwbm_placebo"
@@ -254691,7 +255498,7 @@
     {
      "decorators": [],
      "doc": "Arms, patched-versus-closed-form agreement, the eligible mask, the p arrays for the",
-     "end": 96,
+     "end": 102,
      "kind": "function",
      "name": "intervention_rows",
      "qual": "intervention_rows",
@@ -254701,12 +255508,12 @@
     {
      "decorators": [],
      "doc": "E1 SUP gate on VAL: the same arms and per-arm cap as `intervention_rows`, built from",
-     "end": 114,
+     "end": 120,
      "kind": "function",
      "name": "e1_support",
      "qual": "e1_support",
      "sig": "def e1_support(a, carrier, c, w32, ref, kappa, frames, fit) -> dict",
-     "start": 99
+     "start": 105
     }
    ],
    "syspath": []
@@ -333058,5 +333865,5 @@
    ]
   }
  },
- "sources_digest": "7b424fb43fb20f967c2a2cc89b0bfbec45b962b0e7b010ecef9952edc8b3e732"
+ "sources_digest": "9930959480ddda6731fb73aa42b7004e62c31f977d31948c3ec3baf4e7e146cf"
 }

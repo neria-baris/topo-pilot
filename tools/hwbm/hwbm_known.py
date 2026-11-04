@@ -85,10 +85,6 @@ def _beliefs(rng, n, zeta=0.0, kmax=4.0):
     return {"pi": pi, "mu1": mu[:, 0], "mu2": mu[:, 1], "mu3": mu[:, 2], "eta": eta_c}
 
 
-def _split(rng, n, build):
-    return {"cal": build(rng, n), "tst": build(rng, n)}
-
-
 def _rows(rng, n, code, zeta=0.0, conf=False, kmax=4.0, extra=None):
     b = _beliefs(rng, n, zeta, kmax)
     kap = np.abs(b["mu1"])
@@ -133,8 +129,10 @@ def _cx(d, D):
     return cx
 
 
-def run_pipeline(cal: dict, tst: dict, rng, B: int = 200) -> dict:
-    """Production functions on planted rows -> {"stats", "theta", "V", "classification"}."""
+def run_pipeline(cal: dict, tst: dict, rng, B: int = 200, *, eps=None, interv=None,
+                 gates=None, o_gates=None) -> dict:
+    """Production functions on rows -> {"stats", "theta", "V", "classification"}; eps [28]
+    (NUM-CERT), interv (intervention row arrays) and the gate flags are optional."""
     D = car.fit_D(cal["c"], cal["mu1"])
     Dn = car.fit_D_eta(cal["c"], cal["eta"])
     zmed = float(np.median(np.abs(cal["c"] @ D.T @ np.array([1, 1j]))))
@@ -151,14 +149,16 @@ def run_pipeline(cal: dict, tst: dict, rng, B: int = 200) -> dict:
                 if (s.target, sn) not in maps:
                     maps[(s.target, sn)] = prb.select_and_fit(sc[sn], tc[s.target], plan)
     rows = est.row_arrays({"maps": maps, "D": D, "D_eta": Dn, "V": V},
-                          {"sets": st, "c": tst["c"], "targets": tt})
+                          {"sets": st, "c": tst["c"], "targets": tt, "interv": interv})
     n = len(tst["c"])
     hat = est.theta_from_rows(rows, V, None)
     boot = inf.bootstrap_theta(lambda idx: est.theta_from_rows(rows, V, idx), n, B, rng)
-    bd = inf.simultaneous_bounds(hat, boot, np.zeros_like(hat), alpha=0.05)
+    bd = inf.simultaneous_bounds(hat, boot, np.zeros_like(hat) if eps is None else eps,
+                                 alpha=0.05)
     stats = {nm: {"estimate": float(hat[i]), "lower": float(bd["lower"][i]),
                   "upper": float(bd["upper"][i])} for i, nm in enumerate(est.STAT_ORDER)}
-    cls = dec.classify_model(stats, GATES, O_GATES, {"M": M})
+    cls = dec.classify_model(stats, GATES if gates is None else gates,
+                             O_GATES if o_gates is None else o_gates, {"M": M})
     return {"stats": stats, "theta": hat, "V": V, "classification": cls, "boot": boot,
             "n": n, "flag": bd["flag"]}
 

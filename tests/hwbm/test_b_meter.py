@@ -161,6 +161,12 @@ def test_inherited_rewrite_gives_inf_but_launcher_finite(launcher, monkeypatch):
 
 
 # 3. effective output cap, read at evaluation time
+def _continue(monkeypatch):
+    """The inherited limit_reason classifies the real control mailboxes (an empty list is not a
+    valid input there); these tests are about the output cap, so the control state is CONTINUE."""
+    monkeypatch.setattr(controls, "classify_all", lambda *a, **k: (controls.CONTINUE, "test"))
+
+
 def _limit(args_cpu=math.inf):
     args = argparse.Namespace(max_cpu=args_cpu, max_wall=math.inf, mode="run")
     return meter.limit_reason({"cumulative_cpu_s": 0.0}, 0.0, args, 0.0, 0, [])
@@ -175,6 +181,7 @@ def test_bind_sets_output_cap_16gib_and_memory_cap(launcher):
 
 
 def test_output_cap_boundary_at_evaluation_time(launcher, monkeypatch):
+    _continue(monkeypatch)
     hm.bind("0272-test", TASK, launcher.store, SESSION, 100.0)
     monkeypatch.setattr(meter, "output_bytes", lambda: 5 * GIB)  # over 4 GiB, under 16 GiB
     assert _limit()[0] is None
@@ -190,6 +197,7 @@ def test_output_cap_boundary_at_evaluation_time(launcher, monkeypatch):
 
 
 def test_launcher_main_leaves_16gib_cap_in_force(launcher, monkeypatch):
+    _continue(monkeypatch)
     code, seen = run_main(monkeypatch, launcher, ["--label", "t", "--max-cpu", "9", *CHILD])
     assert code == 0 and meter.OUTPUT_CAP == 16 * GIB
     monkeypatch.setattr(meter, "output_bytes", lambda: 5 * GIB)

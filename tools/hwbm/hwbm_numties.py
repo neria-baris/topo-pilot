@@ -16,18 +16,22 @@ import hwbm_config as cfg  # first: the sys.path convention
 
 # isort: split
 import numpy as np
-from hwbm_numblocks import gamma, softmax_bound
+from hwbm_numblocks import SAFETY, gamma, softmax_bound  # noqa: F401  (SAFETY re-exported)
 
 Q_TABLE_FLOOR = 1e-13  # I-projection operand error where no block exists (NUM-CERT EPS_FLOOR)
 FRACTIONS = ("entropy_agreement", "mode_retention", "coverage", "kappa_E")
 
 
-def p_err(p) -> np.ndarray:
-    """Softmax rounding bound of p from p itself (z - z_max = log(p / p_max))."""
+def p_err(p, dlogit=0.0) -> np.ndarray:
+    """Softmax bound of p from p itself (z - z_max = log(p / p_max)) with the logit operand error
+    dlogit per row (job 0302: SAFETY x the observed |patched - closed-form| discrepancy): the
+    softmax rounding plus p * 2 max|dlogit| (Lipschitz)."""
     p = np.nan_to_num(np.asarray(p, dtype=np.float64))
+    dz = np.broadcast_to(np.asarray(dlogit, dtype=np.float64).reshape(-1, 1)
+                         if np.ndim(dlogit) else np.asarray(dlogit, dtype=np.float64), p.shape)
     with np.errstate(divide="ignore"):
         z = np.where(p > 0, np.log(np.where(p > 0, p, 1.0)), -745.0)
-    return np.where(p > 0, softmax_bound(z), 0.0)
+    return np.where(p > 0, softmax_bound(z, dz), 0.0)
 
 
 def q_err(q) -> np.ndarray:
@@ -93,11 +97,12 @@ def eligibility_band(q_plus, q_nat, q_minus, kappa, feasible) -> tuple:
     return f & ent & mode & (np.asarray(kappa) > cfg.TAU0), f & (a1 | a2)
 
 
-def p_decisions(p_plus, p_nat, p_minus) -> tuple:
+def p_decisions(p_plus, p_nat, p_minus, dlogit=None) -> tuple:
     """(entropy order, its ambiguity, mode retention, its ambiguity) of the model p arrays with
-    their softmax bounds."""
+    their softmax bounds; dlogit [3, n] the per-row logit operand error of each arm (or None)."""
     ps = [np.nan_to_num(np.asarray(p, dtype=np.float64)) for p in (p_plus, p_nat, p_minus)]
-    dps = [p_err(p) for p in ps]
+    dl = (0.0, 0.0, 0.0) if dlogit is None else tuple(np.asarray(dlogit, dtype=np.float64))
+    dps = [p_err(p, d) for p, d in zip(ps, dl)]
     return (*entropy_order(*ps, dps=dps), *mode_agree(*ps, dps=dps))
 
 
@@ -107,21 +112,35 @@ def fraction_row_errs(iv: dict, safety: float) -> dict:
     "elig_amb" (ambiguous eligibility rows) also feeds the A_rad propagation (R-0299-1 d)."""
     m = np.asarray(iv["mask"], dtype=bool)
     el = np.asarray(iv.get("elig_amb", np.zeros(len(m), bool)), dtype=bool)
-    _e, ent, _m, mode = p_decisions(iv["p_plus"], iv["p_nat"], iv["p_minus"])
+    _e, ent, _m, mode = p_decisions(iv["p_plus"], iv["p_nat"], iv["p_minus"], iv.get("dlogit"))
     f = lambda x: x.astype(np.float64) / safety  # noqa: E731
     return {"entropy_agreement.num": f((ent & m) | el), "mode_retention.num": f((mode & m) | el),
             "entropy_agreement.den": f(el), "mode_retention.den": f(el), "coverage": f(el),
-            "elig_amb": el.astype(np.float64)}
+            "elig_amb": el.astype(np.float64), **_unmasked_terms(iv)}
 
 
-def a_rad_elig_terms(rows: dict, sel, theta_a: float, theta_pl: float) -> tuple:
-    """Max |row term| of A_rad and of A_rad - mean A_p over the rows (for one flipped
-    eligibility row): (|num_i| + |theta| den_i) and the same with the placebo rows."""
-    num, den = np.abs(sel(rows["A_rad.num"])), np.abs(sel(rows["A_rad.den"]))
+def _unmasked_terms(iv: dict) -> dict:
+    """Per-row A_rad terms computed WITHOUT the eligibility mask (job 0302 fix of the 0301
+    finding: an ambiguous row currently excluded must contribute its own term)."""
+    d = np.nan_to_num(np.asarray(iv["q_plus"]) - np.asarray(iv["q_minus"]))
+    dp = np.nan_to_num(np.asarray(iv["p_plus"]) - np.asarray(iv["p_minus"]))
+    out = {"elig_num_u": np.abs(np.sum(dp * d, 1)), "elig_den_u": np.sum(d * d, 1)}
+    if "p_pl_plus" in iv:
+        pp = np.nan_to_num(np.asarray(iv["p_pl_plus"]) - np.asarray(iv["p_pl_minus"]))
+        out["elig_pl_u"] = np.abs(np.einsum("pnk,nk->pn", pp, d)).mean(axis=0)
+    return out
+
+
+def a_rad_elig_terms(row_err: dict, sel, theta_a: float, theta_pl: float) -> tuple:
+    """Max row term, over the ambiguous eligibility rows whatever their current mask, of A_rad
+    (|num_i| + |theta| den_i) and of A_rad - mean A_p (adding the mean placebo |num_i| and
+    |mean A_p| den_i), from the unmasked terms of fraction_row_errs."""
+    amb = sel(row_err["elig_amb"]) > 0
+    num, den = sel(row_err["elig_num_u"])[amb], sel(row_err["elig_den_u"])[amb]
     t_a = float(np.max(num + abs(theta_a) * den, initial=0.0))
-    if "A_pl.num" not in rows:
+    if "elig_pl_u" not in row_err:
         return t_a, t_a
-    pl = np.abs(sel(rows["A_pl.num"])).mean(axis=0)
+    pl = sel(row_err["elig_pl_u"])[amb]
     return t_a, float(np.max(num + pl + (abs(theta_a) + abs(theta_pl)) * den, initial=0.0))
 
 

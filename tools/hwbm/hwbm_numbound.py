@@ -272,7 +272,7 @@ def theta_bound(rows: dict, V: dict, idx=None, row_err: dict | None = None,
         out["A_rad_minus_placebo"] = out["A_rad"] + dmean + U * (abs(th["A_rad"]) + abs(mean_ap))
     if "elig_amb" in re and np.isfinite(th["A_rad"]):  # R-0299-1 (d): ambiguous eligibility
         k, D = float(np.sum(_sel(re["elig_amb"], idx))), float(np.sum(_sel(rows["A_rad.den"], idx)))
-        ta, tp = nt.a_rad_elig_terms(rows, lambda x: _sel(x, idx), th["A_rad"],
+        ta, tp = nt.a_rad_elig_terms(re, lambda x: _sel(x, idx), th["A_rad"],
                                      th["A_rad"] - th["A_rad_minus_placebo"])
         out["A_rad"] += k * ta / D / SAFETY
         if np.isfinite(th["A_rad_minus_placebo"]):

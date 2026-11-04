@@ -339,8 +339,12 @@ def run_known_case(kc: KnownCase) -> dict:
             lab = {"UNDERPOWERED"} if r["N_star"] is None else set()
         if n == "KS8":
             lab = lab | ({"ZERO_RULE"} if out["V"]["kappa"] < est.V_MIN else set())
-        ok = kc.statistics["need"] <= lab and not (kc.statistics["forbid"] & lab)
-        return _check(kc.expected, ok, sorted(lab))
+        want = set(kc.expected.split("+")) - {"NONE"}  # the required outcome string (D 11)
+        ok = kc.statistics["need"] <= lab and want <= lab and not (kc.statistics["forbid"] & lab)
+        r = _check(kc.expected, ok, sorted(lab))
+        if not ok:
+            raise C1GateFailure(KC_FAIL, n)
+        return r
     if n == "KP1":
         r = _run_kp()
     else:

@@ -66,6 +66,8 @@
 - [tests/k4b/test_b_registry.py](../../tests/k4b/test_b_registry.py.md) (line 30, import)
 - [tests/k4b/test_b_registry_fixes.py](../../tests/k4b/test_b_registry_fixes.py.md) (line 29, import)
 - [tests/k4b/test_b_registry_rules.py](../../tests/k4b/test_b_registry_rules.py.md) (line 33, import)
+- [tools/hwbm/hwbm_real.py](../hwbm/hwbm_real.py.md) (line 156, import)
+- [tools/hwbm/hwbm_real.py](../hwbm/hwbm_real.py.md) (line 212, import)
 - [tools/hwsb/hwsb_gates.py](../hwsb/hwsb_gates.py.md) (line 15, import)
 - [tools/hwsb/hwsb_stages.py](../hwsb/hwsb_stages.py.md) (line 23, import)
 - [tools/hwsc/hwsc_config.py](../hwsc/hwsc_config.py.md) (line 28, import)

@@ -49,6 +49,10 @@
 
 - [tests/hwsd/test_a_scorer.py](../../tests/hwsd/test_a_scorer.py.md) (line 30, import)
 - [tests/k4b/test_b_charts.py](../../tests/k4b/test_b_charts.py.md) (line 25, import)
+- [tools/hwbm/hwbm_real.py](../hwbm/hwbm_real.py.md) (line 198, import)
+- [tools/hwbm/hwbm_real.py](../hwbm/hwbm_real.py.md) (line 219, import)
+- [tools/hwbm/hwbm_real.py](../hwbm/hwbm_real.py.md) (line 267, import)
+- [tools/hwbm/hwbm_real.py](../hwbm/hwbm_real.py.md) (line 281, import)
 - [tools/hwsb/hwsb_gates.py](../hwsb/hwsb_gates.py.md) (line 14, import)
 - [tools/hwsb/hwsb_stages.py](../hwsb/hwsb_stages.py.md) (line 22, import)
 - [tools/hwsc/hwsc_dry.py](../hwsc/hwsc_dry.py.md) (line 182, import)

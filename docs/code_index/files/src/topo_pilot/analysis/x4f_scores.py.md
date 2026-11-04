@@ -52,6 +52,7 @@
 - [tools/c1prime/c1_gates.py](../../../tools/c1prime/c1_gates.py.md) (line 9, import)
 - [tools/c2_readout/c2_code.py](../../../tools/c2_readout/c2_code.py.md) (line 23, import)
 - [tools/c2_readout/c2_stats.py](../../../tools/c2_readout/c2_stats.py.md) (line 28, import)
+- [tools/hwbm/hwbm_probes.py](../../../tools/hwbm/hwbm_probes.py.md) (line 19, import)
 - [tools/k4b/k4b_decoder.py](../../../tools/k4b/k4b_decoder.py.md) (line 14, import)
 
 ## Top-level constants

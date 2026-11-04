@@ -1,0 +1,67 @@
+# `tests/hwbm/test_a_common.py`
+
+- Source: [tests/hwbm/test_a_common.py](../../../../../tests/hwbm/test_a_common.py)
+- Kind: python
+- Lines: 39
+
+## Module docstring
+
+> Author A shared helpers (job 0271): path setup and lazy module import.
+
+## Imports
+
+### Internal (repo files)
+
+- none
+
+### External (third-party)
+
+- `pytest` (lines 9)
+
+### Standard library
+
+- `__future__` (lines 3)
+- `importlib` (lines 5)
+- `pathlib` (lines 7)
+- `sys` (lines 6)
+
+### Unresolved internal-looking imports
+
+- none
+
+### Ambiguous imports (several candidate files)
+
+- none
+
+### Dynamic imports
+
+- `import_module` line 20: `dynamic: name`
+- `import_module` line 35: `c1_records` -> [tools/c1prime/c1_records.py](../../tools/c1prime/c1_records.py.md)
+
+### sys.path additions
+
+- line 15: `_p` -> `tools/c1prime`, `tools/c2_readout`, `tools/hwbm`, `tools/hws`, `tools/hwsb`, `tools/hwsc`, `tools/hwsg`, `tools/k4b`
+
+## Imported by
+
+- [tests/hwbm/test_a_carrier_probes.py](test_a_carrier_probes.py.md) (line 11, import)
+- [tests/hwbm/test_a_decide.py](test_a_decide.py.md) (line 10, import)
+- [tests/hwbm/test_a_estimands.py](test_a_estimands.py.md) (line 13, import)
+- [tests/hwbm/test_a_inference.py](test_a_inference.py.md) (line 14, import)
+- [tests/hwbm/test_a_oracle_math.py](test_a_oracle_math.py.md) (line 17, import)
+- [tests/hwbm/test_a_oracle_tier2.py](test_a_oracle_tier2.py.md) (line 12, import)
+- [tests/hwbm/test_c_followup.py](test_c_followup.py.md) (line 15, import)
+- [tests/hwbm/test_d_real_env.py](test_d_real_env.py.md) (line 16, import)
+
+## Top-level constants
+
+- `REPO`
+
+## Classes and functions
+
+- **function `hb`** [L18-20]: `def hb(name: str)` - Import tools/hwbm/<name>; a missing module is a test failure (not a skip).
+- **class `raises_gate`** [L23-39] - Context manager: expects C1GateFailure whose status starts with the prefix.
+- **method `raises_gate.__init__`** [L26-27]: `def __init__(self, prefix: str)`
+- **method `raises_gate.__enter__`** [L29-30]: `def __enter__(self)`
+- **method `raises_gate.__exit__`** [L32-39]: `def __exit__(self, et, ev, tb)`
+

@@ -59,6 +59,7 @@
 ## Imported by
 
 - [tests/hwsg/test_impl_review.py](../../tests/hwsg/test_impl_review.py.md) (line 16, import)
+- [tools/hwbm/hwbm_registry.py](../hwbm/hwbm_registry.py.md) (line 25, import)
 - [tools/hwsg/hwsg_dry2.py](hwsg_dry2.py.md) (line 10, import)
 - [tools/hwsg/hwsg_jobs.py](hwsg_jobs.py.md) (line 12, import)
 - [tools/hwsg/hwsg_known.py](hwsg_known.py.md) (line 304, import)

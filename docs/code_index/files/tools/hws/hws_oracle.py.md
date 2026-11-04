@@ -50,6 +50,8 @@
 - [tests/hws/test_b_oracle.py](../../tests/hws/test_b_oracle.py.md) (line 25, import)
 - [tests/hws/test_b_records.py](../../tests/hws/test_b_records.py.md) (line 30, import)
 - [tests/hwsb/test_a_learning.py](../../tests/hwsb/test_a_learning.py.md) (line 30, import)
+- [tools/hwbm/hwbm_intervention.py](../hwbm/hwbm_intervention.py.md) (line 14, import)
+- [tools/hwbm/hwbm_oracle.py](../hwbm/hwbm_oracle.py.md) (line 25, import)
 - [tools/hws/hws_driver.py](hws_driver.py.md) (line 18, import)
 - [tools/hws/hws_dry.py](hws_dry.py.md) (line 17, import)
 - [tools/hws/hws_exact.py](hws_exact.py.md) (line 21, import)

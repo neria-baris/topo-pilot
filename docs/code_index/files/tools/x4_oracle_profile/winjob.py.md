@@ -43,6 +43,7 @@
 ## Imported by
 
 - [tests/c1prime/test_a_release_meter.py](../../tests/c1prime/test_a_release_meter.py.md) (line 38, import)
+- [tests/hwbm/test_b_meter.py](../../tests/hwbm/test_b_meter.py.md) (line 27, import)
 - [tests/hws/test_b_records.py](../../tests/hws/test_b_records.py.md) (line 39, import)
 - [tests/hwsb/test_b_meter_law.py](../../tests/hwsb/test_b_meter_law.py.md) (line 31, import)
 - [tests/hwsc/test_b_guard_meter.py](../../tests/hwsc/test_b_guard_meter.py.md) (line 35, import)
@@ -55,6 +56,7 @@
 - [tools/c2_nd/store_template/nd_meter_bind.py](../c2_nd/store_template/nd_meter_bind.py.md) (line 67, import)
 - [tools/d2a/d2a_decide.py](../d2a/d2a_decide.py.md) (line 344, import)
 - [tools/d2a/process_tree.py](../d2a/process_tree.py.md) (line 13, import)
+- [tools/hwbm/hwbm_meter.py](../hwbm/hwbm_meter.py.md) (line 27, import)
 - [tools/hws/hws_dry.py](../hws/hws_dry.py.md) (line 173, import)
 - [tools/hws/hws_meter_bind.py](../hws/hws_meter_bind.py.md) (line 18, import)
 - [tools/hwsb/hwsb_meter_bind.py](../hwsb/hwsb_meter_bind.py.md) (line 19, import)

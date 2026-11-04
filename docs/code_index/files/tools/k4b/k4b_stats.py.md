@@ -49,6 +49,8 @@
 
 ## Imported by
 
+- [tests/hwbm/test_b_sealing.py](../../tests/hwbm/test_b_sealing.py.md) (line 88, import)
+- [tests/hwbm/test_b_sealing.py](../../tests/hwbm/test_b_sealing.py.md) (line 98, import)
 - [tests/hwsb/test_a_ladder.py](../../tests/hwsb/test_a_ladder.py.md) (line 33, import)
 - [tests/hwsc/test_a_decision.py](../../tests/hwsc/test_a_decision.py.md) (line 27, import)
 - [tests/hwsc/test_a_k4b_known_bound.py](../../tests/hwsc/test_a_k4b_known_bound.py.md) (line 36, import)
@@ -63,6 +65,7 @@
 - [tests/k4b/test_a_width_b4.py](../../tests/k4b/test_a_width_b4.py.md) (line 29, import)
 - [tests/k4b/test_b_endpoint.py](../../tests/k4b/test_b_endpoint.py.md) (line 31, import)
 - [tests/k4b/test_b_flow.py](../../tests/k4b/test_b_flow.py.md) (line 29, import)
+- [tools/hwbm/hwbm_inference.py](../hwbm/hwbm_inference.py.md) (line 21, import)
 - [tools/hwsb/hwsb_dry2.py](../hwsb/hwsb_dry2.py.md) (line 23, import)
 - [tools/hwsc/hwsc_dry2.py](../hwsc/hwsc_dry2.py.md) (line 19, import)
 - [tools/hwsc/hwsc_dry3.py](../hwsc/hwsc_dry3.py.md) (line 20, import)

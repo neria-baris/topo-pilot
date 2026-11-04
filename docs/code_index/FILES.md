@@ -2,7 +2,7 @@
 
 Excluded by project rule (public research summary, for external readers only): `00_READ_ME_FIRST_Research_Summary_So_Far/`, `docs/research_summary/`. These paths are never opened or indexed.
 
-The generated index itself (`docs/code_index/`) is not indexed. 1182 tracked files; 763 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 1216 tracked files; 795 code files (linked to their pages).
 
 ## (repo root)
 
@@ -929,6 +929,26 @@ The generated index itself (`docs/code_index/`) is not indexed. 1182 tracked fil
 | [test_x5g1t_usage.py](files/tests/experiment/test_x5g1t_usage.py.md) | python | 400 lines | Independent contract tests for ``topo_pilot.experiment.x5g1t_usage`` (worker self-hold latch). |
 | [test_x5g1t_usage_files.py](files/tests/experiment/test_x5g1t_usage_files.py.md) | python | 251 lines | Independent contract tests for ``topo_pilot.experiment.x5g1t_usage`` (worker self-hold latch). |
 
+## tests/hwbm/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| [test_a_carrier_probes.py](files/tests/hwbm/test_a_carrier_probes.py.md) | python | 143 lines | Author A (job 0271): carrier algebra, D / D_eta fits, probes (folds, ridge, projections). |
+| [test_a_common.py](files/tests/hwbm/test_a_common.py.md) | python | 39 lines | Author A shared helpers (job 0271): path setup and lazy module import. |
+| [test_a_decide.py](files/tests/hwbm/test_a_decide.py.md) | python | 177 lines | Author A (job 0271): decisions and outcome classifications (D13), per the contract section 13. |
+| [test_a_estimands.py](files/tests/hwbm/test_a_estimands.py.md) | python | 108 lines | Author A (job 0271): losses, increments, the 28-statistic table, theta_from_rows, denominator rule. |
+| [test_a_inference.py](files/tests/hwbm/test_a_inference.py.md) | python | 162 lines | Author A (job 0271): bootstrap indices, simultaneous bounds, VAL report, projected power, rung rule. |
+| [test_a_oracle_math.py](files/tests/hwbm/test_a_oracle_math.py.md) | python | 274 lines | Author A (job 0271): circular moments, max-ent eta, polygon cap, I-projection, harmonics. |
+| [test_a_oracle_tier2.py](files/tests/hwbm/test_a_oracle_tier2.py.md) | python | 43 lines | Author A (job 0271): Tier-2 functionals on a degenerate full-size toy, harmonic/zero-rule properties. |
+| [test_b_endtoend.py](files/tests/hwbm/test_b_endtoend.py.md) | python | 327 lines | Author B: known cases, stage drivers and the synthetic dry run (contract sections 14, 17, 18). |
+| [test_b_lineage.py](files/tests/hwbm/test_b_lineage.py.md) | python | 283 lines | Author B: seeds, lineage, registry adapter, defaults audit (sections 0, 3, 15, 21). |
+| [test_b_ln.py](files/tests/hwbm/test_b_ln.py.md) | python | 163 lines | Author B: LayerNorm closed forms, annihilating head, LN-mediated logits (contract section 8). |
+| [test_b_meter.py](files/tests/hwbm/test_b_meter.py.md) | python | 345 lines | Author B: versioned meter adapter and the seven launcher-level tests (contract section 16). |
+| [test_b_patching.py](files/tests/hwbm/test_b_patching.py.md) | python | 262 lines | Author B: dose states, radial intervention statistics, eligibility, placebo, support (sections 7, 9, 10). |
+| [test_b_sealing.py](files/tests/hwbm/test_b_sealing.py.md) | python | 119 lines | Author B: sealing and release ordering (contract sections 12, 19, 21). |
+| [test_c_followup.py](files/tests/hwbm/test_c_followup.py.md) | python | 234 lines | Job 0274 follow-up tests: CFID (ruling OQ-3), the seam functionals against the verified seam map |
+| [test_d_real_env.py](files/tests/hwbm/test_d_real_env.py.md) | python | 391 lines | Job 0278 tests: the real-root env wiring and the frozen inventory. No protected payload |
+
 ## tests/hws/
 
 | File | Kind | Size | Purpose |
@@ -1382,6 +1402,30 @@ The generated index itself (`docs/code_index/`) is not indexed. 1182 tracked fil
 | [d2a_train.py](files/tools/d2a/d2a_train.py.md) | python | 399 lines | D-2a training: runs, waves, children, resource supervisor, controls and meter binding |
 | [d2a_world.py](files/tools/d2a/d2a_world.py.md) | python | 397 lines | D-2a world, pools, seed map, bins, templates and S0 bindings (D2A-FROZEN-v1 §2, §9.2, §11.3; |
 | [process_tree.py](files/tools/d2a/process_tree.py.md) | python | 88 lines | Windows training process tree: nested Job Object, attached before any child runs. |
+
+## tools/hwbm/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `API_CONTRACT.md` | markdown | 423 lines | HWBM API contract (job 0265) |
+| [hwbm_carrier.py](files/tools/hwbm/hwbm_carrier.py.md) | python | 189 lines | HWBM carrier: the two-dimensional chart-phase carrier, its coordinates, the moment maps D and |
+| [hwbm_config.py](files/tools/hwbm/hwbm_config.py.md) | python | 143 lines | HWBM configuration: constants, margins, seeds, world/model tables, error constructors |
+| [hwbm_decide.py](files/tools/hwbm/hwbm_decide.py.md) | python | 275 lines | HWBM decisions: form preference, the per-model outcome vector, precedence, failure scope, world |
+| [hwbm_dry.py](files/tools/hwbm/hwbm_dry.py.md) | python | 286 lines | HWBM synthetic dry run, scenarios 1-11 (API_CONTRACT.md section 18; design D section 10). |
+| [hwbm_estimands.py](files/tools/hwbm/hwbm_estimands.py.md) | python | 204 lines | HWBM estimands: per-row losses and the 28-statistic vector Theta (API_CONTRACT.md section 11; |
+| [hwbm_inference.py](files/tools/hwbm/hwbm_inference.py.md) | python | 252 lines | HWBM inference: paired bootstrap, simultaneous bounds, the P1 ladder and sealing |
+| [hwbm_intervention.py](files/tools/hwbm/hwbm_intervention.py.md) | python | 120 lines | HWBM intervention: doses, oracle reference, eligibility, A_rad, entropy agreement, mode |
+| [hwbm_jobs.py](files/tools/hwbm/hwbm_jobs.py.md) | python | 400 lines | HWBM stage drivers and stage records (API_CONTRACT.md section 17; design D sections 8, 9, 14). |
+| [hwbm_known.py](files/tools/hwbm/hwbm_known.py.md) | python | 407 lines | HWBM known cases: deterministic synthetic fixtures KS1-KS10, KI1-KI6, KP1 and the real-activation |
+| [hwbm_ln.py](files/tools/hwbm/hwbm_ln.py.md) | python | 67 lines | HWBM LayerNorm closed form of the final stage and the carrier-annihilating head |
+| [hwbm_meter.py](files/tools/hwbm/hwbm_meter.py.md) | python | 185 lines | HWBM meter adapter (versioned, RC-10; API_CONTRACT.md section 16; design D section 14). |
+| [hwbm_oracle.py](files/tools/hwbm/hwbm_oracle.py.md) | python | 321 lines | HWBM oracle quantities: cell marginal, Fourier moments, max-ent eta, I-projection, polygon cap, |
+| [hwbm_placebo.py](files/tools/hwbm/hwbm_placebo.py.md) | python | 58 lines | HWBM placebo planes: rank-two frames orthogonal to the carrier and the matched-length arms |
+| [hwbm_probes.py](files/tools/hwbm/hwbm_probes.py.md) | python | 173 lines | HWBM probes: contiguous CAL folds, ridge with CV over the registered grid, projections of the |
+| [hwbm_real.py](files/tools/hwbm/hwbm_real.py.md) | python | 337 lines | HWBM real-root env (job 0278; design D sections 2, 8, 12; API_CONTRACT.md section 17). |
+| [hwbm_registry.py](files/tools/hwbm/hwbm_registry.py.md) | python | 288 lines | HWBM registry adapter: own-draw projection, the frozen folder inventory, the sources override |
+| [hwbm_support.py](files/tools/hwbm/hwbm_support.py.md) | python | 96 lines | HWBM support screen: N2 references per arm, the exact-fraction cap and the per-arm gate |
+| `registry_inventory.json` | json | 402 lines |  |
 
 ## tools/hws/
 

@@ -48,6 +48,7 @@
 
 - [tests/hwsd/test_a_scorer.py](../../tests/hwsd/test_a_scorer.py.md) (line 31, import)
 - [tests/hwsd/test_b_binding.py](../../tests/hwsd/test_b_binding.py.md) (line 94, import)
+- [tools/hwbm/hwbm_config.py](../hwbm/hwbm_config.py.md) (line 29, import)
 - [tools/hwsd/hwsd_dry3.py](../hwsd/hwsd_dry3.py.md) (line 27, import)
 - [tools/hwsd/hwsd_known2.py](../hwsd/hwsd_known2.py.md) (line 22, import)
 - [tools/hwsd/hwsd_score.py](../hwsd/hwsd_score.py.md) (line 20, import)

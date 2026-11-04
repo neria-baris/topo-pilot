@@ -1,0 +1,101 @@
+# `tools/hwbm/hwbm_registry.py`
+
+- Source: [tools/hwbm/hwbm_registry.py](../../../../../tools/hwbm/hwbm_registry.py)
+- Kind: python
+- Lines: 288
+
+## Module docstring
+
+> HWBM registry adapter: own-draw projection, the frozen folder inventory, the sources override
+> for hwsg_registry.build, separation checks and the namespace search (API_CONTRACT.md section 15;
+> design D section 12). The registry never opens sealed/, payload.npz or state.pt; path-opening
+> goes through hwsg_config.guard/read_json/read_bytes.
+
+## Imports
+
+### Internal (repo files)
+
+- `import hwbm_config` -> [tools/hwbm/hwbm_config.py](hwbm_config.py.md) (line 18, via same directory)
+- `import hwsc_config` -> [tools/hwsc/hwsc_config.py](../hwsc/hwsc_config.py.md) (line 21, via unique basename)
+- `import hwsc_data` -> [tools/hwsc/hwsc_data.py](../hwsc/hwsc_data.py.md) (line 22, via unique basename)
+- `import hwsc_registry` -> [tools/hwsc/hwsc_registry.py](../hwsc/hwsc_registry.py.md) (line 23, via unique basename)
+- `import hwsg_config` -> [tools/hwsg/hwsg_config.py](../hwsg/hwsg_config.py.md) (line 24, via unique basename)
+- `import hwsg_registry` -> [tools/hwsg/hwsg_registry.py](../hwsg/hwsg_registry.py.md) (line 25, via unique basename)
+- `from c1_records import C1GateFailure` -> [tools/c1prime/c1_records.py](../c1prime/c1_records.py.md) (line 27, via unique basename)
+- `from topo_pilot.contracts import SeedTree, SequenceLayout` -> [src/topo_pilot/contracts/__init__.py](../../src/topo_pilot/contracts/__init__.py.md) (line 29, via package root)
+- `from topo_pilot.dataset import HMMSampler` -> [src/topo_pilot/dataset/__init__.py](../../src/topo_pilot/dataset/__init__.py.md) (line 30, via package root)
+
+### External (third-party)
+
+- `numpy` (lines 26)
+
+### Standard library
+
+- `__future__` (lines 7)
+- `collections` (lines 14)
+- `hashlib` (lines 9)
+- `itertools` (lines 15)
+- `json` (lines 10)
+- `os` (lines 11)
+- `pathlib` (lines 16)
+- `re` (lines 12)
+- `time` (lines 13)
+
+### Unresolved internal-looking imports
+
+- none
+
+### Ambiguous imports (several candidate files)
+
+- none
+
+### Dynamic imports
+
+- none
+
+### sys.path additions
+
+- none
+
+## Imported by
+
+- [tests/hwbm/test_b_lineage.py](../../tests/hwbm/test_b_lineage.py.md) (line 16, import)
+- [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 23, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 33, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 37, import)
+- [tools/hwbm/hwbm_real.py](hwbm_real.py.md) (line 27, import)
+
+## Top-level constants
+
+- `ARCHIVE`
+- `INCOMPLETE`
+- `INVENTORY_PATH`
+- `LINEAGE`
+- `ROLES`
+- `STORE_NAME`
+- `TEXT_SUFFIXES`
+- `VERSIONS`
+
+## Classes and functions
+
+- **function `own_draw`** [L42-47]: `def own_draw(path) -> bool` - .../hwbm-store/worlds/<w>/stages/S3|S7/HIST_*.npz (copy of the hwsg_config._own_draw
+- **function `certificate_inv`** [L50-59]: `def certificate_inv(inv: dict) -> dict` - The inventory without the own store's E1/E2 draw tables (hwsg_config.certificate_inv
+- **function `_top_names`** [L62-63]: `def _top_names(p: Path) -> list`
+- **function `inventory_table`** [L66-68]: `def inventory_table(root: Path) -> dict` - Contract form: the frozen table and the topo-scratch location are module constants.
+- **function `inventory_check`** [L71-92]: `def inventory_check(root: Path, scratch: Path, table_path: Path) -> dict` - Every top-level folder of root and of topo-scratch must be covered by name in the frozen
+- **function `source_archive`** [L95-105]: `def source_archive(archive: Path) -> dict` - Digests of history arrays under topo-archive through the inherited token reader.
+- **function `hwbm_sources`** [L108-134]: `def hwbm_sources(root, scratch, worlds) -> dict` - The sources_fn override for hwsg_registry.build: hwsg-store through its obligation,
+- **function `build_registry`** [L137-150]: `def build_registry(version: str, out_dir, root, scratch, worlds, extra=None) -> dict`
+- **function `_digest_set`** [L153-156]: `def _digest_set(t) -> tuple`
+- **function `separation`** [L159-171]: `def separation(reg, tables_by_world: dict) -> dict` - hwsg_registry.separation_g plus the within-HWBM disjointness of the roles of each world
+- **function `_rel_exclude`** [L174-182]: `def _rel_exclude(root: Path, e) -> str` - An excluded path is given relative to tree_root or absolute (then made relative).
+- **function `namespace_search`** [L185-210]: `def namespace_search(tree_root: Path, tokens: Iterable[str], exclude: Iterable[str]) -> list` - Whole-token search of tools, src and tests under tree_root (not .git, not the public
+- **function `gate_s0`** [L214-220]: `def gate_s0(freeze: dict, request: dict) -> dict`
+- **function `gate_pf`** [L223-230]: `def gate_pf(paths: dict) -> dict`
+- **function `t_pre`** [L233-237]: `def t_pre(fn, rows512) -> dict`
+- **function `archive_stale_lock`** [L240-262]: `def archive_stale_lock(store: Path, name: str, attested_by: str, reason: str) -> Path` - G0 stale-lock attestation (D 8.1): move <store>/<name> (a RUN.lock or OPERATION_ACTIVE.json
+- **function `end_gate`** [L265-269]: `def end_gate(endpoint: dict) -> dict`
+- **function `world_process`** [L272-273]: `def world_process(tag: str) -> tuple`
+- **function `data_generator`** [L276-277]: `def data_generator(split, world_key, role, block) -> np.random.Generator`
+- **function `sample_role`** [L280-288]: `def sample_role(T, E_canon, pi, tag: str, role: str, n: int, block: int = 0) -> tuple` - One HMMSampler.sample on the role stream; rows in ascending sequence-ID order.
+

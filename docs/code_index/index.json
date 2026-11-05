@@ -1,20 +1,20 @@
 {
  "counts": {
   "classes": 358,
-  "code files": 822,
+  "code files": 829,
   "dynamic imports, dynamic expression or unresolved": 56,
   "dynamic imports, internal": 77,
   "dynamic imports, stdlib/external literal": 2,
-  "files indexed": 1244,
-  "functions and methods (incl. tests)": 12302,
+  "files indexed": 1250,
+  "functions and methods (incl. tests)": 12330,
   "import cycles (strongly connected components)": 19,
-  "import statements, external": 1136,
+  "import statements, external": 1155,
   "import statements, internal ambiguous": 6,
-  "import statements, internal resolved": 4397,
+  "import statements, internal resolved": 4425,
   "import statements, internal unresolved": 0,
-  "import statements, standard library": 3793,
-  "internal edges (file to file, with kind and line)": 4492,
-  "python files": 821
+  "import statements, standard library": 3803,
+  "internal edges (file to file, with kind and line)": 4520,
+  "python files": 828
  },
  "cycles": [
   [
@@ -7381,6 +7381,24 @@
    18
   ],
   [
+   "tests/hwbm/numcert_common_a.py",
+   "tests/hwbm/test_a_common.py",
+   "import",
+   9
+  ],
+  [
+   "tests/hwbm/numcert_common_b.py",
+   "tools/hwbm/hwbm_config.py",
+   "import",
+   16
+  ],
+  [
+   "tests/hwbm/numcert_common_b.py",
+   "tools/hwbm/hwbm_numbound.py",
+   "import",
+   17
+  ],
+  [
    "tests/hwbm/test_a_carrier_probes.py",
    "tests/hwbm/test_a_common.py",
    "import",
@@ -7771,76 +7789,226 @@
    16
   ],
   [
-   "tests/hwbm/test_numcert_a.py",
+   "tests/hwbm/test_numcert_a_blocks.py",
    "src/topo_pilot/analysis/x4f_scores.py",
    "import",
-   185
+   146
   ],
   [
-   "tests/hwbm/test_numcert_a.py",
+   "tests/hwbm/test_numcert_a_blocks.py",
    "src/topo_pilot/analysis/x4f_scores.py",
    "import",
-   438
+   235
   ],
   [
-   "tests/hwbm/test_numcert_a.py",
+   "tests/hwbm/test_numcert_a_blocks.py",
+   "tests/hwbm/numcert_common_a.py",
+   "import",
+   16
+  ],
+  [
+   "tests/hwbm/test_numcert_a_blocks.py",
    "tests/hwbm/numcert_ref_a.py",
    "import",
-   22
+   17
   ],
   [
-   "tests/hwbm/test_numcert_a.py",
+   "tests/hwbm/test_numcert_a_blocks.py",
    "tests/hwbm/test_a_common.py",
    "import",
-   39
+   18
+  ],
+  [
+   "tests/hwbm/test_numcert_a_ln.py",
+   "tests/hwbm/numcert_common_a.py",
+   "import",
+   15
+  ],
+  [
+   "tests/hwbm/test_numcert_a_ln.py",
+   "tests/hwbm/numcert_ref_a.py",
+   "import",
+   16
+  ],
+  [
+   "tests/hwbm/test_numcert_a_ln.py",
+   "tests/hwbm/test_a_common.py",
+   "import",
+   17
+  ],
+  [
+   "tests/hwbm/test_numcert_a_theta.py",
+   "src/topo_pilot/analysis/x4f_scores.py",
+   "import",
+   111
+  ],
+  [
+   "tests/hwbm/test_numcert_a_theta.py",
+   "tests/hwbm/numcert_common_a.py",
+   "import",
+   16
+  ],
+  [
+   "tests/hwbm/test_numcert_a_theta.py",
+   "tests/hwbm/numcert_ref_a.py",
+   "import",
+   17
+  ],
+  [
+   "tests/hwbm/test_numcert_a_theta.py",
+   "tests/hwbm/test_a_common.py",
+   "import",
+   18
   ],
   [
    "tests/hwbm/test_numcert_b.py",
-   "tools/hwbm/hwbm_config.py",
+   "tests/hwbm/numcert_common_b.py",
    "import",
-   29
+   16
   ],
   [
    "tests/hwbm/test_numcert_b.py",
    "tools/hwbm/hwbm_estimands.py",
    "import",
-   30
+   9
   ],
   [
    "tests/hwbm/test_numcert_b.py",
    "tools/hwbm/hwbm_intervention.py",
    "import",
-   31
+   10
   ],
   [
    "tests/hwbm/test_numcert_b.py",
-   "tools/hwbm/hwbm_ln.py",
+   "tools/hwbm/hwbm_numbound.py",
    "import",
-   32
-  ],
-  [
-   "tests/hwbm/test_numcert_b.py",
-   "tools/hwbm/hwbm_oracle.py",
-   "import",
-   33
-  ],
-  [
-   "tests/hwbm/test_numcert_b.py",
-   "tools/hwbm/hwbm_probes.py",
-   "import",
-   34
+   11
   ],
   [
    "tests/hwbm/test_numcert_b.py",
    "tools/hwbm/hwbm_stage_o.py",
    "import",
-   35
+   22
   ],
   [
    "tests/hwbm/test_numcert_b.py",
    "tools/hws/hws_oracle.py",
    "import",
-   36
+   12
+  ],
+  [
+   "tests/hwbm/test_numcert_b_oracle.py",
+   "tests/hwbm/numcert_common_b.py",
+   "import",
+   19
+  ],
+  [
+   "tests/hwbm/test_numcert_b_oracle.py",
+   "tools/hwbm/hwbm_config.py",
+   "import",
+   10
+  ],
+  [
+   "tests/hwbm/test_numcert_b_oracle.py",
+   "tools/hwbm/hwbm_estimands.py",
+   "import",
+   11
+  ],
+  [
+   "tests/hwbm/test_numcert_b_oracle.py",
+   "tools/hwbm/hwbm_numbound.py",
+   "import",
+   12
+  ],
+  [
+   "tests/hwbm/test_numcert_b_oracle.py",
+   "tools/hwbm/hwbm_oracle.py",
+   "import",
+   13
+  ],
+  [
+   "tests/hwbm/test_numcert_b_oracle.py",
+   "tools/hwbm/hwbm_probes.py",
+   "import",
+   14
+  ],
+  [
+   "tests/hwbm/test_numcert_b_oracle.py",
+   "tools/hwbm/hwbm_stage_o.py",
+   "import",
+   15
+  ],
+  [
+   "tests/hwbm/test_numcert_b_ridge_ln.py",
+   "tests/hwbm/numcert_common_b.py",
+   "import",
+   14
+  ],
+  [
+   "tests/hwbm/test_numcert_b_ridge_ln.py",
+   "tools/hwbm/hwbm_config.py",
+   "import",
+   7
+  ],
+  [
+   "tests/hwbm/test_numcert_b_ridge_ln.py",
+   "tools/hwbm/hwbm_ln.py",
+   "import",
+   8
+  ],
+  [
+   "tests/hwbm/test_numcert_b_ridge_ln.py",
+   "tools/hwbm/hwbm_numbound.py",
+   "import",
+   9
+  ],
+  [
+   "tests/hwbm/test_numcert_b_ridge_ln.py",
+   "tools/hwbm/hwbm_probes.py",
+   "import",
+   10
+  ],
+  [
+   "tests/hwbm/test_numcert_b_ties.py",
+   "tests/hwbm/numcert_common_b.py",
+   "import",
+   18
+  ],
+  [
+   "tests/hwbm/test_numcert_b_ties.py",
+   "tests/hwbm/test_numcert_b.py",
+   "import",
+   19
+  ],
+  [
+   "tests/hwbm/test_numcert_b_ties.py",
+   "tools/hwbm/hwbm_config.py",
+   "import",
+   10
+  ],
+  [
+   "tests/hwbm/test_numcert_b_ties.py",
+   "tools/hwbm/hwbm_estimands.py",
+   "import",
+   11
+  ],
+  [
+   "tests/hwbm/test_numcert_b_ties.py",
+   "tools/hwbm/hwbm_intervention.py",
+   "import",
+   12
+  ],
+  [
+   "tests/hwbm/test_numcert_b_ties.py",
+   "tools/hwbm/hwbm_numbound.py",
+   "import",
+   13
+  ],
+  [
+   "tests/hwbm/test_numcert_b_ties.py",
+   "tools/hwbm/hwbm_numties.py",
+   "import",
+   14
   ],
   [
    "tests/hws/test_a_budget.py",
@@ -30924,17 +31092,23 @@
    "purpose": "tests/hwbm shared fixtures (job 0296, ruling R-0294-1 point 6).",
    "sha256": "dc72d0616266c70e9213c7084479706d266f13db21649c5a200d10ea9f3e4272"
   },
-  "tests/hwbm/numcert_eps_b.json": {
-   "kind": "json",
-   "lines": 62,
-   "purpose": "",
-   "sha256": "fc6fe7fd5f42e0244db76134456fa6361c924bbc2527c3707e7d2d62a12905d3"
+  "tests/hwbm/numcert_common_a.py": {
+   "kind": "python",
+   "lines": 40,
+   "purpose": "Job 0297 verifier A: shared assertions. eps_used = max(table, run); a statistic whose run-time",
+   "sha256": "d8a79d511c36e32304fad46bc3547a19fa13a4ded7883e6f0397c1bb6f855b17"
+  },
+  "tests/hwbm/numcert_common_b.py": {
+   "kind": "python",
+   "lines": 51,
+   "purpose": "Shared helpers of verifier B's NUM-CERT files (jobs 0295, 0298): sys.path, mpmath precision, the",
+   "sha256": "bbddcf0cdc0ee7f947fd2e5452686c96bf46e09e63ef6c7bfa36fa257f817472"
   },
   "tests/hwbm/numcert_ref_a.py": {
    "kind": "python",
-   "lines": 315,
+   "lines": 325,
    "purpose": "Job 0294 verifier A: high-precision (mpmath, 60 digits) references for the NUM-CERT quantities.",
-   "sha256": "d04079c6afc87e795157ba205eabeb8807425f809a1f38f7524009a4aa696636"
+   "sha256": "aff79b43c445e32cf1febaabe329b1e52b6d42879a9b8d1fd18a9781e66d38e8"
   },
   "tests/hwbm/test_a_carrier_probes.py": {
    "kind": "python",
@@ -31080,17 +31254,47 @@
    "purpose": "Jobs 0299/0300 tests: the certified tie band of the fraction statistics (ruling R-0299-1).",
    "sha256": "ce6c4ac0c91e7e21d2b2bb2792a797cda04ed8049529308c40871d733aa34154"
   },
-  "tests/hwbm/test_numcert_a.py": {
+  "tests/hwbm/test_numcert_a_blocks.py": {
    "kind": "python",
-   "lines": 635,
-   "purpose": "Job 0294 (verifier A): NUM-CERT bounds against 60-digit references (mpmath).",
-   "sha256": "d7f4cd64b93dd8c59b89a4535065063d4b43496c13e892929f958e7256421550"
+   "lines": 259,
+   "purpose": "Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run)",
+   "sha256": "49353c7170a6dd58d8d6340669c4e1afe31d0e77547ea3d5625d047663418d5f"
+  },
+  "tests/hwbm/test_numcert_a_ln.py": {
+   "kind": "python",
+   "lines": 121,
+   "purpose": "Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run)",
+   "sha256": "d8bf0b82225b706c31e2eb18dc43d8c738948000213f195982eaf762beb36046"
+  },
+  "tests/hwbm/test_numcert_a_theta.py": {
+   "kind": "python",
+   "lines": 336,
+   "purpose": "Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run)",
+   "sha256": "23b1913fbc1e4d95f4e655bcd8f20cce4dbbf4390b13d3cca87a0f0278b2fd3c"
   },
   "tests/hwbm/test_numcert_b.py": {
    "kind": "python",
-   "lines": 577,
-   "purpose": "Job 0295, verifier B: the NUM-CERT bounds against high-precision references.",
-   "sha256": "f3d52d6e2775311b39e382c8c77128aba15c3a6232b429380eb59e4987a429d4"
+   "lines": 190,
+   "purpose": "Jobs 0295/0298, verifier B (1/3): the Theta scalars and the intervention functions against exact",
+   "sha256": "a930f6ca436ddb44bd5c57fa25693a97fa164b1a9233747917593f7a2987b4d7"
+  },
+  "tests/hwbm/test_numcert_b_oracle.py": {
+   "kind": "python",
+   "lines": 221,
+   "purpose": "Jobs 0295/0298, verifier B (2/3): oracle-side components (moments, eta Newton, projections,",
+   "sha256": "7e0187e6835a240af095d06b9f63cd54aa42f65373801a2223e800243bb15724"
+  },
+  "tests/hwbm/test_numcert_b_ridge_ln.py": {
+   "kind": "python",
+   "lines": 142,
+   "purpose": "Jobs 0295/0298, verifier B (3/3): ridge and the LayerNorm closed form against 60-digit refs,",
+   "sha256": "2efd079a7dfab4299496df18cb7ce72e10bbda4d0e95d84df9a77eb431a48b32"
+  },
+  "tests/hwbm/test_numcert_b_ties.py": {
+   "kind": "python",
+   "lines": 400,
+   "purpose": "Job 0301, verifier B: the certified tie band (R-0299-1) against 60-digit references.",
+   "sha256": "2a76e5bd0cb79b1c611835e16842595049d42554e9d30c009b18a9ef7e848a68"
   },
   "tests/hws/AUTHORSHIP_A.md": {
    "kind": "markdown",
@@ -129216,6 +129420,283 @@
     }
    ]
   },
+  "tests/hwbm/numcert_common_a.py": {
+   "constants": [
+    "LOG"
+   ],
+   "doc": "Job 0297 verifier A: shared assertions. eps_used = max(table, run); a statistic whose run-time\nbound exceeds the executability limit M/100 is asserted NON-EXECUTABLE (family INCONCLUSIVE/\nNUMERICAL), never a silent pass.",
+   "doc1": "Job 0297 verifier A: shared assertions. eps_used = max(table, run); a statistic whose run-time",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "",
+     "names": [
+      "pytest"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "pytest"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "test_a_common",
+     "names": [
+      "hb"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/test_a_common.py"
+     ],
+     "top": "test_a_common"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 16,
+     "kind": "function",
+     "name": "xf",
+     "qual": "xf",
+     "sig": "def xf(reason_needed)",
+     "start": 14
+    },
+    {
+     "decorators": [],
+     "doc": "Plain comparison against a fixed bound (components without an a-posteriori block).",
+     "end": 23,
+     "kind": "function",
+     "name": "check",
+     "qual": "check",
+     "sig": "def check(name, err, eps)",
+     "start": 19
+    },
+    {
+     "decorators": [],
+     "doc": "err = measured |float64 - reference| (scalar or array), run = eps_run of the same shape.",
+     "end": 40,
+     "kind": "function",
+     "name": "bounded",
+     "qual": "bounded",
+     "sig": "def bounded(name, err, run, table_eps=0.0)",
+     "start": 26
+    }
+   ],
+   "syspath": []
+  },
+  "tests/hwbm/numcert_common_b.py": {
+   "constants": [
+    "_TOOLS"
+   ],
+   "doc": "Shared helpers of verifier B's NUM-CERT files (jobs 0295, 0298): sys.path, mpmath precision, the\nepsilon_used comparison (ruling R-0294-1: max(table, run-time bound), or non-executable).",
+   "doc1": "Shared helpers of verifier B's NUM-CERT files (jobs 0295, 0298): sys.path, mpmath precision, the",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "",
+     "names": [
+      "pathlib"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "",
+     "names": [
+      "mpmath"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "mpmath"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "",
+     "names": [
+      "pytest"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "pytest"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "sys.path edit",
+     "lazy": false,
+     "level": 0,
+     "line": 16,
+     "module": "",
+     "names": [
+      "hwbm_config"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_config.py"
+     ],
+     "top": "hwbm_config"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "sys.path edit",
+     "lazy": false,
+     "level": 0,
+     "line": 17,
+     "module": "",
+     "names": [
+      "hwbm_numbound"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numbound.py"
+     ],
+     "top": "hwbm_numbound"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 23,
+     "kind": "function",
+     "name": "mpf",
+     "qual": "mpf",
+     "sig": "def mpf(x)",
+     "start": 22
+    },
+    {
+     "decorators": [],
+     "doc": "Smallest certified table epsilon among the named statistics.",
+     "end": 28,
+     "kind": "function",
+     "name": "tmin",
+     "qual": "tmin",
+     "sig": "def tmin(tab, *names)",
+     "start": 26
+    },
+    {
+     "decorators": [],
+     "doc": "err <= used passes. Otherwise eps_run > M/100 is the asserted non-executable outcome",
+     "end": 41,
+     "kind": "function",
+     "name": "judge",
+     "qual": "judge",
+     "sig": "def judge(err, used, run, label)",
+     "start": 31
+    },
+    {
+     "decorators": [],
+     "doc": "A component against its own a-posteriori bound (ruling point 4).",
+     "end": 51,
+     "kind": "function",
+     "name": "own",
+     "qual": "own",
+     "sig": "def own(err, bound, label)",
+     "start": 44
+    }
+   ],
+   "syspath": [
+    {
+     "dirs": [
+      "tools/hwbm"
+     ],
+     "expr": "str(_TOOLS)",
+     "line": 14
+    }
+   ]
+  },
   "tests/hwbm/numcert_ref_a.py": {
    "constants": [
     "ANG",
@@ -129479,6 +129960,16 @@
      "qual": "ref_entropy",
      "sig": "def ref_entropy(p)",
      "start": 313
+    },
+    {
+     "decorators": [],
+     "doc": "Elementwise |float64 - reference| as a float array (inf where a finite value meets nan).",
+     "end": 325,
+     "kind": "function",
+     "name": "errs",
+     "qual": "errs",
+     "sig": "def errs(got, ref) -> np.ndarray",
+     "start": 318
     }
    ],
    "syspath": []
@@ -138051,13 +138542,10 @@
     }
    ]
   },
-  "tests/hwbm/test_numcert_a.py": {
-   "constants": [
-    "LOG",
-    "_LNX"
-   ],
-   "doc": "Job 0294 (verifier A): NUM-CERT bounds against 60-digit references (mpmath).",
-   "doc1": "Job 0294 (verifier A): NUM-CERT bounds against 60-digit references (mpmath).",
+  "tests/hwbm/test_numcert_a_blocks.py": {
+   "constants": [],
+   "doc": "Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run)\n(filter, eta, ridge, projections, I-projection).\nReference helpers: numcert_ref_a.py; bounds: hwbm_numbound.",
+   "doc1": "Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run)",
    "dynamic": [],
    "error": "",
    "imports": [
@@ -138067,7 +138555,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 10,
+     "line": 6,
      "module": "__future__",
      "names": [
       "annotations"
@@ -138082,37 +138570,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 12,
-     "module": "",
-     "names": [
-      "json"
-     ],
-     "status": "stdlib",
-     "targets": [],
-     "top": "json"
-    },
-    {
-     "candidates": [],
-     "form": "import",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 13,
-     "module": "",
-     "names": [
-      "os"
-     ],
-     "status": "stdlib",
-     "targets": [],
-     "top": "os"
-    },
-    {
-     "candidates": [],
-     "form": "import",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 14,
+     "line": 8,
      "module": "",
      "names": [
       "sys"
@@ -138127,7 +138585,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 15,
+     "line": 9,
      "module": "pathlib",
      "names": [
       "Path"
@@ -138142,7 +138600,22 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 17,
+     "line": 11,
+     "module": "",
+     "names": [
+      "mpmath"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "mpmath"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
      "module": "",
      "names": [
       "numpy"
@@ -138157,7 +138630,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 18,
+     "line": 13,
      "module": "",
      "names": [
       "pytest"
@@ -138168,18 +138641,23 @@
     },
     {
      "candidates": [],
-     "form": "import",
-     "how": "",
+     "form": "from",
+     "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 21,
-     "module": "",
+     "line": 16,
+     "module": "numcert_common_a",
      "names": [
-      "mpmath"
+      "LOG",
+      "bounded",
+      "check",
+      "xf"
      ],
-     "status": "external",
-     "targets": [],
-     "top": "mpmath"
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/numcert_common_a.py"
+     ],
+     "top": "numcert_common_a"
     },
     {
      "candidates": [],
@@ -138187,24 +138665,10 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 22,
+     "line": 17,
      "module": "numcert_ref_a",
      "names": [
-      "M",
-      "maxerr",
-      "ref_entropy",
-      "ref_eta",
-      "ref_filter",
-      "ref_fourier",
-      "ref_iproj",
-      "ref_ln",
-      "ref_moment",
-      "ref_project_disk",
-      "ref_project_simplex",
-      "ref_ridge_cv",
-      "ref_ridge_map_predict",
-      "ref_ridge_predict",
-      "ref_softmax"
+      "*"
      ],
      "status": "internal",
      "targets": [
@@ -138218,7 +138682,7 @@
      "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 39,
+     "line": 18,
      "module": "test_a_common",
      "names": [
       "hb"
@@ -138235,7 +138699,7 @@
      "how": "package root",
      "lazy": true,
      "level": 0,
-     "line": 185,
+     "line": 146,
      "module": "topo_pilot.analysis",
      "names": [
       "x4f_scores"
@@ -138252,7 +138716,7 @@
      "how": "package root",
      "lazy": true,
      "level": 0,
-     "line": 438,
+     "line": 235,
      "module": "topo_pilot.analysis",
      "names": [
       "x4f_scores"
@@ -138270,118 +138734,96 @@
       "pytest.fixture(scope='module')"
      ],
      "doc": "",
-     "end": 50,
+     "end": 23,
      "kind": "function",
-     "name": "table",
-     "qual": "table",
-     "sig": "def table()",
-     "start": 45
+     "name": "eps_min",
+     "qual": "eps_min",
+     "sig": "def eps_min(numcert_table)",
+     "start": 22
     },
     {
      "decorators": [
       "pytest.fixture(scope='module')"
      ],
      "doc": "",
-     "end": 55,
+     "end": 28,
      "kind": "function",
-     "name": "eps_min",
-     "qual": "eps_min",
-     "sig": "def eps_min(table)",
-     "start": 54
+     "name": "table",
+     "qual": "table",
+     "sig": "def table(numcert_table)",
+     "start": 27
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 61,
-     "kind": "function",
-     "name": "check",
-     "qual": "check",
-     "sig": "def check(name, err, eps)",
-     "start": 58
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 66,
-     "kind": "function",
-     "name": "xf",
-     "qual": "xf",
-     "sig": "def xf(reason_needed)",
-     "start": 64
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 80,
+     "end": 42,
      "kind": "function",
      "name": "_filter_case",
      "qual": "_filter_case",
      "sig": "def _filter_case(seed, floor)",
-     "start": 70
+     "start": 32
     },
     {
      "decorators": [
       "pytest.mark.parametrize('floor', [0.001, 1e-14, 1e-30])"
      ],
      "doc": "b32, the circular Fourier moments mu_1..6, kappa and the predictive q (c1_oracle route).",
-     "end": 105,
+     "end": 67,
      "kind": "test",
      "name": "test_filter_moments_and_predictive",
      "qual": "test_filter_moments_and_predictive",
      "sig": "def test_filter_moments_and_predictive(table, eps_min, floor)",
-     "start": 84
+     "start": 46
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 116,
+     "end": 78,
      "kind": "function",
      "name": "_eta_targets",
      "qual": "_eta_targets",
      "sig": "def _eta_targets()",
-     "start": 109
+     "start": 71
     },
     {
      "decorators": [],
      "doc": "The float eta reproduces the target moment: |mean(eta_float) - target| in 60 digits.",
-     "end": 130,
+     "end": 92,
      "kind": "test",
      "name": "test_eta_newton_moment_match",
      "qual": "test_eta_newton_moment_match",
      "sig": "def test_eta_newton_moment_match(table, eps_min)",
-     "start": 119
+     "start": 81
     },
     {
-     "decorators": [
-      "xf('2.1e-11 on eta itself (0.99 x polygon radius; residual-stopped Newton)')"
-     ],
-     "doc": "The float eta itself against the 60-digit root (conditioning: grows as |mu| -> boundary).",
-     "end": 144,
+     "decorators": [],
+     "doc": "The float eta against the 60-digit root, per row, vs hwbm_numbound.eta_bound.",
+     "end": 105,
      "kind": "test",
      "name": "test_eta_newton_parameter_error",
      "qual": "test_eta_newton_parameter_error",
-     "sig": "def test_eta_newton_parameter_error(table, eps_min)",
-     "start": 134
+     "sig": "def test_eta_newton_parameter_error(eps_min)",
+     "start": 95
     },
     {
      "decorators": [],
      "doc": "maxent_moments(eta, 3) vs 60-digit exp-family moments at the same eta.",
-     "end": 162,
+     "end": 123,
      "kind": "test",
      "name": "test_maxent_moments_k2_k3",
      "qual": "test_maxent_moments_k2_k3",
      "sig": "def test_maxent_moments_k2_k3(eps_min)",
-     "start": 147
+     "start": 108
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 177,
+     "end": 138,
      "kind": "function",
      "name": "_ridge_data",
      "qual": "_ridge_data",
      "sig": "def _ridge_data(seed, n=120, kind='mild')",
-     "start": 166
+     "start": 127
     },
     {
      "decorators": [
@@ -138389,44 +138831,44 @@
       "pytest.mark.parametrize('lam', [0.001, 1.0, 10.0])"
      ],
      "doc": "",
-     "end": 191,
+     "end": 152,
      "kind": "test",
      "name": "test_ridge_fit_predict",
      "qual": "test_ridge_fit_predict",
      "sig": "def test_ridge_fit_predict(eps_min, kind, lam)",
-     "start": 182
+     "start": 143
     },
     {
      "decorators": [
       "pytest.mark.parametrize('kind', ['mild', 'ill'])"
      ],
      "doc": "",
-     "end": 206,
+     "end": 167,
      "kind": "test",
      "name": "test_ridge_select_and_fit",
      "qual": "test_ridge_select_and_fit",
      "sig": "def test_ridge_select_and_fit(eps_min, kind)",
-     "start": 195
+     "start": 156
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 219,
+     "end": 180,
      "kind": "test",
      "name": "test_project_disk",
      "qual": "test_project_disk",
      "sig": "def test_project_disk(eps_min)",
-     "start": 210
+     "start": 171
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 231,
+     "end": 192,
      "kind": "test",
      "name": "test_project_simplex",
      "qual": "test_project_simplex",
      "sig": "def test_project_simplex(eps_min)",
-     "start": 222
+     "start": 183
     },
     {
      "decorators": [
@@ -138434,188 +138876,45 @@
       "pytest.mark.parametrize('s', [1.1, 0.9])"
      ],
      "doc": "",
-     "end": 253,
+     "end": 214,
      "kind": "test",
      "name": "test_i_projection",
      "qual": "test_i_projection",
      "sig": "def test_i_projection(eps_min, kind, s)",
-     "start": 237
+     "start": 198
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 264,
+     "end": 225,
      "kind": "test",
      "name": "test_predictive_rows",
      "qual": "test_predictive_rows",
      "sig": "def test_predictive_rows(eps_min)",
-     "start": 256
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 276,
-     "kind": "function",
-     "name": "_ln_case",
-     "qual": "_ln_case",
-     "sig": "def _ln_case(kind, rng, d=128)",
-     "start": 268
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 290,
-     "kind": "function",
-     "name": "_ln_params",
-     "qual": "_ln_params",
-     "sig": "def _ln_params()",
-     "start": 283
+     "start": 217
     },
     {
      "decorators": [
-      "pytest.mark.parametrize('kind,eps', _ln_params())"
+      "pytest.mark.parametrize('kind', ['mild', 'ill'])",
+      "pytest.mark.parametrize('lam', [0.001, 1.0, 10.0])"
      ],
-     "doc": "",
-     "end": 312,
+     "doc": "ridge_fit_err: float fit_ridge prediction vs the exact (60-digit) ridge prediction, and",
+     "end": 244,
      "kind": "test",
-     "name": "test_ln_out_and_logits",
-     "qual": "test_ln_out_and_logits",
-     "sig": "def test_ln_out_and_logits(eps_min, kind, eps)",
-     "start": 294
+     "name": "test_ridge_fit_error_bound",
+     "qual": "test_ridge_fit_error_bound",
+     "sig": "def test_ridge_fit_error_bound(kind, lam)",
+     "start": 231
     },
     {
      "decorators": [],
-     "doc": "",
-     "end": 319,
+     "doc": "project_err (disk, simplex, clip) with exact inputs: the float projection error.",
+     "end": 259,
      "kind": "test",
-     "name": "test_softmax_extreme",
-     "qual": "test_softmax_extreme",
-     "sig": "def test_softmax_extreme(eps_min)",
-     "start": 315
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 363,
-     "kind": "test",
-     "name": "test_ln_mediated_and_head_and_direct",
-     "qual": "test_ln_mediated_and_head_and_direct",
-     "sig": "def test_ln_mediated_and_head_and_direct(eps_min)",
-     "start": 322
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 369,
-     "kind": "function",
-     "name": "_dirichlet",
-     "qual": "_dirichlet",
-     "sig": "def _dirichlet(rng, n, k=36, conc=0.3)",
-     "start": 367
-    },
-    {
-     "decorators": [
-      "pytest.mark.parametrize('scale', [1.0, pytest.param(1e-06, marks=xf('A_rad 1.8e-10 (q+ - q- ~1e-8, float subtraction)')), pytest.param(1e-12, marks=xf('A_rad 1.2e-4 (q+ - q- ~1e-14, float subtraction)'))])"
-     ],
-     "doc": "",
-     "end": 400,
-     "kind": "test",
-     "name": "test_a_rad_placebo_and_entropy",
-     "qual": "test_a_rad_placebo_and_entropy",
-     "sig": "def test_a_rad_placebo_and_entropy(table, scale)",
-     "start": 375
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 406,
-     "kind": "test",
-     "name": "test_a_rad_den_zero_is_nan",
-     "qual": "test_a_rad_den_zero_is_nan",
-     "sig": "def test_a_rad_den_zero_is_nan()",
-     "start": 403
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 432,
-     "kind": "test",
-     "name": "test_entropy_rows_and_discrete_fractions",
-     "qual": "test_entropy_rows_and_discrete_fractions",
-     "sig": "def test_entropy_rows_and_discrete_fractions(table)",
-     "start": 409
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 483,
-     "kind": "function",
-     "name": "_theta_inputs",
-     "qual": "_theta_inputs",
-     "sig": "def _theta_inputs(seed, vscale=1.0, den_scale=1.0)",
-     "start": 436
-    },
-    {
-     "decorators": [],
-     "doc": "All 28 statistics in 60 digits from the same float inputs (maps, rows, Y_cal).",
-     "end": 555,
-     "kind": "function",
-     "name": "_theta_reference",
-     "qual": "_theta_reference",
-     "sig": "def _theta_reference(frozen, rows, tg_c)",
-     "start": 486
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 559,
-     "kind": "function",
-     "name": "F_float",
-     "qual": "F_float",
-     "sig": "def F_float(a)",
-     "start": 558
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 568,
-     "kind": "function",
-     "name": "_disk_mp",
-     "qual": "_disk_mp",
-     "sig": "def _disk_mp(Fm)",
-     "start": 562
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 582,
-     "kind": "function",
-     "name": "_simplex_mp",
-     "qual": "_simplex_mp",
-     "sig": "def _simplex_mp(Fm)",
-     "start": 571
-    },
-    {
-     "decorators": [
-      "pytest.mark.parametrize('case', ['base', pytest.param('small_V', marks=xf('E1 2.1e-9, dE 3.3e-9 (target variance ~1e-8)')), pytest.param('tiny_den', marks=xf('A_rad 1.2e-8, A_rad_minus_placebo 2.7e-9 (den ~1e-18)'))])"
-     ],
-     "doc": "",
-     "end": 609,
-     "kind": "test",
-     "name": "test_theta_scalars",
-     "qual": "test_theta_scalars",
-     "sig": "def test_theta_scalars(table, case)",
-     "start": 589
-    },
-    {
-     "decorators": [],
-     "doc": "Omega/S/H/kappa_E/Delta are the same row arithmetic: increment, normalised loss, d2.",
-     "end": 635,
-     "kind": "test",
-     "name": "test_stage_o_scalar_arithmetic",
-     "qual": "test_stage_o_scalar_arithmetic",
-     "sig": "def test_stage_o_scalar_arithmetic(table)",
-     "start": 613
+     "name": "test_project_err_blocks",
+     "qual": "test_project_err_blocks",
+     "sig": "def test_project_err_blocks()",
+     "start": 247
     }
    ],
    "syspath": [
@@ -138624,19 +138923,14 @@
       "tests/hwbm"
      ],
      "expr": "str(Path(__file__).resolve().parent)",
-     "line": 20
+     "line": 15
     }
    ]
   },
-  "tests/hwbm/test_numcert_b.py": {
-   "constants": [
-    "INTERV",
-    "O_STATS",
-    "TABLE",
-    "_TOOLS"
-   ],
-   "doc": "Job 0295, verifier B: the NUM-CERT bounds against high-precision references.",
-   "doc1": "Job 0295, verifier B: the NUM-CERT bounds against high-precision references.",
+  "tests/hwbm/test_numcert_a_ln.py": {
+   "constants": [],
+   "doc": "Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run)\n(LayerNorm closed form). Reference helpers: numcert_ref_a.py; bounds: hwbm_numbound.",
+   "doc1": "Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run)",
    "dynamic": [],
    "error": "",
    "imports": [
@@ -138646,7 +138940,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 14,
+     "line": 5,
      "module": "__future__",
      "names": [
       "annotations"
@@ -138661,37 +138955,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 16,
-     "module": "",
-     "names": [
-      "json"
-     ],
-     "status": "stdlib",
-     "targets": [],
-     "top": "json"
-    },
-    {
-     "candidates": [],
-     "form": "import",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 17,
-     "module": "",
-     "names": [
-      "pathlib"
-     ],
-     "status": "stdlib",
-     "targets": [],
-     "top": "pathlib"
-    },
-    {
-     "candidates": [],
-     "form": "import",
-     "how": "",
-     "lazy": false,
-     "level": 0,
-     "line": 18,
+     "line": 7,
      "module": "",
      "names": [
       "sys"
@@ -138706,14 +138970,14 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 19,
-     "module": "fractions",
+     "line": 8,
+     "module": "pathlib",
      "names": [
-      "Fraction"
+      "Path"
      ],
      "status": "stdlib",
      "targets": [],
-     "top": "fractions"
+     "top": "pathlib"
     },
     {
      "candidates": [],
@@ -138721,7 +138985,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 21,
+     "line": 10,
      "module": "",
      "names": [
       "mpmath"
@@ -138736,7 +139000,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 22,
+     "line": 11,
      "module": "",
      "names": [
       "numpy"
@@ -138751,7 +139015,7 @@
      "how": "",
      "lazy": false,
      "level": 0,
-     "line": 23,
+     "line": 12,
      "module": "",
      "names": [
       "pytest"
@@ -138762,28 +139026,515 @@
     },
     {
      "candidates": [],
-     "form": "import",
-     "how": "sys.path edit",
+     "form": "from",
+     "how": "same directory",
      "lazy": false,
      "level": 0,
-     "line": 29,
-     "module": "",
+     "line": 15,
+     "module": "numcert_common_a",
      "names": [
-      "hwbm_config"
+      "LOG",
+      "bounded",
+      "check",
+      "xf"
      ],
      "status": "internal",
      "targets": [
-      "tools/hwbm/hwbm_config.py"
+      "tests/hwbm/numcert_common_a.py"
      ],
-     "top": "hwbm_config"
+     "top": "numcert_common_a"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 16,
+     "module": "numcert_ref_a",
+     "names": [
+      "*"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/numcert_ref_a.py"
+     ],
+     "top": "numcert_ref_a"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 17,
+     "module": "test_a_common",
+     "names": [
+      "hb"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/test_a_common.py"
+     ],
+     "top": "test_a_common"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [
+      "pytest.fixture(scope='module')"
+     ],
+     "doc": "",
+     "end": 22,
+     "kind": "function",
+     "name": "eps_min",
+     "qual": "eps_min",
+     "sig": "def eps_min(numcert_table)",
+     "start": 21
+    },
+    {
+     "decorators": [
+      "pytest.fixture(scope='module')"
+     ],
+     "doc": "",
+     "end": 27,
+     "kind": "function",
+     "name": "table",
+     "qual": "table",
+     "sig": "def table(numcert_table)",
+     "start": 26
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 39,
+     "kind": "function",
+     "name": "_ln_case",
+     "qual": "_ln_case",
+     "sig": "def _ln_case(kind, rng, d=128)",
+     "start": 31
+    },
+    {
+     "decorators": [
+      "pytest.mark.parametrize('kind', ['plain', 'offset', 'near_const', 'huge_offset', 'offset_1e6'])",
+      "pytest.mark.parametrize('eps', [1e-05, 1e-12])"
+     ],
+     "doc": "ln_out, sigma and closed_form_logits against ln_bound / logits_bound (a-posteriori).",
+     "end": 66,
+     "kind": "test",
+     "name": "test_ln_out_and_logits",
+     "qual": "test_ln_out_and_logits",
+     "sig": "def test_ln_out_and_logits(kind, eps)",
+     "start": 44
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 74,
+     "kind": "test",
+     "name": "test_softmax_extreme",
+     "qual": "test_softmax_extreme",
+     "sig": "def test_softmax_extreme(eps_min)",
+     "start": 69
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 120,
+     "kind": "test",
+     "name": "test_ln_mediated_and_head_and_direct",
+     "qual": "test_ln_mediated_and_head_and_direct",
+     "sig": "def test_ln_mediated_and_head_and_direct(eps_min)",
+     "start": 77
+    }
+   ],
+   "syspath": [
+    {
+     "dirs": [
+      "tests/hwbm"
+     ],
+     "expr": "str(Path(__file__).resolve().parent)",
+     "line": 14
+    }
+   ]
+  },
+  "tests/hwbm/test_numcert_a_theta.py": {
+   "constants": [],
+   "doc": "Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run)\n(probability differences, Theta, stage O).\nReference helpers: numcert_ref_a.py; bounds: hwbm_numbound.",
+   "doc1": "Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run)",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
     },
     {
      "candidates": [],
      "form": "import",
-     "how": "sys.path edit",
+     "how": "",
      "lazy": false,
      "level": 0,
-     "line": 30,
+     "line": 8,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "",
+     "names": [
+      "mpmath"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "mpmath"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 13,
+     "module": "",
+     "names": [
+      "pytest"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "pytest"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 16,
+     "module": "numcert_common_a",
+     "names": [
+      "LOG",
+      "bounded",
+      "check",
+      "xf"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/numcert_common_a.py"
+     ],
+     "top": "numcert_common_a"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 17,
+     "module": "numcert_ref_a",
+     "names": [
+      "*"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/numcert_ref_a.py"
+     ],
+     "top": "numcert_ref_a"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 18,
+     "module": "test_a_common",
+     "names": [
+      "hb"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/test_a_common.py"
+     ],
+     "top": "test_a_common"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "package root",
+     "lazy": true,
+     "level": 0,
+     "line": 111,
+     "module": "topo_pilot.analysis",
+     "names": [
+      "x4f_scores"
+     ],
+     "status": "internal",
+     "targets": [
+      "src/topo_pilot/analysis/x4f_scores.py"
+     ],
+     "top": "topo_pilot"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [
+      "pytest.fixture(scope='module')"
+     ],
+     "doc": "",
+     "end": 23,
+     "kind": "function",
+     "name": "eps_min",
+     "qual": "eps_min",
+     "sig": "def eps_min(numcert_table)",
+     "start": 22
+    },
+    {
+     "decorators": [
+      "pytest.fixture(scope='module')"
+     ],
+     "doc": "",
+     "end": 28,
+     "kind": "function",
+     "name": "table",
+     "qual": "table",
+     "sig": "def table(numcert_table)",
+     "start": 27
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 34,
+     "kind": "function",
+     "name": "_dirichlet",
+     "qual": "_dirichlet",
+     "sig": "def _dirichlet(rng, n, k=36, conc=0.3)",
+     "start": 32
+    },
+    {
+     "decorators": [
+      "pytest.mark.parametrize('scale', [1.0, 1e-06, 1e-12, 1e-14])"
+     ],
+     "doc": "a_rad and placebo_effects vs a_rad_bound / the same ratio bound. q+ - q- is ~scale.",
+     "end": 73,
+     "kind": "test",
+     "name": "test_a_rad_placebo",
+     "qual": "test_a_rad_placebo",
+     "sig": "def test_a_rad_placebo(table, scale)",
+     "start": 38
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 79,
+     "kind": "test",
+     "name": "test_a_rad_den_zero_is_nan",
+     "qual": "test_a_rad_den_zero_is_nan",
+     "sig": "def test_a_rad_den_zero_is_nan()",
+     "start": 76
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 105,
+     "kind": "test",
+     "name": "test_entropy_rows_and_discrete_fractions",
+     "qual": "test_entropy_rows_and_discrete_fractions",
+     "sig": "def test_entropy_rows_and_discrete_fractions(table)",
+     "start": 82
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 156,
+     "kind": "function",
+     "name": "_theta_inputs",
+     "qual": "_theta_inputs",
+     "sig": "def _theta_inputs(seed, vscale=1.0, den_scale=1.0)",
+     "start": 109
+    },
+    {
+     "decorators": [],
+     "doc": "All 28 statistics in 60 digits from the same float inputs (maps, rows, Y_cal).",
+     "end": 228,
+     "kind": "function",
+     "name": "_theta_reference",
+     "qual": "_theta_reference",
+     "sig": "def _theta_reference(frozen, rows, tg_c)",
+     "start": 159
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 232,
+     "kind": "function",
+     "name": "F_float",
+     "qual": "F_float",
+     "sig": "def F_float(a)",
+     "start": 231
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 241,
+     "kind": "function",
+     "name": "_disk_mp",
+     "qual": "_disk_mp",
+     "sig": "def _disk_mp(Fm)",
+     "start": 235
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 255,
+     "kind": "function",
+     "name": "_simplex_mp",
+     "qual": "_simplex_mp",
+     "sig": "def _simplex_mp(Fm)",
+     "start": 244
+    },
+    {
+     "decorators": [
+      "pytest.mark.parametrize('case', ['base', 'small_V', 'tiny_V', 'tiny_den'])"
+     ],
+     "doc": "Every Theta scalar: err <= eps_used = max(table, eps_run) or asserted non-executable.",
+     "end": 292,
+     "kind": "test",
+     "name": "test_theta_scalars",
+     "qual": "test_theta_scalars",
+     "sig": "def test_theta_scalars(table, case)",
+     "start": 259
+    },
+    {
+     "decorators": [],
+     "doc": "Omega/S/H/kappa_E/Delta are the same row arithmetic: increment, normalised loss, d2.",
+     "end": 318,
+     "kind": "test",
+     "name": "test_stage_o_scalar_arithmetic",
+     "qual": "test_stage_o_scalar_arithmetic",
+     "sig": "def test_stage_o_scalar_arithmetic(table)",
+     "start": 296
+    },
+    {
+     "decorators": [],
+     "doc": "Increment (l_base - l_full)/V with V ~ 3e-10 and O(1) losses: err vs increment_err.",
+     "end": 336,
+     "kind": "test",
+     "name": "test_stage_o_increment_small_V_O1_losses",
+     "qual": "test_stage_o_increment_small_V_O1_losses",
+     "sig": "def test_stage_o_increment_small_V_O1_losses()",
+     "start": 321
+    }
+   ],
+   "syspath": [
+    {
+     "dirs": [
+      "tests/hwbm"
+     ],
+     "expr": "str(Path(__file__).resolve().parent)",
+     "line": 15
+    }
+   ]
+  },
+  "tests/hwbm/test_numcert_b.py": {
+   "constants": [
+    "INTERV",
+    "OUTCOMES",
+    "_CASES"
+   ],
+   "doc": "Jobs 0295/0298, verifier B (1/3): the Theta scalars and the intervention functions against exact\nFraction / 60-digit references, compared with eps_used = max(table, eps_run) (ruling R-0294-1).\nThe table is the session fixture `numcert_table`; eps_run is hwbm_numbound on the same rows.",
+   "doc1": "Jobs 0295/0298, verifier B (1/3): the Theta scalars and the intervention functions against exact",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "fractions",
+     "names": [
+      "Fraction"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "fractions"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
      "module": "",
      "names": [
       "hwbm_estimands"
@@ -138797,10 +139548,10 @@
     {
      "candidates": [],
      "form": "import",
-     "how": "sys.path edit",
+     "how": "paired directory",
      "lazy": false,
      "level": 0,
-     "line": 31,
+     "line": 10,
      "module": "",
      "names": [
       "hwbm_intervention"
@@ -138814,27 +139565,348 @@
     {
      "candidates": [],
      "form": "import",
-     "how": "sys.path edit",
+     "how": "paired directory",
      "lazy": false,
      "level": 0,
-     "line": 32,
+     "line": 11,
      "module": "",
      "names": [
-      "hwbm_ln"
+      "hwbm_numbound"
      ],
      "status": "internal",
      "targets": [
-      "tools/hwbm/hwbm_ln.py"
+      "tools/hwbm/hwbm_numbound.py"
      ],
-     "top": "hwbm_ln"
+     "top": "hwbm_numbound"
     },
     {
      "candidates": [],
      "form": "import",
-     "how": "sys.path edit",
+     "how": "unique basename",
      "lazy": false,
      "level": 0,
-     "line": 33,
+     "line": 12,
+     "module": "",
+     "names": [
+      "hws_oracle"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hws/hws_oracle.py"
+     ],
+     "top": "hws_oracle"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 13,
+     "module": "",
+     "names": [
+      "mpmath"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "mpmath"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 14,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 15,
+     "module": "",
+     "names": [
+      "pytest"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "pytest"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 16,
+     "module": "numcert_common_b",
+     "names": [
+      "judge",
+      "mpf",
+      "own",
+      "tmin"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/numcert_common_b.py"
+     ],
+     "top": "numcert_common_b"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": true,
+     "level": 0,
+     "line": 22,
+     "module": "",
+     "names": [
+      "hwbm_stage_o"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_stage_o.py"
+     ],
+     "top": "hwbm_stage_o"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 24,
+     "kind": "test",
+     "name": "test_table_covers_all_scalars",
+     "qual": "test_table_covers_all_scalars",
+     "sig": "def test_table_covers_all_scalars(numcert_table)",
+     "start": 21
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 45,
+     "kind": "function",
+     "name": "_rows",
+     "qual": "_rows",
+     "sig": "def _rows(rng, n, scale=1.0, tiny_gap=0.001)",
+     "start": 27
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 50,
+     "kind": "function",
+     "name": "_fmean",
+     "qual": "_fmean",
+     "sig": "def _fmean(x)",
+     "start": 48
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 75,
+     "kind": "function",
+     "name": "_theta_ref",
+     "qual": "_theta_ref",
+     "sig": "def _theta_ref(rows, V, idx)",
+     "start": 53
+    },
+    {
+     "decorators": [
+      "pytest.mark.parametrize('case', list(_CASES))"
+     ],
+     "doc": "",
+     "end": 102,
+     "kind": "test",
+     "name": "test_theta_scalars_exact_fraction",
+     "qual": "test_theta_scalars_exact_fraction",
+     "sig": "def test_theta_scalars_exact_fraction(case, numcert_table)",
+     "start": 86
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 109,
+     "kind": "test",
+     "name": "test_theta_unidentifiable_is_nan_not_noise",
+     "qual": "test_theta_unidentifiable_is_nan_not_noise",
+     "sig": "def test_theta_unidentifiable_is_nan_not_noise()",
+     "start": 105
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 117,
+     "kind": "test",
+     "name": "test_zero_denominator_ratio_is_nan",
+     "qual": "test_zero_denominator_ratio_is_nan",
+     "sig": "def test_zero_denominator_ratio_is_nan()",
+     "start": 112
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 133,
+     "kind": "test",
+     "name": "test_row_loss_and_increment",
+     "qual": "test_row_loss_and_increment",
+     "sig": "def test_row_loss_and_increment(numcert_table)",
+     "start": 120
+    },
+    {
+     "decorators": [
+      "pytest.mark.parametrize('offset', [100.0, 1000000.0])"
+     ],
+     "doc": "",
+     "end": 146,
+     "kind": "test",
+     "name": "test_variance_norm",
+     "qual": "test_variance_norm",
+     "sig": "def test_variance_norm(offset)",
+     "start": 137
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 152,
+     "kind": "function",
+     "name": "_dist",
+     "qual": "_dist",
+     "sig": "def _dist(rng, n, k)",
+     "start": 150
+    },
+    {
+     "decorators": [
+      "pytest.mark.parametrize('gap', [1e-09, 1e-08, 1e-14])"
+     ],
+     "doc": "",
+     "end": 178,
+     "kind": "test",
+     "name": "test_probability_differences_a_rad",
+     "qual": "test_probability_differences_a_rad",
+     "sig": "def test_probability_differences_a_rad(gap, numcert_table)",
+     "start": 156
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 190,
+     "kind": "test",
+     "name": "test_entropy_rows_vs_mp",
+     "qual": "test_entropy_rows_vs_mp",
+     "sig": "def test_entropy_rows_vs_mp(numcert_table)",
+     "start": 181
+    }
+   ],
+   "syspath": []
+  },
+  "tests/hwbm/test_numcert_b_oracle.py": {
+   "constants": [
+    "INTERV",
+    "O_STATS"
+   ],
+   "doc": "Jobs 0295/0298, verifier B (2/3): oracle-side components (moments, eta Newton, projections,\nI-projection, predictive rows, caps) against 60-digit references. eta is compared with its own\na-posteriori bound (hwbm_numbound.eta_bound); the other blocks have no run-time block (ruling 4 of\njob 0296) and are compared with the smallest certified table epsilon among the scalars they feed.",
+   "doc1": "Jobs 0295/0298, verifier B (2/3): oracle-side components (moments, eta Newton, projections,",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "fractions",
+     "names": [
+      "Fraction"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "fractions"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "",
+     "names": [
+      "hwbm_config"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_config.py"
+     ],
+     "top": "hwbm_config"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "",
+     "names": [
+      "hwbm_estimands"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_estimands.py"
+     ],
+     "top": "hwbm_estimands"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
+     "module": "",
+     "names": [
+      "hwbm_numbound"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numbound.py"
+     ],
+     "top": "hwbm_numbound"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 13,
      "module": "",
      "names": [
       "hwbm_oracle"
@@ -138848,10 +139920,10 @@
     {
      "candidates": [],
      "form": "import",
-     "how": "sys.path edit",
+     "how": "paired directory",
      "lazy": false,
      "level": 0,
-     "line": 34,
+     "line": 14,
      "module": "",
      "names": [
       "hwbm_probes"
@@ -138865,10 +139937,10 @@
     {
      "candidates": [],
      "form": "import",
-     "how": "sys.path edit",
+     "how": "paired directory",
      "lazy": false,
      "level": 0,
-     "line": 35,
+     "line": 15,
      "module": "",
      "names": [
       "hwbm_stage_o"
@@ -138882,416 +139954,868 @@
     {
      "candidates": [],
      "form": "import",
-     "how": "unique basename",
+     "how": "",
      "lazy": false,
      "level": 0,
-     "line": 36,
+     "line": 16,
      "module": "",
      "names": [
-      "hws_oracle"
+      "mpmath"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "mpmath"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 17,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 18,
+     "module": "",
+     "names": [
+      "pytest"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "pytest"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 19,
+     "module": "numcert_common_b",
+     "names": [
+      "mpf",
+      "own",
+      "tmin"
      ],
      "status": "internal",
      "targets": [
-      "tools/hws/hws_oracle.py"
+      "tests/hwbm/numcert_common_b.py"
      ],
-     "top": "hws_oracle"
+     "top": "numcert_common_b"
     }
    ],
    "symbols": [
     {
      "decorators": [],
-     "doc": "Smallest certified epsilon among the named Theta scalars (all must be certified).",
-     "end": 46,
+     "doc": "",
+     "end": 27,
      "kind": "function",
-     "name": "eps",
-     "qual": "eps",
-     "sig": "def eps(*names)",
-     "start": 44
+     "name": "_pib",
+     "qual": "_pib",
+     "sig": "def _pib(rng, n)",
+     "start": 25
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 50,
-     "kind": "function",
-     "name": "eps_family",
-     "qual": "eps_family",
-     "sig": "def eps_family(*fams)",
-     "start": 49
+     "end": 38,
+     "kind": "test",
+     "name": "test_fourier_moments_all_k",
+     "qual": "test_fourier_moments_all_k",
+     "sig": "def test_fourier_moments_all_k(numcert_table)",
+     "start": 30
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 54,
-     "kind": "function",
-     "name": "mpa",
-     "qual": "mpa",
-     "sig": "def mpa(x)",
-     "start": 53
+     "end": 49,
+     "kind": "test",
+     "name": "test_cell_marginal_exact",
+     "qual": "test_cell_marginal_exact",
+     "sig": "def test_cell_marginal_exact(numcert_table)",
+     "start": 41
     },
     {
      "decorators": [],
      "doc": "",
      "end": 58,
-     "kind": "function",
-     "name": "mpf",
-     "qual": "mpf",
-     "sig": "def mpf(x)",
-     "start": 57
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 62,
-     "kind": "test",
-     "name": "test_table_covers_all_scalars",
-     "qual": "test_table_covers_all_scalars",
-     "sig": "def test_table_covers_all_scalars()",
-     "start": 61
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 84,
-     "kind": "function",
-     "name": "_rows",
-     "qual": "_rows",
-     "sig": "def _rows(rng, n, scale=1.0)",
-     "start": 66
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 89,
-     "kind": "function",
-     "name": "_fmean",
-     "qual": "_fmean",
-     "sig": "def _fmean(x)",
-     "start": 87
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 114,
-     "kind": "function",
-     "name": "_theta_ref",
-     "qual": "_theta_ref",
-     "sig": "def _theta_ref(rows, V, idx)",
-     "start": 92
-    },
-    {
-     "decorators": [
-      "pytest.mark.parametrize('case', ['plain', 'tinyV', 'subset'])"
-     ],
-     "doc": "",
-     "end": 134,
-     "kind": "test",
-     "name": "test_theta_scalars_exact_fraction",
-     "qual": "test_theta_scalars_exact_fraction",
-     "sig": "def test_theta_scalars_exact_fraction(case)",
-     "start": 118
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 141,
-     "kind": "test",
-     "name": "test_theta_unidentifiable_is_nan_not_noise",
-     "qual": "test_theta_unidentifiable_is_nan_not_noise",
-     "sig": "def test_theta_unidentifiable_is_nan_not_noise()",
-     "start": 137
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 149,
-     "kind": "test",
-     "name": "test_zero_denominator_ratio_is_nan",
-     "qual": "test_zero_denominator_ratio_is_nan",
-     "sig": "def test_zero_denominator_ratio_is_nan()",
-     "start": 144
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 165,
-     "kind": "test",
-     "name": "test_row_loss_and_increment",
-     "qual": "test_row_loss_and_increment",
-     "sig": "def test_row_loss_and_increment()",
-     "start": 152
-    },
-    {
-     "decorators": [
-      "pytest.mark.parametrize('offset', [100.0, 1000000.0])"
-     ],
-     "doc": "",
-     "end": 183,
-     "kind": "test",
-     "name": "test_variance_norm",
-     "qual": "test_variance_norm",
-     "sig": "def test_variance_norm(offset)",
-     "start": 169
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 189,
-     "kind": "function",
-     "name": "_dist",
-     "qual": "_dist",
-     "sig": "def _dist(rng, n, k, floor=0.0)",
-     "start": 187
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 212,
-     "kind": "test",
-     "name": "test_probability_differences_a_rad",
-     "qual": "test_probability_differences_a_rad",
-     "sig": "def test_probability_differences_a_rad()",
-     "start": 192
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 224,
-     "kind": "test",
-     "name": "test_entropy_rows_vs_mp",
-     "qual": "test_entropy_rows_vs_mp",
-     "sig": "def test_entropy_rows_vs_mp()",
-     "start": 215
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 230,
-     "kind": "function",
-     "name": "_pib",
-     "qual": "_pib",
-     "sig": "def _pib(rng, n, tiny=False)",
-     "start": 228
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 242,
-     "kind": "test",
-     "name": "test_fourier_moments_all_k",
-     "qual": "test_fourier_moments_all_k",
-     "sig": "def test_fourier_moments_all_k()",
-     "start": 233
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 253,
-     "kind": "test",
-     "name": "test_cell_marginal_exact",
-     "qual": "test_cell_marginal_exact",
-     "sig": "def test_cell_marginal_exact()",
-     "start": 245
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 261,
      "kind": "test",
      "name": "test_transition_multiplier_vs_mp",
      "qual": "test_transition_multiplier_vs_mp",
-     "sig": "def test_transition_multiplier_vs_mp()",
-     "start": 256
+     "sig": "def test_transition_multiplier_vs_mp(numcert_table)",
+     "start": 52
     },
     {
      "decorators": [],
-     "doc": "Max-ent eta on the 12-gon by 2-D Newton in mp precision.",
-     "end": 274,
+     "doc": "",
+     "end": 70,
      "kind": "function",
      "name": "_mp_eta",
      "qual": "_mp_eta",
      "sig": "def _mp_eta(target)",
-     "start": 264
+     "start": 61
     },
     {
      "decorators": [
-      "pytest.mark.parametrize('kappa', [1e-09, 0.0001, 0.3, 0.8, 0.95])"
+      "pytest.mark.parametrize('kappa', [1e-09, 0.0001, 0.3, 0.8, 0.95, 0.96])"
      ],
      "doc": "",
-     "end": 290,
+     "end": 83,
      "kind": "test",
-     "name": "test_max_ent_eta_and_moments",
-     "qual": "test_max_ent_eta_and_moments",
-     "sig": "def test_max_ent_eta_and_moments(kappa)",
-     "start": 278
+     "name": "test_max_ent_eta_own_bound",
+     "qual": "test_max_ent_eta_own_bound",
+     "sig": "def test_max_ent_eta_own_bound(kappa, numcert_table)",
+     "start": 74
     },
     {
      "decorators": [
       "pytest.mark.parametrize('kappa', [1e-06, 0.5, 0.95])"
      ],
      "doc": "",
-     "end": 306,
+     "end": 98,
      "kind": "test",
      "name": "test_maxent_moments_k_vs_mp",
      "qual": "test_maxent_moments_k_vs_mp",
-     "sig": "def test_maxent_moments_k_vs_mp(kappa)",
-     "start": 294
+     "sig": "def test_maxent_moments_k_vs_mp(kappa, numcert_table)",
+     "start": 87
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 317,
+     "end": 108,
      "kind": "test",
      "name": "test_projection_disk_near_boundary",
      "qual": "test_projection_disk_near_boundary",
-     "sig": "def test_projection_disk_near_boundary()",
-     "start": 309
+     "sig": "def test_projection_disk_near_boundary(numcert_table)",
+     "start": 101
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 336,
+     "end": 127,
      "kind": "test",
      "name": "test_projection_simplex_vs_mp",
      "qual": "test_projection_simplex_vs_mp",
-     "sig": "def test_projection_simplex_vs_mp()",
-     "start": 320
+     "sig": "def test_projection_simplex_vs_mp(numcert_table)",
+     "start": 111
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 341,
+     "end": 132,
      "kind": "test",
      "name": "test_clip_unit_exact",
      "qual": "test_clip_unit_exact",
      "sig": "def test_clip_unit_exact()",
-     "start": 339
+     "start": 130
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 365,
-     "kind": "function",
-     "name": "_mp_ridge",
-     "qual": "_mp_ridge",
-     "sig": "def _mp_ridge(X, Y, lam, mean, scale)",
-     "start": 345
-    },
-    {
-     "decorators": [
-      "pytest.mark.parametrize('case', ['well', 'collinear', 'scaled'])"
-     ],
-     "doc": "",
-     "end": 394,
-     "kind": "test",
-     "name": "test_ridge_fit_and_predict",
-     "qual": "test_ridge_fit_and_predict",
-     "sig": "def test_ridge_fit_and_predict(case)",
-     "start": 369
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 428,
+     "end": 165,
      "kind": "function",
      "name": "_mp_iproj",
      "qual": "_mp_iproj",
      "sig": "def _mp_iproj(b, s)",
-     "start": 398
+     "start": 135
     },
     {
      "decorators": [
       "pytest.mark.parametrize('s', [1.1, 0.9, 1.0 + 1e-07])"
      ],
      "doc": "",
-     "end": 455,
+     "end": 188,
      "kind": "test",
      "name": "test_i_projection_b_and_q",
      "qual": "test_i_projection_b_and_q",
-     "sig": "def test_i_projection_b_and_q(s)",
-     "start": 432
+     "sig": "def test_i_projection_b_and_q(s, numcert_table)",
+     "start": 169
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 469,
+     "end": 202,
      "kind": "test",
-     "name": "test_predictive_rows_exact_fraction",
-     "qual": "test_predictive_rows_exact_fraction",
-     "sig": "def test_predictive_rows_exact_fraction()",
-     "start": 458
+     "name": "test_predictive_rows_exact",
+     "qual": "test_predictive_rows_exact",
+     "sig": "def test_predictive_rows_exact(numcert_table)",
+     "start": 191
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 478,
+     "end": 221,
+     "kind": "test",
+     "name": "test_kappa_psibar_and_cap_moment",
+     "qual": "test_kappa_psibar_and_cap_moment",
+     "sig": "def test_kappa_psibar_and_cap_moment(numcert_table)",
+     "start": 205
+    }
+   ],
+   "syspath": []
+  },
+  "tests/hwbm/test_numcert_b_ridge_ln.py": {
+   "constants": [
+    "INTERV"
+   ],
+   "doc": "Jobs 0295/0298, verifier B (3/3): ridge and the LayerNorm closed form against 60-digit refs,\neach compared with its own a-posteriori bound (hwbm_numbound; ruling R-0294-1 point 4). Every\nformer xfail of job 0295 is one of these cases.",
+   "doc1": "Jobs 0295/0298, verifier B (3/3): ridge and the LayerNorm closed form against 60-digit refs,",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "",
+     "names": [
+      "hwbm_config"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_config.py"
+     ],
+     "top": "hwbm_config"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "",
+     "names": [
+      "hwbm_ln"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_ln.py"
+     ],
+     "top": "hwbm_ln"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "",
+     "names": [
+      "hwbm_numbound"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numbound.py"
+     ],
+     "top": "hwbm_numbound"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "",
+     "names": [
+      "hwbm_probes"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_probes.py"
+     ],
+     "top": "hwbm_probes"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "",
+     "names": [
+      "mpmath"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "mpmath"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 13,
+     "module": "",
+     "names": [
+      "pytest"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "pytest"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 14,
+     "module": "numcert_common_b",
+     "names": [
+      "mpf",
+      "own",
+      "tmin"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/numcert_common_b.py"
+     ],
+     "top": "numcert_common_b"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 41,
+     "kind": "function",
+     "name": "_mp_ridge",
+     "qual": "_mp_ridge",
+     "sig": "def _mp_ridge(X, Y, lam, mean, scale)",
+     "start": 20
+    },
+    {
+     "decorators": [
+      "pytest.mark.parametrize('case', ['well', 'collinear', 'scaled'])"
+     ],
+     "doc": "",
+     "end": 65,
+     "kind": "test",
+     "name": "test_ridge_fit_and_predict",
+     "qual": "test_ridge_fit_and_predict",
+     "sig": "def test_ridge_fit_and_predict(case, numcert_table)",
+     "start": 45
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 74,
      "kind": "function",
      "name": "_mp_ln",
      "qual": "_mp_ln",
      "sig": "def _mp_ln(a, gamma, beta, e)",
-     "start": 473
+     "start": 69
     },
     {
      "decorators": [
-      "pytest.mark.parametrize('spread', [1.0, 0.0001, 1e-07])"
+      "pytest.mark.parametrize('spread,offset', [(1.0, 5.0), (0.0001, 5.0), (1e-07, 5.0), (1.0, 1000.0), (1e-07, 1000000.0)])"
      ],
      "doc": "",
-     "end": 501,
+     "end": 96,
      "kind": "test",
      "name": "test_ln_out_sigma_and_logits",
      "qual": "test_ln_out_sigma_and_logits",
-     "sig": "def test_ln_out_sigma_and_logits(spread)",
-     "start": 482
+     "sig": "def test_ln_out_sigma_and_logits(spread, offset)",
+     "start": 79
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 533,
+     "end": 123,
      "kind": "test",
      "name": "test_ln_mediated_logits_ratio_and_softmax",
      "qual": "test_ln_mediated_logits_ratio_and_softmax",
      "sig": "def test_ln_mediated_logits_ratio_and_softmax()",
-     "start": 504
+     "start": 99
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 552,
+     "end": 142,
      "kind": "test",
      "name": "test_direct_ln_patch_delta",
      "qual": "test_direct_ln_patch_delta",
-     "sig": "def test_direct_ln_patch_delta()",
-     "start": 536
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 573,
-     "kind": "test",
-     "name": "test_kappa_psibar_and_cap_moment",
-     "qual": "test_kappa_psibar_and_cap_moment",
-     "sig": "def test_kappa_psibar_and_cap_moment()",
-     "start": 556
-    },
-    {
-     "decorators": [],
-     "doc": "",
-     "end": 577,
-     "kind": "test",
-     "name": "test_oracle_stage_scalars_are_certified",
-     "qual": "test_oracle_stage_scalars_are_certified",
-     "sig": "def test_oracle_stage_scalars_are_certified()",
-     "start": 576
+     "sig": "def test_direct_ln_patch_delta(numcert_table)",
+     "start": 126
     }
    ],
-   "syspath": [
+   "syspath": []
+  },
+  "tests/hwbm/test_numcert_b_ties.py": {
+   "constants": [
+    "FR",
+    "K"
+   ],
+   "doc": "Job 0301, verifier B: the certified tie band (R-0299-1) against 60-digit references.",
+   "doc1": "Job 0301, verifier B: the certified tie band (R-0299-1) against 60-digit references.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
     {
-     "dirs": [
-      "tools/hwbm"
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "__future__",
+     "names": [
+      "annotations"
      ],
-     "expr": "str(_TOOLS)",
-     "line": 27
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "",
+     "names": [
+      "hwbm_config"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_config.py"
+     ],
+     "top": "hwbm_config"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "",
+     "names": [
+      "hwbm_estimands"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_estimands.py"
+     ],
+     "top": "hwbm_estimands"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
+     "module": "",
+     "names": [
+      "hwbm_intervention"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_intervention.py"
+     ],
+     "top": "hwbm_intervention"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 13,
+     "module": "",
+     "names": [
+      "hwbm_numbound"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numbound.py"
+     ],
+     "top": "hwbm_numbound"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "paired directory",
+     "lazy": false,
+     "level": 0,
+     "line": 14,
+     "module": "",
+     "names": [
+      "hwbm_numties"
+     ],
+     "status": "internal",
+     "targets": [
+      "tools/hwbm/hwbm_numties.py"
+     ],
+     "top": "hwbm_numties"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 15,
+     "module": "",
+     "names": [
+      "mpmath"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "mpmath"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 16,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 17,
+     "module": "",
+     "names": [
+      "pytest"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "pytest"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 18,
+     "module": "numcert_common_b",
+     "names": [
+      "mpf"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/numcert_common_b.py"
+     ],
+     "top": "numcert_common_b"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 19,
+     "module": "test_numcert_b",
+     "names": [
+      "_rows"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/test_numcert_b.py"
+     ],
+     "top": "test_numcert_b"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 331,
+     "module": "fractions",
+     "names": [
+      "Fraction"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "fractions"
     }
-   ]
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 27,
+     "kind": "function",
+     "name": "_dist",
+     "qual": "_dist",
+     "sig": "def _dist(rng, n, k=K, power=3)",
+     "start": 25
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 31,
+     "kind": "function",
+     "name": "_H",
+     "qual": "_H",
+     "sig": "def _H(row)",
+     "start": 30
+    },
+    {
+     "decorators": [],
+     "doc": "A distribution with clearly lower entropy than p (mixture with a point mass).",
+     "end": 38,
+     "kind": "function",
+     "name": "_sharp",
+     "qual": "_sharp",
+     "sig": "def _sharp(p, t=0.9)",
+     "start": 34
+    },
+    {
+     "decorators": [],
+     "doc": "p_nat and p_minus whose entropy difference H- - H0 is tiny (a zero-sum tilt of size t).",
+     "end": 47,
+     "kind": "function",
+     "name": "_near_tie_pair",
+     "qual": "_near_tie_pair",
+     "sig": "def _near_tie_pair(rng, n, scales)",
+     "start": 41
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 69,
+     "kind": "test",
+     "name": "test_exact_ties_exact_operands_not_counted",
+     "qual": "test_exact_ties_exact_operands_not_counted",
+     "sig": "def test_exact_ties_exact_operands_not_counted()",
+     "start": 51
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 87,
+     "kind": "test",
+     "name": "test_exact_tie_statistic_is_executable",
+     "qual": "test_exact_tie_statistic_is_executable",
+     "sig": "def test_exact_tie_statistic_is_executable()",
+     "start": 72
+    },
+    {
+     "decorators": [],
+     "doc": "Rows whose second entropy margin H- - H0 spans 1e-17 .. 1e-2; exact margins in mp.",
+     "end": 101,
+     "kind": "function",
+     "name": "_classify",
+     "qual": "_classify",
+     "sig": "def _classify(rng, n=3000)",
+     "start": 91
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 118,
+     "kind": "test",
+     "name": "test_entropy_band_decision_and_ambiguity_vs_exact",
+     "qual": "test_entropy_band_decision_and_ambiguity_vs_exact",
+     "sig": "def test_entropy_band_decision_and_ambiguity_vs_exact()",
+     "start": 104
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 137,
+     "kind": "test",
+     "name": "test_band_statistic_not_strict_statistic_is_computed",
+     "qual": "test_band_statistic_not_strict_statistic_is_computed",
+     "sig": "def test_band_statistic_not_strict_statistic_is_computed()",
+     "start": 121
+    },
+    {
+     "decorators": [
+      "pytest.mark.parametrize('n_amb,executable', [(5, True), (11, False)])"
+     ],
+     "doc": "",
+     "end": 159,
+     "kind": "test",
+     "name": "test_fraction_limit_is_M_and_ambiguous_count_enters",
+     "qual": "test_fraction_limit_is_M_and_ambiguous_count_enters",
+     "sig": "def test_fraction_limit_is_M_and_ambiguous_count_enters(n_amb, executable)",
+     "start": 141
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 187,
+     "kind": "test",
+     "name": "test_mode_band_vs_exact_gaps",
+     "qual": "test_mode_band_vs_exact_gaps",
+     "sig": "def test_mode_band_vs_exact_gaps()",
+     "start": 163
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 193,
+     "kind": "function",
+     "name": "_q_rows",
+     "qual": "_q_rows",
+     "sig": "def _q_rows(rng, n, scales)",
+     "start": 191
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 223,
+     "kind": "test",
+     "name": "test_eligibility_band_vs_exact_and_coverage",
+     "qual": "test_eligibility_band_vs_exact_and_coverage",
+     "sig": "def test_eligibility_band_vs_exact_and_coverage()",
+     "start": 196
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 250,
+     "kind": "test",
+     "name": "test_kappa_E_limit_and_count",
+     "qual": "test_kappa_E_limit_and_count",
+     "sig": "def test_kappa_E_limit_and_count()",
+     "start": 226
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 258,
+     "kind": "function",
+     "name": "_ar_rows",
+     "qual": "_ar_rows",
+     "sig": "def _ar_rows(rng, n, ncol=K)",
+     "start": 254
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 266,
+     "kind": "function",
+     "name": "_rows_for",
+     "qual": "_rows_for",
+     "sig": "def _rows_for(mask, d, dp, pp, base)",
+     "start": 261
+    },
+    {
+     "decorators": [],
+     "doc": "Row errors of the ambiguous-eligibility propagation, built here from unmasked row terms.",
+     "end": 275,
+     "kind": "function",
+     "name": "_elig_err",
+     "qual": "_elig_err",
+     "sig": "def _elig_err(amb, d, dp, pp=None)",
+     "start": 269
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 287,
+     "kind": "function",
+     "name": "_exact_arad",
+     "qual": "_exact_arad",
+     "sig": "def _exact_arad(mask, d, dp, pp)",
+     "start": 278
+    },
+    {
+     "decorators": [
+      "pytest.mark.parametrize('n,ncol', [(60, K), (1500, 4)])",
+      "pytest.mark.parametrize('flipped_is_eligible', [True, False])"
+     ],
+     "doc": "",
+     "end": 324,
+     "kind": "test",
+     "name": "test_arad_eligibility_propagation",
+     "qual": "test_arad_eligibility_propagation",
+     "sig": "def test_arad_eligibility_propagation(flipped_is_eligible, n, ncol)",
+     "start": 292
+    },
+    {
+     "decorators": [
+      "pytest.mark.parametrize('excluded,scale', [(False, 10.0), (True, 10.0), (True, 40.0)])"
+     ],
+     "doc": "Large eligible set (eps_run < M/100): one ambiguous row toggled, exact Fraction ratio.",
+     "end": 363,
+     "kind": "test",
+     "name": "test_arad_propagation_executable_regime_exact_fractions",
+     "qual": "test_arad_propagation_executable_regime_exact_fractions",
+     "sig": "def test_arad_propagation_executable_regime_exact_fractions(excluded, scale)",
+     "start": 329
+    },
+    {
+     "decorators": [],
+     "doc": "Small eligible denominator: the exact toggle form (k maxnum + |t| k maxden)/(D - k maxden)",
+     "end": 400,
+     "kind": "test",
+     "name": "test_arad_small_D_toggle_bound_vs_exact",
+     "qual": "test_arad_small_D_toggle_bound_vs_exact",
+     "sig": "def test_arad_small_D_toggle_bound_vs_exact()",
+     "start": 366
+    }
+   ],
+   "syspath": []
   },
   "tests/hws/test_a_budget.py": {
    "constants": [
@@ -333865,5 +335389,5 @@
    ]
   }
  },
- "sources_digest": "9930959480ddda6731fb73aa42b7004e62c31f977d31948c3ec3baf4e7e146cf"
+ "sources_digest": "e726aebcc0c5659bdcbbbdf43281abb532556e4e62651cdb26d67d2eddfdedbf"
 }

@@ -43,7 +43,7 @@
 
 - [tests/hwbm/test_b_endtoend.py](../../tests/hwbm/test_b_endtoend.py.md) (line 84, import)
 - [tests/hwbm/test_b_ln.py](../../tests/hwbm/test_b_ln.py.md) (line 13, import)
-- [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 32, import)
+- [tests/hwbm/test_numcert_b_ridge_ln.py](../../tests/hwbm/test_numcert_b_ridge_ln.py.md) (line 8, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 20, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 27, import)
 - [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 15, import)

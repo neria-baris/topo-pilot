@@ -44,7 +44,9 @@
 
 ## Imported by
 
-- [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 30, import)
+- [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 9, import)
+- [tests/hwbm/test_numcert_b_oracle.py](../../tests/hwbm/test_numcert_b_oracle.py.md) (line 11, import)
+- [tests/hwbm/test_numcert_b_ties.py](../../tests/hwbm/test_numcert_b_ties.py.md) (line 11, import)
 - [tools/hwbm/hwbm_decide.py](hwbm_decide.py.md) (line 14, import)
 - [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 20, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 22, import)

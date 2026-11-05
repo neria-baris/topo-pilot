@@ -2,7 +2,7 @@
 
 - Source: [tests/hwbm/numcert_ref_a.py](../../../../../tests/hwbm/numcert_ref_a.py)
 - Kind: python
-- Lines: 315
+- Lines: 325
 
 ## Module docstring
 
@@ -42,7 +42,9 @@
 
 ## Imported by
 
-- [tests/hwbm/test_numcert_a.py](test_numcert_a.py.md) (line 22, import)
+- [tests/hwbm/test_numcert_a_blocks.py](test_numcert_a_blocks.py.md) (line 17, import)
+- [tests/hwbm/test_numcert_a_ln.py](test_numcert_a_ln.py.md) (line 16, import)
+- [tests/hwbm/test_numcert_a_theta.py](test_numcert_a_theta.py.md) (line 17, import)
 
 ## Top-level constants
 
@@ -72,4 +74,5 @@
 - **function `ref_ln`** [L296-302]: `def ref_ln(a_row, gamma, beta, eps)`
 - **function `ref_softmax`** [L305-310]: `def ref_softmax(z)`
 - **function `ref_entropy`** [L313-315]: `def ref_entropy(p)`
+- **function `errs`** [L318-325]: `def errs(got, ref) -> np.ndarray` - Elementwise |float64 - reference| as a float array (inf where a finite value meets nan).
 

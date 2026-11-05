@@ -100,7 +100,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- src/topo_pilot/analysis/__init__.py, tests/analysis/test_x4f_family_maintenance.py
 ### `src/topo_pilot/analysis/x4f_scores.py`
 - -> src/topo_pilot/contracts/__init__.py
-- <- src/topo_pilot/analysis/__init__.py, tests/c1prime/test_a_eligibility_support.py, tests/c1prime/test_b_decoder.py, tests/c1prime/test_b_fwl.py, tests/c2_readout/test_b_fwl_l1.py, tests/c2_readout/test_b_screens.py, tests/hwbm/test_numcert_a.py, tests/k4b/test_b_endpoint.py, tools/c1prime/c1_fit.py, tools/c1prime/c1_gates.py, tools/c2_readout/c2_code.py, tools/c2_readout/c2_stats.py, tools/hwbm/hwbm_probes.py, tools/k4b/k4b_decoder.py
+- <- src/topo_pilot/analysis/__init__.py, tests/c1prime/test_a_eligibility_support.py, tests/c1prime/test_b_decoder.py, tests/c1prime/test_b_fwl.py, tests/c2_readout/test_b_fwl_l1.py, tests/c2_readout/test_b_screens.py, tests/hwbm/test_numcert_a_blocks.py, tests/hwbm/test_numcert_a_theta.py, tests/k4b/test_b_endpoint.py, tools/c1prime/c1_fit.py, tools/c1prime/c1_gates.py, tools/c2_readout/c2_code.py, tools/c2_readout/c2_stats.py, tools/hwbm/hwbm_probes.py, tools/k4b/k4b_decoder.py
 ### `src/topo_pilot/analysis/x4f_targets.py`
 - -> src/topo_pilot/contracts/__init__.py
 - <- src/topo_pilot/analysis/__init__.py
@@ -983,15 +983,21 @@ Edge counts are file-to-file edges between different subpackages.
 ### `tests/hwbm/conftest.py`
 - -> tests/hwbm/test_a_common.py
 - <- none
+### `tests/hwbm/numcert_common_a.py`
+- -> tests/hwbm/test_a_common.py
+- <- tests/hwbm/test_numcert_a_blocks.py, tests/hwbm/test_numcert_a_ln.py, tests/hwbm/test_numcert_a_theta.py
+### `tests/hwbm/numcert_common_b.py`
+- -> tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_numbound.py
+- <- tests/hwbm/test_numcert_b.py, tests/hwbm/test_numcert_b_oracle.py, tests/hwbm/test_numcert_b_ridge_ln.py, tests/hwbm/test_numcert_b_ties.py
 ### `tests/hwbm/numcert_ref_a.py`
 - -> none
-- <- tests/hwbm/test_numcert_a.py
+- <- tests/hwbm/test_numcert_a_blocks.py, tests/hwbm/test_numcert_a_ln.py, tests/hwbm/test_numcert_a_theta.py
 ### `tests/hwbm/test_a_carrier_probes.py`
 - -> tests/hwbm/test_a_common.py
 - <- none
 ### `tests/hwbm/test_a_common.py`
 - -> tools/c1prime/c1_records.py
-- <- tests/hwbm/conftest.py, tests/hwbm/test_a_carrier_probes.py, tests/hwbm/test_a_decide.py, tests/hwbm/test_a_estimands.py, tests/hwbm/test_a_inference.py, tests/hwbm/test_a_oracle_math.py, tests/hwbm/test_a_oracle_tier2.py, tests/hwbm/test_c_followup.py, tests/hwbm/test_d_real_env.py, tests/hwbm/test_e_gates.py, tests/hwbm/test_f_readonly_adapters.py, tests/hwbm/test_g_release.py, tests/hwbm/test_h_freeze.py, tests/hwbm/test_i_s0.py, tests/hwbm/test_j_prelaunch.py, tests/hwbm/test_k_scoped_numerical.py, tests/hwbm/test_l_runtime_bound.py, tests/hwbm/test_m_near_ties.py, tests/hwbm/test_numcert_a.py
+- <- tests/hwbm/conftest.py, tests/hwbm/numcert_common_a.py, tests/hwbm/test_a_carrier_probes.py, tests/hwbm/test_a_decide.py, tests/hwbm/test_a_estimands.py, tests/hwbm/test_a_inference.py, tests/hwbm/test_a_oracle_math.py, tests/hwbm/test_a_oracle_tier2.py, tests/hwbm/test_c_followup.py, tests/hwbm/test_d_real_env.py, tests/hwbm/test_e_gates.py, tests/hwbm/test_f_readonly_adapters.py, tests/hwbm/test_g_release.py, tests/hwbm/test_h_freeze.py, tests/hwbm/test_i_s0.py, tests/hwbm/test_j_prelaunch.py, tests/hwbm/test_k_scoped_numerical.py, tests/hwbm/test_l_runtime_bound.py, tests/hwbm/test_m_near_ties.py, tests/hwbm/test_numcert_a_blocks.py, tests/hwbm/test_numcert_a_ln.py, tests/hwbm/test_numcert_a_theta.py
 ### `tests/hwbm/test_a_decide.py`
 - -> tests/hwbm/test_a_common.py
 - <- none
@@ -1058,11 +1064,26 @@ Edge counts are file-to-file edges between different subpackages.
 ### `tests/hwbm/test_m_near_ties.py`
 - -> tests/hwbm/test_a_common.py
 - <- none
-### `tests/hwbm/test_numcert_a.py`
-- -> src/topo_pilot/analysis/x4f_scores.py, tests/hwbm/numcert_ref_a.py, tests/hwbm/test_a_common.py
+### `tests/hwbm/test_numcert_a_blocks.py`
+- -> src/topo_pilot/analysis/x4f_scores.py, tests/hwbm/numcert_common_a.py, tests/hwbm/numcert_ref_a.py, tests/hwbm/test_a_common.py
+- <- none
+### `tests/hwbm/test_numcert_a_ln.py`
+- -> tests/hwbm/numcert_common_a.py, tests/hwbm/numcert_ref_a.py, tests/hwbm/test_a_common.py
+- <- none
+### `tests/hwbm/test_numcert_a_theta.py`
+- -> src/topo_pilot/analysis/x4f_scores.py, tests/hwbm/numcert_common_a.py, tests/hwbm/numcert_ref_a.py, tests/hwbm/test_a_common.py
 - <- none
 ### `tests/hwbm/test_numcert_b.py`
-- -> tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_probes.py, tools/hwbm/hwbm_stage_o.py, tools/hws/hws_oracle.py
+- -> tests/hwbm/numcert_common_b.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_stage_o.py, tools/hws/hws_oracle.py
+- <- tests/hwbm/test_numcert_b_ties.py
+### `tests/hwbm/test_numcert_b_oracle.py`
+- -> tests/hwbm/numcert_common_b.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_probes.py, tools/hwbm/hwbm_stage_o.py
+- <- none
+### `tests/hwbm/test_numcert_b_ridge_ln.py`
+- -> tests/hwbm/numcert_common_b.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_probes.py
+- <- none
+### `tests/hwbm/test_numcert_b_ties.py`
+- -> tests/hwbm/numcert_common_b.py, tests/hwbm/test_numcert_b.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numties.py
 - <- none
 ### `tests/hws/test_a_budget.py`
 - -> tools/hws/hws_select.py, tools/hws/hws_worlds.py
@@ -1852,7 +1873,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py
 ### `tools/hwbm/hwbm_config.py`
 - -> tools/c1prime/c1_records.py, tools/hwsg/hwsg_config.py, tools/k4b/k4b_decoder.py
-- <- tests/hwbm/test_b_endtoend.py, tests/hwbm/test_b_lineage.py, tests/hwbm/test_b_meter.py, tests/hwbm/test_b_patching.py, tests/hwbm/test_b_sealing.py, tests/hwbm/test_numcert_b.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_dry_mem.py, tools/hwbm/hwbm_freeze.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_meter.py, tools/hwbm/hwbm_numblocks.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numcert.py, tools/hwbm/hwbm_numties.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_placebo.py, tools/hwbm/hwbm_probes.py, tools/hwbm/hwbm_readonly.py, tools/hwbm/hwbm_real.py, tools/hwbm/hwbm_real_gates.py, tools/hwbm/hwbm_registry.py, tools/hwbm/hwbm_release.py, tools/hwbm/hwbm_s0.py, tools/hwbm/hwbm_stage_o.py, tools/hwbm/hwbm_support.py
+- <- tests/hwbm/numcert_common_b.py, tests/hwbm/test_b_endtoend.py, tests/hwbm/test_b_lineage.py, tests/hwbm/test_b_meter.py, tests/hwbm/test_b_patching.py, tests/hwbm/test_b_sealing.py, tests/hwbm/test_numcert_b_oracle.py, tests/hwbm/test_numcert_b_ridge_ln.py, tests/hwbm/test_numcert_b_ties.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_dry_mem.py, tools/hwbm/hwbm_freeze.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_meter.py, tools/hwbm/hwbm_numblocks.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numcert.py, tools/hwbm/hwbm_numties.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_placebo.py, tools/hwbm/hwbm_probes.py, tools/hwbm/hwbm_readonly.py, tools/hwbm/hwbm_real.py, tools/hwbm/hwbm_real_gates.py, tools/hwbm/hwbm_registry.py, tools/hwbm/hwbm_release.py, tools/hwbm/hwbm_s0.py, tools/hwbm/hwbm_stage_o.py, tools/hwbm/hwbm_support.py
 ### `tools/hwbm/hwbm_decide.py`
 - -> tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_estimands.py
 - <- tests/hwbm/test_b_patching.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_stage_o.py
@@ -1864,7 +1885,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- none
 ### `tools/hwbm/hwbm_estimands.py`
 - -> tools/c1prime/c1_records.py, tools/hwbm/hwbm_numties.py, tools/hwbm/hwbm_probes.py
-- <- tests/hwbm/test_numcert_b.py, tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numcert.py
+- <- tests/hwbm/test_numcert_b.py, tests/hwbm/test_numcert_b_oracle.py, tests/hwbm/test_numcert_b_ties.py, tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numcert.py
 ### `tools/hwbm/hwbm_freeze.py`
 - -> tools/c1prime/c1_records.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_s0.py, tools/hwsc/hwsc_records.py
 - <- none
@@ -1876,7 +1897,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- tests/hwbm/test_b_sealing.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_real.py, tools/hwbm/hwbm_stage_o.py
 ### `tools/hwbm/hwbm_intervention.py`
 - -> tools/c1prime/c1_records.py, tools/c2_readout/c2_model.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_numties.py, tools/hwbm/hwbm_oracle.py, tools/hws/hws_oracle.py
-- <- tests/hwbm/test_b_patching.py, tests/hwbm/test_numcert_b.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_numcert.py, tools/hwbm/hwbm_stage_o.py, tools/hwbm/hwbm_support.py
+- <- tests/hwbm/test_b_patching.py, tests/hwbm/test_numcert_b.py, tests/hwbm/test_numcert_b_ties.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_numcert.py, tools/hwbm/hwbm_stage_o.py, tools/hwbm/hwbm_support.py
 ### `tools/hwbm/hwbm_jobs.py`
 - -> src/topo_pilot/contracts/__init__.py, tools/c1prime/c1_records.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numcert.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_placebo.py, tools/hwbm/hwbm_records.py, tools/hwbm/hwbm_registry.py, tools/hwbm/hwbm_s0.py, tools/hwbm/hwbm_stage_o.py, tools/hwbm/hwbm_support.py
 - <- tests/hwbm/test_b_endtoend.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_dry_mem.py
@@ -1888,7 +1909,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- tests/hwbm/test_b_endtoend.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_numcert.py, tools/hwbm/hwbm_real_gates.py
 ### `tools/hwbm/hwbm_ln.py`
 - -> tools/hwbm/hwbm_config.py
-- <- tests/hwbm/test_b_endtoend.py, tests/hwbm/test_b_ln.py, tests/hwbm/test_numcert_b.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_support.py
+- <- tests/hwbm/test_b_endtoend.py, tests/hwbm/test_b_ln.py, tests/hwbm/test_numcert_b_ridge_ln.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_support.py
 ### `tools/hwbm/hwbm_meter.py`
 - -> tools/c1prime/c1_records.py, tools/hwbm/hwbm_config.py, tools/k4b/k4b_meter_bind.py, tools/k4b/k4b_release.py, tools/x4_circle_history/op_guard.py, tools/x4_oracle_profile/meter.py, tools/x4_oracle_profile/winjob.py
 - <- tests/hwbm/test_b_meter.py, tools/hwbm/hwbm_dry.py
@@ -1897,22 +1918,22 @@ Edge counts are file-to-file edges between different subpackages.
 - <- tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numties.py
 ### `tools/hwbm/hwbm_numbound.py`
 - -> tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_numblocks.py, tools/hwbm/hwbm_numties.py, tools/hwbm/hwbm_stage_o.py
-- <- tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_stage_o.py
+- <- tests/hwbm/numcert_common_b.py, tests/hwbm/test_numcert_b.py, tests/hwbm/test_numcert_b_oracle.py, tests/hwbm/test_numcert_b_ridge_ln.py, tests/hwbm/test_numcert_b_ties.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_stage_o.py
 ### `tools/hwbm/hwbm_numcert.py`
 - -> tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_placebo.py, tools/hwbm/hwbm_stage_o.py, tools/hwbm/hwbm_support.py
 - <- tools/hwbm/hwbm_jobs.py
 ### `tools/hwbm/hwbm_numties.py`
 - -> tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_numblocks.py
-- <- tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_support.py
+- <- tests/hwbm/test_numcert_b_ties.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_support.py
 ### `tools/hwbm/hwbm_oracle.py`
 - -> tools/c1prime/c1_oracle.py, tools/c1prime/c1_records.py, tools/hwbm/hwbm_config.py, tools/hws/hws_oracle.py
-- <- tests/hwbm/test_b_endtoend.py, tests/hwbm/test_numcert_b.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_numblocks.py, tools/hwbm/hwbm_probes.py, tools/hwbm/hwbm_stage_o.py
+- <- tests/hwbm/test_b_endtoend.py, tests/hwbm/test_numcert_b_oracle.py, tools/hwbm/hwbm_carrier.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_numblocks.py, tools/hwbm/hwbm_probes.py, tools/hwbm/hwbm_stage_o.py
 ### `tools/hwbm/hwbm_placebo.py`
 - -> src/topo_pilot/contracts/__init__.py, tools/c1prime/c1_fit.py, tools/c1prime/c1_records.py, tools/hwbm/hwbm_config.py
 - <- tests/hwbm/test_b_patching.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_known.py, tools/hwbm/hwbm_numcert.py, tools/hwbm/hwbm_support.py
 ### `tools/hwbm/hwbm_probes.py`
 - -> src/topo_pilot/analysis/x4f_scores.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_oracle.py
-- <- tests/hwbm/test_numcert_b.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py
+- <- tests/hwbm/test_numcert_b_oracle.py, tests/hwbm/test_numcert_b_ridge_ln.py, tools/hwbm/hwbm_estimands.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_kcr.py, tools/hwbm/hwbm_known.py
 ### `tools/hwbm/hwbm_readonly.py`
 - -> src/topo_pilot/contracts/__init__.py, tools/c1prime/c1_records.py, tools/hwbm/hwbm_config.py
 - <- tools/hwbm/hwbm_real.py
@@ -1936,7 +1957,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- tools/hwbm/hwbm_freeze.py, tools/hwbm/hwbm_jobs.py
 ### `tools/hwbm/hwbm_stage_o.py`
 - -> src/topo_pilot/contracts/__init__.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_decide.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_inference.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_oracle.py, tools/hwbm/hwbm_records.py, tools/hwbm/hwbm_registry.py
-- <- tests/hwbm/test_numcert_b.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numcert.py
+- <- tests/hwbm/test_numcert_b.py, tests/hwbm/test_numcert_b_oracle.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_numbound.py, tools/hwbm/hwbm_numcert.py
 ### `tools/hwbm/hwbm_support.py`
 - -> tools/c1prime/c1_gates.py, tools/c1prime/c1_records.py, tools/c2_readout/c2_code.py, tools/hwbm/hwbm_config.py, tools/hwbm/hwbm_intervention.py, tools/hwbm/hwbm_ln.py, tools/hwbm/hwbm_numties.py, tools/hwbm/hwbm_placebo.py
 - <- tests/hwbm/test_b_patching.py, tools/hwbm/hwbm_dry.py, tools/hwbm/hwbm_gates.py, tools/hwbm/hwbm_jobs.py, tools/hwbm/hwbm_numcert.py
@@ -6616,61 +6637,105 @@ tests/hwbm/conftest.py
             tools/x4_circle_history/stage_records.py
                 tools/x4_circle_history/errors.py
             tools/x4_oracle_profile/oracle_profile.py
-tests/hwbm/numcert_ref_a.py
-tests/hwbm/test_a_carrier_probes.py
+tests/hwbm/numcert_common_a.py
     tests/hwbm/test_a_common.py (see above)
-tests/hwbm/test_a_common.py (see above)
-tests/hwbm/test_a_decide.py
-    tests/hwbm/test_a_common.py (see above)
-tests/hwbm/test_a_estimands.py
-    tests/hwbm/test_a_common.py (see above)
-tests/hwbm/test_a_inference.py
-    tests/hwbm/test_a_common.py (see above)
-tests/hwbm/test_a_oracle_math.py
-    tests/hwbm/test_a_common.py (see above)
-tests/hwbm/test_a_oracle_tier2.py
-    tests/hwbm/test_a_common.py (see above)
-tests/hwbm/test_b_endtoend.py
-    tools/c1prime/c1_records.py (see above)
-    tools/c2_readout/c2_model.py
-        src/topo_pilot/contracts/__init__.py (see above)
-        src/topo_pilot/contracts/backends.py (see above)
-        src/topo_pilot/learner/__init__.py
-            src/topo_pilot/learner/config.py
-            src/topo_pilot/learner/model.py
-                src/topo_pilot/contracts/__init__.py (see above)
-                src/topo_pilot/learner/config.py (see above)
-            src/topo_pilot/learner/patch.py
-                src/topo_pilot/contracts/__init__.py (see above)
-                src/topo_pilot/learner/model.py (see above)
-            src/topo_pilot/learner/stage.py
-                src/topo_pilot/contracts/__init__.py (see above)
-                src/topo_pilot/dataset/__init__.py
-                    src/topo_pilot/dataset/config.py
-                    src/topo_pilot/dataset/panels.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                        src/topo_pilot/dataset/config.py (see above)
-                    src/topo_pilot/dataset/public.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                    src/topo_pilot/dataset/sampler.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                    src/topo_pilot/dataset/stage.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                        src/topo_pilot/dataset/checks.py
-                            src/topo_pilot/contracts/__init__.py (see above)
-                        src/topo_pilot/dataset/config.py (see above)
-                        src/topo_pilot/dataset/panels.py (see above)
-                        src/topo_pilot/dataset/public.py (see above)
-                        src/topo_pilot/dataset/sampler.py (see above)
-                src/topo_pilot/learner/config.py (see above)
-                src/topo_pilot/learner/model.py (see above)
-                src/topo_pilot/learner/trainer.py
+tests/hwbm/numcert_common_b.py
+    tools/hwbm/hwbm_config.py
+        tools/c1prime/c1_records.py (see above)
+        tools/hwsg/hwsg_config.py
+            src/topo_pilot/process/__init__.py
+                src/topo_pilot/process/centers.py
                     src/topo_pilot/contracts/__init__.py (see above)
-                    src/topo_pilot/dataset/__init__.py (see above)
-                    src/topo_pilot/learner/config.py (see above)
-                    src/topo_pilot/learner/model.py (see above)
-            src/topo_pilot/learner/trainer.py (see above)
-        tools/c1prime/c1_fit.py
+                    src/topo_pilot/process/_geometry.py
+                        src/topo_pilot/contracts/__init__.py (see above)
+                src/topo_pilot/process/conductance.py
+                    src/topo_pilot/contracts/__init__.py (see above)
+                    src/topo_pilot/process/_geometry.py (see above)
+                    src/topo_pilot/process/transition.py
+                        src/topo_pilot/contracts/__init__.py (see above)
+                        src/topo_pilot/process/_geometry.py (see above)
+                src/topo_pilot/process/emission.py
+                    src/topo_pilot/contracts/__init__.py (see above)
+                    src/topo_pilot/process/_diagnostics.py
+                        src/topo_pilot/contracts/__init__.py (see above)
+                        src/topo_pilot/process/_geometry.py (see above)
+                    src/topo_pilot/process/_geometry.py (see above)
+                    src/topo_pilot/process/centers.py (see above)
+                src/topo_pilot/process/stage.py
+                    src/topo_pilot/contracts/__init__.py (see above)
+                    src/topo_pilot/process/_geometry.py (see above)
+                    src/topo_pilot/process/conductance.py (see above)
+                    src/topo_pilot/process/emission.py (see above)
+                    src/topo_pilot/process/transition.py (see above)
+                src/topo_pilot/process/transition.py (see above)
+            tools/c1prime/c1_records.py (see above)
+            tools/hwsb/hwsb_config.py
+                src/topo_pilot/learner/config.py
+                src/topo_pilot/process/__init__.py (see above)
+                src/topo_pilot/world/__init__.py
+                    src/topo_pilot/world/complex.py
+                        src/topo_pilot/contracts/__init__.py (see above)
+                    src/topo_pilot/world/config.py
+                    src/topo_pilot/world/identification.py
+                    src/topo_pilot/world/lattice.py
+                        src/topo_pilot/contracts/__init__.py (see above)
+                        src/topo_pilot/world/complex.py (see above)
+                        src/topo_pilot/world/config.py (see above)
+                        src/topo_pilot/world/identification.py (see above)
+                        src/topo_pilot/world/metrics.py
+                            src/topo_pilot/contracts/__init__.py (see above)
+                            src/topo_pilot/world/complex.py (see above)
+                            src/topo_pilot/world/identification.py (see above)
+                        src/topo_pilot/world/registry.py
+                            src/topo_pilot/contracts/__init__.py (see above)
+                            src/topo_pilot/world/complex.py (see above)
+                            src/topo_pilot/world/config.py (see above)
+                            src/topo_pilot/world/metrics.py (see above)
+                    src/topo_pilot/world/metrics.py (see above)
+                    src/topo_pilot/world/registry.py (see above)
+                    src/topo_pilot/world/stage.py
+                        src/topo_pilot/contracts/__init__.py (see above)
+                        src/topo_pilot/world/config.py (see above)
+                        src/topo_pilot/world/registry.py (see above)
+                tools/c1prime/c1_means.py
+                    tools/c1prime/c1_config.py (see above)
+                    tools/c1prime/c1_records.py (see above)
+            tools/hwsc/hwsc_config.py
+                tools/c1prime/c1_records.py (see above)
+                tools/hwsb/hwsb_config.py (see above)
+                tools/k4b/k4b_config.py
+                    tools/c1prime/c1_bounds.py
+                        tools/c1prime/c1_cert.py
+                            tools/c1prime/c1_config.py (see above)
+                            tools/c1prime/c1_oracle.py
+                                src/topo_pilot/oracle/__init__.py
+                                    src/topo_pilot/oracle/_filter.py
+                                        src/topo_pilot/contracts/__init__.py (see above)
+                                        src/topo_pilot/oracle/_common.py
+                                            src/topo_pilot/contracts/__init__.py (see above)
+                                    src/topo_pilot/oracle/_futures.py
+                                        src/topo_pilot/contracts/__init__.py (see above)
+                                        src/topo_pilot/oracle/_common.py (see above)
+                                    src/topo_pilot/oracle/stage.py
+                                        src/topo_pilot/contracts/__init__.py (see above)
+                                        src/topo_pilot/oracle/_common.py (see above)
+                                        src/topo_pilot/oracle/_filter.py (see above)
+                                        src/topo_pilot/oracle/_futures.py (see above)
+                                tests/oracle_profile/independent_reference.py
+                                tools/c1prime/c1_config.py (see above)
+                                tools/c1prime/c1_records.py (see above)
+                                tools/x4_circle_history/error_bound.py
+                                    tests/oracle_profile/independent_reference.py (see above)
+                                    tools/x4_circle_history/errors.py (see above)
+                                tools/x4_oracle_profile/oracle_profile.py (see above)
+                            tools/c1prime/c1_records.py (see above)
+                            tools/x4_circle_history/error_bound.py (see above)
+                        tools/c1prime/c1_config.py (see above)
+                    tools/c1prime/c1_config.py (see above)
+                    tools/c1prime/c1_means.py (see above)
+                    tools/c1prime/c1_records.py (see above)
+            tools/k4b/k4b_config.py (see above)
+        tools/k4b/k4b_decoder.py
             src/topo_pilot/analysis/x4f_scores.py
                 src/topo_pilot/contracts/__init__.py (see above)
             src/topo_pilot/contracts/__init__.py (see above)
@@ -6738,148 +6803,57 @@ tests/hwbm/test_b_endtoend.py
                     src/topo_pilot/analysis/x5_kernel.py
             src/topo_pilot/prediction/ridge.py
                 src/topo_pilot/contracts/__init__.py (see above)
-            tools/c1prime/c1_config.py (see above)
-            tools/c1prime/c1_records.py (see above)
-        tools/c1prime/c1_model.py
-            src/topo_pilot/learner/__init__.py (see above)
-            src/topo_pilot/learner/stage.py (see above)
-            tools/c1prime/c1_config.py (see above)
-            tools/c1prime/c1_records.py (see above)
-        tools/c1prime/c1_oracle.py
-            src/topo_pilot/oracle/__init__.py
-                src/topo_pilot/oracle/_filter.py
-                    src/topo_pilot/contracts/__init__.py (see above)
-                    src/topo_pilot/oracle/_common.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                src/topo_pilot/oracle/_futures.py
-                    src/topo_pilot/contracts/__init__.py (see above)
-                    src/topo_pilot/oracle/_common.py (see above)
-                src/topo_pilot/oracle/stage.py
-                    src/topo_pilot/contracts/__init__.py (see above)
-                    src/topo_pilot/oracle/_common.py (see above)
-                    src/topo_pilot/oracle/_filter.py (see above)
-                    src/topo_pilot/oracle/_futures.py (see above)
-            tests/oracle_profile/independent_reference.py
-            tools/c1prime/c1_config.py (see above)
-            tools/c1prime/c1_records.py (see above)
-            tools/x4_circle_history/error_bound.py
-                tests/oracle_profile/independent_reference.py (see above)
-                tools/x4_circle_history/errors.py (see above)
-            tools/x4_oracle_profile/oracle_profile.py (see above)
-        tools/c1prime_registry/c1_registry_sources.py
-            src/topo_pilot/contracts/__init__.py (see above)
-            src/topo_pilot/contracts/backends.py (see above)
-            tools/c1prime/c1_config.py (see above)
-            tools/c1prime/c1_data.py
-                src/topo_pilot/contracts/__init__.py (see above)
-                src/topo_pilot/dataset/__init__.py (see above)
-                src/topo_pilot/dataset/checks.py (see above)
-                tools/c1prime/c1_config.py (see above)
-                tools/c1prime/c1_oracle.py (see above)
-                tools/x4_circle_history/scores.py
-                    tools/x4_circle_history/errors.py (see above)
-                    tools/x4_oracle_profile/oracle_profile.py (see above)
-        tools/c2_readout/c2_config.py
-            tools/c1prime/c1_config.py (see above)
-            tools/c1prime/c1_means.py
-                tools/c1prime/c1_config.py (see above)
-                tools/c1prime/c1_records.py (see above)
-    tools/hwbm/hwbm_config.py
-        tools/c1prime/c1_records.py (see above)
-        tools/hwsg/hwsg_config.py
-            src/topo_pilot/process/__init__.py
-                src/topo_pilot/process/centers.py
-                    src/topo_pilot/contracts/__init__.py (see above)
-                    src/topo_pilot/process/_geometry.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                src/topo_pilot/process/conductance.py
-                    src/topo_pilot/contracts/__init__.py (see above)
-                    src/topo_pilot/process/_geometry.py (see above)
-                    src/topo_pilot/process/transition.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                        src/topo_pilot/process/_geometry.py (see above)
-                src/topo_pilot/process/emission.py
-                    src/topo_pilot/contracts/__init__.py (see above)
-                    src/topo_pilot/process/_diagnostics.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                        src/topo_pilot/process/_geometry.py (see above)
-                    src/topo_pilot/process/_geometry.py (see above)
-                    src/topo_pilot/process/centers.py (see above)
-                src/topo_pilot/process/stage.py
-                    src/topo_pilot/contracts/__init__.py (see above)
-                    src/topo_pilot/process/_geometry.py (see above)
-                    src/topo_pilot/process/conductance.py (see above)
-                    src/topo_pilot/process/emission.py (see above)
-                    src/topo_pilot/process/transition.py (see above)
-                src/topo_pilot/process/transition.py (see above)
-            tools/c1prime/c1_records.py (see above)
-            tools/hwsb/hwsb_config.py
-                src/topo_pilot/learner/config.py (see above)
-                src/topo_pilot/process/__init__.py (see above)
-                src/topo_pilot/world/__init__.py
-                    src/topo_pilot/world/complex.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                    src/topo_pilot/world/config.py
-                    src/topo_pilot/world/identification.py
-                    src/topo_pilot/world/lattice.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                        src/topo_pilot/world/complex.py (see above)
-                        src/topo_pilot/world/config.py (see above)
-                        src/topo_pilot/world/identification.py (see above)
-                        src/topo_pilot/world/metrics.py
-                            src/topo_pilot/contracts/__init__.py (see above)
-                            src/topo_pilot/world/complex.py (see above)
-                            src/topo_pilot/world/identification.py (see above)
-                        src/topo_pilot/world/registry.py
-                            src/topo_pilot/contracts/__init__.py (see above)
-                            src/topo_pilot/world/complex.py (see above)
-                            src/topo_pilot/world/config.py (see above)
-                            src/topo_pilot/world/metrics.py (see above)
-                    src/topo_pilot/world/metrics.py (see above)
-                    src/topo_pilot/world/registry.py (see above)
-                    src/topo_pilot/world/stage.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                        src/topo_pilot/world/config.py (see above)
-                        src/topo_pilot/world/registry.py (see above)
-                tools/c1prime/c1_means.py (see above)
-            tools/hwsc/hwsc_config.py
-                tools/c1prime/c1_records.py (see above)
-                tools/hwsb/hwsb_config.py (see above)
-                tools/k4b/k4b_config.py
-                    tools/c1prime/c1_bounds.py
-                        tools/c1prime/c1_cert.py
-                            tools/c1prime/c1_config.py (see above)
-                            tools/c1prime/c1_oracle.py (see above)
-                            tools/c1prime/c1_records.py (see above)
-                            tools/x4_circle_history/error_bound.py (see above)
-                        tools/c1prime/c1_config.py (see above)
-                    tools/c1prime/c1_config.py (see above)
-                    tools/c1prime/c1_means.py (see above)
-                    tools/c1prime/c1_records.py (see above)
-            tools/k4b/k4b_config.py (see above)
-        tools/k4b/k4b_decoder.py
-            src/topo_pilot/analysis/x4f_scores.py (see above)
-            src/topo_pilot/contracts/__init__.py (see above)
-            src/topo_pilot/experiment/x4f_probe.py (see above)
-            src/topo_pilot/prediction/ridge.py (see above)
             tools/k4b/k4b_config.py (see above)
             tools/k4b/k4b_scores.py
                 tools/c1prime/c1_means.py (see above)
                 tools/c1prime/c1_records.py (see above)
                 tools/k4b/k4b_config.py (see above)
                 tools/k4b/k4b_decoder.py (cycle)
-                tools/x4_circle_history/scores.py (see above)
+                tools/x4_circle_history/scores.py
+                    tools/x4_circle_history/errors.py (see above)
+                    tools/x4_oracle_profile/oracle_profile.py (see above)
                 tools/x4_oracle_profile/oracle_profile.py (see above)
-    tools/hwbm/hwbm_dry.py
-        src/topo_pilot/contracts/__init__.py (see above)
-        src/topo_pilot/dataset/__init__.py (see above)
-        tools/c1prime/c1_records.py (see above)
+    tools/hwbm/hwbm_numbound.py
         tools/hwbm/hwbm_config.py (see above)
-        tools/hwbm/hwbm_jobs.py
-            src/topo_pilot/contracts/__init__.py (see above)
+        tools/hwbm/hwbm_estimands.py
+            tools/c1prime/c1_records.py (see above)
+            tools/hwbm/hwbm_numties.py
+                tools/hwbm/hwbm_config.py (see above)
+                tools/hwbm/hwbm_numblocks.py
+                    tools/hwbm/hwbm_config.py (see above)
+                    tools/hwbm/hwbm_oracle.py
+                        tools/c1prime/c1_oracle.py (see above)
+                        tools/c1prime/c1_records.py (see above)
+                        tools/hwbm/hwbm_config.py (see above)
+                        tools/hws/hws_oracle.py
+                            src/topo_pilot/contracts/__init__.py (see above)
+                            src/topo_pilot/dataset/sampler.py
+                                src/topo_pilot/contracts/__init__.py (see above)
+                            src/topo_pilot/oracle/__init__.py (see above)
+                            tools/hws/hws_worlds.py
+                                src/topo_pilot/contracts/__init__.py (see above)
+                                src/topo_pilot/process/__init__.py (see above)
+                                src/topo_pilot/process/_geometry.py (see above)
+                                src/topo_pilot/process/centers.py (see above)
+                                src/topo_pilot/world/__init__.py (see above)
+                                tools/x4_oracle_profile/oracle_profile.py (see above)
+                            tools/k4b/k4b_scores.py (see above)
+                            tools/x4_circle_history/scores.py (see above)
+                            tools/x4_oracle_profile/oracle_profile.py (see above)
+            tools/hwbm/hwbm_probes.py
+                src/topo_pilot/analysis/x4f_scores.py (see above)
+                tools/hwbm/hwbm_config.py (see above)
+                tools/hwbm/hwbm_oracle.py (see above)
+        tools/hwbm/hwbm_inference.py
             tools/c1prime/c1_records.py (see above)
             tools/hwbm/hwbm_carrier.py
-                tools/c1prime/c1_fit.py (see above)
+                tools/c1prime/c1_fit.py
+                    src/topo_pilot/analysis/x4f_scores.py (see above)
+                    src/topo_pilot/contracts/__init__.py (see above)
+                    src/topo_pilot/experiment/x4f_probe.py (see above)
+                    src/topo_pilot/prediction/ridge.py (see above)
+                    tools/c1prime/c1_config.py (see above)
+                    tools/c1prime/c1_records.py (see above)
                 tools/c1prime/c1_records.py (see above)
                 tools/c2_readout/c2_code.py
                     src/topo_pilot/analysis/x4f_scores.py (see above)
@@ -6888,20 +6862,77 @@ tests/hwbm/test_b_endtoend.py
                     tools/c1prime/c1_gates.py
                         src/topo_pilot/analysis/x4f_scores.py (see above)
                         tools/c1prime/c1_config.py (see above)
-                    tools/c2_readout/c2_config.py (see above)
+                    tools/c2_readout/c2_config.py
+                        tools/c1prime/c1_config.py (see above)
+                        tools/c1prime/c1_means.py (see above)
                     tools/c2_readout/c2_oracle.py
                         tools/c1prime/c1_cert.py (see above)
                         tools/c1prime/c1_oracle.py (see above)
                         tools/c2_readout/c2_config.py (see above)
                         tools/c2_readout/c2_data.py
                             src/topo_pilot/contracts/__init__.py (see above)
-                            src/topo_pilot/dataset/__init__.py (see above)
+                            src/topo_pilot/dataset/__init__.py
+                                src/topo_pilot/dataset/config.py
+                                src/topo_pilot/dataset/panels.py
+                                    src/topo_pilot/contracts/__init__.py (see above)
+                                    src/topo_pilot/dataset/config.py (see above)
+                                src/topo_pilot/dataset/public.py
+                                    src/topo_pilot/contracts/__init__.py (see above)
+                                src/topo_pilot/dataset/sampler.py (see above)
+                                src/topo_pilot/dataset/stage.py
+                                    src/topo_pilot/contracts/__init__.py (see above)
+                                    src/topo_pilot/dataset/checks.py
+                                        src/topo_pilot/contracts/__init__.py (see above)
+                                    src/topo_pilot/dataset/config.py (see above)
+                                    src/topo_pilot/dataset/panels.py (see above)
+                                    src/topo_pilot/dataset/public.py (see above)
+                                    src/topo_pilot/dataset/sampler.py (see above)
                             src/topo_pilot/dataset/checks.py (see above)
-                            tools/c1prime/c1_data.py (see above)
+                            tools/c1prime/c1_data.py
+                                src/topo_pilot/contracts/__init__.py (see above)
+                                src/topo_pilot/dataset/__init__.py (see above)
+                                src/topo_pilot/dataset/checks.py (see above)
+                                tools/c1prime/c1_config.py (see above)
+                                tools/c1prime/c1_oracle.py (see above)
+                                tools/x4_circle_history/scores.py (see above)
                             tools/c1prime/c1_oracle.py (see above)
                             tools/c2_readout/c2_config.py (see above)
                             tools/x4_circle_history/scores.py (see above)
-                        tools/c2_readout/c2_model.py (see above)
+                        tools/c2_readout/c2_model.py
+                            src/topo_pilot/contracts/__init__.py (see above)
+                            src/topo_pilot/contracts/backends.py (see above)
+                            src/topo_pilot/learner/__init__.py
+                                src/topo_pilot/learner/config.py (see above)
+                                src/topo_pilot/learner/model.py
+                                    src/topo_pilot/contracts/__init__.py (see above)
+                                    src/topo_pilot/learner/config.py (see above)
+                                src/topo_pilot/learner/patch.py
+                                    src/topo_pilot/contracts/__init__.py (see above)
+                                    src/topo_pilot/learner/model.py (see above)
+                                src/topo_pilot/learner/stage.py
+                                    src/topo_pilot/contracts/__init__.py (see above)
+                                    src/topo_pilot/dataset/__init__.py (see above)
+                                    src/topo_pilot/learner/config.py (see above)
+                                    src/topo_pilot/learner/model.py (see above)
+                                    src/topo_pilot/learner/trainer.py
+                                        src/topo_pilot/contracts/__init__.py (see above)
+                                        src/topo_pilot/dataset/__init__.py (see above)
+                                        src/topo_pilot/learner/config.py (see above)
+                                        src/topo_pilot/learner/model.py (see above)
+                                src/topo_pilot/learner/trainer.py (see above)
+                            tools/c1prime/c1_fit.py (see above)
+                            tools/c1prime/c1_model.py
+                                src/topo_pilot/learner/__init__.py (see above)
+                                src/topo_pilot/learner/stage.py (see above)
+                                tools/c1prime/c1_config.py (see above)
+                                tools/c1prime/c1_records.py (see above)
+                            tools/c1prime/c1_oracle.py (see above)
+                            tools/c1prime_registry/c1_registry_sources.py
+                                src/topo_pilot/contracts/__init__.py (see above)
+                                src/topo_pilot/contracts/backends.py (see above)
+                                tools/c1prime/c1_config.py (see above)
+                                tools/c1prime/c1_data.py (see above)
+                            tools/c2_readout/c2_config.py (see above)
                         tools/x4_circle_history/error_bound.py (see above)
                         tools/x4_oracle_profile/inputs.py
                             src/topo_pilot/__init__.py
@@ -6910,40 +6941,27 @@ tests/hwbm/test_b_endtoend.py
                         tools/x4_oracle_profile/oracle_profile.py (see above)
                 tools/c2_readout/c2_model.py (see above)
                 tools/hwbm/hwbm_config.py (see above)
-                tools/hwbm/hwbm_oracle.py
-                    tools/c1prime/c1_oracle.py (see above)
-                    tools/c1prime/c1_records.py (see above)
-                    tools/hwbm/hwbm_config.py (see above)
-                    tools/hws/hws_oracle.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                        src/topo_pilot/dataset/sampler.py (see above)
-                        src/topo_pilot/oracle/__init__.py (see above)
-                        tools/hws/hws_worlds.py
-                            src/topo_pilot/contracts/__init__.py (see above)
-                            src/topo_pilot/process/__init__.py (see above)
-                            src/topo_pilot/process/_geometry.py (see above)
-                            src/topo_pilot/process/centers.py (see above)
-                            src/topo_pilot/world/__init__.py (see above)
-                            tools/x4_oracle_profile/oracle_profile.py (see above)
-                        tools/k4b/k4b_scores.py (see above)
-                        tools/x4_circle_history/scores.py (see above)
-                        tools/x4_oracle_profile/oracle_profile.py (see above)
+                tools/hwbm/hwbm_oracle.py (see above)
+            tools/hwbm/hwbm_config.py (see above)
+            tools/hwbm/hwbm_estimands.py (see above)
+            tools/hwbm/hwbm_numbound.py (cycle)
+            tools/hwbm/hwbm_numties.py (see above)
+            tools/hwbm/hwbm_oracle.py (see above)
+            tools/hwbm/hwbm_probes.py (see above)
+            tools/k4b/k4b_stats.py
+                tools/c1prime/c1_means.py (see above)
+                tools/c1prime/c1_records.py (see above)
+                tools/k4b/k4b_config.py (see above)
+                tools/x4_circle_history/precision.py
+                    tools/x4_circle_history/errors.py (see above)
+        tools/hwbm/hwbm_numblocks.py (see above)
+        tools/hwbm/hwbm_numties.py (see above)
+        tools/hwbm/hwbm_stage_o.py
+            src/topo_pilot/contracts/__init__.py (see above)
             tools/hwbm/hwbm_config.py (see above)
             tools/hwbm/hwbm_decide.py
                 tools/hwbm/hwbm_config.py (see above)
-                tools/hwbm/hwbm_estimands.py
-                    tools/c1prime/c1_records.py (see above)
-                    tools/hwbm/hwbm_numties.py
-                        tools/hwbm/hwbm_config.py (see above)
-                        tools/hwbm/hwbm_numblocks.py
-                            tools/hwbm/hwbm_config.py (see above)
-                            tools/hwbm/hwbm_oracle.py (see above)
-                    tools/hwbm/hwbm_probes.py
-                        src/topo_pilot/analysis/x4f_scores.py (see above)
-                        tools/hwbm/hwbm_config.py (see above)
-                        tools/hwbm/hwbm_oracle.py (see above)
-            tools/hwbm/hwbm_dry.py (cycle)
-            tools/hwbm/hwbm_estimands.py (see above)
+                tools/hwbm/hwbm_estimands.py (see above)
             tools/hwbm/hwbm_gates.py
                 tools/c1prime/c1_oracle.py (see above)
                 tools/c1prime/c1_records.py (see above)
@@ -7110,12 +7128,7 @@ tests/hwbm/test_b_endtoend.py
                                 tools/k4b/k4b_config.py (see above)
                                 tools/x4_circle_history/stage_records.py (see above)
                             tools/k4b/k4b_scores.py (see above)
-                            tools/k4b/k4b_stats.py
-                                tools/c1prime/c1_means.py (see above)
-                                tools/c1prime/c1_records.py (see above)
-                                tools/k4b/k4b_config.py (see above)
-                                tools/x4_circle_history/precision.py
-                                    tools/x4_circle_history/errors.py (see above)
+                            tools/k4b/k4b_stats.py (see above)
                             tools/x4_circle_history/op_guard.py
                                 tools/x4_circle_history/errors.py (see above)
                             tools/x4_circle_history/scores.py (see above)
@@ -7204,32 +7217,45 @@ tests/hwbm/test_b_endtoend.py
                     tools/hwbm/hwbm_placebo.py (see above)
                 tools/k4b/k4b_cert.py (see above)
                 tools/k4b/k4b_scores.py (see above)
-            tools/hwbm/hwbm_inference.py
-                tools/c1prime/c1_records.py (see above)
-                tools/hwbm/hwbm_carrier.py (see above)
-                tools/hwbm/hwbm_config.py (see above)
-                tools/hwbm/hwbm_estimands.py (see above)
-                tools/hwbm/hwbm_numbound.py
-                    tools/hwbm/hwbm_config.py (see above)
-                    tools/hwbm/hwbm_estimands.py (see above)
-                    tools/hwbm/hwbm_inference.py (cycle)
-                    tools/hwbm/hwbm_numblocks.py (see above)
-                    tools/hwbm/hwbm_numties.py (see above)
-                    tools/hwbm/hwbm_stage_o.py
-                        src/topo_pilot/contracts/__init__.py (see above)
-                        tools/hwbm/hwbm_config.py (see above)
-                        tools/hwbm/hwbm_decide.py (see above)
-                        tools/hwbm/hwbm_gates.py (see above)
-                        tools/hwbm/hwbm_inference.py (cycle)
-                        tools/hwbm/hwbm_intervention.py (see above)
-                        tools/hwbm/hwbm_numbound.py (cycle)
-                        tools/hwbm/hwbm_oracle.py (see above)
-                        tools/hwbm/hwbm_records.py
-                        tools/hwbm/hwbm_registry.py (see above)
-                tools/hwbm/hwbm_numties.py (see above)
-                tools/hwbm/hwbm_oracle.py (see above)
-                tools/hwbm/hwbm_probes.py (see above)
-                tools/k4b/k4b_stats.py (see above)
+            tools/hwbm/hwbm_inference.py (see above)
+            tools/hwbm/hwbm_intervention.py (see above)
+            tools/hwbm/hwbm_numbound.py (cycle)
+            tools/hwbm/hwbm_oracle.py (see above)
+            tools/hwbm/hwbm_records.py
+            tools/hwbm/hwbm_registry.py (see above)
+tests/hwbm/numcert_ref_a.py
+tests/hwbm/test_a_carrier_probes.py
+    tests/hwbm/test_a_common.py (see above)
+tests/hwbm/test_a_common.py (see above)
+tests/hwbm/test_a_decide.py
+    tests/hwbm/test_a_common.py (see above)
+tests/hwbm/test_a_estimands.py
+    tests/hwbm/test_a_common.py (see above)
+tests/hwbm/test_a_inference.py
+    tests/hwbm/test_a_common.py (see above)
+tests/hwbm/test_a_oracle_math.py
+    tests/hwbm/test_a_common.py (see above)
+tests/hwbm/test_a_oracle_tier2.py
+    tests/hwbm/test_a_common.py (see above)
+tests/hwbm/test_b_endtoend.py
+    tools/c1prime/c1_records.py (see above)
+    tools/c2_readout/c2_model.py (see above)
+    tools/hwbm/hwbm_config.py (see above)
+    tools/hwbm/hwbm_dry.py
+        src/topo_pilot/contracts/__init__.py (see above)
+        src/topo_pilot/dataset/__init__.py (see above)
+        tools/c1prime/c1_records.py (see above)
+        tools/hwbm/hwbm_config.py (see above)
+        tools/hwbm/hwbm_jobs.py
+            src/topo_pilot/contracts/__init__.py (see above)
+            tools/c1prime/c1_records.py (see above)
+            tools/hwbm/hwbm_carrier.py (see above)
+            tools/hwbm/hwbm_config.py (see above)
+            tools/hwbm/hwbm_decide.py (see above)
+            tools/hwbm/hwbm_dry.py (cycle)
+            tools/hwbm/hwbm_estimands.py (see above)
+            tools/hwbm/hwbm_gates.py (see above)
+            tools/hwbm/hwbm_inference.py (see above)
             tools/hwbm/hwbm_intervention.py (see above)
             tools/hwbm/hwbm_known.py
                 tools/c1prime/c1_records.py (see above)
@@ -7658,19 +7684,49 @@ tests/hwbm/test_l_runtime_bound.py
     tests/hwbm/test_a_common.py (see above)
 tests/hwbm/test_m_near_ties.py
     tests/hwbm/test_a_common.py (see above)
-tests/hwbm/test_numcert_a.py
+tests/hwbm/test_numcert_a_blocks.py
     src/topo_pilot/analysis/x4f_scores.py (see above)
+    tests/hwbm/numcert_common_a.py (see above)
+    tests/hwbm/numcert_ref_a.py (see above)
+    tests/hwbm/test_a_common.py (see above)
+tests/hwbm/test_numcert_a_ln.py
+    tests/hwbm/numcert_common_a.py (see above)
+    tests/hwbm/numcert_ref_a.py (see above)
+    tests/hwbm/test_a_common.py (see above)
+tests/hwbm/test_numcert_a_theta.py
+    src/topo_pilot/analysis/x4f_scores.py (see above)
+    tests/hwbm/numcert_common_a.py (see above)
     tests/hwbm/numcert_ref_a.py (see above)
     tests/hwbm/test_a_common.py (see above)
 tests/hwbm/test_numcert_b.py
-    tools/hwbm/hwbm_config.py (see above)
+    tests/hwbm/numcert_common_b.py (see above)
     tools/hwbm/hwbm_estimands.py (see above)
     tools/hwbm/hwbm_intervention.py (see above)
-    tools/hwbm/hwbm_ln.py (see above)
+    tools/hwbm/hwbm_numbound.py (see above)
+    tools/hwbm/hwbm_stage_o.py (see above)
+    tools/hws/hws_oracle.py (see above)
+tests/hwbm/test_numcert_b_oracle.py
+    tests/hwbm/numcert_common_b.py (see above)
+    tools/hwbm/hwbm_config.py (see above)
+    tools/hwbm/hwbm_estimands.py (see above)
+    tools/hwbm/hwbm_numbound.py (see above)
     tools/hwbm/hwbm_oracle.py (see above)
     tools/hwbm/hwbm_probes.py (see above)
     tools/hwbm/hwbm_stage_o.py (see above)
-    tools/hws/hws_oracle.py (see above)
+tests/hwbm/test_numcert_b_ridge_ln.py
+    tests/hwbm/numcert_common_b.py (see above)
+    tools/hwbm/hwbm_config.py (see above)
+    tools/hwbm/hwbm_ln.py (see above)
+    tools/hwbm/hwbm_numbound.py (see above)
+    tools/hwbm/hwbm_probes.py (see above)
+tests/hwbm/test_numcert_b_ties.py
+    tests/hwbm/numcert_common_b.py (see above)
+    tests/hwbm/test_numcert_b.py (see above)
+    tools/hwbm/hwbm_config.py (see above)
+    tools/hwbm/hwbm_estimands.py (see above)
+    tools/hwbm/hwbm_intervention.py (see above)
+    tools/hwbm/hwbm_numbound.py (see above)
+    tools/hwbm/hwbm_numties.py (see above)
 ```
 
 ### tests/hws

@@ -2,7 +2,7 @@
 
 Excluded by project rule (public research summary, for external readers only): `00_READ_ME_FIRST_Research_Summary_So_Far/`, `docs/research_summary/`. These paths are never opened or indexed.
 
-The generated index itself (`docs/code_index/`) is not indexed. 1244 tracked files; 822 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 1250 tracked files; 829 code files (linked to their pages).
 
 ## (repo root)
 
@@ -934,8 +934,9 @@ The generated index itself (`docs/code_index/`) is not indexed. 1244 tracked fil
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | [conftest.py](files/tests/hwbm/conftest.py.md) | python | 28 lines | tests/hwbm shared fixtures (job 0296, ruling R-0294-1 point 6). |
-| `numcert_eps_b.json` | json | 62 lines |  |
-| [numcert_ref_a.py](files/tests/hwbm/numcert_ref_a.py.md) | python | 315 lines | Job 0294 verifier A: high-precision (mpmath, 60 digits) references for the NUM-CERT quantities. |
+| [numcert_common_a.py](files/tests/hwbm/numcert_common_a.py.md) | python | 40 lines | Job 0297 verifier A: shared assertions. eps_used = max(table, run); a statistic whose run-time |
+| [numcert_common_b.py](files/tests/hwbm/numcert_common_b.py.md) | python | 51 lines | Shared helpers of verifier B's NUM-CERT files (jobs 0295, 0298): sys.path, mpmath precision, the |
+| [numcert_ref_a.py](files/tests/hwbm/numcert_ref_a.py.md) | python | 325 lines | Job 0294 verifier A: high-precision (mpmath, 60 digits) references for the NUM-CERT quantities. |
 | [test_a_carrier_probes.py](files/tests/hwbm/test_a_carrier_probes.py.md) | python | 143 lines | Author A (job 0271): carrier algebra, D / D_eta fits, probes (folds, ridge, projections). |
 | [test_a_common.py](files/tests/hwbm/test_a_common.py.md) | python | 39 lines | Author A shared helpers (job 0271): path setup and lazy module import. |
 | [test_a_decide.py](files/tests/hwbm/test_a_decide.py.md) | python | 177 lines | Author A (job 0271): decisions and outcome classifications (D13), per the contract section 13. |
@@ -960,8 +961,13 @@ The generated index itself (`docs/code_index/`) is not indexed. 1244 tracked fil
 | [test_k_scoped_numerical.py](files/tests/hwbm/test_k_scoped_numerical.py.md) | python | 156 lines | Job 0293 tests: NUM-CERT attempt suffix (OQ-4) and family-scoped numerical failure (OQ-5). |
 | [test_l_runtime_bound.py](files/tests/hwbm/test_l_runtime_bound.py.md) | python | 389 lines | Job 0296 tests: the NUM-CERT run-time a-posteriori bound and the executability limit |
 | [test_m_near_ties.py](files/tests/hwbm/test_m_near_ties.py.md) | python | 283 lines | Jobs 0299/0300 tests: the certified tie band of the fraction statistics (ruling R-0299-1). |
-| [test_numcert_a.py](files/tests/hwbm/test_numcert_a.py.md) | python | 635 lines | Job 0294 (verifier A): NUM-CERT bounds against 60-digit references (mpmath). |
-| [test_numcert_b.py](files/tests/hwbm/test_numcert_b.py.md) | python | 577 lines | Job 0295, verifier B: the NUM-CERT bounds against high-precision references. |
+| [test_numcert_a_blocks.py](files/tests/hwbm/test_numcert_a_blocks.py.md) | python | 259 lines | Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run) |
+| [test_numcert_a_ln.py](files/tests/hwbm/test_numcert_a_ln.py.md) | python | 121 lines | Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run) |
+| [test_numcert_a_theta.py](files/tests/hwbm/test_numcert_a_theta.py.md) | python | 336 lines | Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run) |
+| [test_numcert_b.py](files/tests/hwbm/test_numcert_b.py.md) | python | 190 lines | Jobs 0295/0298, verifier B (1/3): the Theta scalars and the intervention functions against exact |
+| [test_numcert_b_oracle.py](files/tests/hwbm/test_numcert_b_oracle.py.md) | python | 221 lines | Jobs 0295/0298, verifier B (2/3): oracle-side components (moments, eta Newton, projections, |
+| [test_numcert_b_ridge_ln.py](files/tests/hwbm/test_numcert_b_ridge_ln.py.md) | python | 142 lines | Jobs 0295/0298, verifier B (3/3): ridge and the LayerNorm closed form against 60-digit refs, |
+| [test_numcert_b_ties.py](files/tests/hwbm/test_numcert_b_ties.py.md) | python | 400 lines | Job 0301, verifier B: the certified tie band (R-0299-1) against 60-digit references. |
 
 ## tests/hws/
 

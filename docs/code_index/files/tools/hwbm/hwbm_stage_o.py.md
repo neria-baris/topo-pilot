@@ -49,7 +49,8 @@
 
 ## Imported by
 
-- [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 35, import)
+- [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 22, import)
+- [tests/hwbm/test_numcert_b_oracle.py](../../tests/hwbm/test_numcert_b_oracle.py.md) (line 15, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 53, import)
 - [tools/hwbm/hwbm_numbound.py](hwbm_numbound.py.md) (line 287, import)
 - [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 25, import)

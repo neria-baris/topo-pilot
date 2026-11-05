@@ -41,6 +41,7 @@
 
 ## Imported by
 
+- [tests/hwbm/test_numcert_b_ties.py](../../tests/hwbm/test_numcert_b_ties.py.md) (line 14, import)
 - [tools/hwbm/hwbm_estimands.py](hwbm_estimands.py.md) (line 153, import)
 - [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 251, import)
 - [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 57, import)

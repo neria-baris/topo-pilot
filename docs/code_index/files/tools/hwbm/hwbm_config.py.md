@@ -49,12 +49,15 @@
 
 ## Imported by
 
+- [tests/hwbm/numcert_common_b.py](../../tests/hwbm/numcert_common_b.py.md) (line 16, import)
 - [tests/hwbm/test_b_endtoend.py](../../tests/hwbm/test_b_endtoend.py.md) (line 15, import)
 - [tests/hwbm/test_b_lineage.py](../../tests/hwbm/test_b_lineage.py.md) (line 15, import)
 - [tests/hwbm/test_b_meter.py](../../tests/hwbm/test_b_meter.py.md) (line 21, import)
 - [tests/hwbm/test_b_patching.py](../../tests/hwbm/test_b_patching.py.md) (line 14, import)
 - [tests/hwbm/test_b_sealing.py](../../tests/hwbm/test_b_sealing.py.md) (line 15, import)
-- [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 29, import)
+- [tests/hwbm/test_numcert_b_oracle.py](../../tests/hwbm/test_numcert_b_oracle.py.md) (line 10, import)
+- [tests/hwbm/test_numcert_b_ridge_ln.py](../../tests/hwbm/test_numcert_b_ridge_ln.py.md) (line 7, import)
+- [tests/hwbm/test_numcert_b_ties.py](../../tests/hwbm/test_numcert_b_ties.py.md) (line 10, import)
 - [tools/hwbm/hwbm_carrier.py](hwbm_carrier.py.md) (line 13, import)
 - [tools/hwbm/hwbm_decide.py](hwbm_decide.py.md) (line 11, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 15, import)

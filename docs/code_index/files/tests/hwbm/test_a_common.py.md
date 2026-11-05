@@ -45,6 +45,7 @@
 ## Imported by
 
 - [tests/hwbm/conftest.py](conftest.py.md) (line 18, import)
+- [tests/hwbm/numcert_common_a.py](numcert_common_a.py.md) (line 9, import)
 - [tests/hwbm/test_a_carrier_probes.py](test_a_carrier_probes.py.md) (line 11, import)
 - [tests/hwbm/test_a_decide.py](test_a_decide.py.md) (line 10, import)
 - [tests/hwbm/test_a_estimands.py](test_a_estimands.py.md) (line 13, import)
@@ -62,7 +63,9 @@
 - [tests/hwbm/test_k_scoped_numerical.py](test_k_scoped_numerical.py.md) (line 13, import)
 - [tests/hwbm/test_l_runtime_bound.py](test_l_runtime_bound.py.md) (line 17, import)
 - [tests/hwbm/test_m_near_ties.py](test_m_near_ties.py.md) (line 16, import)
-- [tests/hwbm/test_numcert_a.py](test_numcert_a.py.md) (line 39, import)
+- [tests/hwbm/test_numcert_a_blocks.py](test_numcert_a_blocks.py.md) (line 18, import)
+- [tests/hwbm/test_numcert_a_ln.py](test_numcert_a_ln.py.md) (line 17, import)
+- [tests/hwbm/test_numcert_a_theta.py](test_numcert_a_theta.py.md) (line 18, import)
 
 ## Top-level constants
 

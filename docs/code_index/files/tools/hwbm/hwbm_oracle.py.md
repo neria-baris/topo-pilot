@@ -46,7 +46,7 @@
 ## Imported by
 
 - [tests/hwbm/test_b_endtoend.py](../../tests/hwbm/test_b_endtoend.py.md) (line 229, import)
-- [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 33, import)
+- [tests/hwbm/test_numcert_b_oracle.py](../../tests/hwbm/test_numcert_b_oracle.py.md) (line 13, import)
 - [tools/hwbm/hwbm_carrier.py](hwbm_carrier.py.md) (line 176, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 22, import)
 - [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 21, import)

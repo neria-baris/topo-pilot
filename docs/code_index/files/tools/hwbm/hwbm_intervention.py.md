@@ -49,7 +49,8 @@
 ## Imported by
 
 - [tests/hwbm/test_b_patching.py](../../tests/hwbm/test_b_patching.py.md) (line 16, import)
-- [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 31, import)
+- [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 10, import)
+- [tests/hwbm/test_numcert_b_ties.py](../../tests/hwbm/test_numcert_b_ties.py.md) (line 12, import)
 - [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 258, import)
 - [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 25, import)
 - [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 14, import)

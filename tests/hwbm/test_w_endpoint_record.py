@@ -14,7 +14,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_a_common import hb, raises_gate
+from test_a_common import hb, raises_gate, seal_e2
 from test_j_prelaunch import _fail_for, _two_world_env
 from test_v_amendment1 import _rows, _run
 
@@ -106,6 +106,7 @@ def test_a_failed_record_is_failed_in_a_3_of_3_world(tmp_path):
         rec = {"flags": dict.fromkeys(dec.FLAG_NAMES, True)} if k < 2 else dec.failed_record(
             "w*", k, "INCONCLUSIVE/NOT_LEARNED")
         (d / f"outcome_wS_{k}.json").write_text(json.dumps(rec), "utf-8")
+    seal_e2(d)
     _stage(dry, "EXPORT", tmp_path, dry.dry_env(1))
     c = json.loads((tmp_path / "stages" / "EXPORT" / "cross.json").read_text("utf-8"))
     w = c["moment_compatible"]["worlds"]["w*"]
@@ -168,6 +169,7 @@ def test_export_reads_the_release_named_e2_directory_and_requires_outcomes(tmp_p
     d.mkdir(parents=True)
     fl = dict.fromkeys(hb("hwbm_decide").FLAG_NAMES, False)
     (d / "outcome_wS_0.json").write_text(json.dumps({"flags": fl}), "utf-8")
+    seal_e2(d)
     ok = _stage(dry, "EXPORT", tmp_path, dry.dry_env(1), e2_suffix="x")
     assert not ok.get("failed"), ok
     empty = tmp_path / "e"

@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_a_common import hb
+from test_a_common import hb, seal_e2
 from test_q_e1_fixes import _chain
 
 OK = {"O-2": True, "O-3": True, "O-4": True, "O-5": {2: True, 3: True}, "O-6": "high-coverage"}
@@ -101,6 +101,7 @@ def test_export_claim_keys_carry_the_new_flag(tmp_path):
                   "radial_concentration_response": False, "radius_size_not_separable": True}
             (d / f"outcome_{w.replace('*', 'S')}_{k}.json").write_text(
                 json.dumps({"flags": fl}), "utf-8")
+    seal_e2(d)
     jobs.run_stage(dry._ctx("0314-x", "EXPORT", tmp_path, n=dry.N["test"]), dry.dry_env(1))
     cross = json.loads((tmp_path / "stages" / "EXPORT" / "cross.json").read_text("utf-8"))
     c = cross["radius_size_not_separable"]

@@ -37,3 +37,12 @@ class raises_gate:  # noqa: N801
             return False
         assert str(ev.status).startswith(self.prefix), ev.status
         return True
+
+
+def seal_e2(d: Path, *, extra: dict | None = None) -> None:
+    """Write the STAGE_COMPLETE.json an EXPORT test needs for a hand-made E2 directory (J-1)."""
+    import hashlib
+    import json
+
+    outs = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(d.glob("outcome_*.json"))}
+    (d / "STAGE_COMPLETE.json").write_text(json.dumps({"outputs": {**outs, **(extra or {})}}), "utf-8")

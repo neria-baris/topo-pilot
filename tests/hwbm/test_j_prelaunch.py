@@ -364,4 +364,9 @@ def test_e2_world_scope_failure_continues_with_the_other_worlds(tmp_path):
     assert [(f["world"], f["gate"], f["scope"]) for f in rec["world_failures"]] == [
         ("lo", "H2F", "world:lo")]
     outs = sorted(rec["outputs"])
-    assert outs and all("_w" in o or "S" in o for o in outs) and not any("lo" in o for o in outs)
+    # job 0316 J-5: the dropped world is reported with failed records; only w* has real ones
+    assert outs == ["outcome_lo_0.json", "outcome_lo_1.json", "outcome_wS_0.json",
+                    "outcome_wS_1.json"]
+    d = jobs.stage_dir(ctx)
+    for o in outs:
+        assert bool(json.loads((d / o).read_text("utf-8")).get("failed")) == o.startswith("outcome_lo")

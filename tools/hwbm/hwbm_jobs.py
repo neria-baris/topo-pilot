@@ -160,7 +160,7 @@ def stage_E2(ctx, env, log, n_star=None) -> dict:
     if not ctx.dry and p1.get("N_star") != ctx.release.get("N"):  # G-4: a stale ladder
         cfg.fail("INCONCLUSIVE/AUTHORITY", "release N differs from the N* of E1's p1.json")
     wf = gt.WorldFailures(log)
-    skipped = {}
+    skipped, attempted, ran = {}, 0, {}
     for tag in env["worlds"]:
         todo = [k for k in env["models"][tag] if reached is None or f"{tag}:{k}" in reached]
         for k in env["models"][tag]:
@@ -171,9 +171,19 @@ def stage_E2(ctx, env, log, n_star=None) -> dict:
                             skipped[f"{tag}:{k}"])
         if not todo:
             continue
+        attempted += 1
+        ran[tag] = todo
         with wf.guard(tag):  # a world-scope gate failure drops this world's cohort only (D 8.1)
             recs.update(_e2_world(ctx, env, log, tag, nt, rows, todo))
-    failures = wf.finish(stage_dir(ctx), len(env["worlds"]))
+    if not attempted:
+        cfg.fail("INCONCLUSIVE/AUTHORITY", "E2: E1's p1.json reaches no model of any world")
+    failures = wf.finish(stage_dir(ctx), attempted)  # J-2: the worlds actually attempted
+    for f in failures:  # J-5: a world dropped in E2 is reported like one dropped in E1
+        for k in ran[f["world"]]:
+            path = stage_dir(ctx) / f"outcome_{f['world'].replace('*', 'S')}_{k}.json"
+            if not path.exists():
+                skipped[f"{f['world']}:{k}"] = dec.failed_record(f["world"], k, f["status"])
+                atomic_json(path, skipped[f"{f['world']}:{k}"])
     keys = list(recs)
     hat = np.concatenate([recs[x][0]["theta"] for x in keys])
     names = [f"{t}:{k}:{s}" for t, k in keys for s in est.STAT_ORDER]
@@ -234,6 +244,9 @@ def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical=()
                    zero_se=[s for j, s in enumerate(est.STAT_ORDER) if bd["flag"][sl][j]],
                    coverage=stats["coverage"]["estimate"], licence_tier=og.get("O-6"))  # H-1
         res["numerical_families"] = list(numerical)
+        res.update(max_placebo=ir["max_placebo"], degenerate=bool(ir["degenerate"]),
+                   sup=ir["support"]["status"], disabled=list(gates["disabled"]),
+                   disabled_causes=dict(p1_why), fallback_rate=ir["fallback_rate"])  # J-4
         res["report_only"] = recs[(tag, k)][0]["report_only"]  # amendment 1 A1: not in Theta
         outcomes[f"{tag}:{k}"] = res
         atomic_json(stage_dir(ctx) / f"outcome_{tag.replace('*', 'S')}_{k}.json", res)
@@ -249,10 +262,18 @@ def stage_export(ctx, env, log) -> dict:
     suf = ctx.release.get("e2_suffix")  # H-5: E2's attempt directory, "" allowed
     if not isinstance(suf, str) and not ctx.dry:
         cfg.fail("INCONCLUSIVE/AUTHORITY", "EXPORT needs the release key e2_suffix (a string)")
-    files = sorted((ctx.store / "stages" / ("E2" + (f"_{suf}" if suf else ""))).glob(
-        "outcome_*.json"))
+    d = ctx.store / "stages" / ("E2" + (f"_{suf}" if suf else ""))
+    files = sorted(d.glob("outcome_*.json"))
     if not files:
         cfg.fail("INCONCLUSIVE/AUTHORITY", "EXPORT: no E2 outcome files")
+    try:  # J-1: only a finished E2 (compare load_p1): its record lists every file by sha256
+        listed = json.loads((d / "STAGE_COMPLETE.json").read_text("utf-8")).get("outputs") or {}
+    except (OSError, ValueError) as exc:
+        cfg.fail("INCONCLUSIVE/AUTHORITY", f"EXPORT: E2 has no readable STAGE_COMPLETE: {exc!r}")
+    if (d / "FAILURE.json").exists() or any(
+            listed.get(f.name) != sha256_file(f) for f in files) or any(
+            n.startswith("outcome_") and not (d / n).is_file() for n in listed):
+        cfg.fail("INCONCLUSIVE/AUTHORITY", "EXPORT: E2 outcome files differ from its stage record")
     recs = {}
     for f in files:
         recs.setdefault(f.stem.split("_")[1].replace("S", "*"), []).append(

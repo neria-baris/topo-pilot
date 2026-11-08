@@ -115,8 +115,12 @@ class RealGates:
         rl.validate(self.ctx.release, "E2", self.ctx.attempt_suffix)
         self.tables.setdefault("E2", {})[tag] = {"test": self._table(tag, "test", n)}
         tabs = self.tables["E2"]
-        return gt.lineage(self.load_registry("kreg2"), tabs,
-                          {w: self._p_d2a(w) for w in tabs})
+        try:
+            return gt.lineage(self.load_registry("kreg2"), tabs,
+                              {w: self._p_d2a(w) for w in tabs})
+        except BaseException:
+            tabs.pop(tag, None)  # J-3: a failed world must not fail the later ones (8.1)
+            raise
 
     def t_pre(self, tag, k, tst, rows_val):
         p = self.r.proc(tag)

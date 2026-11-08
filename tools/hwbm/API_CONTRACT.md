@@ -358,10 +358,12 @@ All JSON is UTF-8 without BOM, `sort_keys`, written atomically; `null` allowed o
  # E2 (job 0315 H-1), written before the sealed file is opened, never in STAGE_COMPLETE:
  "stats": {name: {"estimate", "lower", "upper"}}, "eps": {name: number}, "c_alpha": number,
  "zero_se": [name], "n_test": int, "numerical_families": [str],
+ "max_placebo": number, "degenerate": bool, "sup": status, "disabled": [family],
+ "disabled_causes": {family: status}, "fallback_rate": number,   # job 0316 J-4: what the decision used
  "report_only": {"G_RC_no_norms"|"G_RC_complement_norm"|"R2_norms": {"value", "lower", "upper",
                  "interval": "marginal, not simultaneous"}} | {"error": str}}
 A model E1 did not reach has {"failed": true, "cause": status, "world", "model", "flags": all false}
-and counts as FAILED in `stage_export`'s world claims (D 8.1).
+and counts as FAILED in `stage_export`'s world claims (D 8.1); so does each model of a world that failed in E2 (cause = the world's status, J-5). `stage_export` reads only a finished E2: STAGE_COMPLETE.json must exist and list every outcome file with its sha256, else INCONCLUSIVE/AUTHORITY (J-1). E2 records are Python json: they can hold NaN and Infinity tokens. `licence_tier` is the oracle stage's O-6 tier; a report takes the licence from the flag and the endpoint's lower bound (`stats.coverage.lower`), not from `licence_tier`.
 ```
 
 **World and cross-world record:** `{"world": str, "claims": {str: "CLAIM"|"MAJORITY_IN_WORLD"|"NONE"}, "denominator": 3, "failed_models": [str]}`; `{"cross": {str: "ALL_THREE_WORLDS"|"WSTAR_AND_ONE"|"NONE"}}`.

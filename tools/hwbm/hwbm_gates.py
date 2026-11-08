@@ -269,6 +269,8 @@ def sup_e1(proc: dict, key: str, k, cal: dict, val: dict, carrier) -> dict:
         return {"_outcome": exc.status, "reason": str(exc.reason)[:300]}
     out = {"F_D": g["F_D"], "cap": g["cap"], "dose_ok": g["dose_ok"],
            "placebo_unsupported": len(g["placebo_unsupported"])}
+    if g.get("reason"):
+        out["reason"] = g["reason"]
     return out if g["status"] == "PASS" else dict(out, _outcome=g["status"])
 
 

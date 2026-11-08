@@ -163,6 +163,11 @@ def stage_E1(ctx, env, log, worlds=None) -> dict:
           "c_alpha_V": rep["c_alpha_V"], "excluded": sorted(excl),
           "zero_se": [names[i] for i in rep["zero_se"]], "N_f": rung["N_f"],
           "N_star": rung["N_star"]}
+    reached = sorted({n.rsplit(":", 1)[0] for n in names})  # H-2: names and statuses only
+    cause = {f["world"]: f["status"] for f in failures}
+    p1["reached"] = reached
+    p1["not_reached"] = {f"{t}:{k}": cause.get(t, "INCONCLUSIVE/NOT_LEARNED")
+                         for t in todo for k in env["models"][t] if f"{t}:{k}" not in reached}
     inf.check_unsealed_hwbm(p1)
     log.add("P1", values={"N_star": rung["N_star"], "N_f": rung["N_f"]})
     atomic_json(stage_dir(ctx) / "p1.json", p1)

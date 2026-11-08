@@ -129,6 +129,19 @@ def _response(stats: dict, g: dict) -> tuple:
     return False, causes
 
 
+FLAG_NAMES = ("moment_compatible", "precision_parameter_compatible", "radial_belief_information",
+              "angle_only_within_margin", "confound_associated_radius", "few_harmonics",
+              "first_moment_only_within_tested_family", "certainty_elsewhere", "carrier_unique",
+              "complement_adds", "specific", "radial_concentration_response",
+              "radius_size_not_separable")
+
+
+def failed_record(world, model, cause) -> dict:
+    """Outcome record of a model E1 never reached (job 0315 H-2): FAILED in world claims."""
+    return {"failed": True, "cause": str(cause), "world": world, "model": model,
+            "flags": dict.fromkeys(FLAG_NAMES, False)}
+
+
 P1_FAILED = ("UNDERPOWERED", "INCONCLUSIVE/NUMERICAL")
 
 
@@ -157,12 +170,7 @@ def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> di
     M = float(margins["M"])
     hard = apply_precedence(gates.get("outcomes", []))
     out = {"gate_outcome": hard}
-    flags0 = dict.fromkeys(("moment_compatible", "precision_parameter_compatible",
-                            "radial_belief_information", "angle_only_within_margin",
-                            "confound_associated_radius", "few_harmonics",
-                            "first_moment_only_within_tested_family", "certainty_elsewhere",
-                            "carrier_unique", "complement_adds", "specific",
-                            "radial_concentration_response", "radius_size_not_separable"), False)
+    flags0 = dict.fromkeys(FLAG_NAMES, False)
     if hard is not None and hard.startswith(_HARD):
         return {**out, "form": PARAM_UNRES, "flags": flags0, "groups": [], "harmonics_where": None,
                 "response_failure_causes": [], "positive_below_margin": [],

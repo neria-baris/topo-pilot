@@ -107,13 +107,13 @@ STAGE_KEYS = {
     "REL": K4B + COMMON + ("schema", "addenda", "attempt_suffix", "accept", "N"),
     "E2": K4B + COMMON + RELEASE_B + ("schema", "addenda", "attempt_suffix", "N", "k",
                                       "kreg2_sources", "accept", "e1_suffix"),
-    "EXPORT": K4B + S0_KEYS,
+    "EXPORT": K4B + S0_KEYS + ("e2_suffix",),
 }
 
 
 def missing_for(release: dict, stage: str) -> list:
     return [k for k in STAGE_KEYS[stage] if release.get(k) in (None, "")
-            and not (k in ("attempt_suffix", "e1_suffix") and release.get(k) == "")]
+            and not (k in ("attempt_suffix", "e1_suffix", "e2_suffix") and release.get(k) == "")]
 
 
 def build_release(path, stage: str, **keys) -> dict:

@@ -345,6 +345,7 @@ All JSON is UTF-8 without BOM, `sort_keys`, written atomically; `null` allowed o
  "flags": {"moment_compatible": bool, "precision_parameter_compatible": bool,
            "radial_belief_information": bool, "angle_only_within_margin": bool,
            "confound_associated_radius": bool, "few_harmonics": bool,
+           "radius_size_not_separable": bool,        # amendment 1 A2
            "first_moment_only_within_tested_family": bool,
            "certainty_elsewhere": bool, "carrier_unique": bool, "complement_adds": bool,
            "specific": bool, "radial_concentration_response": bool},
@@ -353,12 +354,21 @@ All JSON is UTF-8 without BOM, `sort_keys`, written atomically; `null` allowed o
  "response_failure_causes": [str],
  "positive_below_margin": [str],
  "licence_tier": "high-coverage"|"low-coverage"|null, "coverage": number|null,
- "summary_class": str}
+ "summary_class": str,                      # adds RADIUS_SIZE_NOT_SEPARABLE after FEW_HARMONICS
+ # E2 (job 0315 H-1), written before the sealed file is opened, never in STAGE_COMPLETE:
+ "stats": {name: {"estimate", "lower", "upper"}}, "eps": {name: number}, "c_alpha": number,
+ "zero_se": [name], "n_test": int, "numerical_families": [str],
+ "report_only": {"G_RC_no_norms"|"G_RC_complement_norm"|"R2_norms": {"value", "lower", "upper",
+                 "interval": "marginal, not simultaneous"}} | {"error": str}}
+A model E1 did not reach has {"failed": true, "cause": status, "world", "model", "flags": all false}
+and counts as FAILED in `stage_export`'s world claims (D 8.1).
 ```
 
 **World and cross-world record:** `{"world": str, "claims": {str: "CLAIM"|"MAJORITY_IN_WORLD"|"NONE"}, "denominator": 3, "failed_models": [str]}`; `{"cross": {str: "ALL_THREE_WORLDS"|"WSTAR_AND_ONE"|"NONE"}}`.
 
-**P1 record** (unsealed `p1.json`): `{"world": str, "se_V": {stat: number}, "c_alpha_V": number, "zero_se": [str], "rung": {family: 8192|16384|32768|"UNDERPOWERED"}, "N_star": int|null, "excluded": [str]}` (E1 writes `N_f` for `rung` and the excluded statistic names; E2 reads it through `hwbm_inference.load_p1` with release key `e1_suffix`, checks its sha256 against the E1 stage record, and passes every `UNDERPOWERED` or `INCONCLUSIVE/NUMERICAL` family in `gates["disabled"]` with `gates["disabled_causes"]`); **never** an estimate (checked by `check_unsealed`).
+**P1 record** (unsealed `p1.json`): `{"world": str, "se_V": {stat: number}, "c_alpha_V": number, "zero_se": [str], "rung": {family: 8192|16384|32768|"UNDERPOWERED"}, "N_star": int|null, "excluded": [str]}` (E1 writes `N_f` for `rung` and the excluded statistic names; E2 reads it through `hwbm_inference.load_p1` with release key `e1_suffix`, checks its sha256 against the E1 stage record, and passes every `UNDERPOWERED` or `INCONCLUSIVE/NUMERICAL` family in `gates["disabled"]` with `gates["disabled_causes"]`); **never** an estimate (checked by `check_unsealed`). Job 0315 adds `reached` (["tag:model"]) and `not_reached` ({"tag:model": status}, from `world_failures` and LRN); E2 draws no TEST rows for a key outside `reached`, fails INCONCLUSIVE/AUTHORITY on an outcome for one, and outside dry needs `reached` and a string release key `e1_suffix`. `stage_export` reads E2's directory through the release key `e2_suffix` ("" allowed; required in `STAGE_KEYS["EXPORT"]`) and fails INCONCLUSIVE/AUTHORITY with no outcome files. Claim keys: moment_compatible, angle_only_within_margin, radial_concentration_response, radius_size_not_separable.
+
+**Report-only statistics (amendment 1 A1; `hwbm_reportonly`)**: G_{R|C, no norms} (group 6 removed from C), G_{R|C, complement norm} (group 6 reduced to the complement norm, column 2), R2_norms (OLS of r on group 6, CAL fit, TEST score, SST about the TEST mean). Endpoint only (`run_pipeline(report_only=True)`), on the endpoint's own bootstrap draws, marginal intervals, none in Theta, `STAT_ORDER`, c_alpha, P1, N* or a licence; any failure is recorded as `{"error": repr}` and the primary path is unchanged. **A2**: `radius_size_not_separable` = CFID and representation family live and lower G_R > M and lower G_RC finite and not > M; group 6 is then dropped from `groups` (the norms contain the radius), so CONFOUND_ASSOCIATED_RADIUS holds only with another named group.
 
 **Sealed payload** (`SEALED_VALIDATION.json`): `{"protocol_sha256": str, "means": {stat: number}, "signed_effects": {stat: number}, "model_comparisons": {str: number}}`; written once, exclusive.
 

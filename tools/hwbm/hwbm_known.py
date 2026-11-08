@@ -167,11 +167,11 @@ def run_pipeline(cal: dict, tst: dict, rng, B: int = 200, *, eps=None, interv=No
     # R-0294-1: the run-time bound from the operands used; eps_used = max(table, eps_run)
     dV = {k: nb.variance_norm_err(v) for k, v in tc.items()}
     eps_run = nb.theta_bound(rows, V, None, nb.rows_err(frozen, trows, dV))
-    ro = ro_mod.build(cxc, cxt, tc, tt, plan, V) if report_only else None
+    ro = ro_mod.Guarded(cxc, cxt, tc, tt, plan, V) if report_only else None
     J = len(est.STAT_ORDER)  # the report-only columns ride on the same draws (A1)
     boot = inf.bootstrap_theta(
         lambda idx: est.theta_from_rows(rows, V, idx) if ro is None else np.concatenate(
-            (est.theta_from_rows(rows, V, idx), ro_mod.theta(ro, idx))), n, B, rng)
+            (est.theta_from_rows(rows, V, idx), ro.theta(idx))), n, B, rng)
     boot_ro, boot = boot[:, J:], boot[:, :J]
     bd = inf.simultaneous_bounds(hat, boot, np.maximum(0.0 if eps is None else eps, eps_run),
                                  alpha=0.05)
@@ -182,7 +182,7 @@ def run_pipeline(cal: dict, tst: dict, rng, B: int = 200, *, eps=None, interv=No
     out = {"stats": stats, "theta": hat, "V": V, "classification": cls, "boot": boot,
            "n": n, "flag": bd["flag"], "eps_run": eps_run}
     if ro is not None:
-        out["report_only"] = ro_mod.finish(ro, boot_ro)
+        out["report_only"] = ro.finish(boot_ro)
     return out
 
 

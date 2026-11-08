@@ -32,7 +32,9 @@ def _group6(cx: dict, how: str) -> dict:
 def _increment(cx_cal, cx_tst, kap_cal, kap_tst, plan, V, how) -> np.ndarray:
     """Per-row G_{R|C} increment (same plan, select_and_fit, row_loss, increment, clip as G_RC)
     with the predictor sets C and C_r rebuilt from the changed group 6."""
-    sc, st = (prb.predictor_sets(_group6(c, how))[0] for c in (cx_cal, cx_tst))
+    keep = ("c", "r", "a_perp", "tier1")  # no B_k / tier-2 sets are needed for C and C_r
+    sc, st = (prb.predictor_sets(_group6({k: c[k] for k in keep}, how))[0]
+              for c in (cx_cal, cx_tst))
     loss = []
     for name in ("C", "C_r"):
         m = prb.select_and_fit(sc[name], kap_cal, plan)
@@ -77,3 +79,31 @@ def finish(rows: dict, boot: np.ndarray) -> dict:
         out[name] = {"value": float(hat[j]), "lower": float(bd["lower"][0]),
                      "upper": float(bd["upper"][0]), "interval": LABEL}
     return out
+
+
+class Guarded:
+    """Build/theta/finish that never raise (job 0315 H-3): on any failure the record is
+    {"error": repr(exc)} and the endpoint's primary path is untouched (NaN extra columns)."""
+
+    def __init__(self, *args):
+        self.err, self.rows = None, None
+        try:
+            self.rows = build(*args)
+        except Exception as exc:  # noqa: BLE001
+            self.err = repr(exc)
+
+    def theta(self, idx) -> np.ndarray:
+        if self.err is None:
+            try:
+                return theta(self.rows, idx)
+            except Exception as exc:  # noqa: BLE001
+                self.err = repr(exc)
+        return np.full(len(NAMES), np.nan)
+
+    def finish(self, boot) -> dict:
+        if self.err is None:
+            try:
+                return finish(self.rows, boot)
+            except Exception as exc:  # noqa: BLE001
+                self.err = repr(exc)
+        return {"error": self.err}

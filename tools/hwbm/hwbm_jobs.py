@@ -151,13 +151,28 @@ def stage_E2(ctx, env, log, n_star=None) -> dict:
     nt, rows, recs = env.get("n_test", n_star), dict(env.get("rows", cfg.ROWS)), {}
     gt.require(ctx, env, log, gt.REAL_E2)
     # E1's P1 ladder (release key e1_suffix, like jb1_suffix): failed families stay report-only
+    if not ctx.dry and not isinstance(ctx.release.get("e1_suffix"), str):  # H-4
+        cfg.fail("INCONCLUSIVE/AUTHORITY", "E2 needs the release key e1_suffix (a string)")
     p1 = env["p1"]() if "p1" in env else inf.load_p1(ctx.store, ctx.release.get("e1_suffix", ""))
+    reached = p1.get("reached")  # H-2: E1's reached models; absent only in a dry hand-made ladder
+    if reached is None and not ctx.dry:
+        cfg.fail("INCONCLUSIVE/AUTHORITY", "E1's p1.json lacks 'reached'")
     if not ctx.dry and p1.get("N_star") != ctx.release.get("N"):  # G-4: a stale ladder
         cfg.fail("INCONCLUSIVE/AUTHORITY", "release N differs from the N* of E1's p1.json")
     wf = gt.WorldFailures(log)
+    skipped = {}
     for tag in env["worlds"]:
+        todo = [k for k in env["models"][tag] if reached is None or f"{tag}:{k}" in reached]
+        for k in env["models"][tag]:
+            if k not in todo:  # not reached in E1: no TEST rows, a failed record (8.1)
+                cause = (p1.get("not_reached") or {}).get(f"{tag}:{k}", "INCONCLUSIVE/NOT_LEARNED")
+                skipped[f"{tag}:{k}"] = dec.failed_record(tag, k, cause)
+                atomic_json(stage_dir(ctx) / f"outcome_{tag.replace('*', 'S')}_{k}.json",
+                            skipped[f"{tag}:{k}"])
+        if not todo:
+            continue
         with wf.guard(tag):  # a world-scope gate failure drops this world's cohort only (D 8.1)
-            recs.update(_e2_world(ctx, env, log, tag, nt, rows))
+            recs.update(_e2_world(ctx, env, log, tag, nt, rows, todo))
     failures = wf.finish(stage_dir(ctx), len(env["worlds"]))
     keys = list(recs)
     hat = np.concatenate([recs[x][0]["theta"] for x in keys])
@@ -166,14 +181,16 @@ def stage_E2(ctx, env, log, n_star=None) -> dict:
     eps_by, numerical = _scoped_eps(env, names, runs)
     _log_numerical(log, numerical, runs)
     eps = np.array([eps_by[nm] for nm in names])
-    return _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical, p1)
+    res = _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical, p1)
+    res["outcomes"].update(skipped)
+    return res
 
 
-def _e2_world(ctx, env, log, tag, nt, rows) -> dict:
+def _e2_world(ctx, env, log, tag, nt, rows, models=None) -> dict:
     """One world of E2: H2F, then per model T-PRE, the intervention rows and the pipeline."""
     key, p, recs = cfg.world_key(tag), env["proc"](tag), {}
     gt.run(ctx, env, log, "H2F", tag, nt, world=tag)
-    for k in env["models"][tag]:
+    for k in (env["models"][tag] if models is None else models):
         sets, carrier, head = _model_sets(env, tag, k, (("cal", rows["cal"]), ("test", nt)))
         tst, cal = sets["test"], sets["cal"]
         gt.run(ctx, env, log, "T-PRE", tag, k, tst, rows["val"], world=tag, model=k)
@@ -194,6 +211,9 @@ def _e2_world(ctx, env, log, tag, nt, rows) -> dict:
 
 
 def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical=(), p1=None) -> dict:
+    reached = (p1 or {}).get("reached")
+    if reached is not None and any(f"{t}:{k}" not in reached for t, k in keys):
+        cfg.fail("INCONCLUSIVE/AUTHORITY", "an outcome for a model E1 did not reach")  # H-2 guard
     bd = inf.simultaneous_bounds(hat, np.hstack([recs[x][0]["boot"] for x in keys]), eps,
                                  alpha=0.05)
     J, outcomes = len(est.STAT_ORDER), {}
@@ -207,7 +227,12 @@ def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical=()
                  "disabled": (["intervention"] if ir["degenerate"] else []) + p1_dis,
                  "disabled_causes": p1_why,
                  "max_placebo": ir["max_placebo"]}
-        res = dec.classify_model(stats, gates, env["o_gates"](tag), {"M": cfg.M_MARGIN})
+        og = env["o_gates"](tag)
+        res = dec.classify_model(stats, gates, og, {"M": cfg.M_MARGIN})
+        res.update(world=tag, model=k, n_test=nt, stats=stats, c_alpha=float(bd["c_alpha"]),
+                   eps={s: float(eps[sl][j]) for j, s in enumerate(est.STAT_ORDER)},
+                   zero_se=[s for j, s in enumerate(est.STAT_ORDER) if bd["flag"][sl][j]],
+                   coverage=stats["coverage"]["estimate"], licence_tier=og.get("O-6"))  # H-1
         res["numerical_families"] = list(numerical)
         res["report_only"] = recs[(tag, k)][0]["report_only"]  # amendment 1 A1: not in Theta
         outcomes[f"{tag}:{k}"] = res
@@ -221,14 +246,22 @@ def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical=()
 
 
 def stage_export(ctx, env, log) -> dict:
+    suf = ctx.release.get("e2_suffix")  # H-5: E2's attempt directory, "" allowed
+    if not isinstance(suf, str) and not ctx.dry:
+        cfg.fail("INCONCLUSIVE/AUTHORITY", "EXPORT needs the release key e2_suffix (a string)")
+    files = sorted((ctx.store / "stages" / ("E2" + (f"_{suf}" if suf else ""))).glob(
+        "outcome_*.json"))
+    if not files:
+        cfg.fail("INCONCLUSIVE/AUTHORITY", "EXPORT: no E2 outcome files")
     recs = {}
-    for f in sorted((ctx.store / "stages" / "E2").glob("outcome_*.json")):
+    for f in files:
         recs.setdefault(f.stem.split("_")[1].replace("S", "*"), []).append(
             json.loads(f.read_text("utf-8")))
     cross = {}
     for key in ("moment_compatible", "angle_only_within_margin", "radial_concentration_response",
                 "radius_size_not_separable"):
-        wc = {t: dec.world_claim([{key: r["flags"][key]} for r in rs], key)
+        wc = {t: dec.world_claim([{"failed": True} if r.get("failed") else {key: r["flags"][key]}
+                                  for r in rs], key)  # a failed record stays in the denominator
               for t, rs in recs.items()}
         cross[key] = {"worlds": wc, "cross": dec.cross_world(wc, key)}
     atomic_json(stage_dir(ctx) / "cross.json", cross)

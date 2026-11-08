@@ -150,6 +150,8 @@ def stage_E2(ctx, env, log, n_star=None) -> dict:
     gt.require(ctx, env, log, gt.REAL_E2)
     # E1's P1 ladder (release key e1_suffix, like jb1_suffix): failed families stay report-only
     p1 = env["p1"]() if "p1" in env else inf.load_p1(ctx.store, ctx.release.get("e1_suffix", ""))
+    if not ctx.dry and p1.get("N_star") != ctx.release.get("N"):  # G-4: a stale ladder
+        cfg.fail("INCONCLUSIVE/AUTHORITY", "release N differs from the N* of E1's p1.json")
     wf = gt.WorldFailures(log)
     for tag in env["worlds"]:
         with wf.guard(tag):  # a world-scope gate failure drops this world's cohort only (D 8.1)

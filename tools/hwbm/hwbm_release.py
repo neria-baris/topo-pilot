@@ -106,19 +106,19 @@ STAGE_KEYS = {
     "E1": K4B + COMMON + ("schema", "addenda", "attempt_suffix"),
     "REL": K4B + COMMON + ("schema", "addenda", "attempt_suffix", "accept", "N"),
     "E2": K4B + COMMON + RELEASE_B + ("schema", "addenda", "attempt_suffix", "N", "k",
-                                      "kreg2_sources", "accept"),
+                                      "kreg2_sources", "accept", "e1_suffix"),
     "EXPORT": K4B + S0_KEYS,
 }
 
 
 def missing_for(release: dict, stage: str) -> list:
     return [k for k in STAGE_KEYS[stage] if release.get(k) in (None, "")
-            and not (k == "attempt_suffix" and release.get(k) == "")]
+            and not (k in ("attempt_suffix", "e1_suffix") and release.get(k) == "")]
 
 
 def build_release(path, stage: str, **keys) -> dict:
     """Write a release document for `stage` exclusively (never overwrites); every key of
-    STAGE_KEYS[stage] must be given (attempt_suffix may be the empty string)."""
+    STAGE_KEYS[stage] must be given (attempt_suffix and e1_suffix may be the empty string)."""
     rel = {"schema": SCHEMA, "attempt_suffix": "", **keys}
     miss = missing_for(rel, stage)
     if miss:

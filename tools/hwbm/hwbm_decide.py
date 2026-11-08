@@ -169,8 +169,9 @@ def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> di
                 "summary_class": hard}
     dis = set(gates.get("disabled", ()))
     cfid = bool(gates.get("CFID", False))
-    o4 = bool(o_gates.get("O-4", False)) and "form" not in dis
-    form = form_preference(stats, o4, M)
+    o4 = bool(o_gates.get("O-4", False))  # the O-4 result only (design 13)
+    # a failed P1 family leaves the form unresolved (design 13 FORM_UNRESOLVED), not O-4 failed
+    form = UNRESOLVED_FORM if o4 and "form" in dis else form_preference(stats, o4, M)
     kap = "representation" not in dis
     lo_r = kap and _lo(stats, "G_R", M) and _lo(stats, "G_RC", M)
     f = dict(flags0)
@@ -186,7 +187,7 @@ def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> di
         and o_gates.get("O-2", False) and o_gates.get("O-3", False))
     groups = [g for g in range(1, 8) if _lo(stats, f"I_{g}", 2 * M)] \
         if "confound" not in dis else []
-    f["confound_associated_radius"] = bool(groups and _up(stats, "G_RC", M))
+    f["confound_associated_radius"] = bool(kap and groups and _up(stats, "G_RC", M))
     where, o5 = [], o_gates.get("O-5", {})
     for tag, label in (("S", "carrier"), ("N", "nearby"), ("perp", "complement")):
         for k in (2, 3):
@@ -196,6 +197,7 @@ def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> di
     f["few_harmonics"] = bool(where)
     f["first_moment_only_within_tested_family"] = bool(
         (f["moment_compatible"] or f["precision_parameter_compatible"])
+        and not {"harmonic2", "harmonic3"} & dis  # an absence claim needs both families live
         and all(o5.get(k, False) and _up(stats, f"G_{k}_{t}", M) for k in (2, 3) for t in "SN"))
     nt_ok = "nontriviality" not in dis  # a failed P1 family is report-only, no licence (job 0309)
     f["certainty_elsewhere"] = nt_ok and _lo(stats, "G_perp_R", M)

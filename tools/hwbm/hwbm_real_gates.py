@@ -15,6 +15,8 @@ import hwbm_release as rl
 import numpy as np
 from c1_records import C1GateFailure
 
+from topo_pilot.contracts import SeedTree
+
 PARENTS = ("hwsc-store", "hwsu-store", "hwsd-store", "hwsg-store")
 
 
@@ -59,8 +61,12 @@ class RealGates:
 
     def h2(self, tag, rows):
         self.tables[tag] = {r: self._table(tag, r, rows[r]) for r in ("cal", "val")}
-        return gt.lineage(self.load_registry("kreg1"), self.tables,
-                          {w: self._p_d2a(w) for w in self.tables})
+        try:
+            return gt.lineage(self.load_registry("kreg1"), self.tables,
+                              {w: self._p_d2a(w) for w in self.tables})
+        except BaseException:
+            self.tables.pop(tag, None)  # F-5: a failed world must not fail the later ones (8.1)
+            raise
 
     def orc(self, tag, rows):
         p, out = self.r.proc(tag), {}
@@ -79,7 +85,9 @@ class RealGates:
                                        cache=self._refs.setdefault(tag, {}))
         return {"fidelity": cf["fidelity"], "resultant": cf["resultant"], **ext}
 
-    def kc_r(self, tag, k, carrier, head):
+    def kc_r(self, tag, k, carrier, head, sets=None):
+        """KR1, KR2 on the real model; KR3 (design 11) on the CAL/VAL row sets: pass/fail in the
+        gate line, the decoy increment and its lower bound only in the sealed file."""
         import hwbm_known as known
 
         j = int(k)
@@ -87,7 +95,20 @@ class RealGates:
                         {"inputs": self.r._inputs[(tag, j, "val")]}, self.r.policy)
         if not all(v["pass"] for v in kc.values()):
             raise C1GateFailure("FAIL_TECHNICAL/KNOWN_CASE", f"KC-R {tag}/{j}: {kc}")
-        return {n: v["value"] for n, v in kc.items()}
+        out = {n: v["value"] for n, v in kc.items()}
+        if sets is not None:
+            # registered stream: master `valprec` (621104), purpose "kr3", this world and model
+            rng = SeedTree(cfg.MASTERS["valprec"]).generator("kr3", cfg.SCOPE,
+                                                             cfg.world_key(tag), str(j))
+            r3 = known.kr3(*({**sets[x], "canon32": sets[x]["canon"]} for x in ("cal", "val")),
+                           rng)
+            self.r.sealed_extra[f"KR3:{tag}:{j}:mean"] = r3["sealed_value"]
+            self.r.sealed_extra[f"KR3:{tag}:{j}:lower"] = r3["sealed_lower"]
+            if not r3["pass"]:
+                raise C1GateFailure("FAIL_TECHNICAL/KNOWN_CASE",
+                                    f"KC-R {tag}/{j}: KR3 decoy carrier gives a lower bound > M")
+            out["KR3"] = True
+        return out
 
     # ------------------------------------------------------------------ E2 gates
     def h2f(self, tag, n):

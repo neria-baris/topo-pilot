@@ -26,6 +26,7 @@ def test_kr3_passes_where_the_radius_adds_nothing_beyond_the_confounds(scenario)
     assert out["pass"] is True and out["sealed_lower"] <= hb("hwbm_config").M_MARGIN
 
 
-def test_kr3_on_the_dry_moment_code_model_fails_as_recorded():
-    # the moment-code dry model carries radial information that survives the decoy carrier
-    assert _kr3(1)["pass"] is False
+def test_kr3_on_the_dry_moment_code_model_now_passes_with_the_decoy_group_6():
+    # with the decoy carrier's own group 6 (norm of a_perp) in the baseline, the moment-code dry
+    # model no longer fails the control (job 0310 ruling; it failed with the real carrier's group 6)
+    assert _kr3(1)["pass"] is True

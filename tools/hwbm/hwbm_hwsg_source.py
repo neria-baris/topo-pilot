@@ -45,9 +45,9 @@ def is_hist(f: Path) -> bool:
 def _digest_file(f: Path, out: dict, need_ids: bool) -> None:
     with np.load(f, allow_pickle=False) as z:
         names = set(z.files)
-        if "digest" not in names or (need_ids and "seq_ids" not in names):
-            raise ValueError("digest file lacks digest/seq_ids")
-        dig = np.asarray(z["digest"]).astype(str).reshape(-1)
+        if "digests" not in names or (need_ids and "seq_ids" not in names):
+            raise ValueError("digest file lacks digests/seq_ids")
+        dig = np.asarray(z["digests"]).astype(str).reshape(-1)
         ids = np.asarray(z["seq_ids"], dtype=np.int64).reshape(-1) if "seq_ids" in names else ()
     out["digests"] |= set(dig.tolist()) - {""}
     out["seq_ids"] |= set(int(i) for i in ids)

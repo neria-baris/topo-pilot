@@ -42,10 +42,10 @@ def _store(tmp_path, monkeypatch):
     _put(st, f"{W}/stages/S3/HIST_cal_b0.npz", canon32=c, seq_ids=np.arange(3))
     _put(st, f"{W}/stages/S7/HIST_test_b0.npz", canon32=_hist(2, 1), seq_ids=np.arange(5, 7))
     _put(st, "superseded/0239-a1/worlds/W-x/stages/S3/HIST_val_b0.npz", canon32=_hist(2, 3))
-    _put(st, "registry/K-REG2_digests.npz", digest=np.array(["a" * 64, "b" * 64]),
+    _put(st, "registry/K-REG2_digests.npz", digests=np.array(["a" * 64, "b" * 64]),
          seq_ids=np.array([100, 101]))
-    _put(st, "registry/K-REG1_digests.npz", digest=np.array(["c" * 64]))
-    _put(st, "superseded/0256-a1/registry/K-REG2_digests.npz", digest=np.array(["d" * 64]),
+    _put(st, "registry/K-REG1_digests.npz", digests=np.array(["c" * 64]))
+    _put(st, "superseded/0256-a1/registry/K-REG2_digests.npz", digests=np.array(["d" * 64]),
          seq_ids=np.array([7]))
     for rel in (f"{W}/artifacts/Checkpoint/ab12/payload.npz", f"{W}/artifacts/Checkpoint/ab12/state.pt",
                 f"{W}/artifacts/WorldSpec/ab12/payload.npz", f"{W}/stages/S4/ORACLE_cal.npz",

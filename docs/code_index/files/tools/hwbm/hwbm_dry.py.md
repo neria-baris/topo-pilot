@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_dry.py](../../../../../tools/hwbm/hwbm_dry.py)
 - Kind: python
-- Lines: 295
+- Lines: 305
 
 ## Module docstring
 
@@ -56,7 +56,7 @@
 ## Imported by
 
 - [tests/hwbm/test_b_endtoend.py](../../tests/hwbm/test_b_endtoend.py.md) (line 16, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 384, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 332, import)
 - [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 90, import)
 
 ## Top-level constants
@@ -78,14 +78,15 @@
 - **function `real_env`** [L128-131]: `def real_env(ctx) -> dict`
 - **function `_ctx`** [L134-136]: `def _ctx(job, stage, store, suffix='', n=None)`
 - **function `_o_gates_from`** [L139-143]: `def _o_gates_from(store) -> dict`
-- **function `run_chain`** [L150-168]: `def run_chain(job: str, scenario: int, store: Path, sigma: float = 2.5, stages=CHAIN) -> dict` - The stages (default O -> E1 -> REL -> E2 -> export) with the actual stage driver;
-- **function `_flags`** [L171-173]: `def _flags(store) -> dict`
-- **function `_scenario_chain`** [L176-192]: `def _scenario_chain(job, s, root, full=False) -> dict`
-- **function `_s5`** [L195-201]: `def _s5(job, root)`
-- **function `_s7`** [L204-218]: `def _s7(job, root)`
-- **function `_s8`** [L221-239]: `def _s8(job, root)`
-- **function `_s10`** [L242-255]: `def _s10(job, root)`
-- **function `_s11`** [L258-270]: `def _s11(job, root)`
-- **function `run_dry`** [L273-291]: `def run_dry(job_id: str, scenario, scratch_root: Path, rng_master: int, full: bool = False) -> dict`
-- **function `cleanup`** [L294-295]: `def cleanup(root: Path) -> None`
+- **function `_dry_ladder`** [L146-149]: `def _dry_ladder(store) -> dict`
+- **function `run_chain`** [L156-178]: `def run_chain(job: str, scenario: int, store: Path, sigma: float = 2.5, stages=CHAIN) -> dict` - The stages (default O -> E1 -> REL -> E2 -> export) with the actual stage driver;
+- **function `_flags`** [L181-183]: `def _flags(store) -> dict`
+- **function `_scenario_chain`** [L186-202]: `def _scenario_chain(job, s, root, full=False) -> dict`
+- **function `_s5`** [L205-211]: `def _s5(job, root)`
+- **function `_s7`** [L214-228]: `def _s7(job, root)`
+- **function `_s8`** [L231-249]: `def _s8(job, root)`
+- **function `_s10`** [L252-265]: `def _s10(job, root)`
+- **function `_s11`** [L268-280]: `def _s11(job, root)`
+- **function `run_dry`** [L283-301]: `def run_dry(job_id: str, scenario, scratch_root: Path, rng_master: int, full: bool = False) -> dict`
+- **function `cleanup`** [L304-305]: `def cleanup(root: Path) -> None`
 

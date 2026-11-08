@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_decide.py](../../../../../tools/hwbm/hwbm_decide.py)
 - Kind: python
-- Lines: 275
+- Lines: 315
 
 ## Module docstring
 
@@ -44,12 +44,14 @@
 ## Imported by
 
 - [tests/hwbm/test_b_patching.py](../../tests/hwbm/test_b_patching.py.md) (line 15, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 21, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 20, import)
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 17, import)
 - [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 13, import)
 
 ## Top-level constants
 
+- `FLAG_NAMES`
+- `P1_FAILED`
 - `TIER_HIGH`
 - `TIER_LOW`
 - `_ALL`
@@ -67,10 +69,13 @@
 - **function `_positive_below`** [L84-91]: `def _positive_below(stats: dict, M: float) -> list`
 - **function `positive_below_margin_sentence`** [L94-101]: `def positive_below_margin_sentence(name: str, upper_below: bool) -> str`
 - **function `_response`** [L104-129]: `def _response(stats: dict, g: dict) -> tuple`
-- **function `classify_model`** [L132-201]: `def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> dict` - D 13 per-model vector. gates: {"outcomes": [..], "CFID", "SUP", "max_placebo",
-- **function `_entry`** [L205-210]: `def _entry(rec, key)`
-- **function `world_claim`** [L213-232]: `def world_claim(per_model: list, key: str) -> dict` - 3/3 equal entries give CLAIM, 2/3 MAJORITY_IN_WORLD, otherwise NONE; a failed model
-- **function `cross_world`** [L235-246]: `def cross_world(world_claims: dict, key: str) -> dict` - ALL_THREE_WORLDS needs a CLAIM with one value in all three worlds; w* plus one other is
-- **function `causal_sentence`** [L249-258]: `def causal_sentence(coverage_lower: float, coverage_point: float) -> str | None`
-- **function `oracle_gates`** [L261-275]: `def oracle_gates(o_stats: dict, margins: dict) -> dict` - O-2..O-6 from stage-O statistics: lower Omega_2, Omega_3 > 2M; S_1..S_3 > 2M; H_k > 2M and
+- **function `failed_record`** [L139-142]: `def failed_record(world, model, cause) -> dict` - Outcome record of a model E1 never reached (job 0315 H-2): FAILED in world claims.
+- **function `p1_disabled`** [L148-159]: `def p1_disabled(n_f: dict) -> tuple` - (families, {family: cause}) a P1 ladder leaves report-only (design 7.3): UNDERPOWERED or
+- **function `_dis_cause`** [L162-164]: `def _dis_cause(g: dict) -> str`
+- **function `classify_model`** [L167-241]: `def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> dict` - D 13 per-model vector. gates: {"outcomes": [..], "CFID", "SUP", "max_placebo",
+- **function `_entry`** [L245-250]: `def _entry(rec, key)`
+- **function `world_claim`** [L253-272]: `def world_claim(per_model: list, key: str) -> dict` - 3/3 equal entries give CLAIM, 2/3 MAJORITY_IN_WORLD, otherwise NONE; a failed model
+- **function `cross_world`** [L275-286]: `def cross_world(world_claims: dict, key: str) -> dict` - ALL_THREE_WORLDS needs a CLAIM with one value in all three worlds; w* plus one other is
+- **function `causal_sentence`** [L289-298]: `def causal_sentence(coverage_lower: float, coverage_point: float) -> str | None`
+- **function `oracle_gates`** [L301-315]: `def oracle_gates(o_stats: dict, margins: dict) -> dict` - O-2..O-6 from stage-O statistics: lower Omega_2, Omega_3 > 2M; S_1..S_3 > 2M; H_k > 2M and
 

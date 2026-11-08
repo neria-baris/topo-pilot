@@ -45,12 +45,13 @@
 ## Imported by
 
 - [tests/hwbm/test_b_patching.py](../../tests/hwbm/test_b_patching.py.md) (line 17, import)
-- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 259, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 30, import)
+- [tools/hwbm/hwbm_estage.py](hwbm_estage.py.md) (line 21, import)
+- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 260, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 26, import)
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 24, import)
 - [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 24, import)
-- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 71, import)
-- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 109, import)
+- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 75, import)
+- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 113, import)
 
 ## Top-level constants
 

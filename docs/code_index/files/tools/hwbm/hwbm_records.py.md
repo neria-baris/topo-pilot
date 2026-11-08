@@ -48,7 +48,8 @@
 
 ## Imported by
 
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 35, import)
+- [tools/hwbm/hwbm_estage.py](hwbm_estage.py.md) (line 25, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 38, import)
 - [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 21, import)
 
 ## Top-level constants

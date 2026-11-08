@@ -43,12 +43,12 @@
 
 - [tests/hwbm/test_numcert_b_ties.py](../../tests/hwbm/test_numcert_b_ties.py.md) (line 14, import)
 - [tools/hwbm/hwbm_estimands.py](hwbm_estimands.py.md) (line 153, import)
-- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 251, import)
+- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 269, import)
 - [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 57, import)
 - [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 81, import)
 - [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 89, import)
 - [tools/hwbm/hwbm_numbound.py](hwbm_numbound.py.md) (line 23, import)
-- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 70, import)
+- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 74, import)
 
 ## Top-level constants
 

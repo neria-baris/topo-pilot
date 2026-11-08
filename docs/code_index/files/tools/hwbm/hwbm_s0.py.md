@@ -51,7 +51,7 @@
 ## Imported by
 
 - [tools/hwbm/hwbm_freeze.py](hwbm_freeze.py.md) (line 18, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 52, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 55, import)
 
 ## Top-level constants
 

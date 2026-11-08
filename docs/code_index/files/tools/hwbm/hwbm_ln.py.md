@@ -45,10 +45,10 @@
 - [tests/hwbm/test_b_ln.py](../../tests/hwbm/test_b_ln.py.md) (line 13, import)
 - [tests/hwbm/test_numcert_b_ridge_ln.py](../../tests/hwbm/test_numcert_b_ridge_ln.py.md) (line 8, import)
 - [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 20, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 27, import)
+- [tools/hwbm/hwbm_estage.py](hwbm_estage.py.md) (line 18, import)
 - [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 15, import)
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 21, import)
-- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 69, import)
+- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 73, import)
 
 ## Top-level constants
 

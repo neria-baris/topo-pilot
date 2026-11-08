@@ -2,7 +2,7 @@
 
 - Source: [tests/hwbm/test_k_scoped_numerical.py](../../../../../tests/hwbm/test_k_scoped_numerical.py)
 - Kind: python
-- Lines: 156
+- Lines: 159
 
 ## Module docstring
 
@@ -61,5 +61,5 @@
 - **test `test_e1_numerical_family_is_marked_and_other_families_continue`** [L103-118]: `def test_e1_numerical_family_is_marked_and_other_families_continue(tmp_path)`
 - **test `test_e1_without_any_table_still_stops_the_stage`** [L121-128]: `def test_e1_without_any_table_still_stops_the_stage(tmp_path)`
 - **test `test_stage_o_with_a_missing_oracle_bound_stops_all_worlds`** [L131-136]: `def test_stage_o_with_a_missing_oracle_bound_stops_all_worlds(tmp_path)`
-- **test `test_e2_numerical_family_loses_its_claims_and_the_rest_continue`** [L139-156]: `def test_e2_numerical_family_loses_its_claims_and_the_rest_continue(tmp_path)`
+- **test `test_e2_numerical_family_loses_its_claims_and_the_rest_continue`** [L139-159]: `def test_e2_numerical_family_loses_its_claims_and_the_rest_continue(tmp_path)`
 

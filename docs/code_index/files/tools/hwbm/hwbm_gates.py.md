@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_gates.py](../../../../../tools/hwbm/hwbm_gates.py)
 - Kind: python
-- Lines: 292
+- Lines: 297
 
 ## Module docstring
 
@@ -22,8 +22,8 @@
 - `import k4b_cert` -> [tools/k4b/k4b_cert.py](../k4b/k4b_cert.py.md) (line 224, via unique basename) (inside a function)
 - `import k4b_scores` -> [tools/k4b/k4b_scores.py](../k4b/k4b_scores.py.md) (line 225, via unique basename) (inside a function)
 - `import hwbm_carrier` -> [tools/hwbm/hwbm_carrier.py](hwbm_carrier.py.md) (line 246, via same directory) (inside a function)
-- `import hwbm_intervention` -> [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 258, via same directory) (inside a function)
-- `import hwbm_placebo` -> [tools/hwbm/hwbm_placebo.py](hwbm_placebo.py.md) (line 259, via same directory) (inside a function)
+- `import hwbm_intervention` -> [tools/hwbm/hwbm_intervention.py](hwbm_intervention.py.md) (line 259, via same directory) (inside a function)
+- `import hwbm_placebo` -> [tools/hwbm/hwbm_placebo.py](hwbm_placebo.py.md) (line 260, via same directory) (inside a function)
 
 ### External (third-party)
 
@@ -57,7 +57,8 @@
 
 ## Imported by
 
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 23, import)
+- [tools/hwbm/hwbm_estage.py](hwbm_estage.py.md) (line 14, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 22, import)
 - [tools/hwbm/hwbm_real_gates.py](hwbm_real_gates.py.md) (line 12, import)
 - [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 14, import)
 
@@ -91,6 +92,6 @@
 - **function `t_pre_gate`** [L208-213]: `def t_pre_gate(rows: dict, record_maps, fn, rows512) -> dict` - T-PRE: oracle on all TEST rows and frozen maps bound (ORC form), then the bitwise
 - **function `extension_certificate`** [L217-241]: `def extension_certificate(raw: dict, canon, ext, k4b_scores=None, k4b_cert=None, cache=None) -> dict` - The CF extension certificate: the frozen k4b row bounds (Fraction references and
 - **function `cr_gate`** [L244-251]: `def cr_gate(carrier, a_val) -> dict` - CR: cond <= 1e8, sigma ratio >= 1e-6 (re-checked), carrier identities <= 1e-10 on VAL.
-- **function `sup_e1`** [L255-272]: `def sup_e1(proc: dict, key: str, k, cal: dict, val: dict, carrier) -> dict` - SUP at resid_post_3 on VAL, per arm, from states only. A dose arm outside the N2 support
-- **function `rel_gate`** [L275-292]: `def rel_gate(release: dict, worker_session: str, built: dict, store, live_session=None) -> dict` - REL validates release A only (the coordinator makes release B from this stage's record):
+- **function `sup_e1`** [L255-277]: `def sup_e1(proc: dict, key: str, k, cal: dict, val: dict, carrier, cache=None) -> dict` - SUP at resid_post_3 on VAL, per arm, from states only. A dose arm outside the N2 support
+- **function `rel_gate`** [L280-297]: `def rel_gate(release: dict, worker_session: str, built: dict, store, live_session=None) -> dict` - REL validates release A only (the coordinator makes release B from this stage's record):
 

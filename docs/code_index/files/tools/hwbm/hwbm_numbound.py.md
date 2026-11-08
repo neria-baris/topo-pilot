@@ -50,8 +50,8 @@
 - [tests/hwbm/test_numcert_b_oracle.py](../../tests/hwbm/test_numcert_b_oracle.py.md) (line 12, import)
 - [tests/hwbm/test_numcert_b_ridge_ln.py](../../tests/hwbm/test_numcert_b_ridge_ln.py.md) (line 9, import)
 - [tests/hwbm/test_numcert_b_ties.py](../../tests/hwbm/test_numcert_b_ties.py.md) (line 13, import)
-- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 250, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 28, import)
+- [tools/hwbm/hwbm_estage.py](hwbm_estage.py.md) (line 19, import)
+- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 268, import)
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 22, import)
 - [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 17, import)
 

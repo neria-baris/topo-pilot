@@ -51,14 +51,15 @@
 - [tests/hwbm/test_b_patching.py](../../tests/hwbm/test_b_patching.py.md) (line 16, import)
 - [tests/hwbm/test_numcert_b.py](../../tests/hwbm/test_numcert_b.py.md) (line 10, import)
 - [tests/hwbm/test_numcert_b_ties.py](../../tests/hwbm/test_numcert_b_ties.py.md) (line 12, import)
-- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 258, import)
-- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 25, import)
+- [tools/hwbm/hwbm_estage.py](hwbm_estage.py.md) (line 16, import)
+- [tools/hwbm/hwbm_gates.py](hwbm_gates.py.md) (line 259, import)
+- [tools/hwbm/hwbm_jobs.py](hwbm_jobs.py.md) (line 24, import)
 - [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 14, import)
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 20, import)
 - [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 22, import)
 - [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 16, import)
-- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 68, import)
-- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 108, import)
+- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 72, import)
+- [tools/hwbm/hwbm_support.py](hwbm_support.py.md) (line 112, import)
 
 ## Top-level constants
 

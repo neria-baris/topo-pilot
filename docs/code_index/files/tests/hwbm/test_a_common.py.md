@@ -63,9 +63,19 @@
 - [tests/hwbm/test_k_scoped_numerical.py](test_k_scoped_numerical.py.md) (line 13, import)
 - [tests/hwbm/test_l_runtime_bound.py](test_l_runtime_bound.py.md) (line 17, import)
 - [tests/hwbm/test_m_near_ties.py](test_m_near_ties.py.md) (line 16, import)
+- [tests/hwbm/test_n_hwsg_source.py](test_n_hwsg_source.py.md) (line 11, import)
 - [tests/hwbm/test_numcert_a_blocks.py](test_numcert_a_blocks.py.md) (line 18, import)
 - [tests/hwbm/test_numcert_a_ln.py](test_numcert_a_ln.py.md) (line 17, import)
 - [tests/hwbm/test_numcert_a_theta.py](test_numcert_a_theta.py.md) (line 18, import)
+- [tests/hwbm/test_o_empty_mask.py](test_o_empty_mask.py.md) (line 11, import)
+- [tests/hwbm/test_p_registry_extra.py](test_p_registry_extra.py.md) (line 11, import)
+- [tests/hwbm/test_q_e1_fixes.py](test_q_e1_fixes.py.md) (line 15, import)
+- [tests/hwbm/test_r_real_gates.py](test_r_real_gates.py.md) (line 13, import)
+- [tests/hwbm/test_s_kr3.py](test_s_kr3.py.md) (line 12, import)
+- [tests/hwbm/test_t_decide_fixes.py](test_t_decide_fixes.py.md) (line 9, import)
+- [tests/hwbm/test_u_stale_ladder.py](test_u_stale_ladder.py.md) (line 10, import)
+- [tests/hwbm/test_v_amendment1.py](test_v_amendment1.py.md) (line 14, import)
+- [tests/hwbm/test_w_endpoint_record.py](test_w_endpoint_record.py.md) (line 17, import)
 
 ## Top-level constants
 

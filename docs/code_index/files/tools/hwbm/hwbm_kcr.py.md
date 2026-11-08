@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_kcr.py](../../../../../tools/hwbm/hwbm_kcr.py)
 - Kind: python
-- Lines: 65
+- Lines: 80
 
 ## Module docstring
 
@@ -51,7 +51,7 @@
 
 ## Imported by
 
-- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 28, import)
+- [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 29, import)
 
 ## Top-level constants
 
@@ -60,5 +60,6 @@
 ## Classes and functions
 
 - **function `kc_r`** [L24-43]: `def kc_r(model64, basis: dict, B1: np.ndarray, rows: dict, policy) -> dict` - KR1/KR2 (annihilating head patched at resid_post_3 / ln_final_out) on the real model.
-- **function `kr3`** [L46-65]: `def kr3(cal: dict, val: dict, rng: np.random.Generator, draws: int = 200) -> dict` - KR3: a carrier fitted on the SHA-phase decoy must not give a lower bound of the radius
+- **function `_decoy_cx`** [L46-54]: `def _decoy_cx(x: dict, cc: dict, D: np.ndarray, zmed: float, a0: np.ndarray) -> dict` - Predictor-set input of one role under the decoy carrier: the decoy coordinates, their
+- **function `kr3`** [L57-80]: `def kr3(cal: dict, val: dict, rng: np.random.Generator, draws: int = 200) -> dict` - KR3 (design l.223): G_{R|C} of hwbm_estimands (kappa; sets C and C+r, the same probe
 

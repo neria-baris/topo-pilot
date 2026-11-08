@@ -47,10 +47,11 @@
 - [tests/hwbm/test_numcert_b_oracle.py](../../tests/hwbm/test_numcert_b_oracle.py.md) (line 14, import)
 - [tests/hwbm/test_numcert_b_ridge_ln.py](../../tests/hwbm/test_numcert_b_ridge_ln.py.md) (line 10, import)
 - [tools/hwbm/hwbm_estimands.py](hwbm_estimands.py.md) (line 19, import)
-- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 237, import)
-- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 252, import)
+- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 255, import)
+- [tools/hwbm/hwbm_inference.py](hwbm_inference.py.md) (line 270, import)
 - [tools/hwbm/hwbm_kcr.py](hwbm_kcr.py.md) (line 17, import)
 - [tools/hwbm/hwbm_known.py](hwbm_known.py.md) (line 25, import)
+- [tools/hwbm/hwbm_reportonly.py](hwbm_reportonly.py.md) (line 17, import)
 
 ## Top-level constants
 

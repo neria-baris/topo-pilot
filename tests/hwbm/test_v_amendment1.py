@@ -53,6 +53,11 @@ def test_not_set_when_lower_grc_exceeds_m_or_gr_is_small_or_cfid_fails():
     assert not _cls(_stats(), cfid=False)["flags"]["radius_size_not_separable"]
 
 
+def test_not_set_when_g_rc_is_unavailable():
+    nan = {"estimate": float("nan"), "lower": float("nan"), "upper": float("nan")}
+    assert not _cls(_stats(G_RC=nan))["flags"]["radius_size_not_separable"]
+
+
 def test_disabled_representation_family_does_not_set_it():
     out = _cls(_stats(), ["representation"])
     assert not out["flags"]["radius_size_not_separable"]

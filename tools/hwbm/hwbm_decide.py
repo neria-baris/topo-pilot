@@ -189,7 +189,7 @@ def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> di
         if "confound" not in dis else []
     # amendment 1 A2: the radius predicts certainty but not beyond the overall size
     f["radius_size_not_separable"] = bool(
-        cfid and kap and _lo(stats, "G_R", M) and not _lo(stats, "G_RC", M))
+        cfid and kap and _lo(stats, "G_R", M) and _bd(stats, "G_RC", "lower") <= M)  # NaN: unset
     if f["radius_size_not_separable"]:  # the norms contain the radius: group 6 alone is no evidence
         groups = [g for g in groups if g != 6]
     f["confound_associated_radius"] = bool(kap and groups and _up(stats, "G_RC", M))

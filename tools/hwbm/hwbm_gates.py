@@ -252,9 +252,10 @@ def cr_gate(carrier, a_val) -> dict:
 
 
 # ------------------------------------------------------------------------------- SUP, REL
-def sup_e1(proc: dict, key: str, k, cal: dict, val: dict, carrier) -> dict:
+def sup_e1(proc: dict, key: str, k, cal: dict, val: dict, carrier, cache=None) -> dict:
     """SUP at resid_post_3 on VAL, per arm, from states only. A dose arm outside the N2 support
-    sets INCONCLUSIVE/SUPPORT for the intervention family; the stage continues."""
+    sets INCONCLUSIVE/SUPPORT for the intervention family; the stage continues. `cache`, if given,
+    receives fit, ref and frames so the VAL intervention rows (F-7) do not recompute them."""
     import hwbm_intervention as iv
     import hwbm_placebo as pl
 
@@ -265,6 +266,8 @@ def sup_e1(proc: dict, key: str, k, cal: dict, val: dict, carrier) -> dict:
         frames = pl.placebo_frames(carrier.B1, cfg.MASTERS["placebo"], key, str(k))
         g = sup.e1_support(val["a"], carrier, val["c"], val["canon"][:, 31], ref, val["kappa"],
                            frames, fit)
+        if cache is not None:
+            cache.update(fit=fit, ref=ref, frames=frames)
     except C1GateFailure as exc:
         return {"_outcome": exc.status, "reason": str(exc.reason)[:300]}
     out = {"F_D": g["F_D"], "cap": g["cap"], "dose_ok": g["dose_ok"],

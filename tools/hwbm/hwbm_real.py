@@ -42,7 +42,7 @@ from topo_pilot.contracts import SeedTree
 
 WORLDS = ("w*", "lo", "mid")
 STEP = 5000
-KINDS = {"kc_r": ("E1",), "intervention": ("E2",)}  # logit kind -> stages that may form them
+KINDS = {"kc_r": ("E1",), "intervention": ("E1", "E2")}  # logit kind -> stages (F-7: VAL in E1)
 CHART_FILES = ("PRODUCTION_FROZEN.json",)
 
 
@@ -60,7 +60,7 @@ def process_code_g():
 
 class HwbmPolicy:
     """The c2_model policy interface (`require(kind)`), keyed on the stage instead of the C2 gate
-    order: KC-R logits only in E1, intervention logits only in E2."""
+    order: KC-R logits only in E1, intervention logits in E1 (VAL, sealed) and E2 (TEST)."""
 
     def __init__(self, stage: str):
         self.stage = stage
@@ -98,6 +98,7 @@ class RealEnv:
         self._proc, self._samples, self._models, self._cks = {}, {}, {}, {}
         self._charts, self._inputs, self._table, self._ext = {}, {}, None, {}
         self._built = {}
+        self.sealed_extra, self.learn_values = {}, {}  # KR3 values (sealed); LRN captured
 
     # ------------------------------------------------------------------ paths and records
     def wdir(self, tag) -> Path:
@@ -271,6 +272,7 @@ class RealEnv:
         r = hwsb_eval.b1(q, pred)
         if r["status"] == "INCONCLUSIVE" or not np.isfinite(float(r["captured"])):
             raise C1GateFailure("FAIL_TECHNICAL/NUMERICAL", f"LRN {tag}/{j}: G_C {r['G_C']}")
+        self.learn_values[(tag, j)] = {"captured": float(r["captured"])}
         return r["status"]
 
     def _cf_dir(self, tag) -> Path:
@@ -344,6 +346,7 @@ def real_env(ctx, root=None) -> dict:
             "proc": r.proc, "sample": r.sample, "ids": r.ids, "identity": r.identity,
             "learning": r.learning, "model_rows": r.model_rows, "head": r.head,
             "logits": r.logits, "eps_for": r.eps_for, "registry": r.registry,
-            "registry_ref": r.registry_ref,
+            "registry_ref": r.registry_ref, "sealed_extra": lambda: dict(r.sealed_extra),
+            "learning_values": lambda t, k: r.learn_values.get((t, int(k)), {}),
             "o_gates": r.o_gates, "gates": RealGates(r).table(), "real": r}
 

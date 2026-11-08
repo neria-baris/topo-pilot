@@ -142,11 +142,14 @@ def test_e2_numerical_family_loses_its_claims_and_the_rest_continue(tmp_path):
     store.mkdir()
     env = _env({"A_rad"})
     assert not jobs.run_stage(_ctx(store, "E1"), env).get("failed")
+    fam = est.ESTIMANDS["A_rad"].family
+    # job 0309 F-9: E2 enforces E1's ladder; the tiny dry VAL cannot power it, so the ladder is
+    # handed over with only the numerical family failed
+    env["p1"] = lambda: {"N_f": {f: 8192 for f in est.FAMILIES} | {fam: "INCONCLUSIVE/NUMERICAL"}}
     env["o_gates"] = lambda tag: {"O-2": True, "O-3": True, "O-4": True, "O-5": {2: True, 3: True},
                                   "O-6": "high-coverage"}
     rec = jobs.run_stage(_ctx(store, "E2", n=env["n_test"]), env)
     assert not rec.get("failed"), rec
-    fam = est.ESTIMANDS["A_rad"].family
     d = jobs.stage_dir(_ctx(store, "E2"))
     outs = [json.loads(f.read_text("utf-8")) for f in sorted(d.glob("outcome_*.json"))]
     assert outs

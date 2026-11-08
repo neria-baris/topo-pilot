@@ -113,7 +113,8 @@ def test_policy_gates_logit_kinds_by_stage():
     real = hb("hwbm_real")
     real.HwbmPolicy("E1").require("kc_r")
     real.HwbmPolicy("E2").require("intervention")
-    for stage, kind in (("E1", "intervention"), ("E2", "kc_r"), ("O", "kc_r"), ("E2", "other")):
+    real.HwbmPolicy("E1").require("intervention")  # job 0309 F-7: VAL logits in E1 (sealed)
+    for stage, kind in (("O", "intervention"), ("E2", "kc_r"), ("O", "kc_r"), ("E2", "other")):
         with raises_gate("FAIL_TECHNICAL"):
             real.HwbmPolicy(stage).require(kind)
 
@@ -261,10 +262,10 @@ def test_logits_patch_at_resid_post_3_on_the_stage_role_rows(tmp_path, monkeypat
         with pytest.raises(ValueError):
             env.logits("lo", 3, np.zeros((4, 128)))
     assert calls[0][1:3] == ("resid_post_3", "intervention") and calls[0][3].stage == "E2"
-    # the policy, not the caller, refuses an intervention outside E2
+    # the policy, not the caller, refuses an intervention outside E1 and E2
     monkeypatch.undo()
     with raises_gate("FAIL_TECHNICAL"):
-        make(tmp_path, "E1").policy.require("intervention")
+        make(tmp_path, "O").policy.require("intervention")
 
 
 def test_head_carries_the_readout_basis_and_ln_epsilon(tmp_path, monkeypatch):

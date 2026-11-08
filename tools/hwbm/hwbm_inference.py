@@ -100,13 +100,16 @@ def delta_for(name: str) -> float:
 
 
 def rung_rule(families: dict, se_V: dict, c_alpha_V: float, eps: dict, delta: dict,
-              M_margin: float) -> dict:
+              M_margin: float, excluded=()) -> dict:
     """N_f = smallest rung at which every statistic of the family has power >= 0.80 and
     half-width <= M (increments, dE) or <= delta_j (others); N* = max N_f over qualified
-    families, None if none qualifies."""
-    per_stat, n_f = {}, {}
+    families, None if none qualifies. `excluded` (job 0309 F-8): names that carry no claim in
+    their world (O gates, design 8.1) are left out of the family's power; a family with none left
+    is NOT_APPLICABLE and does not enter N*."""
+    per_stat, n_f, skip = {}, {}, set(excluded)
     for fam, names in families.items():
-        n_f[fam] = "UNDERPOWERED"
+        names = [s for s in names if s not in skip]
+        n_f[fam] = "UNDERPOWERED" if names else "NOT_APPLICABLE"
         for N in cfg.TEST_RUNGS:
             ok = True
             for s in names:
@@ -118,7 +121,7 @@ def rung_rule(families: dict, se_V: dict, c_alpha_V: float, eps: dict, delta: di
                 ok = ok and good
             if ok and n_f[fam] == "UNDERPOWERED":
                 n_f[fam] = N
-    done = [v for v in n_f.values() if v != "UNDERPOWERED"]
+    done = [v for v in n_f.values() if isinstance(v, int)]
     return {"N_f": n_f, "N_star": max(done) if done else None, "per_stat": per_stat}
 
 
@@ -179,6 +182,21 @@ def load_num_cert(path: Path) -> dict:
 class NoBound(C1GateFailure):
     """One statistic has no certified (finite) bound: its family only is INCONCLUSIVE/NUMERICAL
     (D 8, 8.1). An absent or tampered table is the plain C1GateFailure and stops the stage."""
+
+
+def load_p1(store: Path, suffix: str = "") -> dict:
+    """E1's p1.json of the attempt <store>/stages/E1[_<suffix>]/, its sha256 checked against that
+    attempt's STAGE_COMPLETE record (job 0309 F-9); any absence or mismatch stops E2."""
+    d = Path(store) / "stages" / ("E1" + (f"_{suffix}" if suffix else ""))
+    bad = "INCONCLUSIVE/AUTHORITY"
+    try:
+        rec = json.loads((d / "STAGE_COMPLETE.json").read_text(encoding="utf-8"))
+        raw = (d / "p1.json").read_bytes()
+    except (OSError, ValueError) as exc:
+        raise C1GateFailure(bad, f"E1 record or p1.json unreadable: {exc!r}") from exc
+    if (rec.get("outputs") or {}).get("p1.json") != hashlib.sha256(raw).hexdigest():
+        raise C1GateFailure(bad, "p1.json differs from the E1 stage record")
+    return json.loads(raw.decode("utf-8"))
 
 
 def load_certified(store: Path, suffix: str = "") -> dict:

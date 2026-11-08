@@ -59,8 +59,8 @@ def chain(tmp_path_factory):
 def test_e1_runs_every_gate_in_the_registered_order(chain):
     _, calls, recs = chain
     assert recs["E1"]["gates"] == ["G0", "H1", "H2", "ORC",
-                                   "CF", "CR", "CFID", "KC-R", "SUP",
-                                   "CF", "CR", "CFID", "KC-R", "SUP", "P1"]
+                                   "LRN", "CF", "CR", "CFID", "KC-R", "SUP",
+                                   "LRN", "CF", "CR", "CFID", "KC-R", "SUP", "P1"]  # 0309 F-6
     assert calls[:4] == ["G0", "H1", "H2", "ORC"] and calls.count("G0") == 1
 
 

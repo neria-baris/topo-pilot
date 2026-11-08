@@ -17,21 +17,24 @@ from pathlib import Path
 import hwbm_config as cfg  # first: the sys.path convention
 
 # isort: split
-import hwbm_carrier as car
 import hwbm_decide as dec
 import hwbm_estimands as est
 import hwbm_gates as gt
 import hwbm_inference as inf
 import hwbm_intervention as iv
 import hwbm_known as known
-import hwbm_ln as ln
-import hwbm_numbound as nb
-import hwbm_oracle as orc
 import hwbm_placebo as pl
 import hwbm_registry as reg
 import hwbm_support as sup
 import numpy as np
 from c1_records import C1GateFailure
+from hwbm_estage import (  # noqa: F401  (moved: 400-line limit)
+    _e1_world,
+    _log_numerical,
+    _model_sets,
+    _scoped_eps,
+    stage_E1,
+)
 from hwbm_records import (  # noqa: F401
     Gates,
     StageContext,
@@ -139,111 +142,14 @@ def stage_REL(ctx, env, log) -> dict:
 
 
 # ----------------------------------------------------------------------------------- E1 and E2
-def _model_sets(env, tag, k, roles):
-    """Carrier fitted on the first role (CAL; CR gate) and the row sets of every role."""
-    p, head, out, carrier = env["proc"](tag), env["head"](tag, k), {}, None
-    for role, n in roles:
-        canon = env["sample"](tag, role, n, 0)
-        r = orc.oracle_rows(p["T"], p["E"], p["pi"], canon)
-        md = env["model_rows"](tag, k, role, canon)
-        if carrier is None:
-            carrier = car.fit_carrier(md["a"], md["phi"], md["supported"])
-        t2 = orc.tier2_functionals(p["T"], p["E"], p["pi"], canon)
-        sig = ln.sigma(md["a"], head["eps"])
-        out[role] = dict(car.model_rowset(r, t2, canon, md, carrier, sig),
-                         canon=canon, md=md, orc=r)
-    return out, carrier, head
-
-
-def _e1_world(ctx, env, log, tag, rows):
-    """One world of E1: its gates and every learned model's validation statistics."""
-    key, hats, boots, names, runs = cfg.world_key(tag), [], [], [], {}
-    for name in ("H1", "H2", "ORC"):
-        gt.run(ctx, env, log, name, tag, *(() if name == "H1" else (rows,)), world=tag)
-    for k in env["models"][tag]:
-        if env["learning"](tag, k) != "PASS":
-            log.add("LRN", "FAIL", "INCONCLUSIVE/NOT_LEARNED", tag, k, "model")
-            continue
-        sets, carrier, head = _model_sets(env, tag, k, (("cal", rows["cal"]), ("val", rows["val"])))
-        cal, val = sets["cal"], sets["val"]
-        gt.run(ctx, env, log, "CF", tag, k, sets, world=tag, model=k)
-        gt.run(ctx, env, log, "CR", carrier, val["md"]["a"], world=tag, model=k)
-        gauge = car.fit_gauge(cal["c"], cal["md"]["phi"], cal["md"]["supported"])
-        agree = car.chart_agreement(val["c"], val["md"]["phi"], val["md"]["supported"], gauge)
-        ok = agree >= cfg.CFID_MIN
-        why = None if ok else "INCONCLUSIVE/CARRIER_UNAVAILABLE"
-        log.add("CFID", "PASS" if ok else "FAIL", why, tag, k, "world", {"agreement": agree})
-        if not ok:
-            cfg.fail("INCONCLUSIVE/CARRIER_UNAVAILABLE", f"CFID {tag}/{k}")
-        gt.run(ctx, env, log, "KC-R", tag, k, carrier, head, world=tag, model=k)
-        gt.run(ctx, env, log, "SUP", tag, k, cal, val, carrier, world=tag, model=k)
-        rng = SeedTree(cfg.MASTERS["valprec"]).generator("boot", cfg.SCOPE, key)
-        out = known.run_pipeline(cal, val, rng, env.get("B_val", cfg.B_VAL))
-        hats.append(out["theta"])
-        boots.append(out["boot"])
-        names += [f"{tag}:{k}:{s}" for s in est.STAT_ORDER]
-        runs.update(zip(names[-len(est.STAT_ORDER):], out["eps_run"]))
-    return hats, boots, names, runs
-
-
-_scoped_eps = nb.scoped_eps  # eps_used = max(table, eps_run); NoBound or > M/100: family only
-
-
-def _log_numerical(log, numerical, run) -> None:
-    if numerical:
-        log.add("NUM-CERT", "FAIL", "INCONCLUSIVE/NUMERICAL", scope="family",
-                values={"families": numerical, "eps_run_over_limit": nb.over_limit(run),
-                        "limit": nb.limit()})
-
-
-def stage_E1(ctx, env, log, worlds=None) -> dict:
-    rows = dict(env.get("rows", cfg.ROWS))
-    gt.require(ctx, env, log, gt.REAL_E1)  # real env: every gate wired, else FAIL_TECHNICAL
-    gt.run(ctx, env, log, "G0")
-    hats, boots, names, runs, wf = [], [], [], {}, gt.WorldFailures(log)
-    todo = tuple(worlds or env["worlds"])
-    for tag in todo:
-        with wf.guard(tag):  # a world-scope gate failure drops this world's cohort only (D 8.1)
-            h, b, n, r = _e1_world(ctx, env, log, tag, rows)
-            runs.update(r)
-            hats += h
-            boots += b
-            names += n
-    failures = wf.finish(stage_dir(ctx), len(todo))
-    if not hats:
-        cfg.fail("INCONCLUSIVE/NOT_LEARNED", "no model reached P1")
-    hat, boot = np.concatenate(hats), np.hstack(boots)
-    rep = inf.centred_val_report(boot, hat)
-    se = dict(zip(names, rep["se_V"]))
-    eps, numerical = _scoped_eps(env, names, runs)
-    _log_numerical(log, numerical, runs)
-    fams = {}
-    for n in names:
-        fams.setdefault(est.ESTIMANDS[n.split(":")[-1]].family, []).append(n)
-    delta = {n: inf.delta_for(n.split(":")[-1]) for n in names}
-    rung = inf.rung_rule(fams, se, rep["c_alpha_V"], eps, delta, cfg.M_MARGIN)
-    for fam in numerical:
-        rung["N_f"][fam] = "INCONCLUSIVE/NUMERICAL"
-    p1 = {"numerical_families": numerical, "se_V": {n: float(v) for n, v in se.items()},
-          "c_alpha_V": rep["c_alpha_V"],
-          "zero_se": [names[i] for i in rep["zero_se"]], "N_f": rung["N_f"],
-          "N_star": rung["N_star"]}
-    inf.check_unsealed_hwbm(p1)
-    log.add("P1", values={"N_star": rung["N_star"], "N_f": rung["N_f"]})
-    atomic_json(stage_dir(ctx) / "p1.json", p1)
-    sha = inf.write_sealed_hwbm(ctx.store, {
-        "protocol_sha256": ctx.release.get("protocol_sha256", ""),
-        "means": dict(zip(names, hat)), "signed_effects": {}, "model_comparisons": {}})
-    return {"outputs": ["p1.json"], "n_star": rung["N_star"], "sealed_sha256": sha,
-            "world_failures": failures}
-
-
 def stage_E2(ctx, env, log, n_star=None) -> dict:
     n_star = n_star or ctx.release.get("N")
     if n_star not in cfg.TEST_RUNGS and not env.get("n_test"):
         cfg.fail("INVALID", "E2 needs N* from the release")
     nt, rows, recs = env.get("n_test", n_star), dict(env.get("rows", cfg.ROWS)), {}
     gt.require(ctx, env, log, gt.REAL_E2)
+    # E1's P1 ladder (release key e1_suffix, like jb1_suffix): failed families stay report-only
+    p1 = env["p1"]() if "p1" in env else inf.load_p1(ctx.store, ctx.release.get("e1_suffix", ""))
     wf = gt.WorldFailures(log)
     for tag in env["worlds"]:
         with wf.guard(tag):  # a world-scope gate failure drops this world's cohort only (D 8.1)
@@ -256,7 +162,7 @@ def stage_E2(ctx, env, log, n_star=None) -> dict:
     eps_by, numerical = _scoped_eps(env, names, runs)
     _log_numerical(log, numerical, runs)
     eps = np.array([eps_by[nm] for nm in names])
-    return _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical)
+    return _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical, p1)
 
 
 def _e2_world(ctx, env, log, tag, nt, rows) -> dict:
@@ -283,16 +189,19 @@ def _e2_world(ctx, env, log, tag, nt, rows) -> dict:
     return recs
 
 
-def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical=()) -> dict:
+def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical=(), p1=None) -> dict:
     bd = inf.simultaneous_bounds(hat, np.hstack([recs[x][0]["boot"] for x in keys]), eps,
                                  alpha=0.05)
     J, outcomes = len(est.STAT_ORDER), {}
+    # F-9: a family that failed P1 is report-only, no licence
+    p1_dis, p1_why = dec.p1_disabled((p1 or {}).get("N_f", {}))
     for i, (tag, k) in enumerate(keys):
         sl, ir = slice(i * J, (i + 1) * J), recs[(tag, k)][1]
         stats = {s: {"estimate": float(hat[sl][j]), "lower": float(bd["lower"][sl][j]),
                      "upper": float(bd["upper"][sl][j])} for j, s in enumerate(est.STAT_ORDER)}
         gates = {"CFID": True, "SUP": ir["support"]["status"] == "PASS",
-                 "disabled": ["intervention"] if ir["degenerate"] else [],
+                 "disabled": (["intervention"] if ir["degenerate"] else []) + p1_dis,
+                 "disabled_causes": p1_why,
                  "max_placebo": ir["max_placebo"]}
         res = dec.classify_model(stats, gates, env["o_gates"](tag), {"M": cfg.M_MARGIN})
         res["numerical_families"] = list(numerical)

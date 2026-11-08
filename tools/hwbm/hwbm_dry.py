@@ -143,6 +143,12 @@ def _o_gates_from(store) -> dict:
             "O-6": g["O-6"]}
 
 
+def _dry_ladder(store) -> dict:
+    p1 = json.loads((store / "stages" / "E1" / "p1.json").read_text("utf-8"))
+    return {"N_f": {f: (8192 if v in ("UNDERPOWERED", "INCONCLUSIVE/NUMERICAL") else v)
+                    for f, v in p1["N_f"].items()}}
+
+
 CHAIN = ("O", "E1", "REL", "E2", "EXPORT")  # the scenario-dependent stages
 FULL = ("JB1", "O", "JB2", "KC", "ID_REG1", "E1", "REL", "E2", "EXPORT")  # D section 14 order
 
@@ -156,6 +162,10 @@ def run_chain(job: str, scenario: int, store: Path, sigma: float = 2.5, stages=C
     out = {"scenario": scenario, "stages": {}}
     for stage in stages:
         if stage == "E2":
+            # job 0309 F-9: E2 enforces E1's ladder. The dry VAL (800 rows, 60 draws) cannot power
+            # it, so the dry hands E2 E1's ladder with every failed family at the smallest rung
+            # and exercises the classification; enforcement itself is tested in test_q_e1_fixes.
+            env["p1"] = lambda: _dry_ladder(store)
             env["o_gates"] = lambda tag: (dict(_o_gates_from(store), **{"O-4": False})
                                           if scenario == 9 else _o_gates_from(store))
         rec = jobs.run_stage(_ctx(job, stage, store, n=N["test"]), env)

@@ -43,22 +43,35 @@ def kc_r(model64, basis: dict, B1: np.ndarray, rows: dict, policy) -> dict:
     return {"KR1": {"pass": kr1 <= 1e-9, "value": kr1}, "KR2": {"pass": kr2 <= 1e-12, "value": kr2}}
 
 
+def _decoy_cx(x: dict, cc: dict, D: np.ndarray, zmed: float) -> dict:
+    """Predictor-set input of one role under the decoy carrier: the decoy coordinates, their
+    moment-estimate radius and group-8 phase basis (as hwbm_known._cx), the confound groups 1-7
+    and Tier 2 from the row set."""
+    _z, mh, r = car.moment_estimate(D, cc["c"], zmed)
+    t1 = dict(x["tier1"])
+    t1[8] = orc.harmonic_basis(mh, 3)
+    return {"c": cc["c"], "r": r, "a_perp": cc["a_perp"], "n_coord": cc["n"], "tier1": t1,
+            "tier2": x["tier2"], "mu1": x["mu1"], "maxent_mk": {}}
+
+
 def kr3(cal: dict, val: dict, rng: np.random.Generator, draws: int = 200) -> dict:
-    """KR3: a carrier fitted on the SHA-phase decoy must not give a lower bound of the radius
-    increment for kappa above M on VAL. cal/val: a, canon32, mu1, kappa. Only pass/fail leaves
-    the caller unsealed; the value is returned for the sealed file."""
+    """KR3 (design l.223): G_{R|C} of hwbm_estimands (kappa; predictor sets C and C+r, the same
+    probe plan) with the carrier fitted on the SHA-phase decoy in place of the real one, the
+    group-8 phase basis and r from that carrier, and the confound groups 1-7 and Tier 2 of the
+    row sets. It must not give a lower bound above M on VAL. cal/val: a, canon32, mu1, kappa,
+    tier1, tier2. Only pass/fail leaves the caller unsealed; the value is returned for sealing."""
     phi = k4b_scores.sha_phase(cal["canon32"])
     carrier = car.fit_carrier(cal["a"], phi, np.ones(len(phi), bool))
-    cc, cv = (car.carrier_coords(carrier, x["a"])["c"] for x in (cal, val))
-    D = car.fit_D(cc, cal["mu1"])
-    r = [np.linalg.norm(c @ D.T, axis=1)[:, None] for c in (cc, cv)]
-    ph = [orc.harmonic_basis(k4b_scores.sha_phase(x["canon32"]), 1) for x in (cal, val)]
-    plan, V = prb.make_plan(len(phi)), est.variance_norm(cal["kappa"][:, None])
-    mb, mf = (prb.select_and_fit(np.hstack(x), cal["kappa"][:, None], plan)
-              for x in ((ph[0],), (ph[0], r[0])))
-    lb = est.row_loss(val["kappa"][:, None], prb.clip_unit(prb.predict(mb, ph[1])))
-    pf = prb.predict(mf, np.hstack((ph[1], r[1])))
-    lf = est.row_loss(val["kappa"][:, None], prb.clip_unit(pf))
+    cc = [car.carrier_coords(carrier, x["a"]) for x in (cal, val)]
+    D = car.fit_D(cc[0]["c"], cal["mu1"])
+    zmed = float(np.median(np.abs(cc[0]["c"] @ D.T @ np.array([1, 1j]))))
+    sc, sv = (prb.predictor_sets(_decoy_cx(x, c, D, zmed))[0] for x, c in zip((cal, val), cc))
+    y, plan = cal["kappa"][:, None], prb.make_plan(len(phi))
+    V = est.variance_norm(y)
+    mb, mf = (prb.select_and_fit(sc[s], y, plan) for s in ("C", "C_r"))
+    yv = val["kappa"][:, None]
+    lb = est.row_loss(yv, prb.clip_unit(prb.predict(mb, sv["C"])))
+    lf = est.row_loss(yv, prb.clip_unit(prb.predict(mf, sv["C_r"])))
     g = est.increment(lb, lf, V)
     bs = np.array([g[idx].mean() for idx in inf.index_stream(len(g), draws, rng)])
     lower = float(g.mean() - 1.645 * bs.std(ddof=1))

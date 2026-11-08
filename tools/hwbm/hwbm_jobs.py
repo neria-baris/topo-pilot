@@ -68,7 +68,9 @@ def _suite(ctx, env, log, which):
     else:
         bt = PF_BASETEMP_ROOT / f"test_hwbm-{ctx.job_id}{ctx.attempt_suffix}"
         PF_BASETEMP_ROOT.mkdir(parents=True, exist_ok=True)
-        gate_pf({"files": [], "root": str(ctx.store.parent), "basetemps": [str(bt)]})
+        files = [str(f) for d in ("tools/hwbm", "tests/hwbm")
+                 for f in sorted((cfg.REPO / d).glob("*.py"))]  # PF: 400-line limit
+        gate_pf({"files": files, "root": str(ctx.store.parent), "basetemps": [str(bt)]})
         rc = subprocess.call(
             [sys.executable, "-m", "pytest", "tests/hwbm", "-q", "-x", "-p", "no:cacheprovider",
              "--basetemp", str(bt)], cwd=cfg.REPO)
@@ -186,7 +188,7 @@ def _e2_world(ctx, env, log, tag, nt, rows) -> dict:
                 tag, k, "model")
         rng = SeedTree(cfg.MASTERS["endpoint"]).generator("boot", cfg.SCOPE, key)
         out = known.run_pipeline(cal, tst, rng, env.get("B_end", cfg.B_END),
-                                 interv=ir["interv"])
+                                 interv=ir["interv"], report_only=True)  # A1: endpoint only
         recs[(tag, k)] = (out, ir)
     return recs
 
@@ -207,6 +209,7 @@ def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical=()
                  "max_placebo": ir["max_placebo"]}
         res = dec.classify_model(stats, gates, env["o_gates"](tag), {"M": cfg.M_MARGIN})
         res["numerical_families"] = list(numerical)
+        res["report_only"] = recs[(tag, k)][0]["report_only"]  # amendment 1 A1: not in Theta
         outcomes[f"{tag}:{k}"] = res
         atomic_json(stage_dir(ctx) / f"outcome_{tag.replace('*', 'S')}_{k}.json", res)
     end_gate({"c_alpha": float(bd["c_alpha"])})
@@ -223,7 +226,8 @@ def stage_export(ctx, env, log) -> dict:
         recs.setdefault(f.stem.split("_")[1].replace("S", "*"), []).append(
             json.loads(f.read_text("utf-8")))
     cross = {}
-    for key in ("moment_compatible", "angle_only_within_margin", "radial_concentration_response"):
+    for key in ("moment_compatible", "angle_only_within_margin", "radial_concentration_response",
+                "radius_size_not_separable"):
         wc = {t: dec.world_claim([{key: r["flags"][key]} for r in rs], key)
               for t, rs in recs.items()}
         cross[key] = {"worlds": wc, "cross": dec.cross_world(wc, key)}

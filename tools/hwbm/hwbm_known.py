@@ -23,6 +23,7 @@ import hwbm_numbound as nb
 import hwbm_oracle as orc
 import hwbm_placebo as pl
 import hwbm_probes as prb
+import hwbm_reportonly as ro_mod
 import numpy as np
 from c1_records import C1GateFailure
 from hwbm_kcr import kc_r, kr3  # noqa: F401  (moved: 400-line limit, no behaviour change)
@@ -138,14 +139,16 @@ def _cx(d, D):
 
 
 def run_pipeline(cal: dict, tst: dict, rng, B: int = 200, *, eps=None, interv=None,
-                 gates=None, o_gates=None) -> dict:
+                 gates=None, o_gates=None, report_only=False) -> dict:
     """Production functions on rows -> {"stats", "theta", "V", "classification"}; eps [28]
-    (NUM-CERT), interv (intervention row arrays) and the gate flags are optional."""
+    (NUM-CERT), interv (intervention row arrays) and the gate flags are optional. report_only
+    (endpoint only) adds out["report_only"], never part of theta (amendment 1 A1)."""
     D = car.fit_D(cal["c"], cal["mu1"])
     Dn = car.fit_D_eta(cal["c"], cal["eta"])
     zmed = float(np.median(np.abs(cal["c"] @ D.T @ np.array([1, 1j]))))
     cal, tst = dict(cal, zmed=zmed), dict(tst, zmed=zmed)
-    sc, st = prb.predictor_sets(_cx(cal, D))[0], prb.predictor_sets(_cx(tst, D))[0]
+    cxc, cxt = _cx(cal, D), _cx(tst, D)
+    sc, st = prb.predictor_sets(cxc)[0], prb.predictor_sets(cxt)[0]
     tc, tt = _targets(cal), _targets(tst)
     tc["r"] = np.linalg.norm(sc["c"] @ D.T, axis=1)[:, None]
     tt["r"] = np.linalg.norm(st["c"] @ D.T, axis=1)[:, None]
@@ -164,15 +167,23 @@ def run_pipeline(cal: dict, tst: dict, rng, B: int = 200, *, eps=None, interv=No
     # R-0294-1: the run-time bound from the operands used; eps_used = max(table, eps_run)
     dV = {k: nb.variance_norm_err(v) for k, v in tc.items()}
     eps_run = nb.theta_bound(rows, V, None, nb.rows_err(frozen, trows, dV))
-    boot = inf.bootstrap_theta(lambda idx: est.theta_from_rows(rows, V, idx), n, B, rng)
+    ro = ro_mod.build(cxc, cxt, tc, tt, plan, V) if report_only else None
+    J = len(est.STAT_ORDER)  # the report-only columns ride on the same draws (A1)
+    boot = inf.bootstrap_theta(
+        lambda idx: est.theta_from_rows(rows, V, idx) if ro is None else np.concatenate(
+            (est.theta_from_rows(rows, V, idx), ro_mod.theta(ro, idx))), n, B, rng)
+    boot_ro, boot = boot[:, J:], boot[:, :J]
     bd = inf.simultaneous_bounds(hat, boot, np.maximum(0.0 if eps is None else eps, eps_run),
                                  alpha=0.05)
     stats = {nm: {"estimate": float(hat[i]), "lower": float(bd["lower"][i]),
                   "upper": float(bd["upper"][i])} for i, nm in enumerate(est.STAT_ORDER)}
     cls = dec.classify_model(stats, GATES if gates is None else gates,
                              O_GATES if o_gates is None else o_gates, {"M": M})
-    return {"stats": stats, "theta": hat, "V": V, "classification": cls, "boot": boot,
-            "n": n, "flag": bd["flag"], "eps_run": eps_run}
+    out = {"stats": stats, "theta": hat, "V": V, "classification": cls, "boot": boot,
+           "n": n, "flag": bd["flag"], "eps_run": eps_run}
+    if ro is not None:
+        out["report_only"] = ro_mod.finish(ro, boot_ro)
+    return out
 
 
 def _labels(out: dict) -> set:
@@ -182,6 +193,7 @@ def _labels(out: dict) -> set:
                     ("angle_only_within_margin", "ANGLE_ONLY_WITHIN_MARGIN"),
                     ("confound_associated_radius", "CONFOUND_ASSOCIATED_RADIUS"),
                     ("few_harmonics", "FEW_HARMONICS"),
+                    ("radius_size_not_separable", "RADIUS_SIZE_NOT_SEPARABLE"),
                     ("certainty_elsewhere", "CERTAINTY_ELSEWHERE")):
         if f[k]:
             lab.add(name)

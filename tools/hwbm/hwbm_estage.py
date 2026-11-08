@@ -21,6 +21,7 @@ import hwbm_oracle as orc
 import hwbm_placebo as pl
 import hwbm_support as sup
 import numpy as np
+from c1_records import C1GateFailure
 from hwbm_records import atomic_json, stage_dir
 
 from topo_pilot.contracts import SeedTree
@@ -73,11 +74,14 @@ def _val_interv(env, tag, k, key, cal, val, carrier, head, cache):
     """The intervention rows on VAL through the same path as E2 (F-7), or None on an empty
     eligible mask (the family is then unavailable: NaN statistics)."""
     p, w32 = env["proc"](tag), val["canon"][:, 31]
-    fit = cache["fit"] if "fit" in cache else sup.fit_support(cal["a"], cal["canon"][:, 31])
-    ref = cache["ref"] if "ref" in cache else iv.oracle_reference(
-        val["orc"]["b32"], p["T"], p["E"], 1 + cfg.DOSE, 1 - cfg.DOSE)
-    frames = cache["frames"] if "frames" in cache else pl.placebo_frames(
-        carrier.B1, cfg.MASTERS["placebo"], key, str(k))
+    try:  # G-7: SUP is scoped to the model (8.1); a failed recomputation leaves its family out
+        fit = cache["fit"] if "fit" in cache else sup.fit_support(cal["a"], cal["canon"][:, 31])
+        ref = cache["ref"] if "ref" in cache else iv.oracle_reference(
+            val["orc"]["b32"], p["T"], p["E"], 1 + cfg.DOSE, 1 - cfg.DOSE)
+        frames = cache["frames"] if "frames" in cache else pl.placebo_frames(
+            carrier.B1, cfg.MASTERS["placebo"], key, str(k))
+    except C1GateFailure:
+        return None
     if not iv.eligibility(ref["q_plus"], ref["q_nat"], ref["q_minus"], val["kappa"],
                           ref["feasible"]).any():
         return None

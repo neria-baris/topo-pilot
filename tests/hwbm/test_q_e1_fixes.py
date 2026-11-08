@@ -193,3 +193,17 @@ def test_load_p1_checks_the_e1_record(tmp_path):
     (d / "p1.json").write_bytes(b'{"N_f": {"a": 1}}')
     with raises_gate("INCONCLUSIVE/AUTHORITY"):
         inf.load_p1(tmp_path, "x")
+
+
+def test_val_interv_returns_none_when_the_recomputation_fails(monkeypatch):
+    es, sup = hb("hwbm_estage"), hb("hwbm_support")
+    gate_failure = hb("c1_records").C1GateFailure
+
+    def boom(*a):
+        raise gate_failure("INCONCLUSIVE/SUPPORT", "planted")
+
+    monkeypatch.setattr(sup, "fit_support", boom)
+    env = {"proc": lambda tag: {}}
+    val = {"canon": np.zeros((3, 32), np.uint8)}
+    assert es._val_interv(env, "w*", 0, "k", {"a": 0, "canon": val["canon"]}, val, None, {}, {}) \
+        is None

@@ -28,11 +28,12 @@ NON_HISTORY = tuple(re.compile(p) for p in (
     rf"^{_STAGE}/S4a/(ACTS_[A-Za-z0-9_]+|CHART_\d+|DECODER_\d+|INIT_CHART_\d+)\.npz$",
     rf"^{_STAGE}/S8/RATIO_DRAWS\.npz$",
     r"^kc/artifacts/(WorldSpec|TransitionSpec|EmissionSpec)/[^/]+/payload\.npz$",
-    r"^kg4/.+\.(npz|npy)$",
     r"^registry/(rehearsal/)?runs/(K-REG[12]|REHEARSAL)/run_\d+\.npy$",
 ))
 REG_DIGESTS = re.compile(r"^registry/(rehearsal/)?(K-REG[12]|REHEARSAL)_digests\.npz$")
-OWN_OBS = re.compile(r"^worlds/[^/]+/artifacts/ObservationSet/")
+OWN_OBS = re.compile(
+    r"^worlds/(" + "|".join(re.escape(str(gc.world(t).key)) for t in gc.TAGS)
+    + r")/artifacts/ObservationSet/")
 SUPERSEDED = re.compile(r"^superseded/[^/]+/")
 
 
@@ -54,6 +55,14 @@ def _digest_file(f: Path, out: dict, need_ids: bool) -> None:
     out["files"].append({"path": str(f), "rows": int(len(dig))})
 
 
+def _hist_ids(f: Path, out: dict) -> None:
+    with np.load(f, allow_pickle=False) as z:
+        if "seq_ids" not in z.files:
+            raise ValueError("HIST file lacks seq_ids")
+        ids = np.asarray(z["seq_ids"], dtype=np.int64).reshape(-1)
+    out["seq_ids"] |= set(int(i) for i in ids)
+
+
 def source_hwsg_store(store) -> dict:
     store = Path(store)
     out = hwsg_registry._new(store.is_dir())
@@ -69,6 +78,7 @@ def source_hwsg_store(store) -> dict:
                 continue  # covered by source_own above
             if is_hist(f):
                 hwsc_registry._token_file(f, out)
+                _hist_ids(f, out)
             elif REG_DIGESTS.match(base):
                 top = rel == "registry/K-REG2_digests.npz"
                 _digest_file(f, out, need_ids=top)

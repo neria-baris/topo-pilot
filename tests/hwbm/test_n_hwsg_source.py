@@ -10,7 +10,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_a_common import hb
 
-W = "worlds/W-x"
+W = "worlds/" + hb("hwsg_config").world(hb("hwsg_config").TAGS[0]).key
 
 
 def _put(store, rel, **arrs):
@@ -41,7 +41,8 @@ def _store(tmp_path, monkeypatch):
     c = _hist(3)
     _put(st, f"{W}/stages/S3/HIST_cal_b0.npz", canon32=c, seq_ids=np.arange(3))
     _put(st, f"{W}/stages/S7/HIST_test_b0.npz", canon32=_hist(2, 1), seq_ids=np.arange(5, 7))
-    _put(st, "superseded/0239-a1/worlds/W-x/stages/S3/HIST_val_b0.npz", canon32=_hist(2, 3))
+    _put(st, "superseded/0239-a1/" + W + "/stages/S3/HIST_val_b0.npz", canon32=_hist(2, 3),
+         seq_ids=np.arange(9, 11))
     _put(st, "registry/K-REG2_digests.npz", digests=np.array(["a" * 64, "b" * 64]),
          seq_ids=np.array([100, 101]))
     _put(st, "registry/K-REG1_digests.npz", digests=np.array(["c" * 64]))
@@ -70,7 +71,7 @@ def test_digests_covered_and_families_classified(tmp_path, monkeypatch):
     assert set(sc.history_digests(_hist(2, 1))) <= out["digests"]  # S7 table
     assert set(sc.history_digests(_hist(2, 3))) <= out["digests"]  # superseded S3
     assert {"a" * 64, "b" * 64, "c" * 64, "d" * 64} <= out["digests"]
-    assert {100, 101, 7} <= out["seq_ids"]  # the token reader takes digests only
+    assert {100, 101, 7, 5, 6, 9, 10} <= out["seq_ids"]  # HIST seq_ids too (G-6)
     assert len(out["non_history"]) == 13
 
 
@@ -116,3 +117,19 @@ def test_hwbm_sources_uses_the_new_source_and_certificate_helpers_hold(tmp_path,
     # certificate (inventory + readers + sources digests) does not depend on one
     (root / "hwsg-store").mkdir()
     assert hr._obligations(root) == {}
+
+
+def test_kg4_arrays_and_foreign_world_observation_sets_fail_closed(tmp_path, monkeypatch):
+    hs, st, _ = _store(tmp_path, monkeypatch)
+    _put(st, "kg4/sequential/x.npz", x=np.arange(3))
+    _put(st, "worlds/W-foreign/artifacts/ObservationSet/ab/payload.npz", x=np.arange(3))
+    out = hs.source_hwsg_store(st)
+    assert {o["path"] for o in out["other"]} == {
+        "kg4/sequential/x.npz", "worlds/W-foreign/artifacts/ObservationSet/ab/payload.npz"}
+
+
+def test_a_hist_file_without_seq_ids_goes_to_other(tmp_path, monkeypatch):
+    hs, st, _ = _store(tmp_path, monkeypatch)
+    _put(st, f"{W}/stages/S3/HIST_lgate_b0.npz", canon32=_hist(2, 5))
+    out = hs.source_hwsg_store(st)
+    assert [o["path"] for o in out["other"]] == [f"{W}/stages/S3/HIST_lgate_b0.npz"]

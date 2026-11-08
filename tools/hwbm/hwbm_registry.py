@@ -18,6 +18,7 @@ from pathlib import Path
 import hwbm_config as cfg  # first: the sys.path convention
 
 # isort: split
+import hwbm_hwsg_source
 import hwsc_config
 import hwsc_data
 import hwsc_registry
@@ -148,9 +149,10 @@ def source_archive(archive: Path) -> dict:
 
 
 def hwbm_sources(root, scratch, worlds) -> dict:
-    """The sources_fn override for hwsg_registry.build: hwsg-store through its obligation,
-    topo-archive through the token reader, the frozen inventory check, and no own-draw rows (the
-    own roles of this study live in hwbm-store and are covered by separation())."""
+    """The sources_fn override for hwsg_registry.build: hwsg-store through hwbm_hwsg_source
+    (it has no obligation), topo-archive through the token reader, the frozen inventory check,
+    and no own-draw rows (the own roles of this study live in hwbm-store and are covered by
+    separation())."""
     root_p = Path(root)
 
     def dry():
@@ -158,7 +160,7 @@ def hwbm_sources(root, scratch, worlds) -> dict:
         for fn in (lambda: hwsg_registry.source_hwsc(root_p / "hwsc-store"),
                    lambda: hwsg_registry.source_obligation(root_p / "hwsu-store"),
                    lambda: hwsg_registry.source_obligation(root_p / "hwsd-store"),
-                   lambda: hwsg_registry.source_obligation(root_p / "hwsg-store"),
+                   lambda: hwbm_hwsg_source.source_hwsg_store(root_p / "hwsg-store"),
                    lambda: hwsg_registry.source_scratch_g(scratch, None),
                    lambda: source_archive(ARCHIVE)):
             try:

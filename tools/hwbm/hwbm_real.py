@@ -33,6 +33,7 @@ import hwsg_bind
 import hwsg_config as gc
 import hwsg_handoff
 import hwsg_oracle
+import hwsg_registry
 import numpy as np
 import stage_records
 from c1_records import C1GateFailure
@@ -317,7 +318,9 @@ class RealEnv:
         extra = None
         if version == "K-REG2":
             n = cfg.ROWS
-            extra = {f"{t}:{r}": (self.sample(t, r, n[r], 0), self.ids(t, r, n[r], 0))
+            # hwsc_registry_build reads tab["digest"]/tab["seq_ids"]: tables, not (canon, ids)
+            extra = {f"{t}:{r}": hwsg_registry._table((self.sample(t, r, n[r], 0),
+                                                       self.ids(t, r, n[r], 0)))
                      for t in WORLDS for r in ("oracle_fit", "oracle_feas", "cal", "val")}
         man = reg.build_registry(version, out, gc.ROOT, gc.SCRATCH, gc.TAGS, extra)
         f = out / f"{version}.json"

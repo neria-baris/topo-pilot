@@ -352,5 +352,6 @@ def test_registry_passes_root_scratch_all_hwsg_worlds_and_reg2_role_tables(tmp_p
     assert out1 == env.ctx.store / "registry"
     assert sorted(extra2) == sorted(f"{t}:{r}" for t in ("w*", "lo", "mid")
                                     for r in ("oracle_fit", "oracle_feas", "cal", "val"))
-    canon, ids = extra2["lo:val"]
-    assert canon.shape == (4, 32) and len(ids) == 4
+    tab = extra2["lo:val"]  # a table (job 0309 F-3), not a (canon, ids) tuple
+    assert tab["canon32"].shape == (4, 32) and len(tab["seq_ids"]) == 4
+    assert len(tab["digest"]) == 4 and str(tab["digest"].dtype) == "<U64"

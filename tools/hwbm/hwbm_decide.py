@@ -129,6 +129,28 @@ def _response(stats: dict, g: dict) -> tuple:
     return False, causes
 
 
+P1_FAILED = ("UNDERPOWERED", "INCONCLUSIVE/NUMERICAL")
+
+
+def p1_disabled(n_f: dict) -> tuple:
+    """(families, {family: cause}) a P1 ladder leaves report-only (design 7.3): UNDERPOWERED or
+    INCONCLUSIVE/NUMERICAL. dE belongs to the representation family, so its form preference
+    (`form`) goes with it. NOT_APPLICABLE and numeric rungs disable nothing."""
+    dis, why = [], {}
+    for fam, st in n_f.items():
+        if st not in P1_FAILED:
+            continue
+        for d in ("representation", "form") if fam == "representation" else (fam,):
+            dis.append(d)
+            why[d] = st
+    return dis, why
+
+
+def _dis_cause(g: dict) -> str:
+    why = (g.get("disabled_causes") or {}).get("intervention")
+    return "underpowered" if why == "UNDERPOWERED" else "unavailable"
+
+
 def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> dict:
     """D 13 per-model vector. gates: {"outcomes": [..], "CFID", "SUP", "max_placebo",
     "underpowered", "disabled": {family names}}; o_gates: oracle_gates() output."""
@@ -175,12 +197,13 @@ def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> di
     f["first_moment_only_within_tested_family"] = bool(
         (f["moment_compatible"] or f["precision_parameter_compatible"])
         and all(o5.get(k, False) and _up(stats, f"G_{k}_{t}", M) for k in (2, 3) for t in "SN"))
-    f["certainty_elsewhere"] = _lo(stats, "G_perp_R", M)
-    f["carrier_unique"] = _lo(stats, "G_c_pi", M)
-    f["complement_adds"] = _lo(stats, "G_perp_pi", M)
-    f["specific"] = _lo(stats, "G_RC_T2", M)
+    nt_ok = "nontriviality" not in dis  # a failed P1 family is report-only, no licence (job 0309)
+    f["certainty_elsewhere"] = nt_ok and _lo(stats, "G_perp_R", M)
+    f["carrier_unique"] = nt_ok and _lo(stats, "G_c_pi", M)
+    f["complement_adds"] = nt_ok and _lo(stats, "G_perp_pi", M)
+    f["specific"] = kap and _lo(stats, "G_RC_T2", M)
     resp, causes = _response(stats, {**gates, "O-6": o_gates.get("O-6")}) \
-        if "intervention" not in dis else (False, ["unavailable"])
+        if "intervention" not in dis else (False, [_dis_cause(gates)])
     f["radial_concentration_response"] = bool(resp)
     if f["first_moment_only_within_tested_family"]:
         summ = "FIRST_MOMENT_ONLY"

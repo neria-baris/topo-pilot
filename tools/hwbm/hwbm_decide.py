@@ -162,7 +162,7 @@ def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> di
                             "confound_associated_radius", "few_harmonics",
                             "first_moment_only_within_tested_family", "certainty_elsewhere",
                             "carrier_unique", "complement_adds", "specific",
-                            "radial_concentration_response"), False)
+                            "radial_concentration_response", "radius_size_not_separable"), False)
     if hard is not None and hard.startswith(_HARD):
         return {**out, "form": PARAM_UNRES, "flags": flags0, "groups": [], "harmonics_where": None,
                 "response_failure_causes": [], "positive_below_margin": [],
@@ -187,6 +187,11 @@ def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> di
         and o_gates.get("O-2", False) and o_gates.get("O-3", False))
     groups = [g for g in range(1, 8) if _lo(stats, f"I_{g}", 2 * M)] \
         if "confound" not in dis else []
+    # amendment 1 A2: the radius predicts certainty but not beyond the overall size
+    f["radius_size_not_separable"] = bool(
+        cfid and kap and _lo(stats, "G_R", M) and not _lo(stats, "G_RC", M))
+    if f["radius_size_not_separable"]:  # the norms contain the radius: group 6 alone is no evidence
+        groups = [g for g in groups if g != 6]
     f["confound_associated_radius"] = bool(kap and groups and _up(stats, "G_RC", M))
     where, o5 = [], o_gates.get("O-5", {})
     for tag, label in (("S", "carrier"), ("N", "nearby"), ("perp", "complement")):
@@ -215,6 +220,8 @@ def classify_model(stats: dict, gates: dict, o_gates: dict, margins: dict) -> di
         summ = "PRECISION_PARAMETER_COMPATIBLE"
     elif f["few_harmonics"]:
         summ = "FEW_HARMONICS"
+    elif f["radius_size_not_separable"]:
+        summ = "RADIUS_SIZE_NOT_SEPARABLE"
     elif f["angle_only_within_margin"]:
         summ = "ANGLE_ONLY"
     elif f["confound_associated_radius"]:

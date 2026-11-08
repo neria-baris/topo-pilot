@@ -1,20 +1,20 @@
 {
  "counts": {
   "classes": 359,
-  "code files": 842,
+  "code files": 843,
   "dynamic imports, dynamic expression or unresolved": 56,
   "dynamic imports, internal": 77,
   "dynamic imports, stdlib/external literal": 2,
-  "files indexed": 1263,
-  "functions and methods (incl. tests)": 12436,
+  "files indexed": 1264,
+  "functions and methods (incl. tests)": 12452,
   "import cycles (strongly connected components)": 19,
-  "import statements, external": 1171,
+  "import statements, external": 1173,
   "import statements, internal ambiguous": 6,
-  "import statements, internal resolved": 4463,
+  "import statements, internal resolved": 4464,
   "import statements, internal unresolved": 0,
-  "import statements, standard library": 3845,
-  "internal edges (file to file, with kind and line)": 4558,
-  "python files": 841
+  "import statements, standard library": 3853,
+  "internal edges (file to file, with kind and line)": 4559,
+  "python files": 842
  },
  "cycles": [
   [
@@ -8093,6 +8093,12 @@
    "tests/hwbm/test_v_amendment1.py",
    "import",
    19
+  ],
+  [
+   "tests/hwbm/test_x_export_scope.py",
+   "tests/hwbm/test_a_common.py",
+   "import",
+   16
   ],
   [
    "tests/hws/test_a_budget.py",
@@ -17266,7 +17272,7 @@
    "tools/hwbm/hwbm_jobs.py",
    "tools/hwbm/hwbm_dry.py",
    "import",
-   332
+   353
   ],
   [
    "tools/hwbm/hwbm_jobs.py",
@@ -31346,9 +31352,9 @@
   },
   "tests/hwbm/test_a_common.py": {
    "kind": "python",
-   "lines": 39,
+   "lines": 48,
    "purpose": "Author A shared helpers (job 0271): path setup and lazy module import.",
-   "sha256": "65260bb0d2c73d15c79154e1cff6f70fd8432c99e5ecf4c06184451755f20004"
+   "sha256": "b3d0e98b3bcad54ed3eeaad877d2f0b638f11f3c0ee3920f47b9a9dd76ae031b"
   },
   "tests/hwbm/test_a_decide.py": {
    "kind": "python",
@@ -31460,9 +31466,9 @@
   },
   "tests/hwbm/test_j_prelaunch.py": {
    "kind": "python",
-   "lines": 367,
+   "lines": 372,
    "purpose": "Job 0292 tests: the pre-launch findings F-1, F-3 to F-8, F-10, F-11 (job 0291 review).",
-   "sha256": "b7aaa6b67cc0dcefdb16b99a65572af1d44a0cade8eaf0a5cf3cd574887896c8"
+   "sha256": "4e005dd1568a8fd573d219585b5a39f1f43c4c5fe97ce2661b2b3beef61893a9"
   },
   "tests/hwbm/test_k_scoped_numerical.py": {
    "kind": "python",
@@ -31574,15 +31580,21 @@
   },
   "tests/hwbm/test_v_amendment1.py": {
    "kind": "python",
-   "lines": 214,
+   "lines": 215,
    "purpose": "Job 0314: amendment 1 (A1 report-only statistics at the endpoint, A2 RADIUS_SIZE_NOT_SEPARABLE).",
-   "sha256": "ac8d59faa77f937c55e77d416bf73aff99932e32f8432583b57e2ba0d98d1423"
+   "sha256": "5472627b5847c1ab39494cc47e8523f2cac6d82db6f3f9c5105dbf52d4d6d4af"
   },
   "tests/hwbm/test_w_endpoint_record.py": {
    "kind": "python",
-   "lines": 188,
+   "lines": 190,
    "purpose": "Job 0315: H-1 (the endpoint record keeps its numbers), H-2 (E2 honours E1's failures), H-3",
-   "sha256": "753ba8c1be228776c792c093ac5658acbaf4e34aa64edf0d5a683c25e3c55e04"
+   "sha256": "1ade42d558a1d7fb1f1b647aeeee2ba19fc37b7b995ab953091ce64968a87de0"
+  },
+  "tests/hwbm/test_x_export_scope.py": {
+   "kind": "python",
+   "lines": 161,
+   "purpose": "Job 0316: J-1 (EXPORT reads only a finished E2), J-2 (worlds attempted), J-3 (H2F isolation),",
+   "sha256": "2d97d1db4f8d68f094c941088e9c172671487ad43dcfc682b2e494a4e47b287b"
   },
   "tests/hws/AUTHORSHIP_A.md": {
    "kind": "markdown",
@@ -33440,9 +33452,9 @@
   },
   "tools/hwbm/API_CONTRACT.md": {
    "kind": "markdown",
-   "lines": 442,
+   "lines": 444,
    "purpose": "HWBM API contract (job 0265)",
-   "sha256": "393acdcccd94c6c2207da13ee76bf92f3bf4bd5e00e128fcecf5f0acc0411e48"
+   "sha256": "3216440b2e095919c1fdee90d078bea4f7dac09402ed7164c6187e0b437c3f60"
   },
   "tools/hwbm/hwbm_carrier.py": {
    "kind": "python",
@@ -33518,9 +33530,9 @@
   },
   "tools/hwbm/hwbm_jobs.py": {
    "kind": "python",
-   "lines": 341,
+   "lines": 362,
    "purpose": "HWBM stage drivers and stage records (API_CONTRACT.md section 17; design D sections 8, 9, 14).",
-   "sha256": "23d82987ddddd4441b4c4f91121a53b6525b0e2f6f2867b3250b34a9a5afc1f6"
+   "sha256": "388430ddf74d01b2103b9501b23dc6a0e20f47d8a682a8e806d0ad7f019b80ad"
   },
   "tools/hwbm/hwbm_kcr.py": {
    "kind": "python",
@@ -33602,9 +33614,9 @@
   },
   "tools/hwbm/hwbm_real_gates.py": {
    "kind": "python",
-   "lines": 146,
+   "lines": 150,
    "purpose": "Real-root adapters of the HWBM gate chain (job 0280): bind the pure gate functions of hwbm_gates",
-   "sha256": "61be9343e4dde2b4703f462a5af6aa5c88864f3e6dee45e3e14ba3bb0a2c9550"
+   "sha256": "6c04b57146e582d040117d84e44326c7ea4c71bcb460de1caac44e62f3b34f4a"
   },
   "tools/hwbm/hwbm_records.py": {
    "kind": "python",
@@ -130589,6 +130601,36 @@
      "status": "external",
      "targets": [],
      "top": "pytest"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 44,
+     "module": "",
+     "names": [
+      "hashlib"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "hashlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 45,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
     }
    ],
    "symbols": [
@@ -130641,6 +130683,16 @@
      "qual": "raises_gate.__exit__",
      "sig": "def __exit__(self, et, ev, tb)",
      "start": 32
+    },
+    {
+     "decorators": [],
+     "doc": "Write the STAGE_COMPLETE.json an EXPORT test needs for a hand-made E2 directory (J-1).",
+     "end": 48,
+     "kind": "function",
+     "name": "seal_e2",
+     "qual": "seal_e2",
+     "sig": "def seal_e2(d: Path, *, extra: dict | None = None) -> None",
+     "start": 42
     }
    ],
    "syspath": [
@@ -137976,7 +138028,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 367,
+     "end": 372,
      "kind": "test",
      "name": "test_e2_world_scope_failure_continues_with_the_other_worlds",
      "qual": "test_e2_world_scope_failure_continues_with_the_other_worlds",
@@ -142604,7 +142656,8 @@
      "line": 14,
      "module": "test_a_common",
      "names": [
-      "hb"
+      "hb",
+      "seal_e2"
      ],
      "status": "internal",
      "targets": [
@@ -142734,7 +142787,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 108,
+     "end": 109,
      "kind": "test",
      "name": "test_export_claim_keys_carry_the_new_flag",
      "qual": "test_export_claim_keys_carry_the_new_flag",
@@ -142744,116 +142797,116 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 119,
+     "end": 120,
      "kind": "function",
      "name": "_rows",
      "qual": "_rows",
      "sig": "def _rows(seed, n=400)",
-     "start": 112
+     "start": 113
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 123,
+     "end": 124,
      "kind": "function",
      "name": "_run",
      "qual": "_run",
      "sig": "def _run(cal, tst, **kw)",
-     "start": 122
+     "start": 123
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 127,
+     "end": 128,
      "kind": "function",
      "name": "_with_g6",
      "qual": "_with_g6",
      "sig": "def _with_g6(rows, f)",
-     "start": 126
+     "start": 127
     },
     {
      "decorators": [
       "pytest.fixture(scope='module')"
      ],
      "doc": "",
-     "end": 133,
+     "end": 134,
      "kind": "function",
      "name": "planted",
      "qual": "planted",
      "sig": "def planted()",
-     "start": 131
+     "start": 132
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 144,
+     "end": 145,
      "kind": "test",
      "name": "test_report_only_leaves_theta_bootstrap_and_decisions_unchanged",
      "qual": "test_report_only_leaves_theta_bootstrap_and_decisions_unchanged",
      "sig": "def test_report_only_leaves_theta_bootstrap_and_decisions_unchanged(planted)",
-     "start": 136
+     "start": 137
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 154,
+     "end": 155,
      "kind": "test",
      "name": "test_report_only_records_have_three_marginal_intervals",
      "qual": "test_report_only_records_have_three_marginal_intervals",
      "sig": "def test_report_only_records_have_three_marginal_intervals(planted)",
-     "start": 147
+     "start": 148
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 164,
+     "end": 165,
      "kind": "test",
      "name": "test_the_two_increments_equal_the_primary_with_group_6_changed_by_hand",
      "qual": "test_the_two_increments_equal_the_primary_with_group_6_changed_by_hand",
      "sig": "def test_the_two_increments_equal_the_primary_with_group_6_changed_by_hand(planted)",
-     "start": 157
+     "start": 158
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 183,
+     "end": 184,
      "kind": "test",
      "name": "test_r2_norms_is_ols_on_cal_scored_on_test",
      "qual": "test_r2_norms_is_ols_on_cal_scored_on_test",
      "sig": "def test_r2_norms_is_ols_on_cal_scored_on_test()",
-     "start": 167
+     "start": 168
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 189,
+     "end": 190,
      "kind": "test",
      "name": "test_known_cases_unchanged_by_the_new_class",
      "qual": "test_known_cases_unchanged_by_the_new_class",
      "sig": "def test_known_cases_unchanged_by_the_new_class()",
-     "start": 186
+     "start": 187
     },
     {
      "decorators": [
       "pytest.fixture(scope='module')"
      ],
      "doc": "",
-     "end": 197,
+     "end": 198,
      "kind": "function",
      "name": "chain",
      "qual": "chain",
      "sig": "def chain(tmp_path_factory)",
-     "start": 194
+     "start": 195
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 213,
+     "end": 214,
      "kind": "test",
      "name": "test_e2_outcomes_carry_report_only_and_e1_never_does",
      "qual": "test_e2_outcomes_carry_report_only_and_e1_never_does",
      "sig": "def test_e2_outcomes_carry_report_only_and_e1_never_does(chain)",
-     "start": 200
+     "start": 201
     }
    ],
    "syspath": [
@@ -143005,7 +143058,8 @@
      "module": "test_a_common",
      "names": [
       "hb",
-      "raises_gate"
+      "raises_gate",
+      "seal_e2"
      ],
      "status": "internal",
      "targets": [
@@ -143126,7 +143180,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 112,
+     "end": 113,
      "kind": "test",
      "name": "test_a_failed_record_is_failed_in_a_3_of_3_world",
      "qual": "test_a_failed_record_is_failed_in_a_3_of_3_world",
@@ -143136,64 +143190,64 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 120,
+     "end": 121,
      "kind": "test",
      "name": "test_guard_refuses_an_outcome_for_a_model_e1_did_not_reach",
      "qual": "test_guard_refuses_an_outcome_for_a_model_e1_did_not_reach",
      "sig": "def test_guard_refuses_an_outcome_for_a_model_e1_did_not_reach()",
-     "start": 115
+     "start": 116
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 126,
+     "end": 127,
      "kind": "function",
      "name": "_nd_env",
      "qual": "_nd_env",
      "sig": "def _nd_env()",
-     "start": 123
+     "start": 124
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 143,
+     "end": 144,
      "kind": "test",
      "name": "test_e2_outside_dry_needs_e1_suffix_and_reached",
      "qual": "test_e2_outside_dry_needs_e1_suffix_and_reached",
      "sig": "def test_e2_outside_dry_needs_e1_suffix_and_reached(tmp_path)",
-     "start": 129
+     "start": 130
     },
     {
      "decorators": [
       "pytest.mark.parametrize('where', ['build', 'theta', 'finish'])"
      ],
      "doc": "",
-     "end": 161,
+     "end": 162,
      "kind": "test",
      "name": "test_report_only_failure_cannot_lose_the_endpoint",
      "qual": "test_report_only_failure_cannot_lose_the_endpoint",
      "sig": "def test_report_only_failure_cannot_lose_the_endpoint(monkeypatch, where)",
-     "start": 148
+     "start": 149
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 176,
+     "end": 178,
      "kind": "test",
      "name": "test_export_reads_the_release_named_e2_directory_and_requires_outcomes",
      "qual": "test_export_reads_the_release_named_e2_directory_and_requires_outcomes",
      "sig": "def test_export_reads_the_release_named_e2_directory_and_requires_outcomes(tmp_path)",
-     "start": 165
+     "start": 166
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 188,
+     "end": 190,
      "kind": "test",
      "name": "test_export_outside_dry_needs_e2_suffix_and_the_release_key_is_required",
      "qual": "test_export_outside_dry_needs_e2_suffix_and_the_release_key_is_required",
      "sig": "def test_export_outside_dry_needs_e2_suffix_and_the_release_key_is_required()",
-     "start": 179
+     "start": 181
     }
    ],
    "syspath": [
@@ -143203,6 +143257,319 @@
      ],
      "expr": "str(Path(__file__).resolve().parent)",
      "line": 16
+    }
+   ]
+  },
+  "tests/hwbm/test_x_export_scope.py": {
+   "constants": [
+    "FAIL"
+   ],
+   "doc": "Job 0316: J-1 (EXPORT reads only a finished E2), J-2 (worlds attempted), J-3 (H2F isolation),\nJ-4 (decision inputs in the record), J-5 (worlds failed in E2). Dry data, real stage drivers.",
+   "doc1": "Job 0316: J-1 (EXPORT reads only a finished E2), J-2 (worlds attempted), J-3 (H2F isolation),",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "",
+     "names": [
+      "dataclasses"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "dataclasses"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "",
+     "names": [
+      "types"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "types"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 13,
+     "module": "",
+     "names": [
+      "pytest"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "pytest"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 16,
+     "module": "test_a_common",
+     "names": [
+      "hb",
+      "raises_gate",
+      "seal_e2"
+     ],
+     "status": "internal",
+     "targets": [
+      "tests/hwbm/test_a_common.py"
+     ],
+     "top": "test_a_common"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 29,
+     "kind": "function",
+     "name": "_gate",
+     "qual": "_gate",
+     "sig": "def _gate(*bad)",
+     "start": 21
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 35,
+     "kind": "function",
+     "name": "_env",
+     "qual": "_env",
+     "sig": "def _env(gates)",
+     "start": 32
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 42,
+     "kind": "function",
+     "name": "_stage",
+     "qual": "_stage",
+     "sig": "def _stage(stage, store, env, suffix='', **release)",
+     "start": 38
+    },
+    {
+     "decorators": [
+      "pytest.fixture(scope='module')"
+     ],
+     "doc": "E1 drops mid; E2 attempt 'x' loses both remaining worlds; attempt 'r' loses only lo.",
+     "end": 53,
+     "kind": "function",
+     "name": "runs",
+     "qual": "runs",
+     "sig": "def runs(tmp_path_factory)",
+     "start": 46
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 60,
+     "kind": "test",
+     "name": "test_j2_no_world_left_in_e2_is_a_declared_failure",
+     "qual": "test_j2_no_world_left_in_e2_is_a_declared_failure",
+     "sig": "def test_j2_no_world_left_in_e2_is_a_declared_failure(runs)",
+     "start": 56
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 75,
+     "kind": "test",
+     "name": "test_j5_a_world_failed_in_e2_gets_failed_records_listed_in_the_stage_record",
+     "qual": "test_j5_a_world_failed_in_e2_gets_failed_records_listed_in_the_stage_record",
+     "sig": "def test_j5_a_world_failed_in_e2_gets_failed_records_listed_in_the_stage_record(runs)",
+     "start": 63
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 80,
+     "kind": "test",
+     "name": "test_j5_does_not_overwrite_an_existing_record",
+     "qual": "test_j5_does_not_overwrite_an_existing_record",
+     "sig": "def test_j5_does_not_overwrite_an_existing_record(runs)",
+     "start": 78
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 88,
+     "kind": "test",
+     "name": "test_j4_the_outcome_keeps_what_the_decision_used",
+     "qual": "test_j4_the_outcome_keeps_what_the_decision_used",
+     "sig": "def test_j4_the_outcome_keeps_what_the_decision_used(runs)",
+     "start": 83
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 98,
+     "kind": "function",
+     "name": "_dir",
+     "qual": "_dir",
+     "sig": "def _dir(tmp_path, n=2)",
+     "start": 92
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 103,
+     "kind": "function",
+     "name": "_export",
+     "qual": "_export",
+     "sig": "def _export(tmp_path)",
+     "start": 101
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 108,
+     "kind": "test",
+     "name": "test_j1_a_finished_e2_is_exported",
+     "qual": "test_j1_a_finished_e2_is_exported",
+     "sig": "def test_j1_a_finished_e2_is_exported(tmp_path)",
+     "start": 106
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 115,
+     "kind": "test",
+     "name": "test_j1_outcomes_beside_a_failure_record_are_refused",
+     "qual": "test_j1_outcomes_beside_a_failure_record_are_refused",
+     "sig": "def test_j1_outcomes_beside_a_failure_record_are_refused(tmp_path)",
+     "start": 111
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 120,
+     "kind": "test",
+     "name": "test_j1_no_stage_record_is_refused",
+     "qual": "test_j1_no_stage_record_is_refused",
+     "sig": "def test_j1_no_stage_record_is_refused(tmp_path)",
+     "start": 118
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 133,
+     "kind": "test",
+     "name": "test_j1_a_tampered_or_unlisted_or_missing_file_is_refused",
+     "qual": "test_j1_a_tampered_or_unlisted_or_missing_file_is_refused",
+     "sig": "def test_j1_a_tampered_or_unlisted_or_missing_file_is_refused(tmp_path)",
+     "start": 123
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 161,
+     "kind": "test",
+     "name": "test_j3_h2f_failure_of_one_world_does_not_fail_the_others",
+     "qual": "test_j3_h2f_failure_of_one_world_does_not_fail_the_others",
+     "sig": "def test_j3_h2f_failure_of_one_world_does_not_fail_the_others(tmp_path, monkeypatch)",
+     "start": 137
+    }
+   ],
+   "syspath": [
+    {
+     "dirs": [
+      "tests/hwbm"
+     ],
+     "expr": "str(Path(__file__).resolve().parent)",
+     "line": 15
     }
    ]
   },
@@ -253276,7 +253643,7 @@
      "how": "same directory",
      "lazy": true,
      "level": 0,
-     "line": 332,
+     "line": 353,
      "module": "",
      "names": [
       "hwbm_dry"
@@ -253352,7 +253719,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 186,
+     "end": 196,
      "kind": "function",
      "name": "stage_E2",
      "qual": "stage_E2",
@@ -253362,52 +253729,52 @@
     {
      "decorators": [],
      "doc": "One world of E2: H2F, then per model T-PRE, the intervention rows and the pipeline.",
-     "end": 210,
+     "end": 220,
      "kind": "function",
      "name": "_e2_world",
      "qual": "_e2_world",
      "sig": "def _e2_world(ctx, env, log, tag, nt, rows, models=None) -> dict",
-     "start": 189
+     "start": 199
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 245,
+     "end": 258,
      "kind": "function",
      "name": "_e2_endpoint",
      "qual": "_e2_endpoint",
      "sig": "def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical=(), p1=None) -> dict",
-     "start": 213
+     "start": 223
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 268,
+     "end": 289,
      "kind": "function",
      "name": "stage_export",
      "qual": "stage_export",
      "sig": "def stage_export(ctx, env, log) -> dict",
-     "start": 248
+     "start": 261
     },
     {
      "decorators": [],
      "doc": "Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared",
-     "end": 311,
+     "end": 332,
      "kind": "function",
      "name": "run_stage",
      "qual": "run_stage",
      "sig": "def run_stage(ctx: StageContext, env: dict) -> dict",
-     "start": 272
+     "start": 293
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 337,
+     "end": 358,
      "kind": "function",
      "name": "main",
      "qual": "main",
      "sig": "def main(argv: list) -> int",
-     "start": 314
+     "start": 335
     }
    ],
    "syspath": []
@@ -257961,7 +258328,7 @@
      "how": "",
      "lazy": true,
      "level": 0,
-     "line": 135,
+     "line": 139,
      "module": "",
      "names": [
       "os"
@@ -257976,7 +258343,7 @@
      "bases": [],
      "decorators": [],
      "doc": "",
-     "end": 145,
+     "end": 149,
      "kind": "class",
      "name": "RealGates",
      "qual": "RealGates",
@@ -258095,7 +258462,7 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 119,
+     "end": 123,
      "kind": "method",
      "name": "h2f",
      "qual": "RealGates.h2f",
@@ -258105,32 +258472,32 @@
     {
      "decorators": [],
      "doc": "",
-     "end": 131,
+     "end": 135,
      "kind": "method",
      "name": "t_pre",
      "qual": "RealGates.t_pre",
      "sig": "def t_pre(self, tag, k, tst, rows_val)",
-     "start": 121
+     "start": 125
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 139,
+     "end": 143,
      "kind": "method",
      "name": "rel",
      "qual": "RealGates.rel",
      "sig": "def rel(self)",
-     "start": 134
+     "start": 138
     },
     {
      "decorators": [],
      "doc": "",
-     "end": 145,
+     "end": 149,
      "kind": "method",
      "name": "table",
      "qual": "RealGates.table",
      "sig": "def table(self) -> dict",
-     "start": 141
+     "start": 145
     }
    ],
    "syspath": []
@@ -338570,5 +338937,5 @@
    ]
   }
  },
- "sources_digest": "9f1caa32883e79b3d8be0ab9bffa7bfc1b5b11fa2a0754ee181b8b3f0d35e9d8"
+ "sources_digest": "58e106499636588981d7014cfd123b6e51fdb6bc2c2e2aa153e609d51b9eb913"
 }

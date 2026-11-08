@@ -2,6 +2,11 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
+| `test_first_model_failing_k1` | test | `test_first_model_failing_k1` | [tests/hwsc/test_a_learning.py:166](../../tests/hwsc/test_a_learning.py#L166) |  |
+| `test_first_moment_only_needs_both_harmonic_families_live` | test | `test_first_moment_only_needs_both_harmonic_families_live` | [tests/hwbm/test_t_decide_fixes.py:29](../../tests/hwbm/test_t_decide_fixes.py#L29) |  |
+| `test_first_non_pass_stops_and_later_gates_not_run` | test | `test_first_non_pass_stops_and_later_gates_not_run` | [tests/k4b/test_b_flow.py:172](../../tests/k4b/test_b_flow.py#L172) |  |
+| `test_first_step` | test | `test_first_step` | [tests/experiment/test_s6_rules.py:11](../../tests/experiment/test_s6_rules.py#L11) |  |
+| `test_first_token_ok_is_check_first_token_not_raising` | test | `test_first_token_ok_is_check_first_token_not_raising` | [tests/c1prime/test_b_registry.py:160](../../tests/c1prime/test_b_registry.py#L160) |  |
 | `test_first_token_p_detects_bias` | test | `test_first_token_p_detects_bias` | [tests/experiment/test_x4b2.py:54](../../tests/experiment/test_x4b2.py#L54) |  |
 | `test_fit_carrier_exact_planted` | test | `test_fit_carrier_exact_planted` | [tests/hwbm/test_a_carrier_probes.py:24](../../tests/hwbm/test_a_carrier_probes.py#L24) |  |
 | `test_fit_carrier_unidentifiable` | test | `test_fit_carrier_unidentifiable` | [tests/hwbm/test_a_carrier_probes.py:38](../../tests/hwbm/test_a_carrier_probes.py#L38) |  |
@@ -219,7 +224,7 @@
 | `test_guard_raises_before_any_open` | test | `test_guard_raises_before_any_open` | [tests/hwsg/test_b_guard.py:72](../../tests/hwsg/test_b_guard.py#L72) |  |
 | `test_guard_raises_before_any_open` | test | `test_guard_raises_before_any_open` | [tests/hwsu/test_b_of_config.py:255](../../tests/hwsu/test_b_of_config.py#L255) |  |
 | `test_guard_reads_dispatch_metadata` | test | `test_guard_reads_dispatch_metadata` | [tests/hwsc/test_b_guard_meter.py:139](../../tests/hwsc/test_b_guard_meter.py#L139) |  |
-| `test_guard_refuses_an_outcome_for_a_model_e1_did_not_reach` | test | `test_guard_refuses_an_outcome_for_a_model_e1_did_not_reach` | [tests/hwbm/test_w_endpoint_record.py:115](../../tests/hwbm/test_w_endpoint_record.py#L115) |  |
+| `test_guard_refuses_an_outcome_for_a_model_e1_did_not_reach` | test | `test_guard_refuses_an_outcome_for_a_model_e1_did_not_reach` | [tests/hwbm/test_w_endpoint_record.py:116](../../tests/hwbm/test_w_endpoint_record.py#L116) |  |
 | `test_guard_refuses_before_any_open` | test | `test_guard_refuses_before_any_open` | [tests/hwsc/test_b_guard_meter.py:126](../../tests/hwsc/test_b_guard_meter.py#L126) |  |
 | `test_guard_refuses_before_any_open` | test | `test_guard_refuses_before_any_open` | [tests/hwsd/test_b_guard_search.py:99](../../tests/hwsd/test_b_guard_search.py#L99) |  |
 | `test_h0_star` | test | `test_h0_star` | [tests/x2a_stage0/test_x2a_stage0_ph.py:274](../../tests/x2a_stage0/test_x2a_stage0_ph.py#L274) |  |
@@ -451,6 +456,15 @@
 | `test_isqrt_sqrt2_digits_and_bracket` | test | `test_isqrt_sqrt2_digits_and_bracket` | [tests/k4b/test_a_lemma_n.py:76](../../tests/k4b/test_a_lemma_n.py#L76) |  |
 | `test_isqrt_tiny_values` | test | `test_isqrt_tiny_values` | [tests/k4b/test_a_lemma_n.py:84](../../tests/k4b/test_a_lemma_n.py#L84) |  |
 | `test_isqrt_zero` | test | `test_isqrt_zero` | [tests/k4b/test_a_lemma_n.py:64](../../tests/k4b/test_a_lemma_n.py#L64) |  |
+| `test_j1_a_finished_e2_is_exported` | test | `test_j1_a_finished_e2_is_exported` | [tests/hwbm/test_x_export_scope.py:106](../../tests/hwbm/test_x_export_scope.py#L106) |  |
+| `test_j1_a_tampered_or_unlisted_or_missing_file_is_refused` | test | `test_j1_a_tampered_or_unlisted_or_missing_file_is_refused` | [tests/hwbm/test_x_export_scope.py:123](../../tests/hwbm/test_x_export_scope.py#L123) |  |
+| `test_j1_no_stage_record_is_refused` | test | `test_j1_no_stage_record_is_refused` | [tests/hwbm/test_x_export_scope.py:118](../../tests/hwbm/test_x_export_scope.py#L118) |  |
+| `test_j1_outcomes_beside_a_failure_record_are_refused` | test | `test_j1_outcomes_beside_a_failure_record_are_refused` | [tests/hwbm/test_x_export_scope.py:111](../../tests/hwbm/test_x_export_scope.py#L111) |  |
+| `test_j2_no_world_left_in_e2_is_a_declared_failure` | test | `test_j2_no_world_left_in_e2_is_a_declared_failure` | [tests/hwbm/test_x_export_scope.py:56](../../tests/hwbm/test_x_export_scope.py#L56) |  |
+| `test_j3_h2f_failure_of_one_world_does_not_fail_the_others` | test | `test_j3_h2f_failure_of_one_world_does_not_fail_the_others` | [tests/hwbm/test_x_export_scope.py:137](../../tests/hwbm/test_x_export_scope.py#L137) |  |
+| `test_j4_the_outcome_keeps_what_the_decision_used` | test | `test_j4_the_outcome_keeps_what_the_decision_used` | [tests/hwbm/test_x_export_scope.py:83](../../tests/hwbm/test_x_export_scope.py#L83) |  |
+| `test_j5_a_world_failed_in_e2_gets_failed_records_listed_in_the_stage_record` | test | `test_j5_a_world_failed_in_e2_gets_failed_records_listed_in_the_stage_record` | [tests/hwbm/test_x_export_scope.py:63](../../tests/hwbm/test_x_export_scope.py#L63) |  |
+| `test_j5_does_not_overwrite_an_existing_record` | test | `test_j5_does_not_overwrite_an_existing_record` | [tests/hwbm/test_x_export_scope.py:78](../../tests/hwbm/test_x_export_scope.py#L78) |  |
 | `test_j9_fragments_classify_declarations` | test | `test_j9_fragments_classify_declarations` | [tests/hwsd/test_b_guard_search.py:229](../../tests/hwsd/test_b_guard_search.py#L229) |  |
 | `test_j9_tokens_elsewhere_are_unclassified` | test | `test_j9_tokens_elsewhere_are_unclassified` | [tests/hwsd/test_b_guard_search.py:239](../../tests/hwsd/test_b_guard_search.py#L239) |  |
 | `test_jb1_writer_and_loader_use_the_attempt_directory` | test | `test_jb1_writer_and_loader_use_the_attempt_directory` | [tests/hwbm/test_k_scoped_numerical.py:26](../../tests/hwbm/test_k_scoped_numerical.py#L26) |  |
@@ -550,7 +564,7 @@
 | `test_known_case_failure_raises_known_case_status` | test | `test_known_case_failure_raises_known_case_status` | [tests/hwbm/test_b_endtoend.py:68](../../tests/hwbm/test_b_endtoend.py#L68) |  |
 | `test_known_cases_are_deterministic_given_rng` | test | `test_known_cases_are_deterministic_given_rng` | [tests/hwbm/test_b_endtoend.py:62](../../tests/hwbm/test_b_endtoend.py#L62) |  |
 | `test_known_cases_return_their_constructed_answers` | test | `test_known_cases_return_their_constructed_answers` | [tests/c2_nd/test_impl_dry_hs.py:141](../../tests/c2_nd/test_impl_dry_hs.py#L141) | KC: D0 USED; D-ONLY USED and NECESSARY; D-DOSE PARTIAL and NOT_NECESSARY. KC-R: |
-| `test_known_cases_unchanged_by_the_new_class` | test | `test_known_cases_unchanged_by_the_new_class` | [tests/hwbm/test_v_amendment1.py:186](../../tests/hwbm/test_v_amendment1.py#L186) |  |
+| `test_known_cases_unchanged_by_the_new_class` | test | `test_known_cases_unchanged_by_the_new_class` | [tests/hwbm/test_v_amendment1.py:187](../../tests/hwbm/test_v_amendment1.py#L187) |  |
 | `test_known_ki_cases_pass` | test | `test_known_ki_cases_pass` | [tests/hwbm/test_b_endtoend.py:51](../../tests/hwbm/test_b_endtoend.py#L51) |  |
 | `test_known_kp1_placebo_fallback_and_rank` | test | `test_known_kp1_placebo_fallback_and_rank` | [tests/hwbm/test_b_endtoend.py:57](../../tests/hwbm/test_b_endtoend.py#L57) |  |
 | `test_known_ks_cases_pass_and_are_computed` | test | `test_known_ks_cases_pass_and_are_computed` | [tests/hwbm/test_b_endtoend.py:38](../../tests/hwbm/test_b_endtoend.py#L38) |  |
@@ -1662,7 +1676,7 @@
 | `test_r1_zero_modulus_override_before_median_and_no_row_deleted` | test | `test_r1_zero_modulus_override_before_median_and_no_row_deleted` | [tests/c2_readout/test_b_screens.py:92](../../tests/c2_readout/test_b_screens.py#L92) |  |
 | `test_r2_changed_hash_is_lineage` | test | `test_r2_changed_hash_is_lineage` | [tests/hwsc/test_b_registry.py:134](../../tests/hwsc/test_b_registry.py#L134) |  |
 | `test_r2_missing_bound_file_is_incomplete` | test | `test_r2_missing_bound_file_is_incomplete` | [tests/hwsc/test_b_registry.py:143](../../tests/hwsc/test_b_registry.py#L143) |  |
-| `test_r2_norms_is_ols_on_cal_scored_on_test` | test | `test_r2_norms_is_ols_on_cal_scored_on_test` | [tests/hwbm/test_v_amendment1.py:167](../../tests/hwbm/test_v_amendment1.py#L167) |  |
+| `test_r2_norms_is_ols_on_cal_scored_on_test` | test | `test_r2_norms_is_ols_on_cal_scored_on_test` | [tests/hwbm/test_v_amendment1.py:168](../../tests/hwbm/test_v_amendment1.py#L168) |  |
 | `test_r2_pass_digests_seq_ids_and_known_gaps` | test | `test_r2_pass_digests_seq_ids_and_known_gaps` | [tests/hwsc/test_b_registry.py:121](../../tests/hwsc/test_b_registry.py#L121) |  |
 | `test_r2_points_on_ring_process_have_h1_above_gaussian_null` | test | `test_r2_points_on_ring_process_have_h1_above_gaussian_null` | [tests/analysis/test_baselines_dynamics.py:61](../../tests/analysis/test_baselines_dynamics.py#L61) |  |
 | `test_r2_pooled_hand_values_around_calibration_mean` | test | `test_r2_pooled_hand_values_around_calibration_mean` | [tests/analysis/test_x4f_scores.py:67](../../tests/analysis/test_x4f_scores.py#L67) |  |
@@ -1906,9 +1920,9 @@
 | `test_repair_blob_hashes_at_head` | test | `test_repair_blob_hashes_at_head` | [tests/x6_stage1/test_b_nb_s0_ops.py:214](../../tests/x6_stage1/test_b_nb_s0_ops.py#L214) |  |
 | `test_repeated_builds_are_identical` | test | `test_repeated_builds_are_identical` | [tests/hws/test_b_worlds.py:207](../../tests/hws/test_b_worlds.py#L207) |  |
 | `test_replacement_wrong_shape` | test | `test_replacement_wrong_shape` | [tests/learner/test_patch.py:253](../../tests/learner/test_patch.py#L253) |  |
-| `test_report_only_failure_cannot_lose_the_endpoint` | test | `test_report_only_failure_cannot_lose_the_endpoint` | [tests/hwbm/test_w_endpoint_record.py:148](../../tests/hwbm/test_w_endpoint_record.py#L148) |  |
-| `test_report_only_leaves_theta_bootstrap_and_decisions_unchanged` | test | `test_report_only_leaves_theta_bootstrap_and_decisions_unchanged` | [tests/hwbm/test_v_amendment1.py:136](../../tests/hwbm/test_v_amendment1.py#L136) |  |
-| `test_report_only_records_have_three_marginal_intervals` | test | `test_report_only_records_have_three_marginal_intervals` | [tests/hwbm/test_v_amendment1.py:147](../../tests/hwbm/test_v_amendment1.py#L147) |  |
+| `test_report_only_failure_cannot_lose_the_endpoint` | test | `test_report_only_failure_cannot_lose_the_endpoint` | [tests/hwbm/test_w_endpoint_record.py:149](../../tests/hwbm/test_w_endpoint_record.py#L149) |  |
+| `test_report_only_leaves_theta_bootstrap_and_decisions_unchanged` | test | `test_report_only_leaves_theta_bootstrap_and_decisions_unchanged` | [tests/hwbm/test_v_amendment1.py:137](../../tests/hwbm/test_v_amendment1.py#L137) |  |
+| `test_report_only_records_have_three_marginal_intervals` | test | `test_report_only_records_have_three_marginal_intervals` | [tests/hwbm/test_v_amendment1.py:148](../../tests/hwbm/test_v_amendment1.py#L148) |  |
 | `test_report_schema` | test | `test_report_schema` | [tests/x6zc/test_x6zc_decide.py:321](../../tests/x6zc/test_x6zc_decide.py#L321) |  |
 | `test_report_schema_from_pipeline` | test | `test_report_schema_from_pipeline` | [tests/x6zc/test_x6zc_dryrun.py:380](../../tests/x6zc/test_x6zc_dryrun.py#L380) |  |
 | `test_report_with_width_and_supported_contribution_refused` | test | `test_report_with_width_and_supported_contribution_refused` | [tests/k4b/test_b_flow.py:73](../../tests/k4b/test_b_flow.py#L73) | C = mean(A u r4) beside D = width/2 would unseal X-bar(+/-) = C +/- D (RC3). |
@@ -2640,7 +2654,7 @@
 | `test_test_endpoint_refused_before_t_pre_and_t_pre_model` | test | `test_test_endpoint_refused_before_t_pre_and_t_pre_model` | [tests/c2_readout/test_b_policy.py:100](../../tests/c2_readout/test_b_policy.py#L100) |  |
 | `test_test_pools_need_stage3` | test | `test_test_pools_need_stage3` | [tests/d2a/test_a_world.py:209](../../tests/d2a/test_a_world.py#L209) |  |
 | `test_the_real_outcome_keeps_its_numbers` | test | `test_the_real_outcome_keeps_its_numbers` | [tests/hwbm/test_w_endpoint_record.py:75](../../tests/hwbm/test_w_endpoint_record.py#L75) |  |
-| `test_the_two_increments_equal_the_primary_with_group_6_changed_by_hand` | test | `test_the_two_increments_equal_the_primary_with_group_6_changed_by_hand` | [tests/hwbm/test_v_amendment1.py:157](../../tests/hwbm/test_v_amendment1.py#L157) |  |
+| `test_the_two_increments_equal_the_primary_with_group_6_changed_by_hand` | test | `test_the_two_increments_equal_the_primary_with_group_6_changed_by_hand` | [tests/hwbm/test_v_amendment1.py:158](../../tests/hwbm/test_v_amendment1.py#L158) |  |
 | `test_theorem2_b_G_contains_the_exact_G_and_does_not_blow_up` | test | `test_theorem2_b_G_contains_the_exact_G_and_does_not_blow_up` | [tests/c1prime/test_b_cert_bounds.py:137](../../tests/c1prime/test_b_cert_bounds.py#L137) |  |
 | `test_theorem3_b_A_needs_and_is_saved_by_the_omega_term` | test | `test_theorem3_b_A_needs_and_is_saved_by_the_omega_term` | [tests/c1prime/test_b_cert_bounds.py:171](../../tests/c1prime/test_b_cert_bounds.py#L171) |  |
 | `test_theorem_a_completions` | test | `test_theorem_a_completions` | [tests/hwsd/test_a_known_bound.py:102](../../tests/hwsd/test_a_known_bound.py#L102) |  |

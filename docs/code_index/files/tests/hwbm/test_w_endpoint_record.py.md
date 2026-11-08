@@ -2,7 +2,7 @@
 
 - Source: [tests/hwbm/test_w_endpoint_record.py](../../../../../tests/hwbm/test_w_endpoint_record.py)
 - Kind: python
-- Lines: 188
+- Lines: 190
 
 ## Module docstring
 
@@ -14,7 +14,7 @@
 
 ### Internal (repo files)
 
-- `from test_a_common import hb, raises_gate` -> [tests/hwbm/test_a_common.py](test_a_common.py.md) (line 17, via same directory)
+- `from test_a_common import hb, raises_gate, seal_e2` -> [tests/hwbm/test_a_common.py](test_a_common.py.md) (line 17, via same directory)
 - `from test_j_prelaunch import _fail_for, _two_world_env` -> [tests/hwbm/test_j_prelaunch.py](test_j_prelaunch.py.md) (line 18, via same directory)
 - `from test_v_amendment1 import _rows, _run` -> [tests/hwbm/test_v_amendment1.py](test_v_amendment1.py.md) (line 19, via same directory)
 
@@ -65,11 +65,11 @@
 - **test `test_e2_draws_no_test_rows_for_unreached_worlds_and_writes_failed_records`** [L61-72]: `def test_e2_draws_no_test_rows_for_unreached_worlds_and_writes_failed_records(chain)`
 - **test `test_the_real_outcome_keeps_its_numbers`** [L75-86]: `def test_the_real_outcome_keeps_its_numbers(chain)`
 - **test `test_failed_models_stay_in_the_denominator_and_block_claims`** [L89-97]: `def test_failed_models_stay_in_the_denominator_and_block_claims(chain)`
-- **test `test_a_failed_record_is_failed_in_a_3_of_3_world`** [L100-112]: `def test_a_failed_record_is_failed_in_a_3_of_3_world(tmp_path)`
-- **test `test_guard_refuses_an_outcome_for_a_model_e1_did_not_reach`** [L115-120]: `def test_guard_refuses_an_outcome_for_a_model_e1_did_not_reach()`
-- **function `_nd_env`** [L123-126]: `def _nd_env()`
-- **test `test_e2_outside_dry_needs_e1_suffix_and_reached`** [L129-143]: `def test_e2_outside_dry_needs_e1_suffix_and_reached(tmp_path)`
-- **test `test_report_only_failure_cannot_lose_the_endpoint`** [L148-161]: `def test_report_only_failure_cannot_lose_the_endpoint(monkeypatch, where)` decorators: @pytest.mark.parametrize('where', ['build', 'theta', 'finish'])
-- **test `test_export_reads_the_release_named_e2_directory_and_requires_outcomes`** [L165-176]: `def test_export_reads_the_release_named_e2_directory_and_requires_outcomes(tmp_path)`
-- **test `test_export_outside_dry_needs_e2_suffix_and_the_release_key_is_required`** [L179-188]: `def test_export_outside_dry_needs_e2_suffix_and_the_release_key_is_required()`
+- **test `test_a_failed_record_is_failed_in_a_3_of_3_world`** [L100-113]: `def test_a_failed_record_is_failed_in_a_3_of_3_world(tmp_path)`
+- **test `test_guard_refuses_an_outcome_for_a_model_e1_did_not_reach`** [L116-121]: `def test_guard_refuses_an_outcome_for_a_model_e1_did_not_reach()`
+- **function `_nd_env`** [L124-127]: `def _nd_env()`
+- **test `test_e2_outside_dry_needs_e1_suffix_and_reached`** [L130-144]: `def test_e2_outside_dry_needs_e1_suffix_and_reached(tmp_path)`
+- **test `test_report_only_failure_cannot_lose_the_endpoint`** [L149-162]: `def test_report_only_failure_cannot_lose_the_endpoint(monkeypatch, where)` decorators: @pytest.mark.parametrize('where', ['build', 'theta', 'finish'])
+- **test `test_export_reads_the_release_named_e2_directory_and_requires_outcomes`** [L166-178]: `def test_export_reads_the_release_named_e2_directory_and_requires_outcomes(tmp_path)`
+- **test `test_export_outside_dry_needs_e2_suffix_and_the_release_key_is_required`** [L181-190]: `def test_export_outside_dry_needs_e2_suffix_and_the_release_key_is_required()`
 

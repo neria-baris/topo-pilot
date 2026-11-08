@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_real_gates.py](../../../../../tools/hwbm/hwbm_real_gates.py)
 - Kind: python
-- Lines: 146
+- Lines: 150
 
 ## Module docstring
 
@@ -31,7 +31,7 @@
 
 - `__future__` (lines 5)
 - `json` (lines 7)
-- `os` (lines 135)
+- `os` (lines 139)
 
 ### Unresolved internal-looking imports
 
@@ -59,7 +59,7 @@
 
 ## Classes and functions
 
-- **class `RealGates`** [L23-145]
+- **class `RealGates`** [L23-149]
 - **method `RealGates.__init__`** [L24-27]: `def __init__(self, env)`
 - **method `RealGates._table`** [L30-31]: `def _table(self, tag, role, n)`
 - **method `RealGates._p_d2a`** [L33-37]: `def _p_d2a(self, tag) -> float`
@@ -71,8 +71,8 @@
 - **method `RealGates.orc`** [L71-76]: `def orc(self, tag, rows)`
 - **method `RealGates.cf`** [L78-86]: `def cf(self, tag, k, sets)`
 - **method `RealGates.kc_r`** [L88-111]: `def kc_r(self, tag, k, carrier, head, sets=None)` - KR1, KR2 on the real model; KR3 (design 11) on the CAL/VAL row sets: pass/fail in the
-- **method `RealGates.h2f`** [L114-119]: `def h2f(self, tag, n)`
-- **method `RealGates.t_pre`** [L121-131]: `def t_pre(self, tag, k, tst, rows_val)`
-- **method `RealGates.rel`** [L134-139]: `def rel(self)`
-- **method `RealGates.table`** [L141-145]: `def table(self) -> dict`
+- **method `RealGates.h2f`** [L114-123]: `def h2f(self, tag, n)`
+- **method `RealGates.t_pre`** [L125-135]: `def t_pre(self, tag, k, tst, rows_val)`
+- **method `RealGates.rel`** [L138-143]: `def rel(self)`
+- **method `RealGates.table`** [L145-149]: `def table(self) -> dict`
 

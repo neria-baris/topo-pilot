@@ -2,7 +2,7 @@
 
 - Source: [tests/hwbm/test_j_prelaunch.py](../../../../../tests/hwbm/test_j_prelaunch.py)
 - Kind: python
-- Lines: 367
+- Lines: 372
 
 ## Module docstring
 
@@ -80,5 +80,5 @@
 - **test `test_e1_world_scope_failure_continues_with_the_other_worlds`** [L307-323]: `def test_e1_world_scope_failure_continues_with_the_other_worlds(tmp_path)`
 - **test `test_e1_fails_only_when_no_world_is_left`** [L326-339]: `def test_e1_fails_only_when_no_world_is_left(tmp_path)`
 - **test `test_e1_all_scope_gate_failure_still_stops_the_stage`** [L342-349]: `def test_e1_all_scope_gate_failure_still_stops_the_stage(tmp_path)`
-- **test `test_e2_world_scope_failure_continues_with_the_other_worlds`** [L352-367]: `def test_e2_world_scope_failure_continues_with_the_other_worlds(tmp_path)`
+- **test `test_e2_world_scope_failure_continues_with_the_other_worlds`** [L352-372]: `def test_e2_world_scope_failure_continues_with_the_other_worlds(tmp_path)`
 

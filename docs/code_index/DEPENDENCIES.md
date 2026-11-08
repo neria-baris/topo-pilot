@@ -997,7 +997,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- none
 ### `tests/hwbm/test_a_common.py`
 - -> tools/c1prime/c1_records.py
-- <- tests/hwbm/conftest.py, tests/hwbm/numcert_common_a.py, tests/hwbm/test_a_carrier_probes.py, tests/hwbm/test_a_decide.py, tests/hwbm/test_a_estimands.py, tests/hwbm/test_a_inference.py, tests/hwbm/test_a_oracle_math.py, tests/hwbm/test_a_oracle_tier2.py, tests/hwbm/test_c_followup.py, tests/hwbm/test_d_real_env.py, tests/hwbm/test_e_gates.py, tests/hwbm/test_f_readonly_adapters.py, tests/hwbm/test_g_release.py, tests/hwbm/test_h_freeze.py, tests/hwbm/test_i_s0.py, tests/hwbm/test_j_prelaunch.py, tests/hwbm/test_k_scoped_numerical.py, tests/hwbm/test_l_runtime_bound.py, tests/hwbm/test_m_near_ties.py, tests/hwbm/test_n_hwsg_source.py, tests/hwbm/test_numcert_a_blocks.py, tests/hwbm/test_numcert_a_ln.py, tests/hwbm/test_numcert_a_theta.py, tests/hwbm/test_o_empty_mask.py, tests/hwbm/test_p_registry_extra.py, tests/hwbm/test_q_e1_fixes.py, tests/hwbm/test_r_real_gates.py, tests/hwbm/test_s_kr3.py, tests/hwbm/test_t_decide_fixes.py, tests/hwbm/test_u_stale_ladder.py, tests/hwbm/test_v_amendment1.py, tests/hwbm/test_w_endpoint_record.py
+- <- tests/hwbm/conftest.py, tests/hwbm/numcert_common_a.py, tests/hwbm/test_a_carrier_probes.py, tests/hwbm/test_a_decide.py, tests/hwbm/test_a_estimands.py, tests/hwbm/test_a_inference.py, tests/hwbm/test_a_oracle_math.py, tests/hwbm/test_a_oracle_tier2.py, tests/hwbm/test_c_followup.py, tests/hwbm/test_d_real_env.py, tests/hwbm/test_e_gates.py, tests/hwbm/test_f_readonly_adapters.py, tests/hwbm/test_g_release.py, tests/hwbm/test_h_freeze.py, tests/hwbm/test_i_s0.py, tests/hwbm/test_j_prelaunch.py, tests/hwbm/test_k_scoped_numerical.py, tests/hwbm/test_l_runtime_bound.py, tests/hwbm/test_m_near_ties.py, tests/hwbm/test_n_hwsg_source.py, tests/hwbm/test_numcert_a_blocks.py, tests/hwbm/test_numcert_a_ln.py, tests/hwbm/test_numcert_a_theta.py, tests/hwbm/test_o_empty_mask.py, tests/hwbm/test_p_registry_extra.py, tests/hwbm/test_q_e1_fixes.py, tests/hwbm/test_r_real_gates.py, tests/hwbm/test_s_kr3.py, tests/hwbm/test_t_decide_fixes.py, tests/hwbm/test_u_stale_ladder.py, tests/hwbm/test_v_amendment1.py, tests/hwbm/test_w_endpoint_record.py, tests/hwbm/test_x_export_scope.py
 ### `tests/hwbm/test_a_decide.py`
 - -> tests/hwbm/test_a_common.py
 - <- none
@@ -1114,6 +1114,9 @@ Edge counts are file-to-file edges between different subpackages.
 - <- tests/hwbm/test_w_endpoint_record.py
 ### `tests/hwbm/test_w_endpoint_record.py`
 - -> tests/hwbm/test_a_common.py, tests/hwbm/test_j_prelaunch.py, tests/hwbm/test_v_amendment1.py
+- <- none
+### `tests/hwbm/test_x_export_scope.py`
+- -> tests/hwbm/test_a_common.py
 - <- none
 ### `tests/hws/test_a_budget.py`
 - -> tools/hws/hws_select.py, tools/hws/hws_worlds.py
@@ -7814,6 +7817,8 @@ tests/hwbm/test_w_endpoint_record.py
     tests/hwbm/test_a_common.py (see above)
     tests/hwbm/test_j_prelaunch.py (see above)
     tests/hwbm/test_v_amendment1.py (see above)
+tests/hwbm/test_x_export_scope.py
+    tests/hwbm/test_a_common.py (see above)
 ```
 
 ### tests/hws

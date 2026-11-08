@@ -2,7 +2,7 @@
 
 - Source: [tests/hwbm/test_a_common.py](../../../../../tests/hwbm/test_a_common.py)
 - Kind: python
-- Lines: 39
+- Lines: 48
 
 ## Module docstring
 
@@ -21,7 +21,9 @@
 ### Standard library
 
 - `__future__` (lines 3)
+- `hashlib` (lines 44)
 - `importlib` (lines 5)
+- `json` (lines 45)
 - `pathlib` (lines 7)
 - `sys` (lines 6)
 
@@ -76,6 +78,7 @@
 - [tests/hwbm/test_u_stale_ladder.py](test_u_stale_ladder.py.md) (line 10, import)
 - [tests/hwbm/test_v_amendment1.py](test_v_amendment1.py.md) (line 14, import)
 - [tests/hwbm/test_w_endpoint_record.py](test_w_endpoint_record.py.md) (line 17, import)
+- [tests/hwbm/test_x_export_scope.py](test_x_export_scope.py.md) (line 16, import)
 
 ## Top-level constants
 
@@ -88,4 +91,5 @@
 - **method `raises_gate.__init__`** [L26-27]: `def __init__(self, prefix: str)`
 - **method `raises_gate.__enter__`** [L29-30]: `def __enter__(self)`
 - **method `raises_gate.__exit__`** [L32-39]: `def __exit__(self, et, ev, tb)`
+- **function `seal_e2`** [L42-48]: `def seal_e2(d: Path, *, extra: dict | None = None) -> None` - Write the STAGE_COMPLETE.json an EXPORT test needs for a hand-made E2 directory (J-1).
 

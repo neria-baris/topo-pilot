@@ -2,7 +2,7 @@
 
 - Source: [tests/hwbm/test_v_amendment1.py](../../../../../tests/hwbm/test_v_amendment1.py)
 - Kind: python
-- Lines: 214
+- Lines: 215
 
 ## Module docstring
 
@@ -13,7 +13,7 @@
 
 ### Internal (repo files)
 
-- `from test_a_common import hb` -> [tests/hwbm/test_a_common.py](test_a_common.py.md) (line 14, via same directory)
+- `from test_a_common import hb, seal_e2` -> [tests/hwbm/test_a_common.py](test_a_common.py.md) (line 14, via same directory)
 - `from test_q_e1_fixes import _chain` -> [tests/hwbm/test_q_e1_fixes.py](test_q_e1_fixes.py.md) (line 15, via same directory)
 
 ### External (third-party)
@@ -67,16 +67,16 @@
 - **test `test_group_6_with_another_group_keeps_the_confound_flag_with_the_other_group_only`** [L74-78]: `def test_group_6_with_another_group_keeps_the_confound_flag_with_the_other_group_only()`
 - **test `test_group_6_alone_is_still_named_when_the_flag_does_not_hold`** [L81-85]: `def test_group_6_alone_is_still_named_when_the_flag_does_not_hold()`
 - **test `test_summary_precedence_few_harmonics_first_then_the_new_class`** [L88-91]: `def test_summary_precedence_few_harmonics_first_then_the_new_class()`
-- **test `test_export_claim_keys_carry_the_new_flag`** [L94-108]: `def test_export_claim_keys_carry_the_new_flag(tmp_path)`
-- **function `_rows`** [L112-119]: `def _rows(seed, n=400)`
-- **function `_run`** [L122-123]: `def _run(cal, tst, **kw)`
-- **function `_with_g6`** [L126-127]: `def _with_g6(rows, f)`
-- **function `planted`** [L131-133]: `def planted()` decorators: @pytest.fixture(scope='module')
-- **test `test_report_only_leaves_theta_bootstrap_and_decisions_unchanged`** [L136-144]: `def test_report_only_leaves_theta_bootstrap_and_decisions_unchanged(planted)`
-- **test `test_report_only_records_have_three_marginal_intervals`** [L147-154]: `def test_report_only_records_have_three_marginal_intervals(planted)`
-- **test `test_the_two_increments_equal_the_primary_with_group_6_changed_by_hand`** [L157-164]: `def test_the_two_increments_equal_the_primary_with_group_6_changed_by_hand(planted)`
-- **test `test_r2_norms_is_ols_on_cal_scored_on_test`** [L167-183]: `def test_r2_norms_is_ols_on_cal_scored_on_test()`
-- **test `test_known_cases_unchanged_by_the_new_class`** [L186-189]: `def test_known_cases_unchanged_by_the_new_class()`
-- **function `chain`** [L194-197]: `def chain(tmp_path_factory)` decorators: @pytest.fixture(scope='module')
-- **test `test_e2_outcomes_carry_report_only_and_e1_never_does`** [L200-213]: `def test_e2_outcomes_carry_report_only_and_e1_never_does(chain)`
+- **test `test_export_claim_keys_carry_the_new_flag`** [L94-109]: `def test_export_claim_keys_carry_the_new_flag(tmp_path)`
+- **function `_rows`** [L113-120]: `def _rows(seed, n=400)`
+- **function `_run`** [L123-124]: `def _run(cal, tst, **kw)`
+- **function `_with_g6`** [L127-128]: `def _with_g6(rows, f)`
+- **function `planted`** [L132-134]: `def planted()` decorators: @pytest.fixture(scope='module')
+- **test `test_report_only_leaves_theta_bootstrap_and_decisions_unchanged`** [L137-145]: `def test_report_only_leaves_theta_bootstrap_and_decisions_unchanged(planted)`
+- **test `test_report_only_records_have_three_marginal_intervals`** [L148-155]: `def test_report_only_records_have_three_marginal_intervals(planted)`
+- **test `test_the_two_increments_equal_the_primary_with_group_6_changed_by_hand`** [L158-165]: `def test_the_two_increments_equal_the_primary_with_group_6_changed_by_hand(planted)`
+- **test `test_r2_norms_is_ols_on_cal_scored_on_test`** [L168-184]: `def test_r2_norms_is_ols_on_cal_scored_on_test()`
+- **test `test_known_cases_unchanged_by_the_new_class`** [L187-190]: `def test_known_cases_unchanged_by_the_new_class()`
+- **function `chain`** [L195-198]: `def chain(tmp_path_factory)` decorators: @pytest.fixture(scope='module')
+- **test `test_e2_outcomes_carry_report_only_and_e1_never_does`** [L201-214]: `def test_e2_outcomes_carry_report_only_and_e1_never_does(chain)`
 

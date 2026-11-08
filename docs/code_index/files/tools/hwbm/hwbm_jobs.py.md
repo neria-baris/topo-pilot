@@ -2,7 +2,7 @@
 
 - Source: [tools/hwbm/hwbm_jobs.py](../../../../../tools/hwbm/hwbm_jobs.py)
 - Kind: python
-- Lines: 341
+- Lines: 362
 
 ## Module docstring
 
@@ -30,7 +30,7 @@
 - `from hwbm_stage_o import O_NAMES, stage_O` -> [tools/hwbm/hwbm_stage_o.py](hwbm_stage_o.py.md) (line 56, via same directory)
 - `from topo_pilot.contracts import SeedTree` -> [src/topo_pilot/contracts/__init__.py](../../src/topo_pilot/contracts/__init__.py.md) (line 58, via package root)
 - `import hwbm_numcert` -> [tools/hwbm/hwbm_numcert.py](hwbm_numcert.py.md) (line 85, via same directory) (inside a function)
-- `import hwbm_dry` -> [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 332, via same directory) (inside a function)
+- `import hwbm_dry` -> [tools/hwbm/hwbm_dry.py](hwbm_dry.py.md) (line 353, via same directory) (inside a function)
 
 ### External (third-party)
 
@@ -81,10 +81,10 @@
 - **function `_registry_pass`** [L109-118]: `def _registry_pass(env, log, version, gate) -> dict` - Build/check the registry; any status other than PASS is the stage's failure (F-8).
 - **function `stage_ID_REG1`** [L121-133]: `def stage_ID_REG1(ctx, env, log) -> dict`
 - **function `stage_REL`** [L136-143]: `def stage_REL(ctx, env, log) -> dict`
-- **function `stage_E2`** [L147-186]: `def stage_E2(ctx, env, log, n_star=None) -> dict`
-- **function `_e2_world`** [L189-210]: `def _e2_world(ctx, env, log, tag, nt, rows, models=None) -> dict` - One world of E2: H2F, then per model T-PRE, the intervention rows and the pipeline.
-- **function `_e2_endpoint`** [L213-245]: `def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical=(), p1=None) -> dict`
-- **function `stage_export`** [L248-268]: `def stage_export(ctx, env, log) -> dict`
-- **function `run_stage`** [L272-311]: `def run_stage(ctx: StageContext, env: dict) -> dict` - Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared
-- **function `main`** [L314-337]: `def main(argv: list) -> int`
+- **function `stage_E2`** [L147-196]: `def stage_E2(ctx, env, log, n_star=None) -> dict`
+- **function `_e2_world`** [L199-220]: `def _e2_world(ctx, env, log, tag, nt, rows, models=None) -> dict` - One world of E2: H2F, then per model T-PRE, the intervention rows and the pipeline.
+- **function `_e2_endpoint`** [L223-258]: `def _e2_endpoint(ctx, env, log, recs, keys, hat, eps, nt, failures, numerical=(), p1=None) -> dict`
+- **function `stage_export`** [L261-289]: `def stage_export(ctx, env, log) -> dict`
+- **function `run_stage`** [L293-332]: `def run_stage(ctx: StageContext, env: dict) -> dict` - Dispatch one stage; STAGE_COMPLETE.json (atomic) on success, FAILURE.json on a declared
+- **function `main`** [L335-358]: `def main(argv: list) -> int`
 

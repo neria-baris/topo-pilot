@@ -42,7 +42,7 @@ The revision separates sources of uncertainty, planned tests from post hoc analy
 
 For a major machine learning conference, the reviewer leaned toward rejection of the first draft. The title implied a mechanistic bridge between the loop and order, which were not measured on the same sample. Reconstruction error and predictive value had different weights, and the accuracy gap relative to the shared predictor was absent from the abstract. The broad novelty claim also has precedents.
 
-The revision measured the loop in the order-test models and compared predictions using matched weights and loss. Loadable weights and the calculation from weights to results were included. An internal causal mechanism remains untested. The intervention changes the output logits only.
+The revision measured the loop in the order-test models and compared predictions using matched weights and loss. Loadable weights and the calculation from weights to results were included. The intervention in the order test changes the output logits only. A second revision adds studies from the same project, fixed in advance, that exchanged and read the internal circle code. They used other models or measured other quantities than the order residual, so an internal mechanism for the order residual remains untested.
 
 > The reviewers received the first draft separately. Two Sol agents and one Luna agent produced advisory critiques. This exercise involved no formal peer review.
 
@@ -122,6 +122,6 @@ Thus even sequences of unlimited length cannot distinguish these worlds. This is
 
 ## Readiness for publication
 
-The revision is suitable for circulation as a focused research draft on identifiability and the order test. A claim about an internal mechanism requires direct intervention. To extend the new finding about entropy and additive approximation, these should be prespecified and tested in new environments and with new training seeds. No further expansion of the historical parameter sweep is needed.
+The revision is suitable for circulation as a focused research draft on identifiability and the order test. A claim about an internal mechanism requires direct intervention. The second revision reports such interventions on the internal circle code with their registered limits. None of them concerns the order residual. To extend the new finding about entropy and additive approximation, these should be prespecified and tested in new environments and with new training seeds. No further expansion of the historical parameter sweep is needed.
 
 > The technical plan and sources for the follow-up proposal are in NEXT_EXPERIMENT.md in the repository. The exact calculation is included in oracle_design.py. No training experiment is preregistered here.

@@ -9,7 +9,9 @@ def read(name):
 def write(name,s):
     (D/name).write_bytes(s.encode('utf8'))
 sources={int(i):(a,y,t,j,url) for line in read('references.psv').splitlines() for i,a,y,t,j,url in [line.split('|')]}
-assert len(sources)==30
+NREF=len(sources)
+HALF=(NREF+1)//2
+assert sorted(sources)==list(range(1,NREF+1))
 fits=json.loads(read('../standalone/records/results.json'))['models']
 audit=list(csv.DictReader(read('../audit/audit_full.csv').splitlines()))
 def svg(h,items):
@@ -64,7 +66,76 @@ def design():
             it+=[f'<rect x="{x}" y="{y}" width="36" height="22" rx="2" fill="{[accent,"#384e76",copper,"#6a536b"][ord(ch)-65]}"/>',text(x+18,y+16,ch,'white',15,'middle',1)]
         for i in range(4):it.append(f'<rect x="{461+i*50}" y="{y+3}" width="47" height="16" rx="2" fill="#b7cdcd"/>')
     return svg(111,it)
-charts={'history':history(),'skill':score(),'design':design()}
+BR=json.loads(read('../bridge/bridge_results.json'))['models']
+SIX=[r for r in BR.values() if r['coverage_E']]
+def span(vals,nd=2):
+    a,b=f'{min(vals):.{nd}f}',f'{max(vals):.{nd}f}'
+    return (a if a==b else a+'–'+b).replace('-','−')
+def main_stat(arm,key):
+    return [r['doses']['0.1'][arm]['E'][key] for r in SIX]
+def bridge():
+    it=[]
+    rows=list(BR.values())
+    def x(v):return 190+220*(v+0.5)
+    bottom=34+22*len(rows)
+    for t in (-0.5,0,0.5,1.0):
+        it+=[line(x(t),28,x(t),bottom,mid if t==0 else light,1.6 if t==0 else 1),text(x(t),bottom+17,f'{t:g}'.replace('-','−'),mid,13)]
+    it+=[point(196,13,accent,5),text(206,18,'angle',ink,13,'start'),point(262,13,copper,5),text(272,18,'radius',ink,13,'start'),line(338,13,366,13,'#9fb1ba',5),text(374,18,'32 random planes',ink,13,'start'),text(668,18,'A: angle / radius',mid,13,'end')]
+    names={'w*':'Wider','mid':'Noisier','lo':'Slow walk'}
+    for j,r in enumerate(rows):
+        y=42+22*j
+        d=r['doses']['0.1']
+        pop='E' if r['coverage_E'] else 'ALL'
+        it.append(text(10,y+5,f"{names[r['world']]} {r['model']}",ink,13,'start',1))
+        arms=('radius','angle') if r['coverage_E'] else ('angle',)
+        cs=[d[a]['controls'][k] for a in arms for k in ('C_min','C_max')]
+        it.append(line(x(min(cs)),y,x(max(cs)),y,'#9fb1ba',5))
+        for arm,col in (('radius',copper),('angle',accent)):
+            if arm in arms:it.append(point(x(d[arm][pop]['C']),y,col,5))
+        it.append(text(668,y+5,f"{d['angle'][pop]['A']:.2f} / "+(f"{d['radius'][pop]['A']:.2f}" if 'radius' in arms else '–'),ink,13,'end'))
+    it.append(text(x(0.25),bottom+33,'direction agreement C with the Bayesian reference',mid,13))
+    return svg(bottom+42,it)
+def hypotheses():
+    it=[]
+    grey='#8b9aa3'
+    cols=[(10,'Hypothesis'),(214,'Direction of the belief'),(448,'Uncertainty of the belief')]
+    it.append(f'<rect x="0" y="0" width="680" height="26" fill="#203d4b"/>')
+    for x0,t in cols:it.append(text(x0,18,t,'white',13.5,'start',1))
+    def mark(x0,y,kind):
+        if kind=='reg':return point(x0,y-4,accent,5)
+        if kind=='open':return f'<circle cx="{x0}" cy="{y-4}" r="4.2" fill="white" stroke="{accent}" stroke-width="2"/>'
+        if kind=='void':return point(x0,y-4,copper,5)
+        return point(x0,y-4,grey,5)
+    rows=[('Topological match','the loop angle follows the axis',
+           [('reg','Cylinder against square: 3 of 3'),('open','Angle and position agree 0.88–0.89')],[]),
+          ('Geometric match','the plane matches the moment M₁',
+           [('open','Angle and filter direction agree 0.97'),('reg','Coordinate integrates the history')],
+           [('grey','Beyond norms: radius adds 0–0.10'),('grey','Radius 90–97% predicted by norms')]),
+          ('Availability','uncertainty can be read from the state',
+           [],[('open','Entropy decodable, R² 0.66–0.68'),('grey','Carrier not located')]),
+          ('Functional use','an intervention acts as in the filter',
+           [('reg','Code exchange carries 0.85'),('open',f"Rotation: C {span(main_stat('angle','C'))}, A {span(main_stat('angle','A'))}")],
+           [('reg','Entropy ordered in over 99.9%'),('open',f"Scaling: C {span(main_stat('radius','C'))}, A {span(main_stat('radius','A'))}"),('void','Registered response void')])]
+    y=26
+    for j,(name,sub,left,right) in enumerate(rows):
+        h=66
+        if j%2:it.append(f'<rect x="0" y="{y}" width="680" height="{h}" fill="#e9efee"/>')
+        it+=[text(10,y+24,name,ink,14.5,'start',1),text(10,y+43,sub,mid,12,'start')]
+        for x0,cell in ((214,left),(448,right)):
+            if not cell:it.append(text(x0+8,y+37,'not applicable',grey,12.5,'start'))
+            off={1:37,2:28,3:19}.get(len(cell),19)
+            for i,(kind,t) in enumerate(cell):
+                yy=y+off+19*i
+                it+=[mark(x0+6,yy,kind),text(x0+17,yy,t,ink,12.5,'start')]
+        y+=h
+    it+=[line(0,y,680,y,light,1)]
+    lg=[('reg','plan fixed in advance'),('open','descriptive or exploratory'),('grey','reported without a conclusion'),('void','void statistic')]
+    xs=[10,170,356,560]
+    for (kind,t),x0 in zip(lg,xs):it+=[mark(x0+5,y+21,kind),text(x0+15,y+21,t,mid,12,'start')]
+    it+=[text(10,y+45,'Geometric ⇒ topological where certainty stays above zero.   Geometric ⇒ availability of certainty, not of entropy.',ink,12.5,'start'),
+         text(10,y+64,'Availability and use are independent.   Use ⇒ geometric only with accurate prediction and full mediation.',ink,12.5,'start')]
+    return svg(y+76,it)
+charts={'history':history(),'skill':score(),'design':design(),'bridge':bridge(),'hypotheses':hypotheses()}
 for k,s in charts.items():write(k+'.svg',s)
 css="""
 @page{size:A4;margin:0}
@@ -121,7 +192,9 @@ def rich(s):
             return m.group()
         links=', '.join(f'<a href="{sources[i][-1]}">{i}</a>' for i in ids)
         return '<span class="ref">['+links+']</span>'
-    return re.sub(r'\[(\d+(?:,\s*\d+)*)\]',cite,escape(s))
+    s=re.sub(r'\[(\d+(?:,\s*\d+)*)\]',cite,escape(s))
+    s=re.sub(r'&lt;(/?)(sub|sup)&gt;',r'<\1\2>',s)
+    return re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',s)
 def page(s):
     body=[]
     rows=[]
@@ -151,7 +224,7 @@ def page(s):
     return ''.join(body)+table()
 def make(fn,txt,tag,bibliography=True):
     title=escape(txt.splitlines()[0][2:])
-    pages=[page(s) for s in txt.split('---')]+([refs(1,15),refs(16,30)] if bibliography else [])
+    pages=[page(s) for s in txt.split('---')]+([refs(1,HALF),refs(HALF+1,NREF)] if bibliography else [])
     parts=['<!doctype html><html dir="ltr" lang="en"><head><meta charset="utf-8"><title>'+title+'</title><style>'+css+'</style></head><body>']
     for i,content in enumerate(pages):
         cc='cover' if not i else 'bib' if bibliography and i>=len(pages)-2 else ''
@@ -182,5 +255,5 @@ def make(fn,txt,tag,bibliography=True):
         md.append(f'<p dir="ltr">[{i}] {escape(a)} ({y}). <a href="{u}">{escape(t)}</a>. {escape(j)}.</p>')
     write(fn+'.md',re.sub(r'\|\n\n\|','|\n|','\n\n'.join(md))+'\n')
 
-make('Topo-Pilot-Article-v3-EN',read('article.txt'),'Research paper   /   Second revision')
+make('Topo-Pilot-Article-v4-EN',read('article.txt'),'Research paper   /   Version 4')
 make('Topo-Pilot-Review-and-Design-EN',read('review.txt'),'Supplement   /   Review and design',False)

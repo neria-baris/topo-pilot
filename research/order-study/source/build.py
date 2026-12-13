@@ -222,13 +222,13 @@ def page(s):
         elif l.startswith('@'):body.append('<figure>'+charts[l[1:]]+'</figure>')
         elif l:body.append('<p>'+rich(l)+'</p>')
     return ''.join(body)+table()
-def make(fn,txt,tag,bibliography=True):
+def make(fn,txt,tag,bibliography=True,date='13 December 2026'):
     title=escape(txt.splitlines()[0][2:])
     pages=[page(s) for s in txt.split('---')]+([refs(1,HALF),refs(HALF+1,NREF)] if bibliography else [])
     parts=['<!doctype html><html dir="ltr" lang="en"><head><meta charset="utf-8"><title>'+title+'</title><style>'+css+'</style></head><body>']
     for i,content in enumerate(pages):
         cc='cover' if not i else 'bib' if bibliography and i>=len(pages)-2 else ''
-        parts.append(f'<section class="{cc}"><header><span>{tag}</span><b dir="ltr">TOPO-PILOT</b></header><main><article>{content}</article></main><footer><span>13 December 2026</span><b dir="ltr">{i+1:02} / {len(pages):02}</b></footer></section>')
+        parts.append(f'<section class="{cc}"><header><span>{tag}</span><b dir="ltr">TOPO-PILOT</b></header><main><article>{content}</article></main><footer><span>{date}</span><b dir="ltr">{i+1:02} / {len(pages):02}</b></footer></section>')
     parts.append("""<script>
     function fit(){document.querySelectorAll('section').forEach((s,i)=>{
       let a=s.querySelector('article'),m=s.querySelector('main')
@@ -255,5 +255,5 @@ def make(fn,txt,tag,bibliography=True):
         md.append(f'<p dir="ltr">[{i}] {escape(a)} ({y}). <a href="{u}">{escape(t)}</a>. {escape(j)}.</p>')
     write(fn+'.md',re.sub(r'\|\n\n\|','|\n|','\n\n'.join(md))+'\n')
 
-make('Topo-Pilot-Article-v4-EN',read('article.txt'),'Research paper   /   Version 4')
+make('Topo-Pilot-Article-v4.1-EN',read('article.txt'),'Research paper   /   Version 4.1',date='14 December 2026')
 make('Topo-Pilot-Review-and-Design-EN',read('review.txt'),'Supplement   /   Review and design',False)

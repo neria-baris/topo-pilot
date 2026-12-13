@@ -7,7 +7,8 @@ from .render_pages import cell, code, page_path
 from .scan import EXCLUDE
 
 EXCLUSION_NOTE = (
-    "Excluded by project rule (public research summary, for external readers only): "
+    "Excluded by project rule (public research summary and external article package, for "
+    "external readers only): "
     + ", ".join(f"`{p}`" for p in EXCLUDE) + ". These paths are never opened or indexed.")
 CHUNK_BYTES = 700_000
 

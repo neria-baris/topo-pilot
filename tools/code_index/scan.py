@@ -5,9 +5,10 @@ import subprocess
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-# Project rule: the public research summary is for external readers only. These prefixes are
-# dropped from the file list before any file is opened.
-EXCLUDE = ("00_READ_ME_FIRST_Research_Summary_So_Far/", "docs/research_summary/")
+# Project rule: the public research summary and the external article package are for external
+# readers only. These prefixes are dropped from the file list before any file is opened.
+EXCLUDE = ("00_READ_ME_FIRST_Research_Summary_So_Far/", "docs/research_summary/",
+           "research/order-study/")
 OUT_DIR = "docs/code_index"
 CODE_EXT = {".py": "python", ".ps1": "powershell", ".sh": "shell", ".ipynb": "notebook"}
 KINDS = {

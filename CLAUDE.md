@@ -32,7 +32,10 @@ The owner approved this rule on 2026-10-20. Two locations hold the public summar
 - `00_READ_ME_FIRST_Research_Summary_So_Far/`, the PDF;
 - `docs/research_summary/`, its LaTeX sources and figures.
 
-Both are written for **external** readers and agents who visit the GitHub repository.
+A third location holds an article for external readers with its replay package (added 2026-12-13 on the owner's instruction; it reports study results, so the same rule applies to it):
+- `research/order-study/`, the article sources, papers, replay code and records.
+
+All three are written for **external** readers and agents who visit the GitHub repository.
 
 - **Project agents must not open, read, search or summarise these paths.** This covers coordinators, workers, implementation, author, test-author and reviewer subagents, and Codex reviews. Reading them would break the project's result-blind and independent roles.
 - **Your source of truth is elsewhere.** Use the agent-handoff mailbox (COORDINATOR_STATE.md CURSOR, jobs/*), the protocols and the code.
@@ -46,4 +49,4 @@ The owner asked on 2026-10-21 for every agent to use and maintain the code index
 - **Look here first.** Before searching the tree for a file, function, caller or dependency, consult `docs/code_index/`: `FILES.md` (every tracked file), `files/<path>.md` (one page per code file: imports, imported-by, classes and functions with signatures and line numbers), `DEPENDENCIES.md` (dependency graph and tree), `FUNCTIONS*.md` (function key), `index.json` (machine-readable). Then open the source at the cited lines; the source stays the authority.
 - **Keep it current.** After adding, removing, renaming or changing the imports or signatures of any tracked code file, run `.venv/Scripts/python.exe tools/build_code_index.py` and commit the regenerated `docs/code_index/` in its own commit (`docs(index): ...`) next to the code commit. Never edit the generated files by hand; change the generator instead (`tools/build_code_index.py` is the entry point; the code lives in `tools/code_index/`).
 - **Check before relying on it.** `.venv/Scripts/python.exe tools/build_code_index.py --check` exits 1 if the index is stale; if so, regenerate before use.
-- The index excludes the public research-summary paths named above; do not add them.
+- The index excludes the public research-summary paths and the article package named above; do not add them.

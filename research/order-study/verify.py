@@ -71,6 +71,10 @@ def main():
     run("standalone/replay_holdout.py")
     check_json("oracle_design", 1e-12)
     check_json("matched")
+    run("bridge/bridge_verify.py", "bridge")
+    run("bridge/bridge_verify.py", "bridge/fresh")
+    run("internal/check_tables.py")
+    run("internal/theory_checks.py")
     if args.full:
         run("checkpoints.py")
         check_json("geometry", 2e-5)

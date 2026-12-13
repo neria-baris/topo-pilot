@@ -1,0 +1,249 @@
+{
+ "c_alpha": 3.737085068283688,
+ "coverage": 0.7843017578125,
+ "degenerate": false,
+ "disabled": [
+  "confound",
+  "nontriviality",
+  "representation",
+  "form"
+ ],
+ "disabled_causes": {
+  "confound": "UNDERPOWERED",
+  "form": "UNDERPOWERED",
+  "nontriviality": "UNDERPOWERED",
+  "representation": "UNDERPOWERED"
+ },
+ "eps": {
+  "A_rad": 3.8673390431182873e-13,
+  "A_rad_minus_placebo": 5.095666254739655e-13,
+  "E1": 6.561059868714934e-13,
+  "E_prec": 6.086387260338764e-13,
+  "G_2_N": 1e-13,
+  "G_2_S": 1.0878640653230742e-13,
+  "G_2_perp": 6.338505458862646e-13,
+  "G_3_N": 1.3856669956966873e-13,
+  "G_3_S": 1.3597951184487842e-13,
+  "G_3_perp": 1.287947169544849e-12,
+  "G_R": 4.531280599707079e-11,
+  "G_RC": 3.2044278683421677e-11,
+  "G_RC_T2": 6.921085664048603e-12,
+  "G_c_pi": 4.1244981614272075e-11,
+  "G_perp_R": 6.28450859892885e-11,
+  "G_perp_pi": 9.693165575935112e-12,
+  "I_1": 8.319564928351872e-13,
+  "I_2": 5.0940501816754136e-11,
+  "I_3": 1.1437344127340765e-11,
+  "I_4": 3.430936090786929e-11,
+  "I_5": 2.7885471709510057e-11,
+  "I_6": 4.463422687006613e-11,
+  "I_7": 1.4681051513365517e-12,
+  "I_C": 1.176619912612864e-10,
+  "coverage": 2.8536214732371583e-12,
+  "dE": 1.264787424150227e-12,
+  "entropy_agreement": 7.275269189516096e-12,
+  "mode_retention": 6.8743592746517285e-12
+ },
+ "fallback_rate": 0.0,
+ "flags": {
+  "angle_only_within_margin": false,
+  "carrier_unique": false,
+  "certainty_elsewhere": false,
+  "complement_adds": false,
+  "confound_associated_radius": false,
+  "few_harmonics": false,
+  "first_moment_only_within_tested_family": false,
+  "moment_compatible": false,
+  "precision_parameter_compatible": false,
+  "radial_belief_information": false,
+  "radial_concentration_response": false,
+  "radius_size_not_separable": false,
+  "specific": false
+ },
+ "form": "PARAMETERIZATION_UNRESOLVED",
+ "gate_outcome": null,
+ "groups": [],
+ "harmonics_where": null,
+ "licence_tier": "low-coverage",
+ "max_placebo": 0.013929105225668084,
+ "model": 620303,
+ "n_test": 8192,
+ "numerical_families": [],
+ "positive_below_margin": [
+  "G_RC_T2",
+  "I_4",
+  "I_5",
+  "G_2_perp",
+  "G_3_perp",
+  "A_rad"
+ ],
+ "report_only": {
+  "G_RC_complement_norm": {
+   "interval": "marginal, not simultaneous",
+   "lower": 0.3355248165449477,
+   "upper": 0.5514799375522134,
+   "value": 0.44350237704858053
+  },
+  "G_RC_no_norms": {
+   "interval": "marginal, not simultaneous",
+   "lower": 0.39199044482229634,
+   "upper": 0.6473807128134601,
+   "value": 0.5196855788178782
+  },
+  "R2_norms": {
+   "interval": "marginal, not simultaneous",
+   "lower": 0.9181987855461703,
+   "upper": 0.9265106729790201,
+   "value": 0.9223547292625952
+  }
+ },
+ "response_failure_causes": [
+  "aligned-small"
+ ],
+ "stats": {
+  "A_rad": {
+   "estimate": 0.0384532434388825,
+   "lower": 0.034584360398455305,
+   "upper": 0.04232212647930969
+  },
+  "A_rad_minus_placebo": {
+   "estimate": 0.03858158085692858,
+   "lower": 0.034486763804518414,
+   "upper": 0.04267639790933875
+  },
+  "E1": {
+   "estimate": 0.04981228661365392,
+   "lower": 0.04769143710548695,
+   "upper": 0.051933136121820885
+  },
+  "E_prec": {
+   "estimate": 0.0463648865983283,
+   "lower": 0.0445931051688095,
+   "upper": 0.04813666802784709
+  },
+  "G_2_N": {
+   "estimate": 5.037359139164014e-05,
+   "lower": -4.447304979199116e-05,
+   "upper": 0.00014522023257527143
+  },
+  "G_2_S": {
+   "estimate": -5.558112771461864e-07,
+   "lower": -2.0115488351710897e-05,
+   "upper": 1.900386579741852e-05
+  },
+  "G_2_perp": {
+   "estimate": 0.0005661763571946783,
+   "lower": 0.00022134073314680118,
+   "upper": 0.0009110119812425554
+  },
+  "G_3_N": {
+   "estimate": -2.195472624021849e-05,
+   "lower": -0.0003895713481709704,
+   "upper": 0.00034566189569053344
+  },
+  "G_3_S": {
+   "estimate": -4.096561397762083e-05,
+   "lower": -0.00012999726523834184,
+   "upper": 4.806603728310016e-05
+  },
+  "G_3_perp": {
+   "estimate": 0.0025070750855545063,
+   "lower": 0.001386959000463872,
+   "upper": 0.0036271911706451405
+  },
+  "G_R": {
+   "estimate": 0.35118765015967557,
+   "lower": 0.16934728224026258,
+   "upper": 0.5330280180790885
+  },
+  "G_RC": {
+   "estimate": 0.06528912650186108,
+   "lower": 0.014025619802973191,
+   "upper": 0.11655263320074898
+  },
+  "G_RC_T2": {
+   "estimate": 0.006904174694706067,
+   "lower": 0.0002740883051902728,
+   "upper": 0.013534261084221861
+  },
+  "G_c_pi": {
+   "estimate": 0.5277286763756197,
+   "lower": 0.515484322955433,
+   "upper": 0.5399730297958064
+  },
+  "G_perp_R": {
+   "estimate": 0.1521958599734946,
+   "lower": 0.0677700973551455,
+   "upper": 0.23662162259184372
+  },
+  "G_perp_pi": {
+   "estimate": 0.31607324456519503,
+   "lower": 0.3134144691466167,
+   "upper": 0.3187320199837734
+  },
+  "I_1": {
+   "estimate": -1.3448819373582278e-10,
+   "lower": -9.538332071285592e-10,
+   "upper": 6.848568196569137e-10
+  },
+  "I_2": {
+   "estimate": 0.00026947193059218016,
+   "lower": -0.00017939575716157606,
+   "upper": 0.0007183396183459364
+  },
+  "I_3": {
+   "estimate": -4.578309146225542e-05,
+   "lower": -0.00020771430509461706,
+   "upper": 0.00011614812217010623
+  },
+  "I_4": {
+   "estimate": 0.0024525581203763518,
+   "lower": 0.0016556073727866257,
+   "upper": 0.003249508867966078
+  },
+  "I_5": {
+   "estimate": 0.0008124635041939495,
+   "lower": 0.0004057125897432818,
+   "upper": 0.0012192144186446174
+  },
+  "I_6": {
+   "estimate": 0.5146627734269993,
+   "lower": 0.4455394311438221,
+   "upper": 0.5837861157101765
+  },
+  "I_7": {
+   "estimate": -1.7993948970477444e-05,
+   "lower": -0.00010597108732996453,
+   "upper": 6.998318938900965e-05
+  },
+  "I_C": {
+   "estimate": 0.8015840018214252,
+   "lower": 0.7203369290344765,
+   "upper": 0.8828310746083738
+  },
+  "coverage": {
+   "estimate": 0.7843017578125,
+   "lower": 0.7671504420347378,
+   "upper": 0.8014530735902622
+  },
+  "dE": {
+   "estimate": -0.003447400015325619,
+   "lower": -0.00451231330470103,
+   "upper": -0.0023824867259502084
+  },
+  "entropy_agreement": {
+   "estimate": 0.9998443579766537,
+   "lower": 0.9992589899941752,
+   "upper": 1.0004297259591324
+  },
+  "mode_retention": {
+   "estimate": 0.9447470817120622,
+   "lower": 0.933980135200774,
+   "upper": 0.9555140282233504
+  }
+ },
+ "summary_class": "UNRESOLVED",
+ "sup": "PASS",
+ "world": "w*",
+ "zero_se": []
+}

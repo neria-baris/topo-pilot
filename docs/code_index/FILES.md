@@ -1,15 +1,15 @@
 # Files
 
-Excluded by project rule (public research summary, for external readers only): `00_READ_ME_FIRST_Research_Summary_So_Far/`, `docs/research_summary/`. These paths are never opened or indexed.
+Excluded by project rule (public research summary and external article package, for external readers only): `00_READ_ME_FIRST_Research_Summary_So_Far/`, `docs/research_summary/`, `research/order-study/`. These paths are never opened or indexed.
 
-The generated index itself (`docs/code_index/`) is not indexed. 1342 tracked files; 874 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 1264 tracked files; 843 code files (linked to their pages).
 
 ## (repo root)
 
 | File | Kind | Size | Purpose |
 |---|---|---|---|
 | `.gitignore` | other | 16 lines |  |
-| `CLAUDE.md` | markdown | 49 lines | Claude project instructions |
+| `CLAUDE.md` | markdown | 52 lines | Claude project instructions |
 | `LICENSE` | other | 21 lines |  |
 | `LICENSE-docs` | other | 16 lines |  |
 | `Makefile` | makefile | 25 lines |  |
@@ -432,119 +432,6 @@ The generated index itself (`docs/code_index/`) is not indexed. 1342 tracked fil
 | `DavidLibre-Medium.ttf` | font | 129040 bytes |  |
 | `DavidLibre-Regular.ttf` | font | 127740 bytes |  |
 | `OFL.txt` | text | 93 lines |  |
-
-## research/order-study/
-
-| File | Kind | Size | Purpose |
-|---|---|---|---|
-| `.gitattributes` | other | 4 lines |  |
-| `NEXT_EXPERIMENT.md` | markdown | 57 lines | What survives when the prediction target folds the circle |
-| `README.md` | markdown | 48 lines | What does a loop reveal about a predictor? |
-| [checkpoints.py](files/research/order-study/checkpoints.py.md) | python | 83 lines | Recover all synthetic slow-walk predictions from portable float32 parameters. |
-| `geometry.json` | json | 191 lines |  |
-| [geometry.py](files/research/order-study/geometry.py.md) | python | 89 lines | Exploratory matched-cohort probes. No new samples or gradient training. |
-| [ipf_check.py](files/research/order-study/ipf_check.py.md) | python | 90 lines | IPF projection of weighted order-conditional distributions onto additive logits. |
-| `matched.json` | json | 398 lines |  |
-| [matched.py](files/research/order-study/matched.py.md) | python | 127 lines | Post-review controls on the used sample. No new decision or model training. |
-| `oracle_design.json` | json | 39 lines |  |
-| [oracle_design.py](files/research/order-study/oracle_design.py.md) | python | 93 lines | Finite witness for a proposed controlled experiment. No training or sampling. |
-| `same_cohort.csv` | csv | 13 lines |  |
-| [same_cohort.py](files/research/order-study/same_cohort.py.md) | python | 75 lines | Post-review descriptive bridge on the unpermuted 2048 holdout histories. |
-| [test_review.py](files/research/order-study/test_review.py.md) | python | 64 lines | Small independent examples for the controls added during revision. |
-| [verify.py](files/research/order-study/verify.py.md) | python | 82 lines | Offline reproduction of the order study. Use --full for inference and geometry. |
-
-## research/order-study/audit/
-
-| File | Kind | Size | Purpose |
-|---|---|---|---|
-| `README.md` | markdown | 52 lines | What the circle remembers |
-| `SHA256SUMS.txt` | text | 14 lines |  |
-| `audit_full.csv` | csv | 33 lines |  |
-| [check_loop.py](files/research/order-study/audit/check_loop.py.md) | python | 125 lines | Check the link between the GF(47) angle and GF(2) persistence on E4 cylinder O. |
-| `check_loop_final.csv` | csv | 25 lines |  |
-| `e4_output_check.csv` | csv | 28 lines |  |
-| [e4_output_check.py](files/research/order-study/audit/e4_output_check.py.md) | python | 120 lines | Check circular agreement of stored cylinder-O predictions against the E4 audit. |
-| `history_audit.csv` | csv | 110 lines |  |
-| [history_audit.py](files/research/order-study/audit/history_audit.py.md) | python | 174 lines | Recompute oracle scales and compare short-window controls in topo-pilot. |
-| `memory_profile.csv` | csv | 95 lines |  |
-| [memory_profile.py](files/research/order-study/audit/memory_profile.py.md) | python | 105 lines | Post hoc suffix profile on previously scored final HWSD models. |
-| [output_baseline.py](files/research/order-study/audit/output_baseline.py.md) | python | 191 lines | Exploratory topological pilot audit, closed history cohorts only. |
-| [pairs.py](files/research/order-study/audit/pairs.py.md) | python | 141 lines | Read-only audit of completed topo-pilot HWSU, C2 and C2ND endpoint arrays. |
-| `pairs.txt` | text | 43 lines |  |
-| [verify_tables.py](files/research/order-study/audit/verify_tables.py.md) | python | 58 lines | Check the exported tables without the private project archive. Run with Python 3. |
-
-## research/order-study/paper/
-
-| File | Kind | Size | Purpose |
-|---|---|---|---|
-| `Topo-Pilot-Article-v2-EN.html` | html | 52 lines |  |
-| `Topo-Pilot-Article-v2-EN.md` | markdown | 471 lines | What does a loop reveal about a predictor? |
-| `Topo-Pilot-Article-v2-EN.pdf` | pdf | 515687 bytes |  |
-| `Topo-Pilot-Review-and-Design-EN.html` | html | 52 lines |  |
-| `Topo-Pilot-Review-and-Design-EN.md` | markdown | 127 lines | What we learned about the hidden world |
-| `Topo-Pilot-Review-and-Design-EN.pdf` | pdf | 174018 bytes |  |
-| `design.svg` | svg | 1 lines |  |
-| `history.svg` | svg | 1 lines |  |
-| `skill.svg` | svg | 1 lines |  |
-
-## research/order-study/source/
-
-| File | Kind | Size | Purpose |
-|---|---|---|---|
-| `article.txt` | text | 219 lines |  |
-| [build.py](files/research/order-study/source/build.py.md) | python | 186 lines |  |
-| `references.psv` | psv | 30 lines |  |
-| `review.txt` | text | 67 lines |  |
-
-## research/order-study/standalone/
-
-| File | Kind | Size | Purpose |
-|---|---|---|---|
-| `PLAN.md` | markdown | 28 lines | Slow-walk permutation experiment \| 13 December 2026 |
-| `README.md` | markdown | 62 lines | Topo-pilot \| A held-out test of four-symbol order |
-| `ablation_scale.csv` | csv | 6 lines |  |
-| [ablation_scale.py](files/research/order-study/standalone/ablation_scale.py.md) | python | 58 lines | Exploratory output-edit calibration. Run alongside replay_holdout.py. |
-| `diagnostics.csv` | csv | 4 lines |  |
-| [diagnostics.py](files/research/order-study/standalone/diagnostics.py.md) | python | 43 lines | Descriptive post-analysis only. No new draw, tuning, model call or retest. |
-| [experiment.py](files/research/order-study/standalone/experiment.py.md) | python | 137 lines | Run one planned local study. Use the bundled replay for independent analysis. |
-| [independent.py](files/research/order-study/standalone/independent.py.md) | python | 135 lines | Small-batch verification of the slow-walk permutation experiment. |
-| [inference.py](files/research/order-study/standalone/inference.py.md) | python | 265 lines | Paired base-history inference for the slow-walk permutation experiment. |
-| [integrity.py](files/research/order-study/standalone/integrity.py.md) | python | 85 lines | History screening against the archived digest union and the three fits. |
-| [measure.py](files/research/order-study/standalone/measure.py.md) | python | 57 lines | Primary and secondary per-history endpoints, with cross-checks. |
-| [network.py](files/research/order-study/standalone/network.py.md) | python | 134 lines | Read-only inference and calibration checks for the archived slow-walk fits. |
-| [oracle.py](files/research/order-study/standalone/oracle.py.md) | python | 139 lines | Stationary slow-walk cylinder, exact next-symbol oracle, and recency control. |
-| [permutation_score.py](files/research/order-study/standalone/permutation_score.py.md) | python | 88 lines | Score the proposed held-out experiment. This is not a project runner. |
-| [prepare.py](files/research/order-study/standalone/prepare.py.md) | python | 50 lines | Prepare a local precision record using only prior rows, never fresh samples. |
-| [replay_holdout.py](files/research/order-study/standalone/replay_holdout.py.md) | python | 64 lines | Post-run replay aid. Keep next to experiment.py. |
-| [test_independent.py](files/research/order-study/standalone/test_independent.py.md) | python | 132 lines | Synthetic tests for the independent verifier. |
-| [test_inference.py](files/research/order-study/standalone/test_inference.py.md) | python | 162 lines | Artificial score vectors exercise the paired inference contract. |
-| [test_oracle.py](files/research/order-study/standalone/test_oracle.py.md) | python | 129 lines | Synthetic checks against direct cylinder and forward-likelihood calculations. |
-
-## research/order-study/standalone/records/
-
-| File | Kind | Size | Purpose |
-|---|---|---|---|
-| `digests.npz` | npz | 980034 bytes |  |
-| `draw.json` | json | 5 lines |  |
-| `freeze.json` | json | 26 lines |  |
-| `history.json` | json | 44 lines |  |
-| `identity.json` | json | 168 lines |  |
-| `per_group.npz` | npz | 477874 bytes |  |
-| `precision.json` | json | 72 lines |  |
-| `predictions_620611.npz` | npz | 3359932 bytes |  |
-| `predictions_620612.npz` | npz | 3361017 bytes |  |
-| `predictions_620613.npz` | npz | 3361613 bytes |  |
-| `results.json` | json | 489 lines |  |
-| `sample.npz` | npz | 36433 bytes |  |
-
-## research/order-study/weights/
-
-| File | Kind | Size | Purpose |
-|---|---|---|---|
-| `620611.npz` | npz | 3012125 bytes |  |
-| `620612.npz` | npz | 3012877 bytes |  |
-| `620613.npz` | npz | 3012525 bytes |  |
-| `SHA256SUMS.txt` | text | 3 lines |  |
 
 ## src/topo_pilot/
 
@@ -1520,10 +1407,10 @@ The generated index itself (`docs/code_index/`) is not indexed. 1342 tracked fil
 | [pathval.py](files/tools/code_index/pathval.py.md) | python | 157 lines | Best-effort static evaluation of path expressions (used for sys.path and dynamic imports). |
 | [pyinfo.py](files/tools/code_index/pyinfo.py.md) | python | 210 lines | AST extraction for one Python source: docstring, imports, sys.path edits, symbols. |
 | [render_deps.py](files/tools/code_index/render_deps.py.md) | python | 101 lines | DEPENDENCIES.md: package graph, per-file adjacency, entry-point trees, cycles, problems. |
-| [render_lists.py](files/tools/code_index/render_lists.py.md) | python | 143 lines | FILES.md, FUNCTIONS*.md, index.json and README.md. |
+| [render_lists.py](files/tools/code_index/render_lists.py.md) | python | 144 lines | FILES.md, FUNCTIONS*.md, index.json and README.md. |
 | [render_pages.py](files/tools/code_index/render_pages.py.md) | python | 136 lines | Per-code-file pages: docs/code_index/files/<path>.md. |
 | [resolve.py](files/tools/code_index/resolve.py.md) | python | 141 lines | Import resolution against the tracked Python files (heuristics documented in README). |
-| [scan.py](files/tools/code_index/scan.py.md) | python | 115 lines | Tracked-file discovery, file kinds, line counts, hashes and one-line purposes. |
+| [scan.py](files/tools/code_index/scan.py.md) | python | 116 lines | Tracked-file discovery, file kinds, line counts, hashes and one-line purposes. |
 | [shinfo.py](files/tools/code_index/shinfo.py.md) | python | 40 lines | PowerShell / shell scripts: function definitions and invoked repo scripts (regex based). |
 
 ## tools/d1_seam/

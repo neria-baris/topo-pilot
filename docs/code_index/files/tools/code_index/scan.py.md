@@ -2,7 +2,7 @@
 
 - Source: [tools/code_index/scan.py](../../../../../tools/code_index/scan.py)
 - Kind: python
-- Lines: 115
+- Lines: 116
 
 ## Module docstring
 
@@ -61,12 +61,12 @@
 
 ## Classes and functions
 
-- **function `clean`** [L23-27]: `def clean(text)` - Remove mentions of the forbidden paths from free text copied out of sources.
-- **function `list_tracked`** [L30-35]: `def list_tracked(root=REPO)`
-- **function `kind_of`** [L38-47]: `def kind_of(path)`
-- **function `count_lines`** [L50-51]: `def count_lines(data)`
-- **function `first_heading`** [L54-63]: `def first_heading(text)`
-- **function `first_comment`** [L66-82]: `def first_comment(text)`
-- **function `read_file`** [L85-108]: `def read_file(root, path)` - Return a record dict (with transient `data` bytes) for one tracked file.
-- **function `sources_digest`** [L111-115]: `def sources_digest(records)`
+- **function `clean`** [L24-28]: `def clean(text)` - Remove mentions of the forbidden paths from free text copied out of sources.
+- **function `list_tracked`** [L31-36]: `def list_tracked(root=REPO)`
+- **function `kind_of`** [L39-48]: `def kind_of(path)`
+- **function `count_lines`** [L51-52]: `def count_lines(data)`
+- **function `first_heading`** [L55-64]: `def first_heading(text)`
+- **function `first_comment`** [L67-83]: `def first_comment(text)`
+- **function `read_file`** [L86-109]: `def read_file(root, path)` - Return a record dict (with transient `data` bytes) for one tracked file.
+- **function `sources_digest`** [L112-116]: `def sources_digest(records)`
 

@@ -2,7 +2,7 @@
 
 - Source: [tools/code_index/render_lists.py](../../../../../tools/code_index/render_lists.py)
 - Kind: python
-- Lines: 143
+- Lines: 144
 
 ## Module docstring
 
@@ -52,10 +52,10 @@
 
 ## Classes and functions
 
-- **function `size_text`** [L15-16]: `def size_text(rec)`
-- **function `files_md`** [L19-38]: `def files_md(model)`
-- **function `function_rows`** [L41-49]: `def function_rows(model)`
-- **function `functions_md`** [L52-78]: `def functions_md(model)`
-- **function `index_json`** [L81-93]: `def index_json(model, counts)`
-- **function `readme_md`** [L96-143]: `def readme_md(model, counts)`
+- **function `size_text`** [L16-17]: `def size_text(rec)`
+- **function `files_md`** [L20-39]: `def files_md(model)`
+- **function `function_rows`** [L42-50]: `def function_rows(model)`
+- **function `functions_md`** [L53-79]: `def functions_md(model)`
+- **function `index_json`** [L82-94]: `def index_json(model, counts)`
+- **function `readme_md`** [L97-144]: `def readme_md(model, counts)`
 

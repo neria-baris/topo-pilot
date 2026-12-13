@@ -2,7 +2,7 @@
 
 Generated, deterministic index of the tracked code. Do not edit by hand; change `tools/build_code_index.py` (package `tools/code_index/`) instead.
 
-Excluded by project rule (public research summary, for external readers only): `00_READ_ME_FIRST_Research_Summary_So_Far/`, `docs/research_summary/`. These paths are never opened or indexed.
+Excluded by project rule (public research summary and external article package, for external readers only): `00_READ_ME_FIRST_Research_Summary_So_Far/`, `docs/research_summary/`, `research/order-study/`. These paths are never opened or indexed.
 
 ## Regenerate and check
 
@@ -13,7 +13,7 @@ Excluded by project rule (public research summary, for external readers only): `
 
 Input: `git ls-files` minus the excluded prefixes and minus `docs/code_index/` itself. No code is imported or executed (Python is parsed with `ast`). Output is sorted, has no timestamps, uses `/` separators, LF newlines and UTF-8.
 
-Sources digest: `f220ae968157275913c4fecf9185d72780b71d5b99bb5fc148cc47337155cfb5`
+Sources digest: `88384998fa28a41c680fe1fac82fa7273c7eed08b8e6c5f1fce22ebf4ccd4c2b`
 
 ## Layout
 
@@ -35,17 +35,17 @@ Sources digest: `f220ae968157275913c4fecf9185d72780b71d5b99bb5fc148cc47337155cfb
 
 ## Counts at generation time
 
-- files indexed: 1342
-- code files: 874
-- python files: 873
-- classes: 363
-- functions and methods (incl. tests): 12606
-- internal edges (file to file, with kind and line): 4602
-- import statements, internal resolved: 4507
+- files indexed: 1264
+- code files: 843
+- python files: 842
+- classes: 359
+- functions and methods (incl. tests): 12452
+- internal edges (file to file, with kind and line): 4559
+- import statements, internal resolved: 4464
 - import statements, internal ambiguous: 6
 - import statements, internal unresolved: 0
-- import statements, standard library: 3968
-- import statements, external: 1217
+- import statements, standard library: 3853
+- import statements, external: 1173
 - dynamic imports, internal: 77
 - dynamic imports, stdlib/external literal: 2
 - dynamic imports, dynamic expression or unresolved: 56

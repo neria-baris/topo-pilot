@@ -1,0 +1,44 @@
+{
+  "base_orbits": 2048,
+  "invalid_predicate_hits": 0,
+  "labeled_rows": 49152,
+  "local_history_sources": {
+    "stages/S3/HIST_cal_b0.npz": {
+      "n": 3072,
+      "sha256": "2ee2e6a8aba1772167d424ddf4bc280070e41d753567de07186faebfb93ba3e1"
+    },
+    "stages/S3/HIST_lgate_b0.npz": {
+      "n": 4096,
+      "sha256": "9e21259dba0cc700b05b2d945864b39f7c94858db7c281addbce182ffe0de8b5"
+    },
+    "stages/S3/HIST_val_b0.npz": {
+      "n": 3072,
+      "sha256": "240d26f48039a2dc0ed9bd519f9e2cd511e0fe5ffedc0c1233fe05c963a516cc"
+    },
+    "stages/S7/HIST_test_b0.npz": {
+      "n": 3072,
+      "sha256": "9b0088f0cc29aad10209534cfae9f2fa924eacc61f0bdd0d8eb160e1122aa9fd"
+    }
+  },
+  "local_orbit_hits": 0,
+  "local_windows": {
+    "620611/dev/0": 4096,
+    "620611/dev/1": 4096,
+    "620611/train/0": 131072,
+    "620611/train/1": 131072,
+    "620612/dev/0": 4096,
+    "620612/dev/1": 4096,
+    "620612/train/0": 131072,
+    "620612/train/1": 131072,
+    "620613/dev/0": 4096,
+    "620613/dev/1": 4096,
+    "620613/train/0": 131072,
+    "620613/train/1": 131072
+  },
+  "registry_entries": 9674610,
+  "registry_hits": 0,
+  "registry_known_positives_found": 16,
+  "registry_sha256": "78aaad8e06edc9ed7d487e7ae2afb3f1077bbb48eb01dcd4b054ed6944f398a2",
+  "scope": "Canonical SHA256 union K-REG1 F2 plus explicit slow-model train/dev windows and closed S3/S7 cohorts. No claim about unregistered external draws.",
+  "unique_permuted_histories": 24976
+}

@@ -1,0 +1,26 @@
+{
+  "files": {
+    "PLAN.md": "c070b992d0583ba7ec80274eae3ee6f7074cc6fba6630ca9752644c6a06b2732",
+    "experiment.py": "fab23959cf1e4beb23129184a237f04117c1b3f55aa608f01ea71784eb7bf705",
+    "independent.py": "db024109beb7cbf28d2bfedb0ca0ba266d3c4af4fdfa2b3cecf56ed362f09814",
+    "inference.py": "b330098a2ea779475c62eeed9e57df89b2b98326f3d7fc90ad8c3de469a244da",
+    "integrity.py": "ce1d6c5e07e0124b861ba3aa6326713e50b85e08df67405cec3a7d69679d4877",
+    "measure.py": "853cc6f49f0849ef742729b561ae74cb261d2503f54a308d34eaf2b4b94ebcee",
+    "network.py": "e89b7ba2ce18a718234008b68dca61edaa23417f591f86f673ee46bb78d8e54f",
+    "oracle.py": "7df03d7d6c937929180fda97bbe7fb1b3e6fd8419f6e57e806d91357f7c7515d",
+    "permutation_score.py": "b3cb6ac5b63141b04cb78f4d1ddfbb02aeff8efd0713db8703dc083c201f8442",
+    "prepare.py": "82b7b71a219b73e3092788b143213201645ac120fd65fc41296fe38743cf93c3",
+    "test_independent.py": "7c9139d18f9199e9d5d38adaf6dedcff7d0faa6504eb088d03bc08f9fbdfeb71",
+    "test_inference.py": "0473b53e89b0fb81e4747b14dae956a783af6166fd348e8ef7e5a310ace477dd",
+    "test_oracle.py": "818efd270ebb4d9aa1b6ae42abb086d954171e65ff1fe809f0e2e244f536da61"
+  },
+  "frozen_utc": "2026-12-13T05:26:37.218257+00:00",
+  "n": 2048,
+  "preparation": {
+    "identity.json": "d121f7bd1353c2514a9d1d55ddc76c2bd7cb638b4c34296b3ece3fc8e240f763",
+    "precision.json": "a263049e2482bb7c8d300761f5044b1d674f00c02c36579bfbcbceb0816b122d"
+  },
+  "purpose": "Local prospective commitment, before test draw",
+  "seed_label": "topo-pilot|slow-order|holdout|2026-12-13|v1",
+  "tests": 19
+}

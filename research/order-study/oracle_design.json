@@ -1,0 +1,39 @@
+{
+  "scope": "proposed synthetic experiment, exact calculations only",
+  "n_states": 24,
+  "posterior_cases": 216,
+  "arms": {
+    "1": {
+      "mean_conditional_entropy_nats": 3.865752997165228,
+      "joint_classes": 72,
+      "degree": 1.0,
+      "information_nats": 0.005448013742663349
+    },
+    "2": {
+      "mean_conditional_entropy_nats": 3.8657529971652282,
+      "joint_classes": 36,
+      "degree": 2.0,
+      "information_nats": 0.005448013742662905
+    }
+  },
+  "pairs": {
+    "antipode": {
+      "belief_TV": 0.2785109841332555,
+      "entropy_change": 4.440892098500626e-16,
+      "joint_TV_k1": 0.12532994285996496,
+      "joint_TV_k2": 6.418476861114186e-17
+    },
+    "vary_a": {
+      "belief_TV": 0.08861713131512673,
+      "entropy_change": 0.03657081328137801,
+      "joint_TV_k1": 0.039877709091807045,
+      "joint_TV_k2": 4.336808689942018e-17
+    },
+    "vary_b": {
+      "belief_TV": 0.08708118550994047,
+      "entropy_change": 0.039277367226745685,
+      "joint_TV_k1": 5.724587470723463e-17,
+      "joint_TV_k2": 0.03987770909180703
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# The local plan and scoring code have byte-level provenance across platforms.
+* -text whitespace=cr-at-eol
+*.npz binary
+*.pdf binary

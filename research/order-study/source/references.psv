@@ -1,0 +1,30 @@
+1|Gornet, J. & Thomson, M.|2024|Automated construction of cognitive maps with visual predictive coding|Nature Machine Intelligence|https://doi.org/10.1038/s42256-024-00863-1
+2|Gornet, J. A.|2026|Predictive Coding for Cognitive Mapping|Caltech doctoral thesis, chs. 1–2|https://thesis.caltech.edu/18870/
+3|Dedieu, A. et al.|2024|Learning Cognitive Maps from Transformer Representations for Efficient Planning in Partially Observed Environments|ICML|https://proceedings.mlr.press/v235/dedieu24a.html
+4|Park, C. F. et al.|2025|ICLR: In-Context Learning of Representations|ICLR|https://openreview.net/forum?id=pXlmOmlHJZ
+5|Wurgaft, D. et al.|2026|Manifold Steering Reveals the Shared Geometry of Neural Network Representation and Behavior|COLM, Apps. F.3 and H.2|https://proceedings.colm.cc/paper_files/paper/2026/file/93fb5bb46b21cf25bdbce670587d4dd6-Paper-Conference.pdf
+6|Brenner, S., Knösche, T. R. & Scherf, N.|2026|Emergent World Models in Grid Walkers: An Exactly Solvable Case Study|Preprint, arXiv:2603.16689v3, 8 December|https://arxiv.org/abs/2603.16689v3
+7|Jerpelea, A. I.|2026|Planting a Latent Variable in Natural-Looking Text: a More Realistic Test of Belief States in LLMs and Their Link to Concept Geometry|Preprint, arXiv:2608.26887|https://arxiv.org/abs/2608.26887
+8|Shai, A. S. et al.|2024|Transformers Represent Belief State Geometry in their Residual Stream|NeurIPS|https://proceedings.neurips.cc/paper_files/paper/2024/hash/8936fa1691764912d9519e1b5673ea66-Abstract-Conference.html
+9|Piotrowski, M. et al.|2025|Constrained Belief Updates Explain Geometric Structures in Transformer Representations|ICML|https://proceedings.mlr.press/v267/piotrowski25a.html
+10|Karydas, D., Margaritis, D. & Leligou, H. C.|2026|Context Sufficiency in Transformers: Information-Theoretic Limits, Native Functional Dependence, Representational Accessibility, and Predictive Readout|Computers 15(11), 769|https://doi.org/10.3390/computers15110769
+11|Balcells, D. et al.|2026|Large Language Models Develop Belief State Geometry In-Context|Preprint, arXiv:2609.17376v2|https://arxiv.org/abs/2609.17376v2
+12|Littman, M. L., Sutton, R. S. & Singh, S.|2001|Predictive Representations of State|NeurIPS|https://papers.nips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html
+13|Sharan, V. et al.|2018|Prediction with a Short Memory|STOC|https://arxiv.org/abs/1612.02526
+14|de Silva, V., Morozov, D. & Vejdemo-Johansson, M.|2011|Persistent Cohomology and Circular Coordinates|Discrete & Computational Geometry 45, 737–759|https://doi.org/10.1007/s00454-011-9344-x
+15|Gardner, R. J. et al.|2022|Toroidal topology of population activity in grid cells|Nature 602, 123–128|https://doi.org/10.1038/s41586-021-04268-7
+16|Moisescu-Pareja, G. et al.|2026|On the Geometry and Topology of Representations: the Manifolds of Modular Addition|ICLR|https://proceedings.iclr.cc/paper_files/paper/2026/hash/011bc51517c79fe93db32623515d5049-Abstract-Conference.html
+17|Diaconis, P.|1989|A Generalization of Spectral Analysis with Application to Ranked Data|Annals of Statistics 17(3)|https://www2.stat.duke.edu/~scs/Courses/Stat376/Papers/DiaconisSpectralRanked.pdf
+18|Yang, J. F., Sun, F. & Xu, H.|2021|A Component-Position Model, Analysis and Design for Order-of-Addition Experiments|Technometrics 63(2), 212–224|https://doi.org/10.1080/00401706.2020.1764394
+19|Mee, R. W.|2020|Order-of-Addition Modeling|Statistica Sinica 30, 1543–1559|https://www3.stat.sinica.edu.tw/statistica/oldpdf/A30n318.pdf
+20|O’Connor, J. & Andreas, J.|2021|What Context Features Can Transformer Language Models Use?|ACL-IJCNLP, 851–864|https://aclanthology.org/2021.acl-long.70/
+21|Lu, Y. et al.|2022|Fantastically Ordered Prompts and Where to Find Them: Overcoming Few-Shot Prompt Order Sensitivity|ACL, 8086–8098|https://aclanthology.org/2022.acl-long.556/
+22|Nanda, N. et al.|2023|Progress Measures for Grokking via Mechanistic Interpretability|ICLR|https://arxiv.org/abs/2301.05217
+23|Covert, I., Lundberg, S. M. & Lee, S. I.|2020|Understanding Global Feature Contributions With Additive Importance Measures|NeurIPS 33|https://papers.neurips.cc/paper_files/paper/2020/file/c7bf0b7c1a86d5eb3be2c722cf2cf746-Paper.pdf
+24|Barber, D. & Agakov, F. V.|2003|The IM Algorithm: A Variational Approach to Information Maximization|NeurIPS 16|https://proceedings.neurips.cc/paper_files/paper/2003/file/a6ea8471c120fe8cc35a2954c9b9c595-Paper.pdf
+25|Hoeffding, W.|1963|Probability Inequalities for Sums of Bounded Random Variables|Journal of the American Statistical Association 58, 13–30|https://doi.org/10.1080/01621459.1963.10500830
+26|Lepori, M. A. et al.|2026|Language Models Struggle to Use Representations Learned In-Context|ACL|https://aclanthology.org/2026.acl-long.676/
+27|Matsutani, K. et al.|2026|Few-Shot Demonstrations Elicit the Use of In-Context World Representations in LLMs|Preprint, arXiv:2609.24352v2|https://arxiv.org/abs/2609.24352v2
+28|Shi, W. & Cao, Y.|2025|Towards Understanding Transformers in Learning Random Walks|NeurIPS|https://proceedings.neurips.cc/paper_files/paper/2025/hash/5fff164c04811174e1836dc3e66c0aba-Abstract-Conference.html
+29|Vafa, K. et al.|2024|Evaluating the World Model Implicit in a Generative Model|NeurIPS 37|https://papers.nips.cc/paper_files/paper/2024/hash/2f6a6317bada76b26a4f61bb70a7db59-Abstract-Conference.html
+30|Csiszár, I.|1975|I-Divergence Geometry of Probability Distributions and Minimization Problems|Annals of Probability 3(1), 146–158|https://doi.org/10.1214/aop/1176996454

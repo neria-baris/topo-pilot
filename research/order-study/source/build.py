@@ -182,5 +182,5 @@ def make(fn,txt,tag,bibliography=True):
         md.append(f'<p dir="ltr">[{i}] {escape(a)} ({y}). <a href="{u}">{escape(t)}</a>. {escape(j)}.</p>')
     write(fn+'.md',re.sub(r'\|\n\n\|','|\n|','\n\n'.join(md))+'\n')
 
-make('Topo-Pilot-Article-v2-EN',read('article.txt'),'Research paper   /   Revised draft')
+make('Topo-Pilot-Article-v3-EN',read('article.txt'),'Research paper   /   Second revision')
 make('Topo-Pilot-Review-and-Design-EN',read('review.txt'),'Supplement   /   Review and design',False)

@@ -4,7 +4,7 @@ Retrospective calculations for topo-pilot, 12 December 2026. The review is unbli
 
 ## Reading order
 
-1. See the [revised paper](../paper/Topo-Pilot-Article-v2-EN.pdf). Inspect audit_full.csv for the per-model numbers behind its principal comparison. Run `python -B verify_tables.py` for a portable consistency check of the enclosed summaries. This check does not need the project or third-party packages.
+1. See the [revised paper](../paper/Topo-Pilot-Article-v3-EN.pdf). Inspect audit_full.csv for the per-model numbers behind its principal comparison. Run `python -B verify_tables.py` for a portable consistency check of the enclosed summaries. This check does not need the project or third-party packages.
 2. For the original panels, compare check_loop_final.csv with e4_output_check.csv. The former verifies cohomology at the measurement radius. The latter uses rotation- and reflection-invariant angular agreement with sampled hidden x. A post hoc output-only reference knows the physical centers.
 3. For context effects, history_audit.csv contains suffix, weighted and order-insensitive controls and the original paired-response diagnostic. memory_profile.csv uses a different set of rows and the stored internal phase. pairs.txt reconstructs the signed readout and paired responses. Their denominators are different.
 

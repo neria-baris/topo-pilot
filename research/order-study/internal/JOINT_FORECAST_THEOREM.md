@@ -1,6 +1,6 @@
 # Two consecutive observations recover what all single-time forecasts miss
 
-Mathematical note for the Topo-Pilot manuscript, 14 December 2026. Independent proof for the horizontal marginal. The proof below covers the five experimental settings, including the two columns of adjacent pairs used to witness full rank. No empirical outcomes or study decisions change.
+Mathematical note for the Topo-Pilot manuscript, 14 December 2026. Independent proof for the horizontal marginal. The proof covers the five experimental settings. Two ordered pairs per starting symbol give a square submatrix of full rank. No empirical outcomes or study decisions change.
 
 ## Proposition
 

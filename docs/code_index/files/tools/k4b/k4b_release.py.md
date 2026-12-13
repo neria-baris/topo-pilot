@@ -57,6 +57,7 @@
 - [tests/hwsg/test_impl_review.py](../../tests/hwsg/test_impl_review.py.md) (line 19, import)
 - [tests/k4b/test_b_flow.py](../../tests/k4b/test_b_flow.py.md) (line 27, import)
 - [tests/k4b/test_b_rerun.py](../../tests/k4b/test_b_rerun.py.md) (line 25, import)
+- [tools/hwbm/hwbm_meter.py](../hwbm/hwbm_meter.py.md) (line 24, import)
 - [tools/hwsc/hwsc_data.py](../hwsc/hwsc_data.py.md) (line 19, import)
 - [tools/hwsc/hwsc_driver.py](../hwsc/hwsc_driver.py.md) (line 21, import)
 - [tools/hwsc/hwsc_dry.py](../hwsc/hwsc_dry.py.md) (line 29, import)

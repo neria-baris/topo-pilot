@@ -13,7 +13,7 @@ Excluded by project rule (public research summary, for external readers only): `
 
 Input: `git ls-files` minus the excluded prefixes and minus `docs/code_index/` itself. No code is imported or executed (Python is parsed with `ast`). Output is sorted, has no timestamps, uses `/` separators, LF newlines and UTF-8.
 
-Sources digest: `20bbdf31147f45983a214667ffb333cabd9f6a24cd4255ed682df5c830043dcf`
+Sources digest: `58e106499636588981d7014cfd123b6e51fdb6bc2c2e2aa153e609d51b9eb913`
 
 ## Layout
 
@@ -35,18 +35,18 @@ Sources digest: `20bbdf31147f45983a214667ffb333cabd9f6a24cd4255ed682df5c830043dc
 
 ## Counts at generation time
 
-- files indexed: 1182
-- code files: 763
-- python files: 762
-- classes: 334
-- functions and methods (incl. tests): 11411
-- internal edges (file to file, with kind and line): 4192
-- import statements, internal resolved: 4098
+- files indexed: 1264
+- code files: 843
+- python files: 842
+- classes: 359
+- functions and methods (incl. tests): 12452
+- internal edges (file to file, with kind and line): 4559
+- import statements, internal resolved: 4464
 - import statements, internal ambiguous: 6
 - import statements, internal unresolved: 0
-- import statements, standard library: 3534
-- import statements, external: 1055
-- dynamic imports, internal: 76
+- import statements, standard library: 3853
+- import statements, external: 1173
+- dynamic imports, internal: 77
 - dynamic imports, stdlib/external literal: 2
-- dynamic imports, dynamic expression or unresolved: 51
-- import cycles (strongly connected components): 17
+- dynamic imports, dynamic expression or unresolved: 56
+- import cycles (strongly connected components): 19

@@ -2,7 +2,7 @@
 
 Excluded by project rule (public research summary, for external readers only): `00_READ_ME_FIRST_Research_Summary_So_Far/`, `docs/research_summary/`. These paths are never opened or indexed.
 
-The generated index itself (`docs/code_index/`) is not indexed. 1182 tracked files; 763 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 1264 tracked files; 843 code files (linked to their pages).
 
 ## (repo root)
 
@@ -929,6 +929,57 @@ The generated index itself (`docs/code_index/`) is not indexed. 1182 tracked fil
 | [test_x5g1t_usage.py](files/tests/experiment/test_x5g1t_usage.py.md) | python | 400 lines | Independent contract tests for ``topo_pilot.experiment.x5g1t_usage`` (worker self-hold latch). |
 | [test_x5g1t_usage_files.py](files/tests/experiment/test_x5g1t_usage_files.py.md) | python | 251 lines | Independent contract tests for ``topo_pilot.experiment.x5g1t_usage`` (worker self-hold latch). |
 
+## tests/hwbm/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| [conftest.py](files/tests/hwbm/conftest.py.md) | python | 28 lines | tests/hwbm shared fixtures (job 0296, ruling R-0294-1 point 6). |
+| [numcert_common_a.py](files/tests/hwbm/numcert_common_a.py.md) | python | 40 lines | Job 0297 verifier A: shared assertions. eps_used = max(table, run); a statistic whose run-time |
+| [numcert_common_b.py](files/tests/hwbm/numcert_common_b.py.md) | python | 51 lines | Shared helpers of verifier B's NUM-CERT files (jobs 0295, 0298): sys.path, mpmath precision, the |
+| [numcert_ref_a.py](files/tests/hwbm/numcert_ref_a.py.md) | python | 325 lines | Job 0294 verifier A: high-precision (mpmath, 60 digits) references for the NUM-CERT quantities. |
+| [test_a_carrier_probes.py](files/tests/hwbm/test_a_carrier_probes.py.md) | python | 143 lines | Author A (job 0271): carrier algebra, D / D_eta fits, probes (folds, ridge, projections). |
+| [test_a_common.py](files/tests/hwbm/test_a_common.py.md) | python | 48 lines | Author A shared helpers (job 0271): path setup and lazy module import. |
+| [test_a_decide.py](files/tests/hwbm/test_a_decide.py.md) | python | 177 lines | Author A (job 0271): decisions and outcome classifications (D13), per the contract section 13. |
+| [test_a_estimands.py](files/tests/hwbm/test_a_estimands.py.md) | python | 108 lines | Author A (job 0271): losses, increments, the 28-statistic table, theta_from_rows, denominator rule. |
+| [test_a_inference.py](files/tests/hwbm/test_a_inference.py.md) | python | 162 lines | Author A (job 0271): bootstrap indices, simultaneous bounds, VAL report, projected power, rung rule. |
+| [test_a_oracle_math.py](files/tests/hwbm/test_a_oracle_math.py.md) | python | 274 lines | Author A (job 0271): circular moments, max-ent eta, polygon cap, I-projection, harmonics. |
+| [test_a_oracle_tier2.py](files/tests/hwbm/test_a_oracle_tier2.py.md) | python | 43 lines | Author A (job 0271): Tier-2 functionals on a degenerate full-size toy, harmonic/zero-rule properties. |
+| [test_b_endtoend.py](files/tests/hwbm/test_b_endtoend.py.md) | python | 327 lines | Author B: known cases, stage drivers and the synthetic dry run (contract sections 14, 17, 18). |
+| [test_b_lineage.py](files/tests/hwbm/test_b_lineage.py.md) | python | 283 lines | Author B: seeds, lineage, registry adapter, defaults audit (sections 0, 3, 15, 21). |
+| [test_b_ln.py](files/tests/hwbm/test_b_ln.py.md) | python | 163 lines | Author B: LayerNorm closed forms, annihilating head, LN-mediated logits (contract section 8). |
+| [test_b_meter.py](files/tests/hwbm/test_b_meter.py.md) | python | 345 lines | Author B: versioned meter adapter and the seven launcher-level tests (contract section 16). |
+| [test_b_patching.py](files/tests/hwbm/test_b_patching.py.md) | python | 262 lines | Author B: dose states, radial intervention statistics, eligibility, placebo, support (sections 7, 9, 10). |
+| [test_b_sealing.py](files/tests/hwbm/test_b_sealing.py.md) | python | 119 lines | Author B: sealing and release ordering (contract sections 12, 19, 21). |
+| [test_c_followup.py](files/tests/hwbm/test_c_followup.py.md) | python | 234 lines | Job 0274 follow-up tests: CFID (ruling OQ-3), the seam functionals against the verified seam map |
+| [test_d_real_env.py](files/tests/hwbm/test_d_real_env.py.md) | python | 358 lines | Job 0278 tests: the real-root env wiring and the frozen inventory. No protected payload |
+| [test_e_gates.py](files/tests/hwbm/test_e_gates.py.md) | python | 355 lines | Job 0280 tests: the real gate chain, the CF extension certificate, the read-only content-address |
+| [test_f_readonly_adapters.py](files/tests/hwbm/test_f_readonly_adapters.py.md) | python | 144 lines | Job 0280 tests (part 2): the read-only content-address check, the real-gate adapters and the |
+| [test_g_release.py](files/tests/hwbm/test_g_release.py.md) | python | 148 lines | Job 0281 tests: release schema hwbm-release-v1, registry loading from release paths, stage |
+| [test_h_freeze.py](files/tests/hwbm/test_h_freeze.py.md) | python | 156 lines | Job 0283 tests: the execution-freeze writer on a temp store and a temp git repo (no real |
+| [test_i_s0.py](files/tests/hwbm/test_i_s0.py.md) | python | 282 lines | Job 0286 tests: gate S0 (every failure branch), its wiring as the first gate of a real stage, |
+| [test_j_prelaunch.py](files/tests/hwbm/test_j_prelaunch.py.md) | python | 372 lines | Job 0292 tests: the pre-launch findings F-1, F-3 to F-8, F-10, F-11 (job 0291 review). |
+| [test_k_scoped_numerical.py](files/tests/hwbm/test_k_scoped_numerical.py.md) | python | 159 lines | Job 0293 tests: NUM-CERT attempt suffix (OQ-4) and family-scoped numerical failure (OQ-5). |
+| [test_l_runtime_bound.py](files/tests/hwbm/test_l_runtime_bound.py.md) | python | 389 lines | Job 0296 tests: the NUM-CERT run-time a-posteriori bound and the executability limit |
+| [test_m_near_ties.py](files/tests/hwbm/test_m_near_ties.py.md) | python | 283 lines | Jobs 0299/0300 tests: the certified tie band of the fraction statistics (ruling R-0299-1). |
+| [test_n_hwsg_source.py](files/tests/hwbm/test_n_hwsg_source.py.md) | python | 135 lines | Job 0309 F-1: the hwsg-store registry source on a planted store (no real data). |
+| [test_numcert_a_blocks.py](files/tests/hwbm/test_numcert_a_blocks.py.md) | python | 259 lines | Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run) |
+| [test_numcert_a_ln.py](files/tests/hwbm/test_numcert_a_ln.py.md) | python | 121 lines | Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run) |
+| [test_numcert_a_theta.py](files/tests/hwbm/test_numcert_a_theta.py.md) | python | 336 lines | Job 0297 (verifier A): NUM-CERT against 60-digit references, eps_used = max(table, run) |
+| [test_numcert_b.py](files/tests/hwbm/test_numcert_b.py.md) | python | 190 lines | Jobs 0295/0298, verifier B (1/3): the Theta scalars and the intervention functions against exact |
+| [test_numcert_b_oracle.py](files/tests/hwbm/test_numcert_b_oracle.py.md) | python | 221 lines | Jobs 0295/0298, verifier B (2/3): oracle-side components (moments, eta Newton, projections, |
+| [test_numcert_b_ridge_ln.py](files/tests/hwbm/test_numcert_b_ridge_ln.py.md) | python | 142 lines | Jobs 0295/0298, verifier B (3/3): ridge and the LayerNorm closed form against 60-digit refs, |
+| [test_numcert_b_ties.py](files/tests/hwbm/test_numcert_b_ties.py.md) | python | 400 lines | Job 0301, verifier B: the certified tie band (R-0299-1) against 60-digit references. |
+| [test_o_empty_mask.py](files/tests/hwbm/test_o_empty_mask.py.md) | python | 53 lines | Job 0309 F-2: an empty eligible mask is an outcome, not an exception (real functions). |
+| [test_p_registry_extra.py](files/tests/hwbm/test_p_registry_extra.py.md) | python | 52 lines | Job 0309 F-3: the K-REG2 role tables reach the real hwsc_registry_build `extra` loop. |
+| [test_q_e1_fixes.py](files/tests/hwbm/test_q_e1_fixes.py.md) | python | 209 lines | Job 0309 tests: F-6 (LRN record), F-7 (VAL intervention rows in E1), F-8 (O-gate exclusions in |
+| [test_r_real_gates.py](files/tests/hwbm/test_r_real_gates.py.md) | python | 102 lines | Job 0309 tests: F-4 (KR3 wired into the real KC-R) and F-5 (H2 isolation between worlds). |
+| [test_s_kr3.py](files/tests/hwbm/test_s_kr3.py.md) | python | 59 lines | Job 0310 F-10: KR3 is the G_{R\|C} statistic of the design with a decoy carrier (pass/fail). |
+| [test_t_decide_fixes.py](files/tests/hwbm/test_t_decide_fixes.py.md) | python | 51 lines | Job 0311 G-2, G-3, G-8: known cases of the classifier under disabled families. |
+| [test_u_stale_ladder.py](files/tests/hwbm/test_u_stale_ladder.py.md) | python | 38 lines | Job 0311 G-4: e1_suffix is a required E2 release key; E2 refuses a ladder whose N* differs |
+| [test_v_amendment1.py](files/tests/hwbm/test_v_amendment1.py.md) | python | 215 lines | Job 0314: amendment 1 (A1 report-only statistics at the endpoint, A2 RADIUS_SIZE_NOT_SEPARABLE). |
+| [test_w_endpoint_record.py](files/tests/hwbm/test_w_endpoint_record.py.md) | python | 190 lines | Job 0315: H-1 (the endpoint record keeps its numbers), H-2 (E2 honours E1's failures), H-3 |
+| [test_x_export_scope.py](files/tests/hwbm/test_x_export_scope.py.md) | python | 161 lines | Job 0316: J-1 (EXPORT reads only a finished E2), J-2 (worlds attempted), J-3 (H2F isolation), |
+
 ## tests/hws/
 
 | File | Kind | Size | Purpose |
@@ -1382,6 +1433,47 @@ The generated index itself (`docs/code_index/`) is not indexed. 1182 tracked fil
 | [d2a_train.py](files/tools/d2a/d2a_train.py.md) | python | 399 lines | D-2a training: runs, waves, children, resource supervisor, controls and meter binding |
 | [d2a_world.py](files/tools/d2a/d2a_world.py.md) | python | 397 lines | D-2a world, pools, seed map, bins, templates and S0 bindings (D2A-FROZEN-v1 §2, §9.2, §11.3; |
 | [process_tree.py](files/tools/d2a/process_tree.py.md) | python | 88 lines | Windows training process tree: nested Job Object, attached before any child runs. |
+
+## tools/hwbm/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `API_CONTRACT.md` | markdown | 444 lines | HWBM API contract (job 0265) |
+| [hwbm_carrier.py](files/tools/hwbm/hwbm_carrier.py.md) | python | 189 lines | HWBM carrier: the two-dimensional chart-phase carrier, its coordinates, the moment maps D and |
+| [hwbm_config.py](files/tools/hwbm/hwbm_config.py.md) | python | 145 lines | HWBM configuration: constants, margins, seeds, world/model tables, error constructors |
+| [hwbm_decide.py](files/tools/hwbm/hwbm_decide.py.md) | python | 315 lines | HWBM decisions: form preference, the per-model outcome vector, precedence, failure scope, world |
+| [hwbm_dry.py](files/tools/hwbm/hwbm_dry.py.md) | python | 305 lines | HWBM synthetic dry run, scenarios 1-11 (API_CONTRACT.md section 18; design D section 10). |
+| [hwbm_dry_mem.py](files/tools/hwbm/hwbm_dry_mem.py.md) | python | 61 lines | Run one dry HWBM stage in this process and report its peak committed memory (job 0282). |
+| [hwbm_estage.py](files/tools/hwbm/hwbm_estage.py.md) | python | 179 lines | HWBM stage E1 (split out of hwbm_jobs by size; hwbm_jobs re-exports these names): the per-world |
+| [hwbm_estimands.py](files/tools/hwbm/hwbm_estimands.py.md) | python | 205 lines | HWBM estimands: per-row losses and the 28-statistic vector Theta (API_CONTRACT.md section 11; |
+| [hwbm_freeze.py](files/tools/hwbm/hwbm_freeze.py.md) | python | 92 lines | HWBM execution-freeze writer (job 0283; pattern: hwsg_records.freeze_g). |
+| [hwbm_gates.py](files/tools/hwbm/hwbm_gates.py.md) | python | 297 lines | HWBM gate chain (job 0280; design D section 14, gate table lines 141-163, job order line 255). |
+| [hwbm_hwsg_source.py](files/tools/hwbm/hwbm_hwsg_source.py.md) | python | 95 lines | HWBM registry source for hwsg-store (job 0309 ruling F-1). The worlds study wrote no registry |
+| [hwbm_inference.py](files/tools/hwbm/hwbm_inference.py.md) | python | 313 lines | HWBM inference: paired bootstrap, simultaneous bounds, the P1 ladder and sealing |
+| [hwbm_intervention.py](files/tools/hwbm/hwbm_intervention.py.md) | python | 124 lines | HWBM intervention: doses, oracle reference, eligibility, A_rad, entropy agreement, mode |
+| [hwbm_jobs.py](files/tools/hwbm/hwbm_jobs.py.md) | python | 362 lines | HWBM stage drivers and stage records (API_CONTRACT.md section 17; design D sections 8, 9, 14). |
+| [hwbm_kcr.py](files/tools/hwbm/hwbm_kcr.py.md) | python | 80 lines | HWBM real-activation known cases KR1-KR3 (moved verbatim out of hwbm_known to keep every |
+| [hwbm_known.py](files/tools/hwbm/hwbm_known.py.md) | python | 379 lines | HWBM known cases: deterministic synthetic fixtures KS1-KS10, KI1-KI6, KP1 and the real-activation |
+| [hwbm_ln.py](files/tools/hwbm/hwbm_ln.py.md) | python | 67 lines | HWBM LayerNorm closed form of the final stage and the carrier-annihilating head |
+| [hwbm_meter.py](files/tools/hwbm/hwbm_meter.py.md) | python | 224 lines | HWBM meter adapter (versioned, RC-10; API_CONTRACT.md section 16; design D section 14). |
+| [hwbm_numblocks.py](files/tools/hwbm/hwbm_numblocks.py.md) | python | 95 lines | HWBM building-block a-posteriori bounds (split out of hwbm_numbound for the 400-line rule): |
+| [hwbm_numbound.py](files/tools/hwbm/hwbm_numbound.py.md) | python | 332 lines | HWBM run-time a-posteriori rounding-error bounds (ruling R-0294-1; design D 7.1 l.119, 8, 8.1). |
+| [hwbm_numcert.py](files/tools/hwbm/hwbm_numcert.py.md) | python | 115 lines | HWBM NUM-CERT (design D section 8 gate table, section 14): the numerical error bound epsilon_j of |
+| [hwbm_numties.py](files/tools/hwbm/hwbm_numties.py.md) | python | 157 lines | HWBM certified tie band of the discrete comparisons (ruling R-0299-1, job 0300). |
+| [hwbm_oracle.py](files/tools/hwbm/hwbm_oracle.py.md) | python | 321 lines | HWBM oracle quantities: cell marginal, Fourier moments, max-ent eta, I-projection, polygon cap, |
+| [hwbm_placebo.py](files/tools/hwbm/hwbm_placebo.py.md) | python | 58 lines | HWBM placebo planes: rank-two frames orthogonal to the carrier and the matched-length arms |
+| [hwbm_probes.py](files/tools/hwbm/hwbm_probes.py.md) | python | 173 lines | HWBM probes: contiguous CAL folds, ridge with CV over the registered grid, projections of the |
+| [hwbm_readonly.py](files/tools/hwbm/hwbm_readonly.py.md) | python | 55 lines | Read-only content-address check of the parent worlds (job 0280, ruling 0278 (2)). |
+| [hwbm_real.py](files/tools/hwbm/hwbm_real.py.md) | python | 352 lines | HWBM real-root env (job 0278; design D sections 2, 8, 12; API_CONTRACT.md section 17). |
+| [hwbm_real_gates.py](files/tools/hwbm/hwbm_real_gates.py.md) | python | 150 lines | Real-root adapters of the HWBM gate chain (job 0280): bind the pure gate functions of hwbm_gates |
+| [hwbm_records.py](files/tools/hwbm/hwbm_records.py.md) | python | 65 lines | HWBM stage records: the stage context, atomic JSON, hashes, stage directory and the gate log |
+| [hwbm_registry.py](files/tools/hwbm/hwbm_registry.py.md) | python | 332 lines | HWBM registry adapter: own-draw projection, the frozen folder inventory, the sources override |
+| [hwbm_release.py](files/tools/hwbm/hwbm_release.py.md) | python | 130 lines | HWBM release schema hwbm-release-v1 and registry loading from release paths (job 0281). |
+| [hwbm_reportonly.py](files/tools/hwbm/hwbm_reportonly.py.md) | python | 109 lines | HWBM report-only statistics per model at the endpoint (design amendment 1 A1; design D 6). |
+| [hwbm_s0.py](files/tools/hwbm/hwbm_s0.py.md) | python | 174 lines | HWBM gate S0, dispatch BINDING (job 0286; design HWBM-DESIGN-v1 section 8, line 135). |
+| [hwbm_stage_o.py](files/tools/hwbm/hwbm_stage_o.py.md) | python | 99 lines | HWBM stage O driver (split out of hwbm_jobs to keep every module within 400 lines). |
+| [hwbm_support.py](files/tools/hwbm/hwbm_support.py.md) | python | 124 lines | HWBM support screen: N2 references per arm, the exact-fraction cap and the per-arm gate |
+| `registry_inventory.json` | json | 407 lines |  |
 
 ## tools/hws/
 

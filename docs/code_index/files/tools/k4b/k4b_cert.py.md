@@ -63,6 +63,7 @@
 - [tests/k4b/test_a_ranks_ladder.py](../../tests/k4b/test_a_ranks_ladder.py.md) (line 26, import)
 - [tests/k4b/test_a_transport_bound.py](../../tests/k4b/test_a_transport_bound.py.md) (line 27, import)
 - [tests/k4b/test_a_width_b4.py](../../tests/k4b/test_a_width_b4.py.md) (line 28, import)
+- [tools/hwbm/hwbm_gates.py](../hwbm/hwbm_gates.py.md) (line 224, import)
 - [tools/hwsb/hwsb_stages.py](../hwsb/hwsb_stages.py.md) (line 21, import)
 - [tools/hwsc/hwsc_dry.py](../hwsc/hwsc_dry.py.md) (line 181, import)
 - [tools/hwsc/hwsc_gates.py](../hwsc/hwsc_gates.py.md) (line 18, import)

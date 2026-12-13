@@ -72,6 +72,8 @@
 - [tests/hwsg/test_b_binding.py](../../tests/hwsg/test_b_binding.py.md) (line 111, dynamic)
 - [tests/hwsg/test_b_binding.py](../../tests/hwsg/test_b_binding.py.md) (line 124, dynamic)
 - [tests/hwsg/test_b_binding.py](../../tests/hwsg/test_b_binding.py.md) (line 141, dynamic)
+- [tools/hwbm/hwbm_real.py](../hwbm/hwbm_real.py.md) (line 30, import)
+- [tools/hwbm/hwbm_registry.py](../hwbm/hwbm_registry.py.md) (line 22, import)
 - [tools/hwsc/hwsc_bind.py](hwsc_bind.py.md) (line 7, import)
 - [tools/hwsc/hwsc_data.py](hwsc_data.py.md) (line 7, import)
 - [tools/hwsc/hwsc_driver.py](hwsc_driver.py.md) (line 7, import)

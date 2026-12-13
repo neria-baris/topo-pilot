@@ -64,6 +64,8 @@
 - [tests/hwsc/test_r_0178_dry_store_rule.py](../../tests/hwsc/test_r_0178_dry_store_rule.py.md) (line 17, import)
 - [tests/hwsd/test_b_registry_build.py](../../tests/hwsd/test_b_registry_build.py.md) (line 18, import)
 - [tests/hwsg/test_impl_review.py](../../tests/hwsg/test_impl_review.py.md) (line 18, import)
+- [tools/hwbm/hwbm_hwsg_source.py](../hwbm/hwbm_hwsg_source.py.md) (line 17, import)
+- [tools/hwbm/hwbm_registry.py](../hwbm/hwbm_registry.py.md) (line 24, import)
 - [tools/hwsc/hwsc_driver.py](hwsc_driver.py.md) (line 18, import)
 - [tools/hwsc/hwsc_dry.py](hwsc_dry.py.md) (line 26, import)
 - [tools/hwsc/hwsc_dry2.py](hwsc_dry2.py.md) (line 18, import)

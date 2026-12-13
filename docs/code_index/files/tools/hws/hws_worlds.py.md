@@ -67,6 +67,7 @@
 - [tests/hwsb/test_b_process.py](../../tests/hwsb/test_b_process.py.md) (line 24, import)
 - [tests/hwsb/test_b_streams.py](../../tests/hwsb/test_b_streams.py.md) (line 20, import)
 - [tests/hwsc/test_b_records.py](../../tests/hwsc/test_b_records.py.md) (line 34, import)
+- [tools/hwbm/hwbm_dry.py](../hwbm/hwbm_dry.py.md) (line 25, import)
 - [tools/hws/hws_driver.py](hws_driver.py.md) (line 16, import)
 - [tools/hws/hws_dry.py](hws_dry.py.md) (line 13, import)
 - [tools/hws/hws_exact.py](hws_exact.py.md) (line 19, import)

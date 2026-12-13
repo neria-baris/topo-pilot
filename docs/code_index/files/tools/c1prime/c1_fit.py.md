@@ -63,6 +63,8 @@
 - [tools/c2_readout/c2_model.py](../c2_readout/c2_model.py.md) (line 17, import)
 - [tools/c2_readout/c2_stage_pre.py](../c2_readout/c2_stage_pre.py.md) (line 17, import)
 - [tools/c2_readout/c2_stats.py](../c2_readout/c2_stats.py.md) (line 23, import)
+- [tools/hwbm/hwbm_carrier.py](../hwbm/hwbm_carrier.py.md) (line 16, import)
+- [tools/hwbm/hwbm_placebo.py](../hwbm/hwbm_placebo.py.md) (line 10, import)
 
 ## Top-level constants
 

@@ -69,6 +69,8 @@
 - [tools/c2_readout/c2_model.py](../c2_readout/c2_model.py.md) (line 19, import)
 - [tools/c2_readout/c2_oracle.py](../c2_readout/c2_oracle.py.md) (line 20, import)
 - [tools/c2_readout/c2_stage_pre.py](../c2_readout/c2_stage_pre.py.md) (line 18, import)
+- [tools/hwbm/hwbm_gates.py](../hwbm/hwbm_gates.py.md) (line 181, import)
+- [tools/hwbm/hwbm_oracle.py](../hwbm/hwbm_oracle.py.md) (line 24, import)
 - [tools/hwsu/hwsu_oracle.py](../hwsu/hwsu_oracle.py.md) (line 9, import)
 - [tools/hwsu/u2/hwsu_dry2b.py](../hwsu/u2/hwsu_dry2b.py.md) (line 23, import)
 - [tools/hwsu/u2/hwsu_e2.py](../hwsu/u2/hwsu_e2.py.md) (line 23, import)

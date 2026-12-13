@@ -49,6 +49,7 @@
 ## Imported by
 
 - [tests/c1prime/test_a_release_meter.py](../../tests/c1prime/test_a_release_meter.py.md) (line 36, import)
+- [tests/hwbm/test_b_meter.py](../../tests/hwbm/test_b_meter.py.md) (line 24, import)
 - [tests/hws/test_b_records.py](../../tests/hws/test_b_records.py.md) (line 34, import)
 - [tests/hwsb/test_b_meter_law.py](../../tests/hwsb/test_b_meter_law.py.md) (line 26, import)
 - [tests/hwsc/test_b_guard_meter.py](../../tests/hwsc/test_b_guard_meter.py.md) (line 30, import)

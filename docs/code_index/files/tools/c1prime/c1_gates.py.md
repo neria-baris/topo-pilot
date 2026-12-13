@@ -49,6 +49,7 @@
 - [tools/c1prime/c1_driver_late.py](c1_driver_late.py.md) (line 17, import)
 - [tools/c2_readout/c2_code.py](../c2_readout/c2_code.py.md) (line 18, import)
 - [tools/c2_readout/c2_stage_base.py](../c2_readout/c2_stage_base.py.md) (line 17, import)
+- [tools/hwbm/hwbm_support.py](../hwbm/hwbm_support.py.md) (line 15, import)
 
 ## Top-level constants
 

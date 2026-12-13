@@ -45,6 +45,7 @@
 ## Imported by
 
 - [tests/circle_history/test_builder_v24_runtime.py](../../tests/circle_history/test_builder_v24_runtime.py.md) (line 25, import)
+- [tests/hwbm/test_b_meter.py](../../tests/hwbm/test_b_meter.py.md) (line 267, import)
 - [tests/hws/test_b_records.py](../../tests/hws/test_b_records.py.md) (line 37, import)
 - [tests/hwsb/test_b_meter_law.py](../../tests/hwsb/test_b_meter_law.py.md) (line 29, import)
 - [tests/hwsd/test_b_records_meter.py](../../tests/hwsd/test_b_records_meter.py.md) (line 28, import)
@@ -54,6 +55,7 @@
 - [tests/k4b/test_b_rerun.py](../../tests/k4b/test_b_rerun.py.md) (line 26, import)
 - [tools/c1prime/c1_driver.py](../c1prime/c1_driver.py.md) (line 20, import)
 - [tools/c1prime/c1_meter_bind.py](../c1prime/c1_meter_bind.py.md) (line 29, import)
+- [tools/hwbm/hwbm_meter.py](../hwbm/hwbm_meter.py.md) (line 26, import)
 - [tools/hws/hws_meter_bind.py](../hws/hws_meter_bind.py.md) (line 17, import)
 - [tools/hwsb/hwsb_meter_bind.py](../hwsb/hwsb_meter_bind.py.md) (line 18, import)
 - [tools/hwsc/hwsc_meter_bind.py](../hwsc/hwsc_meter_bind.py.md) (line 19, import)

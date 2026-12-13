@@ -82,6 +82,8 @@
 - [tools/c2_readout/c2_data.py](../../../tools/c2_readout/c2_data.py.md) (line 28, import)
 - [tools/d2a/d2a_train.py](../../../tools/d2a/d2a_train.py.md) (line 269, import)
 - [tools/d2a/d2a_world.py](../../../tools/d2a/d2a_world.py.md) (line 19, import)
+- [tools/hwbm/hwbm_dry.py](../../../tools/hwbm/hwbm_dry.py.md) (line 30, import)
+- [tools/hwbm/hwbm_registry.py](../../../tools/hwbm/hwbm_registry.py.md) (line 31, import)
 - [tools/hwsb/hwsb_data.py](../../../tools/hwsb/hwsb_data.py.md) (line 31, import)
 - [tools/hwsb/hwsb_dry.py](../../../tools/hwsb/hwsb_dry.py.md) (line 43, import)
 - [tools/hwsb/hwsb_dry2.py](../../../tools/hwsb/hwsb_dry2.py.md) (line 33, import)

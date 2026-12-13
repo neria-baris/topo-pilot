@@ -1,0 +1,43 @@
+HWSU, w*: 4096 test pairs, 8192 distinct histories
+theta = sum(A) / sum(G), a signed oracle-aligned response, not accuracy.
+Only k >= 4 was fixed in advance. Longer suffixes are nested post hoc subsets.
+The suffix distribution in these subsets is biased toward more frequent matches.
+condition            N   mean(G)  model     A>0     theta      min(A)
+last 4 match       4096  0.067737  620301   4066  0.933565  -0.0131251
+last 4 match       4096  0.067737  620302   4069  0.882921  -0.0158282
+last 4 match       4096  0.067737  620303   4069  0.922997  -0.0118696
+last 5 match        366  0.025896  620301    360  0.989612  -0.00930424
+last 5 match        366  0.025896  620302    360  0.915127   -0.011095
+last 5 match        366  0.025896  620303    362  0.993266  -0.0118696
+last 6 match         39  0.015139  620301     39  0.998350  2.42651e-05
+last 6 match         39  0.015139  620302     39  0.883613  0.000145412
+last 6 match         39  0.015139  620303     39  1.030798  0.000296277
+last 7 match          1  0.004680  620301      1  1.503310  0.00703509
+last 7 match          1  0.004680  620302      1  1.632999  0.00764199
+last 7 match          1  0.004680  620303      1  0.677031  0.00316832
+  Zero-based row 413, final eight tokens: [24 18 12 18 18 18 25 32] and [12 18 12 18 18 18 25 32]
+last 8 match          0
+below G p99        4055  0.059319  620301   4025  0.965920  -0.0131251
+below G p99        4055  0.059319  620302   4028  0.913422  -0.0158282
+below G p99        4055  0.059319  620303   4028  0.952462  -0.0118696
+A nonzero A rules out a suffix-only prediction on that pair.
+These checks cannot identify the readout direction or a typical memory length.
+
+C2 and C2ND, w0: signed ratios of sums on separate samples.
+K1/K2 use one/two harmonics. Euclidean changes the projector.
+family           model   registered      K1       K2    Euclidean
+C2 code          1729     0.850632 0.937952 0.843742 0.906895
+C2 code          2718     0.853898 0.940871 0.850315 0.923082
+C2 code          3141     0.855729 0.943334 0.842279 0.927496
+C2ND complement  1729     0.148578 0.061308 0.155718 0.092816
+C2ND complement  2718     0.145692 0.058609 0.149537 0.078413
+C2ND complement  3141     0.144402 0.057639 0.158502 0.073608
+C2ND decoy       1729     0.028419
+C2ND decoy       2718     0.026453
+C2ND decoy       3141     0.020181
+These C2 shifts alter the penultimate observation and do not test a fixed suffix of four.
+
+Oracle feasibility only: signed share=0.569471 over 8192 pairs.
+A_S > G: 1649 pairs. A_S < 0: 947 pairs.
+These pairwise comparisons do not imply that the aggregate lies outside [0,1].
+Z010 at N=32768: MDE upper=0.002005021, target=0.001938046. Share outcome: SHARE_DROPPED.

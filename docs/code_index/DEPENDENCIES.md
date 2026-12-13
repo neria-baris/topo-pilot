@@ -38,6 +38,99 @@ Edge counts are file-to-file edges between different subpackages.
 ### `reports/he_summary/extract_data.py`
 - -> src/topo_pilot/contracts/__init__.py, src/topo_pilot/experiment/report_e2.py, src/topo_pilot/experiment/report_e3.py
 - <- none
+### `research/order-study/audit/check_loop.py`
+- -> research/order-study/audit/e4_output_check.py
+- <- research/order-study/same_cohort.py
+### `research/order-study/audit/e4_output_check.py`
+- -> none
+- <- research/order-study/audit/check_loop.py, research/order-study/same_cohort.py
+### `research/order-study/audit/history_audit.py`
+- -> none
+- <- research/order-study/audit/memory_profile.py
+### `research/order-study/audit/memory_profile.py`
+- -> research/order-study/audit/history_audit.py
+- <- none
+### `research/order-study/audit/output_baseline.py`
+- -> none
+- <- none
+### `research/order-study/audit/pairs.py`
+- -> none
+- <- none
+### `research/order-study/audit/verify_tables.py`
+- -> none
+- <- none
+### `research/order-study/checkpoints.py`
+- -> research/order-study/standalone/network.py, research/order-study/standalone/oracle.py
+- <- research/order-study/geometry.py, research/order-study/same_cohort.py
+### `research/order-study/geometry.py`
+- -> research/order-study/checkpoints.py
+- <- none
+### `research/order-study/ipf_check.py`
+- -> research/order-study/standalone/oracle.py
+- <- research/order-study/matched.py, research/order-study/test_review.py
+### `research/order-study/matched.py`
+- -> research/order-study/ipf_check.py, research/order-study/standalone/oracle.py, research/order-study/standalone/permutation_score.py
+- <- research/order-study/test_review.py
+### `research/order-study/oracle_design.py`
+- -> none
+- <- research/order-study/test_review.py
+### `research/order-study/same_cohort.py`
+- -> research/order-study/audit/check_loop.py, research/order-study/audit/e4_output_check.py, research/order-study/checkpoints.py
+- <- none
+### `research/order-study/source/build.py`
+- -> none
+- <- none
+### `research/order-study/standalone/ablation_scale.py`
+- -> research/order-study/standalone/oracle.py, research/order-study/standalone/permutation_score.py
+- <- none
+### `research/order-study/standalone/diagnostics.py`
+- -> research/order-study/standalone/oracle.py, research/order-study/standalone/permutation_score.py
+- <- none
+### `research/order-study/standalone/experiment.py`
+- -> research/order-study/standalone/inference.py, research/order-study/standalone/integrity.py, research/order-study/standalone/measure.py, research/order-study/standalone/network.py, research/order-study/standalone/oracle.py, research/order-study/standalone/prepare.py
+- <- research/order-study/standalone/replay_holdout.py
+### `research/order-study/standalone/independent.py`
+- -> none
+- <- research/order-study/standalone/measure.py, research/order-study/standalone/test_independent.py
+### `research/order-study/standalone/inference.py`
+- -> none
+- <- research/order-study/standalone/experiment.py, research/order-study/standalone/prepare.py, research/order-study/standalone/test_inference.py
+### `research/order-study/standalone/integrity.py`
+- -> research/order-study/standalone/network.py, research/order-study/standalone/oracle.py
+- <- research/order-study/standalone/experiment.py
+### `research/order-study/standalone/measure.py`
+- -> research/order-study/standalone/independent.py, research/order-study/standalone/oracle.py, research/order-study/standalone/permutation_score.py
+- <- research/order-study/standalone/experiment.py, research/order-study/standalone/prepare.py
+### `research/order-study/standalone/network.py`
+- -> research/order-study/standalone/oracle.py
+- <- research/order-study/checkpoints.py, research/order-study/standalone/experiment.py, research/order-study/standalone/integrity.py, research/order-study/standalone/prepare.py, research/order-study/standalone/replay_holdout.py
+### `research/order-study/standalone/oracle.py`
+- -> none
+- <- research/order-study/checkpoints.py, research/order-study/ipf_check.py, research/order-study/matched.py, research/order-study/standalone/ablation_scale.py, research/order-study/standalone/diagnostics.py, research/order-study/standalone/experiment.py, research/order-study/standalone/integrity.py, research/order-study/standalone/measure.py, research/order-study/standalone/network.py, research/order-study/standalone/prepare.py, research/order-study/standalone/replay_holdout.py, research/order-study/standalone/test_oracle.py
+### `research/order-study/standalone/permutation_score.py`
+- -> none
+- <- research/order-study/matched.py, research/order-study/standalone/ablation_scale.py, research/order-study/standalone/diagnostics.py, research/order-study/standalone/measure.py
+### `research/order-study/standalone/prepare.py`
+- -> research/order-study/standalone/inference.py, research/order-study/standalone/measure.py, research/order-study/standalone/network.py, research/order-study/standalone/oracle.py
+- <- research/order-study/standalone/experiment.py
+### `research/order-study/standalone/replay_holdout.py`
+- -> research/order-study/standalone/experiment.py, research/order-study/standalone/network.py, research/order-study/standalone/oracle.py
+- <- none
+### `research/order-study/standalone/test_independent.py`
+- -> research/order-study/standalone/independent.py
+- <- none
+### `research/order-study/standalone/test_inference.py`
+- -> research/order-study/standalone/inference.py
+- <- none
+### `research/order-study/standalone/test_oracle.py`
+- -> research/order-study/standalone/oracle.py
+- <- none
+### `research/order-study/test_review.py`
+- -> research/order-study/ipf_check.py, research/order-study/matched.py, research/order-study/oracle_design.py
+- <- none
+### `research/order-study/verify.py`
+- -> none
+- <- none
 ### `src/topo_pilot/__init__.py`
 - -> none
 - <- src/topo_pilot/experiment/x4f_run.py, src/topo_pilot/experiment/x5g1_main.py, src/topo_pilot/experiment/x5g1_scorebench.py, src/topo_pilot/experiment/x5g1_verify.py, tools/x4_circle_history/live_context.py, tools/x4_oracle_profile/inputs.py, tools/x6zc/x6zc_guard.py
@@ -2619,6 +2712,100 @@ reports/he_summary/extract_data.py
             src/topo_pilot/contracts/__init__.py (see above)
             src/topo_pilot/experiment/report.py (see above)
             src/topo_pilot/experiment/report_e2.py (see above)
+```
+
+### other: research/order-study
+
+```text
+research/order-study/checkpoints.py
+    research/order-study/standalone/network.py
+        research/order-study/standalone/oracle.py
+    research/order-study/standalone/oracle.py (see above)
+research/order-study/geometry.py
+    research/order-study/checkpoints.py (see above)
+research/order-study/ipf_check.py
+    research/order-study/standalone/oracle.py (see above)
+research/order-study/matched.py
+    research/order-study/ipf_check.py (see above)
+    research/order-study/standalone/oracle.py (see above)
+    research/order-study/standalone/permutation_score.py
+research/order-study/oracle_design.py
+research/order-study/same_cohort.py
+    research/order-study/audit/check_loop.py
+        research/order-study/audit/e4_output_check.py
+    research/order-study/audit/e4_output_check.py (see above)
+    research/order-study/checkpoints.py (see above)
+research/order-study/test_review.py
+    research/order-study/ipf_check.py (see above)
+    research/order-study/matched.py (see above)
+    research/order-study/oracle_design.py (see above)
+research/order-study/verify.py
+```
+
+### other: research/order-study/audit
+
+```text
+research/order-study/audit/check_loop.py
+    research/order-study/audit/e4_output_check.py
+research/order-study/audit/e4_output_check.py (see above)
+research/order-study/audit/history_audit.py
+research/order-study/audit/memory_profile.py
+    research/order-study/audit/history_audit.py (see above)
+research/order-study/audit/output_baseline.py
+research/order-study/audit/pairs.py
+research/order-study/audit/verify_tables.py
+```
+
+### other: research/order-study/source
+
+```text
+research/order-study/source/build.py
+```
+
+### other: research/order-study/standalone
+
+```text
+research/order-study/standalone/ablation_scale.py
+    research/order-study/standalone/oracle.py
+    research/order-study/standalone/permutation_score.py
+research/order-study/standalone/diagnostics.py
+    research/order-study/standalone/oracle.py (see above)
+    research/order-study/standalone/permutation_score.py (see above)
+research/order-study/standalone/experiment.py
+    research/order-study/standalone/inference.py
+    research/order-study/standalone/integrity.py
+        research/order-study/standalone/network.py
+            research/order-study/standalone/oracle.py (see above)
+        research/order-study/standalone/oracle.py (see above)
+    research/order-study/standalone/measure.py
+        research/order-study/standalone/independent.py
+        research/order-study/standalone/oracle.py (see above)
+        research/order-study/standalone/permutation_score.py (see above)
+    research/order-study/standalone/network.py (see above)
+    research/order-study/standalone/oracle.py (see above)
+    research/order-study/standalone/prepare.py
+        research/order-study/standalone/inference.py (see above)
+        research/order-study/standalone/measure.py (see above)
+        research/order-study/standalone/network.py (see above)
+        research/order-study/standalone/oracle.py (see above)
+research/order-study/standalone/independent.py (see above)
+research/order-study/standalone/inference.py (see above)
+research/order-study/standalone/integrity.py (see above)
+research/order-study/standalone/measure.py (see above)
+research/order-study/standalone/network.py (see above)
+research/order-study/standalone/oracle.py (see above)
+research/order-study/standalone/permutation_score.py (see above)
+research/order-study/standalone/prepare.py (see above)
+research/order-study/standalone/replay_holdout.py
+    research/order-study/standalone/experiment.py (see above)
+    research/order-study/standalone/network.py (see above)
+    research/order-study/standalone/oracle.py (see above)
+research/order-study/standalone/test_independent.py
+    research/order-study/standalone/independent.py (see above)
+research/order-study/standalone/test_inference.py
+    research/order-study/standalone/inference.py (see above)
+research/order-study/standalone/test_oracle.py
+    research/order-study/standalone/oracle.py (see above)
 ```
 
 ### tests/activations

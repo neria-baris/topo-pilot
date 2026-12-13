@@ -1,6 +1,6 @@
 # topo-pilot: topology of a latent world in transformer representations
 
-> **Research update, 13 December 2026** · [Paper in English](research/order-study/paper/Topo-Pilot-Article-v2-EN.pdf) · [Read on GitHub](research/order-study/paper/Topo-Pilot-Article-v2-EN.md) · [Reviews and follow-up design](research/order-study/paper/Topo-Pilot-Review-and-Design-EN.pdf)
+> **Research update, 14 December 2026** · [Paper in English, version 4.1](research/order-study/paper/Topo-Pilot-Article-v4.1-EN.pdf) · [Read on GitHub](research/order-study/paper/Topo-Pilot-Article-v4.1-EN.md) · [Reviews and follow-up design](research/order-study/paper/Topo-Pilot-Review-and-Design-EN.pdf)
 >
 > [Data, weights and offline replay](research/order-study/) · [Proposed experiment](research/order-study/NEXT_EXPERIMENT.md)
 >

@@ -75,6 +75,7 @@ def main():
     run("bridge/bridge_verify.py", "bridge/fresh")
     run("internal/check_tables.py")
     run("internal/theory_checks.py")
+    run("internal/identification_checks.py")
     if args.full:
         run("checkpoints.py")
         check_json("geometry", 2e-5)

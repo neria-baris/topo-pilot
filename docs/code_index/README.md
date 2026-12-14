@@ -13,7 +13,7 @@ Excluded by project rule (public research summary and external article package, 
 
 Input: `git ls-files` minus the excluded prefixes and minus `docs/code_index/` itself. No code is imported or executed (Python is parsed with `ast`). Output is sorted, has no timestamps, uses `/` separators, LF newlines and UTF-8.
 
-Sources digest: `18cd97e0a751ceec73e559af728be7fc320c0bcbe45ab8a5a2e1a2b94b004aa2`
+Sources digest: `2fc26538447d6a73505dde6a7144412c7e2b1b6ec69684d8b7b81cc1b7e0dfb2`
 
 ## Layout
 
@@ -35,7 +35,7 @@ Sources digest: `18cd97e0a751ceec73e559af728be7fc320c0bcbe45ab8a5a2e1a2b94b004aa
 
 ## Counts at generation time
 
-- files indexed: 1302
+- files indexed: 1227
 - code files: 841
 - python files: 840
 - classes: 358

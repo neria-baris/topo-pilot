@@ -27489,9 +27489,9 @@
   },
   "CLAUDE.md": {
    "kind": "markdown",
-   "lines": 52,
+   "lines": 54,
    "purpose": "Claude project instructions",
-   "sha256": "c2ef8f2b4af2691a3b478bf5623bb6982a351e2fd122bb7f26d11e01b0638277"
+   "sha256": "515379eebf00b743e515af42442688486b233786cf7ade91525e998cf5253de9"
   },
   "LICENSE": {
    "kind": "other",
@@ -27537,9 +27537,9 @@
   },
   "README.md": {
    "kind": "markdown",
-   "lines": 258,
+   "lines": 255,
    "purpose": "topo-pilot: topology of a latent world in transformer representations",
-   "sha256": "228d40e6d46d4e5bbc89edbe648c4d4abb1f55e65c5835eeb797b299316d831f"
+   "sha256": "1010f768dc3f5bb2b5e6a336d5e522bb52383f0e47f0ddd68ba3f89b22fba7e0"
   },
   "README_HE.md": {
    "kind": "markdown",
@@ -338938,5 +338938,5 @@
    ]
   }
  },
- "sources_digest": "1f931f896fdab209f0c77888f8276e66ea613db3841eb3bf73aea44806a42cef"
+ "sources_digest": "1a9e6f324c18399f89847635d785e01ac4f495d94b6dc223d71ad3ebf4560b2d"
 }

@@ -32,6 +32,8 @@ The owner approved this rule on 2026-10-20. Two locations hold the public summar
 - `00_READ_ME_FIRST_Research_Summary_So_Far/`, the PDF;
 - `docs/research_summary/`, its LaTeX sources and figures.
 
+The owner had both locations removed from the repository on 2026-12-14. The rule still covers any copy of them, in the git history or on disk.
+
 A third location holds an article for external readers with its replay package (added 2026-12-13 on the owner's instruction; it reports study results, so the same rule applies to it):
 - `research/order-study/`, the article sources, papers, replay code and records.
 

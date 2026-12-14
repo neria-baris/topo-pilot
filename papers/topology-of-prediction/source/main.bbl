@@ -1,0 +1,130 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adamaszek(2013)]{adamaszek13}
+Adamaszek, M.
+\newblock Clique complexes and graph powers.
+\newblock \emph{Israel J. Math.}, 196:\penalty0 295--319, 2013.
+\newblock \doi{10.1007/s11856-012-0166-1}.
+
+\bibitem[Adamaszek \& Adams(2017)Adamaszek and Adams]{adamaszek17}
+Adamaszek, M. and Adams, H.
+\newblock The {Vietoris--Rips} complexes of a circle.
+\newblock \emph{Pacific J. Math.}, 290\penalty0 (1):\penalty0 1--40, 2017.
+\newblock \doi{10.2140/pjm.2017.290.1}.
+
+\bibitem[Bauer et~al.(2025)Bauer, Hien, Junge, and Mischaikow]{bauer25}
+Bauer, U., Hien, D., Junge, O., and Mischaikow, K.
+\newblock Cycling signatures: Identifying cycling motions in time series using
+  algebraic topology.
+\newblock \emph{J. Comput. Dyn.}, 12\penalty0 (4):\penalty0 554--595, 2025.
+\newblock \doi{10.3934/jcd.2025007}.
+
+\bibitem[Brenner et~al.(2026)Brenner, Kn{\"o}sche, and Scherf]{brenner26}
+Brenner, S., Kn{\"o}sche, T.~R., and Scherf, N.
+\newblock Emergent world models in grid walkers: An exactly solvable case
+  study.
+\newblock Preprint, arXiv:2603.16689v3, 2026.
+
+\bibitem[Chazal et~al.(2014)Chazal, de~Silva, and Oudot]{chazal14}
+Chazal, F., de~Silva, V., and Oudot, S.
+\newblock Persistence stability for geometric complexes.
+\newblock \emph{Geom. Dedicata}, 173:\penalty0 193--214, 2014.
+\newblock arXiv:1207.3885.
+
+\bibitem[de~Silva et~al.(2011)de~Silva, Morozov, and
+  Vejdemo-Johansson]{desilva11}
+de~Silva, V., Morozov, D., and Vejdemo-Johansson, M.
+\newblock Persistent cohomology and circular coordinates.
+\newblock \emph{Discrete Comput. Geom.}, 45:\penalty0 737--759, 2011.
+\newblock \doi{10.1007/s00454-011-9344-x}.
+
+\bibitem[Engels et~al.(2024)Engels, Michaud, Liao, Gurnee, and
+  Tegmark]{engels24}
+Engels, J., Michaud, E.~J., Liao, I., Gurnee, W., and Tegmark, M.
+\newblock Not all language model features are one-dimensionally linear.
+\newblock Preprint, arXiv:2405.14860, 2024.
+
+\bibitem[Hien(2026)]{hien26}
+Hien, D.
+\newblock Distance matrices of ordered point clouds and their persistent
+  homology.
+\newblock \emph{J. Appl. Comput. Topol.}, 10:\penalty0 33, 2026.
+\newblock \doi{10.1007/s41468-026-00261-z}.
+
+\bibitem[Obayashi \& Yoshiwaki(2023)Obayashi and Yoshiwaki]{obayashi23}
+Obayashi, I. and Yoshiwaki, M.
+\newblock Field choice problem in persistent homology.
+\newblock \emph{Discrete Comput. Geom.}, 70:\penalty0 645--670, 2023.
+\newblock \doi{10.1007/s00454-023-00544-7}.
+
+\bibitem[Perea \& Harer(2015)Perea and Harer]{perea15}
+Perea, J.~A. and Harer, J.
+\newblock Sliding windows and persistence: An application of topological
+  methods to signal analysis.
+\newblock \emph{Found. Comput. Math.}, 15:\penalty0 799--838, 2015.
+\newblock \doi{10.1007/s10208-014-9206-z}.
+
+\bibitem[Piotrowski et~al.(2025)Piotrowski, Riechers, Filan, and
+  Shai]{piotrowski25}
+Piotrowski, M., Riechers, P.~M., Filan, D., and Shai, A.
+\newblock Constrained belief updates explain geometric structures in
+  transformer representations.
+\newblock In \emph{International Conference on Machine Learning}, volume 267 of
+  \emph{PMLR}, pp.\  49399--49419, 2025.
+
+\bibitem[Ren \& Lim(2026)Ren and Lim]{ren26}
+Ren, J. and Lim, L.-H.
+\newblock Low-dimensional topology of deep neural networks.
+\newblock In \emph{International Conference on Machine Learning}, volume 306 of
+  \emph{PMLR}, pp.\  104476--104499, 2026.
+
+\bibitem[Sarfati et~al.(2026)Sarfati, Bigelow, Wurgaft, Boppana, Merullo,
+  Geiger, Lewis, McGrath, and Lubana]{sarfati26}
+Sarfati, R., Bigelow, E., Wurgaft, D., Boppana, S., Merullo, J., Geiger, A.,
+  Lewis, O., McGrath, T., and Lubana, E.~S.
+\newblock The shape of beliefs: Geometry, dynamics, and interventions along
+  representation manifolds of language models' posteriors.
+\newblock Preprint, arXiv:2602.02315, 2026.
+
+\bibitem[Shai et~al.(2024)Shai, Marzen, Teixeira, {Gietelink Oldenziel}, and
+  Riechers]{shai24}
+Shai, A.~S., Marzen, S.~E., Teixeira, L., {Gietelink Oldenziel}, A., and
+  Riechers, P.~M.
+\newblock Transformers represent belief state geometry in their residual
+  stream.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+
+\bibitem[Wurgaft et~al.(2026)]{wurgaft26}
+Wurgaft, D. et~al.
+\newblock Manifold steering reveals the shared geometry of neural network
+  representation and behavior.
+\newblock Preprint, arXiv:2605.05115, 2026.
+
+\bibitem[Yoon et~al.(2023)Yoon, Ghrist, and Giusti]{yoon23}
+Yoon, I. H.~R., Ghrist, R., and Giusti, C.
+\newblock Persistent extensions and analogous bars: Data-induced relations
+  between persistence barcodes.
+\newblock \emph{J. Appl. Comput. Topol.}, 7:\penalty0 571--617, 2023.
+\newblock \doi{10.1007/s41468-023-00115-y}.
+
+\bibitem[Yoon et~al.(2024)Yoon, Henselman-Petrusek, Yu, Ghrist, Smith, and
+  Giusti]{yoon24}
+Yoon, I. H.~R., Henselman-Petrusek, G., Yu, Y., Ghrist, R., Smith, S.~L., and
+  Giusti, C.
+\newblock Tracking the topology of neural manifolds across populations.
+\newblock \emph{Proc. Natl. Acad. Sci. USA}, 121\penalty0 (46):\penalty0
+  e2407997121, 2024.
+\newblock \doi{10.1073/pnas.2407997121}.
+
+\bibitem[Zia et~al.(2024)]{zia24}
+Zia, A. et~al.
+\newblock Topological deep learning: A review of an emerging paradigm.
+\newblock \emph{Artif. Intell. Rev.}, 57:\penalty0 77, 2024.
+\newblock \doi{10.1007/s10462-024-10710-9}.
+
+\end{thebibliography}

@@ -1,0 +1,474 @@
+\pdfoutput=1
+\pdfminorversion=7
+\documentclass{article}
+
+\usepackage[expansion=false]{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[preprint]{icml2026}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{etoolbox}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+% the style adds paragraph spacing of its own, so theorem-like blocks need less
+\makeatletter
+\def\thm@space@setup{\thm@preskip=3pt \thm@postskip=0pt}
+\patchcmd{\proof}{\topsep6\p@\@plus6\p@\relax}{\topsep\z@\relax}{}{}
+\makeatother
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\pair}[2]{\langle #1, #2 \rangle}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\wrap}{wrap}
+
+\renewcommand{\today}{December 14, 2026}
+\hypersetup{pdftitle={You Spin Me Round (Twice): The Topology of Prediction}, pdfauthor={Neria Baris}}
+
+\icmltitlerunning{You Spin Me Round (Twice): The Topology of Prediction}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{You Spin Me Round (Twice): The Topology of Prediction}
+\begin{icmlauthorlist}
+\icmlauthor{Neria Baris}{ox}
+\end{icmlauthorlist}
+\icmlaffiliation{ox}{Mathematical Institute, University of Oxford}
+\icmlcorrespondingauthor{Neria Baris}{neria.baris@gmail.com}
+\icmlkeywords{Vietoris--Rips complex, flag complex, circulant graph, integral cohomology, circular coordinates, persistent homology, transformer representations}
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+When a model learns to predict a world that it sees only in part, its internal representation may take the shape of that world, or only the shape of what it is asked to predict. To tell the two apart, we train small transformers on a random walker that moves around a cylinder and is seen only through a noisy sensor. The world contains a single circle, and we can change what the network predicts without changing what it sees. We then compare how many times the world, the ideal forecast and the states of the network each go around when the walker's position goes once around the cylinder. To make this count precise, we join nearby states into a Vietoris--Rips complex and define the \emph{period} of the resulting loop, an integer given by integral cohomology, which is one when the loop goes around once and two when it goes around twice. We prove two results about it. For circulant graphs, in which every point is joined to its near neighbours and to the points almost opposite it, we compute exactly the period and the first integral homology of the clique complex, and find when the homology is $\Z$ but the loop is twice a generator. For twelve points on a curve that combines a single turn of amplitude $A$ with a double turn of amplitude $B$, the loop has period two over a range of scales exactly when $B^2 > A^2/\sqrt{3}$. In the main experiment, the networks see the same histories but predict different targets, one that repeats once per turn of the world and one that repeats twice. In all three seeds the period is one for the first target and two for the second, although the world is the same. These are the periods of the ideal forecast, and a test fixed in advance, which looked for more of the world than the forecast requires, failed. The representation thus follows the prediction, and we find no evidence that the network recovers the world itself.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+When a model learns to predict a ``problem world'', it is not clear which topological features it represents, or which geometry its representations fit. The model may recover the topology of the world that generates the data, represent its uncertainty about that world, or build some other structure that suffices for prediction. It is hard to tell these three possibilities apart, since the model sees only partial observations, and a structure that appears in the representation can come from the world or from the task.
+
+The natural tool for such a question is topological data analysis (TDA), which lets us examine what happens when the world being learned has a ``hole''. TDA provides stable summaries of the shape of data \citep{chazal14,adamaszek17}, and even circular coordinates, which measure where each point lies around the hole \citep{desilva11,perea15}. In addition, recent work on predictive networks examines how the hidden state, the posterior belief and future observations appear in representations \citep{shai24,piotrowski25,brenner26,sarfati26}, and how interventions along geometric directions affect predictions \citep{engels24,wurgaft26}. However, when we find a hole in the representation of a network, these summaries do not say which circuit of the hidden process winds around it, and how many times. Since the same partial history is consistent with several positions in the world, and the forecast can have a periodicity of its own, the answer is not obvious. It is therefore natural to start from a world whose circle is known, attach this circle to the representation, and count the turns.
+
+Since the question is hard to answer in general, we chose to study it in a small world where each of the possibilities is precisely defined, that of a random walker on a cylinder. The topology of the world is the single circle that goes around the cylinder and cannot be contracted, and the uncertainty is the posterior distribution of the walker's position, which the model does not see. What suffices for prediction is given by the ideal forecast, which we can compute exactly and compare with the network. Moreover, we can change the prediction target without touching the world or the observations, and thus separate what the world dictates from what the task dictates. The walker does not answer the question in full, and in particular we do not test the representation of uncertainty directly. It does, however, let us measure how many times the representation goes around when the world goes around once, and compare this number with that of the forecast, as a step towards an answer.
+
+To build the cylinder, take a board of $12 \times 12$ cells and arrange its columns in a ring, so that column 11 is followed by column 0 again, while the top and bottom rows remain unconnected. A random walker moves on the cylinder one step at a time, and at every step a noisy sensor emits a symbol that hints at the walker's position (but does not reveal it). A transformer receives a sequence of 32 such symbols, and has to predict the distribution of a future symbol.
+
+After training, we group the histories by the column in which the walker ended (information that we use for evaluation only), and average the internal state of the network within each group. This gives 12 points, one for each column, and we call their sequence, in the order of the columns, a \emph{profile}. When we connect the points in order and return from column 11 to column 0, we obtain a closed loop in state space. We will count how many times this loop goes around its circle while the column goes once around the ring.
+
+\cref{fig:profiles} shows two possible answers, from two tasks that we call the \emph{plain task} and the \emph{folded task}. In the plain task the columns occupy 12 different places, and the loop goes around once. In the folded task, on the other hand, columns $x$ and $x+6$ land almost on the same place, so the loop traverses the same circle twice. The world and the histories are identical in the two tasks, and what has changed is the question that the network is asked. In the plain task the future symbol depends on the column in a way that repeats only after 12 columns, and so every column has a forecast of its own. In the folded task this dependence already repeats after 6 columns, as if we had folded the ring in two, and so columns $x$ and $x+6$ have the same forecast.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig1.pdf}
+\caption{Profiles of three trained networks. Each point is an average over all histories that ended in the column whose number is written next to it. In the plain task (cylinder) we obtain a single loop, and the period is one. In the folded task (cylinder, same histories) the second pass (orange) almost retraces the first (green), and the period is two. In the square task the dashed grey segment is an artificial closing edge, which has no physical counterpart on the square. The points are shown in the active plane (\cref{sec:setup}), in the polar orthonormalization of the two readout vectors, centred and rescaled for display. One seed out of three is shown (\cref{app:protocol}).}
+\label{fig:profiles}
+\end{figure*}
+
+The number of turns in the representation has to be compared with that of the world, because a loop in the representation does not by itself tell us where it came from. In the folded task the world goes around once and the representation twice, and the difference comes from the task. The picture of a ring can also appear when there is no ring in the world. For example, on an ordinary square board, columns 11 and 0 are two distant ends, and the walker cannot pass directly between them. Nobody, however, bothered to tell this to the sensor, and if it treats the two ends as neighbours, the points may arrange themselves almost in a circle, as in the square task in \cref{fig:profiles}. Even when the two numbers agree, as in the plain task, the circle may appear in the representation only because the forecast needs it, and so we will also compare the representation with the ideal forecast.
+
+To count the turns precisely, we connect every two points of the profile whose distance is at most $r$, and fill every clique with a simplex. This gives a Vietoris--Rips complex $K_r$, in which the marked loop defines a class $[\gamma] \in H_1(K_r;\Z)$. The nonnegative generator $d$ of the group of values that classes in $H^1(K_r;\Z)$ take on $\gamma$ is called the \emph{period} of the loop. The proximity of columns $x$ and $x+6$ in the figure illustrates period two without defining it, since an injective curve can also have period two over a range of scales.
+
+Our central result, \cref{thm:bands}, concerns flag complexes of circulant graphs on $2m$ labels, in which labels are joined if the cyclic distance between them is at most $a$ or at least $m-b$. We compute $H_1$ over $\Z$ and the period of the circuit $0, 1, \dots, 2m-1$ for all values of $a, b$ in the range, and find that when $b \ge 1$ and $2a+b<m$ we have $H_1 \cong \Z$, but the class of the circuit is twice a generator. The case $1 \le b < a$ is computed here for the first time. \cref{cor:threshold} derives from this a sharp threshold for the curve $(Ae^{i\theta}, Be^{2i\theta})$ at 12 equally spaced sites, which has a period-two interval, that is, a continuous range of scales where $d=2$, exactly when $B^2 > A^2/\sqrt{3}$.
+
+Our experimental finding is that the representation goes around as many times as the forecast does, even when the world goes around a different number of times. The networks of the two tasks were trained on the same histories and from the same initialization, and in both tasks the world goes around once. Nevertheless, in all three seeds the full state at the last layer has period one in the plain task and period two in the folded task, and these are exactly the periods of the ideal forecast. The median width of the period interval, as a fraction of the diameter of the profile, is also almost the same for the network and the forecast. In the plain task it is 0.581 for the network and 0.588 for the forecast, and in the folded task 0.317 and 0.325. In the folded task, a deterministic bound certifies a period-two interval of width 0.153--0.282 of the diameter.
+
+Of the three possibilities we started from, the results are thus consistent with a structure that suffices for prediction. To test whether the network learned more about the circle of the world than the forecast requires, we fixed in advance a test that demands, in the plain task, a wider period-one interval for the network than for the target and the controls. The test failed in every measurement, and so we have no evidence that the network recovered the world itself.
+
+\citet[\S 6.3]{perea15} already identified the double-winding mechanism, in the same two-frequency curve that we use, and this paper draws heavily upon their elegant work. In \cref{sec:related} we say what is taken from it and from other closely related work, and in \cref{sec:background} we define the profile, the period and its width. In \cref{sec:theory} we prove \cref{thm:bands} and the harmonic threshold, and use a hexagon example to show that unmarked persistence diagrams do not see the period. In the same section, \cref{prop:transfer} gives a condition under which a forecast close to the ideal one guarantees a period-two interval in the representation. \cref{sec:setup} describes a controlled experiment in which only the prediction target changes, and proves a symmetry argument that determines which intervention contrasts vanish for every predictor (\cref{prop:symmetry}). \cref{sec:results} presents the results, and examines the full state separately from the plane that drives the forecast.
+
+\section{Related Work}
+\label{sec:related}
+
+Integral cocycles have long been used to construct circular coordinates \citep{desilva11}. The work closest to ours is that of \citet[\S 6.3]{perea15}, who study the same curve, up to normalization, as the boundary of a M\"obius strip. They follow the ordered circuit and examine how its persistence depends on the coefficients, including a sufficient sampling bound. The curve and the qualitative double-winding effect are therefore theirs, and \cref{cor:threshold} adds the complete period-two interval for twelve equally spaced labels, over the integers. \citet{obayashi23} discuss relative torsion and the dependence on the choice of field, phenomena that we will also meet in the period-two row of \cref{thm:bands}.
+
+\citet{adamaszek13} computed the homotopy types of clique complexes of cycle powers, and \citet{adamaszek17} studied Vietoris--Rips complexes of the circle by means of cyclic graphs. Some cases of \cref{thm:bands} follow from these beautiful results, and after the theorem, in \cref{sec:bands}, we will see exactly which ones.
+
+\citet{bauer25} classify recurrent motions using algebraic topology. The idea of a marked path has a close precedent in \citet{hien26}, who constructs cycles from an ordered point cloud by following the order, closing the path at a short edge, and defining a chain map from a distance filtration. There, the order comes from sample time. Here, on the other hand, it comes from the hidden circle of the world, and the object we compute is the integral image of the entire circuit. \citet{yoon23} and \citet{yoon24} compare features across systems by means of dissimilarities and persistent extensions. Since in our case the correspondence between the world and the representation is known from the experiment, we can ask directly for an integral multiplicity.
+
+Networks trained on partially observed processes can encode the geometry of beliefs \citep{shai24,piotrowski25}. \citet{wurgaft26} connect paths on representation manifolds to paths in the output, including on a cylinder, and \citet{brenner26} identify a predictive computation in walks on a grid. Our experiment is close to theirs in spirit, but its focus is different, since we isolate a change of the target on identical inputs. There are also approaches that build topology into the loss function or the architecture \citep{zia24}, and model classes that constrain the dimension of the layers in order to track topological change \citep{ren26}. Here the transformer is an ordinary one, of fixed width, and the index of the profile is supplied by the world.
+
+Against this background, the novelty of the paper lies in the theory, the measurement and the experiment. In the theory, \cref{thm:bands} computes for the first time the image of the circuit over the integers when $1 \le b < a$ as well, a case that folding onto cycle powers need not cover, and locates the line $2a+b=m$ on which it vanishes. This yields a necessary and sufficient condition for double winding on twelve sites, next to the sufficient sampling bound that was already known. In the measurement, the period attaches the known circle of the world to the representation and returns an integer, which cannot be read off an unmarked persistence diagram. In the experiment, we change only the target, and compare the representation both with the world and with an ideal forecast that is computed exactly. It is this double comparison that separates a representation that follows the world from one that follows the task, and without it, period one in the plain task would have looked like a recovery of the world.
+
+\section{Background and Problem Formulation}
+\label{sec:background}
+
+\subsection{World, Profile and Ideal Forecast}
+\label{sec:profile}
+
+The cylinder of the introduction carries the product cell structure $C_n \times I$, where $C_n$ is a polygonal circle whose vertices are the $n$ columns, and $I$ is a subdivided interval (the rows). The square is $I' \times I$, where $I'$ is a path on $n$ vertices. The walker moves along the one-skeleton and may also stay put, and in the experiments $n=12$. The $12 \times 12$ cylindrical graph itself has $276-144+1=133$ independent cycles, but all except one go around single cells of the grid and are of no interest to us. We therefore fill the cells, and a single cycle remains, the one that goes around the ring. The filling is our own geometric choice, and is not inferred from the transition matrix. The filled cylinder also differs from the simplex of posterior beliefs, which is contractible, although a reachable subset of the simplex need not be contractible.
+
+Let $H$ be a finite observation history, and let $X$ be the current column and $Y$ the current row, with the walk, the prior, the observation channel and the time fixed. For every statistic $f$ of histories, such as the internal state of the network, the profile is the average of $f$ over the histories that ended in each column, that is,
+\[
+Lf(x) = \sum_h \Pr(H=h \mid X=x)\, f(h).
+\]
+The operator $L$ depends on the experiment, and the average over the row $Y$ is taken according to its conditional law. We stress that all the topology in this paper is that of these conditional means, and it can differ in both directions from that of the raw cloud of activations. A one-hot statistic, for example, has a discrete range, yet its means can trace a polygon. Conversely, if each column carries two opposite vectors with equal probability, the mean is constant although the second moments still depend on the position.
+
+We would like to compare the profile of the network with that of a perfect predictor. Let $g(x)$ be the law of a future observation given $X=x$, and assume that given $X$ this observation is independent of $H$. Let $L^*$ be conditional expectation in the opposite direction, from columns to histories (this is the adjoint of $L$ with respect to the probability-weighted inner products). The \emph{ideal} (Bayes) \emph{forecast} is $q=L^*g$, and its profile is $Lq=LL^*g$. One can think of it as a smoothed version of $g$, since every history is consistent with several columns, and the forecast averages over them. When the target also depends on $Y$, we use the inner expectation at the full endpoint and average over $Y$ only afterwards. Two histories are called \emph{predictively equivalent} if $q(h)=q(h')$, even when their posterior laws differ, and the internal state $f(H)$ can distinguish between such histories even when the forecast is perfect.
+
+\subsection{The Period and Its Width}
+\label{sec:period}
+
+It is time to take the loop for a spin and count the turns. For this we turn the 12 points into a space, and mark in it the loop that comes from the world. Write $z_x=Lf(x)$ and $D_{ij}=\norm{z_i-z_j}_2$. All homology and cohomology groups are simplicial, with coefficients in $\Z$ unless stated otherwise.
+
+\begin{definition}[Vietoris--Rips complex]
+$K_r$ is the closed Vietoris--Rips complex at scale $r$ on the $n$ labels, in which a set of labels $\sigma$ is a simplex exactly when $D_{ij} \le r$ for all $i,j \in \sigma$. Repeated points are kept as separate vertices.
+\end{definition}
+
+Repeated points span a simplex and have the same neighbours, and so identifying them is a homotopy equivalence by contiguity. For the loop of the introduction to be defined in $K_r$, every two consecutive columns must be joined by an edge.
+
+\begin{definition}[Eligible scale and marked circuit]
+Let $r_0=\max_x D_{x,x+1}$, with indices modulo $n$. A scale $r$ is \emph{eligible} if $r \ge r_0$. The vertex assignment is then a simplicial map $C_n \to K_r$. The \emph{marked circuit} $\gamma$ is the image of the oriented circle of the world under the projection of the cylinder onto its horizontal spine, which is a homotopy equivalence, followed by this map.
+\end{definition}
+
+Every class $u \in H^1(K_r;\Z)$ has an integer value $\pair{u}{\gamma}$ on the marked circuit, and it is convenient to think of it as the number of turns that $u$ counts along it. The period is the smallest positive value that can be obtained in this way, or zero if all the values vanish.
+
+\begin{definition}[Period]
+At an eligible scale $r$, the period $d_r$ is the nonnegative generator of the image of evaluation on $\gamma$, that is,
+\begin{equation}
+\mathcal{D}_r = \{\pair{u}{\gamma} : u \in H^1(K_r;\Z)\} = d_r\Z, \quad d_r \ge 0.
+\label{eq:period}
+\end{equation}
+Below $r_0$ the period is undefined.
+\end{definition}
+
+Equivalently, $\mathcal{D}_r$ is the image of the pullback to the spine, and $d_r$ is the greatest common divisor (gcd) of the coordinates of $[\gamma]$ in the free part of $H_1(K_r;\Z)$. The case $d_r=0$ includes the possibility that $[\gamma]$ is a nonzero torsion element, and when $d_r=1$ we also say that the circuit is primitive.
+
+To see what this number says, recall the classification of maps to $S^1$ up to homotopy. According to it, classes in $H^1(K_r;\Z)$ correspond to continuous circular coordinates, and so a coordinate that winds once along the marked circuit exists exactly when $d_r=1$. The existence of such a continuous coordinate does not imply that it can be decoded linearly from the state, and period one or two does not show that the representation is a faithful copy of the whole world. On the square the geometry does not define a closed circuit, and wherever we close one artificially, we say so.
+
+Since the period depends on the scale, we summarize it over all eligible scales. Let $D_{\max}=\max D_{ij}>0$, and define
+\[
+W_j = D_{\max}^{-1}\int_{r_0}^{D_{\max}} \ind\{d_r=j\}\dd r, \quad j=1,2.
+\]
+That is, the width $W_j$ is the total length of the scales at which the period is $j$, as a fraction of the diameter. A continuous range of such scales is called a \emph{period-$j$ interval}. If all the points coincide, both widths are zero.
+
+The width is stable under small changes of the distances, because if $r \le t$ are both eligible then $\mathcal{D}_t \subseteq \mathcal{D}_r$ by restriction. If two labelled distance matrices differ in every entry by at most $\delta$, a constant period on $[l,u)$ in one of them persists at least on $[l+\delta,u-\delta)$ in the other, since every complex in the middle is caught between two complexes in which the image of the marked circuit is the same. This argument, which we call the \emph{sandwich argument}, requires matched labels, and it bounds a sampling error only if such a $\delta$ is known.
+
+\section{Theory}
+\label{sec:theory}
+
+\subsection{Two-Band Flag Complexes and a Harmonic Threshold}
+\label{sec:bands}
+
+When the profile almost repeats itself after half a turn, as in the folded task, every column is close both to its neighbours and to the columns that lie almost opposite it. It is therefore natural to study a complex with exactly these two kinds of edges, and to compute its homology and its period. In the body of the paper we give the ideas of the proofs, and the full proofs are in \cref{app:proofs}.
+
+For integers $m,a,b$ with $m \ge 4$, take $2m$ labels in cyclic order, and let $K(a,b)$ be the \emph{flag complex} (the complex whose simplices are all the cliques) of the circulant graph whose edges join labels at cyclic distance in
+\begin{gather*}
+\{1,\dots,a\} \cup \{m-b,\dots,m\},\\
+1 \le a<m, \quad -1 \le b \le a, \quad a+b<m.
+\end{gather*}
+The first set is the \emph{short band}, which joins neighbours, and the second is the \emph{long band}, which joins points that are antipodal (opposite each other on the circle) or almost antipodal. When $b=-1$ there is no long band, and when $b=0$ only the antipodal edges are added.
+
+\begin{theorem}[Two-band calculation]
+\label{thm:bands}
+The pair $(H_1(K(a,b);\Z),d)$, where $d$ is the period of the circuit $0,1,\dots,2m-1$, is
+\[
+\begin{array}{@{}lll@{}}
+(\Z,1) & \text{if } b=-1 & \text{and } 3a<2m,\\
+(\Z^{m+1},1) & \text{if } b=0 & \text{and } 2a<m,\\
+(\Z,2) & \text{if } b \ge 1 & \text{and } 2a+b<m.
+\end{array}
+\]
+In every other case it is $(0,0)$.
+\end{theorem}
+
+\begin{proof}[Idea of the proof]
+We work with edge paths modulo boundaries of triangles, and in the case $b \ge 1$ we denote by $P$ the closed path of $m$ unit steps followed by an antipodal edge (a ``rung''). Triangles replace every long edge by a rung and unit steps, and diagonals of length $m-1$ fill the squares between adjacent rungs, and so rungs slide along the circuit and pairs of them cancel. Hence every loop is a multiple of $P$, and in particular $[\gamma]=2[P]$. To show that $[P]$ has infinite order, we construct an integral cocycle that assigns to every edge a signed increment, equal to the displacement on a short edge and to $-j$ on an edge of length $m-j$. When $2a+b<m$ the sum around every triangle is zero, because with an odd number of long edges it would have to be $m$ modulo $2m$, but it is too small for that. After division by $m$, the value of the cocycle on $P$ is 1. When $2a+b \ge m$, on the other hand, a triangle with two short edges and one long edge kills $P$.
+\end{proof}
+
+Let us look at the difference between the second and third rows. When there are only antipodal edges, the circuit need not be divisible, and each such edge simply adds a new generator. When the adjacent long edges join them, however, these generators merge, and the circuit becomes twice a generator. The group $H_1(K;\Z)=\Z$ itself then has no torsion, but torsion does appear relative to the circuit. If $C$ is the marked polygon, the exact sequence of the pair gives $H_1(K,C;\Z)=\Z/2$.
+
+The first row is elementary, and follows at the level of groups from the results on cycle powers \citep{adamaszek13,adamaszek17}. The case $b=a \ge 1$ also reduces to them, because there antipodal vertices have identical closed neighbourhoods. Folding each such pair retracts the complex onto the clique complex of the $a$-th power of the $m$-cycle, which the marked circuit traverses twice. When $1 \le b<a$ the folding need not be valid, and \cref{thm:bands} gives for the first time the integral image of the circuit in this case too, and locates where it vanishes, at $2a+b=m$.
+
+Since the second harmonic is the one that completes two turns, it is natural to ask how strong it has to be for a signal with two harmonics to have period two.
+
+\begin{corollary}[Harmonic threshold]
+\label{cor:threshold}
+For $x \in \Z/12$ let $z_x=(Ae^{i\theta_x},Be^{2i\theta_x}) \in \C^2$, with $\theta_x=2\pi x/12$ and $A,B \ge 0$ not both zero. Define
+\[
+h_j = 2\sqrt{A^2\sin^2(\pi j/12)+B^2\sin^2(\pi j/6)}.
+\]
+The exact period-two interval is
+\[
+[\max(h_1,h_5,h_6),\ \min(h_3,h_4)).
+\]
+It has positive length exactly when $B^2>A^2/\sqrt{3}$. At every other eligible scale, $d=1$ or $d=0$.
+\end{corollary}
+
+\begin{proof}[Idea of the proof]
+$h_j$ is the length of the chord between two labels at cyclic distance $j$, and the squares $h_j^2$ are values of a concave function of $u=\sin^2(\pi j/12)$. Hence at every eligible scale at which the graph is not complete, the distances present are an initial segment and possibly also a final segment of $\{1,\dots,6\}$, as in \cref{thm:bands} with $m=6$. Period two then requires that the distances $1,5,6$ be present and $3,4$ absent. Of the resulting comparisons, the binding one is $h_5<h_3$, and it is equivalent to $B^2>A^2/\sqrt{3}$.
+\end{proof}
+
+Notice that a period-two interval can also appear on an injective curve with $A>0$, where all the columns are distinct. Divisibility at a finite scale therefore need not come from exact aliasing.
+
+To see that the persistence diagram does not determine the period, take the six vertices of a regular hexagon, each of them twice, and number them once in the order $0,0,1,1,\dots,5,5$ and once in the order $0,1,\dots,5,0,1,\dots,5$. The distance matrices agree up to a permutation, and so the persistence diagrams agree as well. However, at scales between the side length and the short diagonal both complexes retract to the hexagon, which the first circuit goes around once and the second twice. Hence no statistic of an unmarked persistence diagram can distinguish between them. In a signal that goes around twice, the marked circuit can vanish over $\F_2$ although the circle itself persists.
+
+\subsection{From the Sensor and the Forecast to the Representation}
+\label{sec:transfer}
+
+So far the signal was given to us. In practice, however, it reaches the network through a sensor, and the sensor attenuates every harmonic of the target by a factor of its own. Suppose that the prior on $\Z/n$ is uniform, and that shifting $X$ by one column acts by relabelling histories and preserves the joint law. Then $LL^*$ commutes with shifts, and it therefore acts on every harmonic $e_k(x)=\exp(2\pi ikx/n)$ as multiplication by $\lambda_k=\norm{L^*e_k}_2^2 \in [0,1]$. For targets of the form $g=c+U(Ae_1,Be_2)$, where $U$ is a real isometry into the space of vectors whose sum is zero, the ideal profile for $n=12$ satisfies \cref{cor:threshold} with the amplitudes $\lambda_1A$ and $\lambda_2B$, and collapses to a single point if both vanish. That is, in a fully symmetric experiment, unequal attenuation of the two harmonics can change the period even when the target is fixed.
+
+In our experiment, however, the symmetry is only partial. On the cylinder the joint law is preserved exactly under a shift by two columns but not by one, and the square breaks the symmetry at the seam. Instead of substituting attenuation factors into the threshold, we therefore bound directly the distance from an ideal two-harmonic template (\cref{eq:certificate}).
+
+If $\Pr(H \mid X=x)=\Pr(H \mid X=x+6)$, that is, if the sensor itself does not distinguish between antipodal columns, then all conditional means agree on such columns. The marked circuit then traverses a six-sided cycle twice, and so at every eligible scale $d$ is even or zero, for every statistic of the state. Folding the target alone does not force this, because we can append to an ideal predictor any statistic of the history that the output layer ignores, without changing its risk.
+
+Even without such a constraint, we can deduce period two in the state of the network when the fitted forecast is close enough to the ideal one. The idea is to separate from the state the \emph{active plane}, the plane from which the output layer reads the selected logit contrasts, and to transfer the period of the forecast to it.
+
+\begin{proposition}[Readout transfer]
+\label{prop:transfer}
+Let the logits be $W^\top f(H)$, and let $B_0$ have orthonormal columns orthogonal to constants. Suppose that $M=WB_0$ has full column rank, and set $T=(M^\top M)^{-1/2}$. The \emph{active projection} is the orthogonal projection onto the column space of $M$. For true and fitted probabilities $q,\hat q$, bounded below in every entry by $\eta>0$, define
+\begin{align*}
+a_x &= L(TB_0^\top\log q)(x),\\
+\kappa_x &= \E[\KL(q\,\|\,\hat q) \mid X=x],\\
+\varepsilon &= \eta^{-1}\norm{T}_{\mathrm{op}}\max_x\sqrt{2\kappa_x}.
+\end{align*}
+If the pairwise distances of $a_x$ differ by at most $\delta$ from those of the twelve-site template of \cref{cor:threshold}, with period-two interval $[l,u)$, then the active profile has period two on $[l+\delta+2\varepsilon,\,u-\delta-2\varepsilon)$. At every raw scale eligible for both profiles, $d_{\mathrm{state}}$ divides $d_{\mathrm{active}}$ when the latter is positive. The same period-two interval holds for the full state after trimming each end further by the diameter of the profile of complementary means.
+\end{proposition}
+
+\begin{proof}[Idea of the proof]
+The coordinates in the active plane are a linear map of $\log\hat q$. The inequalities of Jensen and Pinsker translate a small KL into a small displacement of the distances, and the sandwich argument of \cref{sec:period} completes the proof.
+\end{proof}
+
+For a fixed $M$ of full rank, the active plane is an invertible linear map of the log-probability contrasts $B_0^\top\log\hat q$. Period two in this plane is therefore a statement about the forecast, and gives no independent evidence about the rest of the representation. The KL-based bound can be vacuous, especially when $\eta$ is small, and so in the experiments we report a direct certificate computed from the measured distances. Let $A,B$ be the RMS lengths of the first two real Fourier components of the profile, or equivalently $A=\sqrt2\,\norm{\hat z_1}_2$ and $B=\sqrt2\,\norm{\hat z_2}_2$ when the Fourier coefficients are defined with prefactor $1/12$. Define
+\begin{equation}
+\begin{aligned}
+\delta &= \max_{x,j}|D_{x,x+j}-h_j|,\\
+W_2 &\ge \frac{[\min(h_3,h_4)-\max(h_1,h_5,h_6)-2\delta]_+}{D_{\max}}.
+\end{aligned}
+\label{eq:certificate}
+\end{equation}
+That is, the bound on $W_2$ is the length of the interval of the ideal template, minus twice the largest deviation from it, as a fraction of the diameter. The energy ratio $B^2/A^2$ alone does not decide the period, because ellipticity, non-orthogonal components and higher harmonics all enter $\delta$.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+Our walker is in no hurry to get anywhere. At every step on the $12 \times 12$ grid it chooses with equal probability between staying, left, right, up and down. A step across a boundary is rejected and the walker stays where it is, and only the columns of the cylinder wrap around. Since the transition kernel is symmetric, the uniform distribution is stationary, and we can sample the past of a given endpoint by a reversed walk. The observation is a symbol $(a,b) \in \{0,\dots,5\}^2$, one of 36, with probability proportional to
+\[
+\exp\left[-\frac{\wrap(x-2a-\frac12)^2+(y-2b-\frac12)^2}{2(1.25)^2}\right],
+\]
+where the horizontal difference is wrapped modulo 12 into $[-6,6)$. The square uses the same sensor, which treats the two ends of a row as neighbours although the walker on the square never crosses the seam between them. The average over $Y$ is carried out by drawing it uniformly at every endpoint.
+
+After 32 symbols the walker takes one more step, to column $x'$, and a special future sensor emits $(a,b)$ with probability
+\begin{equation}
+\frac{1+0.8\cos(2\pi kx'/12-2\pi a/6)}{36}.
+\label{eq:target}
+\end{equation}
+The parameter $k$ determines how many turns the target completes along the circle of the world. We call the target with $k=1$ the \emph{plain target}, and the target with $k=2$, which is identical at columns $x'$ and $x'+6$, the \emph{folded target}. The four tasks that we built from the worlds, the sensors and the targets are summarized in \cref{tab:tasks}.
+
+\begin{table}[t]
+\caption{The four tasks. The plain and folded tasks differ only in the target.}
+\label{tab:tasks}
+\vskip 0.1in
+\centering
+\small
+\begin{tabular}{@{}lllc@{}}
+\toprule
+Task & World & History sensor & $k$\\
+\midrule
+Plain & Cylinder & Gaussian & 1\\
+Folded & Cylinder & Gaussian & 2\\
+Folded sensor & Cylinder & Mean over $x,x+6$ & 2\\
+Square & Square & Gaussian & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The main comparison is between the plain task and the folded task, which set the plain target and the folded target on the cylinder. Within each seed the two tasks share the training histories, the initial weights, the arbitrary permutation of the symbols and the composition of the mini-batches. The folded target is invariant under a shift of half a turn, together with a suitable relabelling of the histories, but the input still contains ordinary position information. In the folded-sensor task the sensor, like the target, is identical at antipodal columns, since its law is the Gaussian law averaged over $x$ and $x+6$. There the input itself does not distinguish between such columns, and so the period must be even or zero, as we saw in \cref{sec:transfer}. The square task is a negative control, in which the closing edge joins two non-adjacent ends of a row, and every period that we report for it refers to this artificial closure.
+
+We compute the ideal forecast by exact model-based filtering (in floating point), which averages over the additional step and over the posterior of the endpoint. The network is trained with cross-entropy against this distribution at the last position, so that training is a supervised distillation of the law of the future symbol, unlike ordinary training on the next token. For a descriptive comparison we also examine four \emph{comparison models}, transformers that were trained before this study on ordinary next-token prediction, with sensors and a training schedule of their own (the details of all the networks are in \cref{app:protocol}).
+
+The measurements are made on the \emph{full state}, which is the 128-dimensional vector immediately after the last layer normalization, and on the active plane of \cref{prop:transfer}. The columns of $B_0$ are proportional to $\cos(2\pi a/6)$ and $\sin(2\pi a/6)$ and are repeated over $b$, and only through this harmonic does the target vary with $a$ in all four tasks. We call the part of the state orthogonal to the active plane the \emph{complement}, and it can still influence other logits. The active plane is defined by the learned output matrix, in canonical token order, and so it is not a structure discovered without supervision. The Euclidean measurements also depend on the parametrization, even when two networks give the same forecast. Every network is evaluated on two independent \emph{evaluation samples}, each with 512 histories for every endpoint column.
+
+To test what the output layer uses, we perform a small transplant. We replace a part of the state of one history, the \emph{recipient}, with the corresponding part of another history, the \emph{donor}. The recipient ends at column $x$, and the donor ends at column $x+s$ and is taken from the other evaluation sample. We replace the active plane, the complement or the whole state (after normalization), measure the mean cross-entropy against the exact target of the recipient, and subtract the cost of an independent donor from the same column. We call the difference $J_s$, and report $J_6$ (half a turn) and $J_3$ (a quarter turn, averaged over $s=\pm3$). The test concerns the last layer only, and a state edited in this way need not lie on the learned manifold. Part of the result follows from symmetry alone, and the next proposition determines which part.
+
+\begin{proposition}[Symmetry control]
+\label{prop:symmetry}
+In a population with uniform columns, write $\bar q=Lq$ and $\bar\ell=L(W^\top f)$. For a full swap,
+\[
+J_s^{\mathrm{full}} = \frac1n\sum_x\pair{\bar q_x}{\bar\ell_x-\bar\ell_{x+s}}.
+\]
+In the folded task and the folded-sensor task, $J_6^{\mathrm{full}}=0$ for every predictor. In all four tasks, the contrast of the active swap has the same target-linear term as the full swap, but its log-normalizers need not cancel.
+\end{proposition}
+
+\begin{proof}[Idea of the proof]
+In a full swap, shifting a uniform donor does not change the average log-normalizer. In the folded task and the folded-sensor task, the half-turn symmetry gives $\bar q_x=\bar q_{x+6}$, and hence the zero.
+\end{proof}
+
+The vanishing of $J_6$ in the folded task and the folded-sensor task is therefore weak evidence by itself, and so we also require that a quarter turn have a non-negligible cost, and report swaps of the complement as well.
+
+The criteria for success were fixed before training, but were not registered externally. Each of them has to hold separately in all three seeds and in both evaluation samples, with no voting across histories. We predicted that moving from the plain task to the folded task would change the active plane from period one to period two, and tested whether the full state changes in the same way. This is a prediction about training, since an optimal forecast does not imply it. The two main thresholds, among those listed in \cref{app:protocol}, are a width of at least 0.10 for the expected period interval and the \emph{gain test}. The gain test requires that the period-one interval of the full state in the plain task be wider by at least 0.05 than that of each of four reference points, namely the initial state, the last symbol, the unigram and the true target.
+
+\section{Results}
+\label{sec:results}
+
+\begin{table*}[t]
+\caption{Width of the period interval, as a fraction of the diameter of each profile. We show the median, with the minimum and maximum in brackets, over three matched seeds and two evaluation samples. The comparison models, trained on the next token, are four seeds, two for each sensor width. In the trained-state and active-plane columns the width not shown is zero. The plain and folded tasks have identical initial profiles, including the same positive $W_1$. The square task (marked with an asterisk) uses an artificial closing edge.}
+\label{tab:widths}
+\vskip 0.1in
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Task & Width & Initial state & Trained state & Active plane\\
+\midrule
+Plain & $W_1$ & 0.346 [0.264, 0.420] & 0.581 [0.572, 0.593] & 0.582 [0.573, 0.592]\\
+Folded & $W_2$ & 0.000 [0.000, 0.000] & 0.317 [0.289, 0.330] & 0.309 [0.281, 0.316]\\
+Folded sensor & $W_2$ & 0.109 [0.033, 0.193] & 0.296 [0.260, 0.334] & 0.290 [0.249, 0.340]\\
+Square$^*$ & $W_1$ & 0.196 [0.158, 0.228] & 0.216 [0.200, 0.219] & 0.218 [0.216, 0.228]\\
+Comparison models & $W_1$ & 0.375 [0.311, 0.467] & 0.561 [0.535, 0.574] & 0.563 [0.543, 0.576]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+We begin with the main comparison. In the plain task, every profile of the full state has a period-one interval and no period-two interval. In the folded task, on the same histories, the situation is reversed (\cref{tab:widths}). The switch in the full state met the criterion that we set for it, and the active plane met the primary criteria, including the quality of the forecast. Relative to the uniform forecast, training reduced the KL by 99.59--99.71\% in the plain task and by 93.70--95.77\% in the folded task, where the period-two interval of the full state covers 0.289--0.330 of the diameter. The bound of \cref{eq:certificate} certifies 0.153--0.282 of the diameter in the same samples. The certificate is deterministic given the measured distances, up to floating-point error, and says nothing about uncertainty at the level of the population.
+
+It should be noted that the two targets also differ in the strength of the signal, since the KL of the uniform forecast is about 0.130 nat in the plain task and 0.054 nat in the folded task. The identical histories therefore do not isolate the effect of the frequency at a fixed level of difficulty. The ratio $B^2/A^2$ in the full state is 0.0297--0.0320 in the plain task (up to rounding), far below the threshold, and 227.7--418.4 in the folded task, far above it. Since we did not train on intermediate frequencies or on mixtures, the experiment tests only the two ends of the distinction, and does not locate the transition near $1/\sqrt3$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig2.pdf}
+\caption{The period of the network against the controls. Each point is one seed in one evaluation sample, and the segment spans the range. Widths are fractions of the diameter. A dashed line marks the width criterion 0.10 where it applies. In the folded task the two input controls (the last symbol and the unigram) keep the period-one profile of the plain task, and so their $W_2$ is zero.}
+\label{fig:controls}
+\end{figure*}
+
+The gain test failed in all samples. Training does widen the period-one interval in the plain task relative to initialization, but the target itself already has median width $W_1=0.588$, against 0.581 in the learned state (\cref{fig:controls}). In the folded task, on the other hand, the sensor statistics and the untrained network, which are identical to those of the plain task, have a period-one profile. Its true target has median width $W_2=0.325$, close to the 0.317 of the learned state, and even in the complement of the active plane the width is 0.272. These measurements give no evidence that training recovered the circle of the world, with period one, beyond what prediction requires. Conversely, a period-two interval in the means does not imply that the individual states have lost all the information that distinguishes between antipodal columns.
+
+The other two tasks show that a period interval can also appear without learning, and without a circle in the world. In the folded-sensor task the input itself already identifies antipodal columns, and the period-two interval of the full state, whose width meets the criterion after training, is already present at initialization. In the square task the sensor and the prediction target both keep information about the phase, while the walker never crosses the seam. Closing the learned row artificially gives there a median width $W_1=0.216$, although the square has $H_1=0$. Since the square task and the plain task share the endpoint sampler and the sensor, the profile of the last symbol is identical in both (median 0.429), whereas the unigram of the history loses the period-one interval on the square. Hence, before attributing to the world a circle found in the representation, one must check whether the seam is physically crossed, and compare against the right map. We cannot vary the geometry here without also changing the transition law at the boundary.
+
+As a control on the order of the columns, we applied 32 random permutations of the labels to every profile of the state. The permutations do not change the unmarked persistence diagrams, but none of them gave a positive $W_1$ or $W_2$ in the tasks tested, and they often raise the scale at which the circuit becomes eligible. The test diagnoses dependence on the order, and is not a calibrated significance test. In the states of the folded task, the fraction of scales at which the first Betti number over $\Q$ is positive has median 0.338. This fraction can combine separate intervals and different classes, and so it is not the lifetime of a particular bar in the diagram, whereas a positive $d_r$ means that the marked circuit itself survives over $\Q$ at that eligible scale.
+
+Period one also appears without an explicit harmonic target. In the four comparison models, which were trained on ordinary next-token prediction, the median width $W_1$ is 0.561 in the learned state, against 0.566 in the ideal next-token forecast. These models use broader sensors and a different training schedule, and a change of target was not tested in them.
+
+\begin{table}[t]
+\caption{Excess prediction cost (nats) above an independent donor from the same column, median over the six measurements in each task. The swaps of the whole state and of the complement are controls, and not an additive decomposition of the active contrast.}
+\label{tab:swaps}
+\vskip 0.1in
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Active} & \multicolumn{2}{c}{Whole state} & \multicolumn{2}{c}{Complement}\\
+& $J_3$ & $J_6$ & $J_3$ & $J_6$ & $J_3$ & $J_6$\\
+\midrule
+Plain & 0.2533 & 0.4830 & 0.2364 & 0.4733 & 0.0171 & 0.0104\\
+Folded & 0.1109 & $-0.0007$ & 0.1053 & $-0.0007$ & 0.0050 & $-0.00005$\\
+Folded sensor & 0.0523 & $-0.0009$ & 0.0489 & $-0.0009$ & 0.0031 & $-0.00006$\\
+Square & 0.2788 & 0.5229 & 0.2579 & 0.5095 & 0.0210 & 0.0136\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The interventions connect the measured profile to a part of the state on which the forecasts depend. In the plain task, replacing the active plane by that of a donor half a turn away costs at least 0.482 nat. In the folded task, the same replacement costs between $-0.00174$ and $0.00063$ nat, whereas a quarter turn costs 0.108--0.112 nat (\cref{tab:swaps}), and the criterion that we set for this contrast was met. By \cref{prop:symmetry}, this zero is automatic for a full swap, and also for the target-linear part of an active swap. In the square task the cost also depends on the distance of the donor, although there is no circle in the world. The experiments do not show that the network must compute a loop in order to predict, and do not rule out an implementation that resembles a lookup table.
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+Let us return to the question we started from. In the plain task the world and the ideal forecast have the same period, and so period one in the representation does not distinguish between a recovery of the world and a structure that suffices for prediction. In the folded task, on the other hand, the two come apart. The world goes around once and the forecast twice, and the profile of the network goes around twice, like the forecast. The results are thus consistent with the third possibility, a structure that suffices for prediction, and give no evidence for a recovery of latent topology beyond the task. A learned representation should therefore be compared both with the image of the circle of the world and with the forecast itself. The representation of uncertainty was not tested directly here, and the general question, in other worlds and in tasks that do not encode a harmonic by design, remains open.
+
+The study is limited to 12 sites, to a uniform average over the rows and to profiles of the last layer. A different conditioning could change both the width and the period, and the cloud of individual states, a distribution-valued embedding and the conditional mean need not share the same topology. There are only three independent matched training seeds, and the repeated evaluation samples measure Monte Carlo sensitivity only. The symbol channel is fairly informative and the main targets encode a harmonic by design, and so the results do not support a general law about language models, nor do they establish a general mechanism for world models.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We computed exactly $H_1$ over $\Z$ and the period of the marked circuit in circulant flag complexes with two bands, and found a regime where the homology is $\Z$ but the circuit is twice a generator. For a signal with two harmonics on twelve sites, the calculation gives the sharp threshold $B^2>A^2/\sqrt3$ for the appearance of a period-two interval. In trained networks with the same architecture, the plain target and the folded target select different periods in all three seeds, even on identical histories, and the bounds certify part of the period-two interval in every state profile of the folded task. In both cases the learned period is that of the ideal forecast. Since we trained only at the two ends of the distinction, it is natural to examine next intermediate frequencies and mixtures, and to see whether the transition in networks lies near $1/\sqrt3$.
+
+\section*{Use of Artificial Intelligence}
+
+OpenAI ChatGPT assisted with the development of the research, programming, analysis, translation and internal checks. These checks were simulated reviews, and the work has not undergone external peer review.
+
+\bibliography{references}
+\bibliographystyle{icml2026}
+
+\appendix
+
+\section{Full Proofs}
+\label{app:proofs}
+
+\begin{proof}[Proof of \cref{thm:bands}]
+We work with edge paths, up to boundaries of triangles and backtracking. Every short edge of positive length $s \le a$ can be subdivided into $s$ unit steps by means of triangles, and conversely.
+
+Suppose first that $b=-1$, so that all the edges are short and the circuit generates the homology. If $3a<2m$, the signed increments of the edges sum to zero around every triangle, and division by $2m$ gives winding one on the circuit and integral winding on every cycle. If $3a \ge 2m$, there are three positive lengths, each at most $a$, whose sum is $2m$, and they span a triangle that kills the generator.
+
+In the case $b=0$ with $2a<m$, no triangle uses an antipodal edge, and so the $m$ additional edges freely add $m$ generators and the original generator remains primitive. If $2a \ge m$, write $m=s+t$ with $1 \le s,t \le a$. Using a triangle and short subdivisions, the antipodal edge can then be replaced by either of the two consecutive semicircles, and their difference kills the original circuit.
+
+In the remaining case, $b \ge 1$, we keep the unit edges and the \emph{rungs} $x \leftrightarrow x+m$. Every long edge of length $m-j$ with $1 \le j \le b$ equals, by means of a triangle (since $j \le a$), a rung followed by $j$ backward steps. Every ladder square, formed by consecutive unit edges and two rungs, is filled by triangles through a diagonal of length $m-1$. Hence, on the edges that were kept, rungs slide past unit steps, and successive pairs of rungs cancel. Fix a basepoint, and let $P$ be the path consisting of $m$ forward unit steps followed by one rung. Every loop reduces to a multiple of $P$, because after all the rungs have been slid to the end, the total signed unit displacement is a multiple of $m$, and the parity of the multiple determines the remaining rung. In particular $[\gamma]=2[P]$.
+
+If $2a+b<m$, we assign to every edge a signed increment, which is the displacement on a short edge, zero on a rung, and $-j$ on a positive step of length $m-j$, with opposite signs when the direction is reversed. In a triangle with an even number of long edges, the sum of the increments is divisible by $2m$ and its absolute value is at most $3a<2m$, and so it is zero. If the number of long edges were odd, the sum would be $m$ modulo $2m$, but its absolute value is at most $2a+b<m$, which is impossible. Hence every sum over a cycle is a multiple of $m$, and division by $m$ gives an integral homomorphism that sends $P$ to 1, which proves the third row.
+
+If, on the other hand, $2a+b \ge m$, choose $s+t=m-b$ with $1 \le s,t \le a$, which is possible because the gap condition $a+b<m$ gives $m-b>a$. The two short steps and the reversed edge of length $m-b$ bound a triangle that reduces to a semicircle and a rung, and this kills $P$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:threshold}]
+The squares of the chord lengths are the values of the concave function $4A^2u+16B^2u(1-u)$ at the points $u=\sin^2(\pi j/12)$, and $u$ increases with $j$ from 1 to 6. Hence in every eligible Rips graph that is not complete, the set of cyclic distances present is an initial segment $\{1,\dots,a\}$, and possibly also a final segment $\{6-b,\dots,6\}$. The final segment satisfies $b \le a$, because for $j \le 3$ we have $h_j \le h_{6-j}$, and so a final segment that reaches the middle gives a complete graph.
+
+By \cref{thm:bands}, period two requires $b \ge 1$ and $2a+b<6$, that is, the distances $1,5,6$ are present, the distances $3,4$ are absent, and the distance $2$ is optional. We square the four comparisons that this requires. Since $h_1 \le h_5$, the binding comparison is $h_5^2<h_3^2$, which is equivalent to
+\[
+(2+\sqrt3)A^2+B^2<2A^2+4B^2.
+\]
+The other comparisons $h_5<h_4$, $h_6<h_3$ and $h_6<h_4$ require, respectively,
+\[
+B^2>\tfrac{\sqrt3-1}{2}A^2, \quad B^2>\tfrac12A^2, \quad B^2>\tfrac13A^2,
+\]
+and each of them follows from the binding inequality.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:transfer}]
+$MT$ is an orthonormal frame, and its coordinates on $f$ equal $TB_0^\top\log\hat q$, because normalization adds a constant vector to the logits. On the indicated range $\log$ is $\eta^{-1}$-Lipschitz, and the inequalities of Jensen and Pinsker bound the error in the conditional means by $\varepsilon$. The pairwise distances therefore move by at most $2\varepsilon$, and the sandwich argument of \cref{sec:period} gives the interval. The projection contracts distances and preserves the marking of the vertices, and so the image ideal of the active profile is contained in that of the state. In the other direction, the error in the distances is at most the complementary diameter stated.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:symmetry}]
+In a full swap, the logits of the donor and the target are conditionally independent given the column of the recipient, and shifting the index of a uniform donor does not change the average log-normalizer. In the folded task and the folded-sensor task, the half-turn symmetry gives $\bar q_x=\bar q_{x+6}$, and hence the zero. In projected swaps, we first centre the logits over the vocabulary, which does not change the loss. Every target minus the uniform distribution lies in the span of $B_0$, and so the complementary state contributes nothing to its inner product with the centred logits, which proves the last statement.
+\end{proof}
+
+\section{Training and Criteria}
+\label{app:protocol}
+
+The network is a pre-normalized causal decoder with four blocks, four heads, width 128, learned positions and a GELU feed-forward layer of width 512. A start symbol is prepended to the 32 observations, there is no dropout, and the 36-symbol output head is untied and has no bias. Every task uses 32,768 independent histories and 800 AdamW steps with batch size 32, sampled with replacement. The learning rate rises linearly over 80 steps to 0.001, and then decays along a cosine. A weight decay of 0.1 applies to matrices that are not embeddings, including the output, and gradients are clipped to norm 1. The seeds 92701--92703 determine the initialization, the token permutation, the training data and the batches, through fixed offsets recorded in the code, and no run was selected or repeated. The profiles in \cref{fig:profiles} are those of seed 92701 in the first evaluation sample.
+
+The labels of the decoder undergo an internal permutation, and are returned to canonical order before the target loss is computed. Before training we checked the order of the symbols and the cross-entropy conventions, and in every evaluation we reconstruct the logits from the weights and the normalized activations. The four comparison models predict the ordinary next observation of a Gaussian sensor, with $\sigma=1.75$ or $2$. Each of them has its own symbol permutation from training, and we return the logits to canonical order before the analysis.
+
+Every criterion had to hold in every matched seed, on the two independent held-out evaluation samples. Since each sample also serves as the donor pool for the other, the intervention contrasts are not independent. No significance test at the level of histories is counted towards any decision. These are the criteria, with the result of each one in parentheses.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item The primary criterion requires that the active $W_1$ in the plain task, the active $W_2$ in the folded task and the difference in active $W_2$ between the folded and plain tasks all be at least 0.10, with a KL reduction of at least 50\% relative to the uniform forecast in both tasks (passed).
+\item The state criterion requires that the full-state $W_2$ in the folded task, and its difference from the plain task, be at least 0.10 (passed).
+\item The folding criterion requires that the full-state $W_2$ in the folded-sensor task be at least 0.10 (passed).
+\item The gain test requires that the full-state $W_1$ in the plain task be higher by at least 0.05 than that of the initial state, of the last one-hot symbol, of the unigram and of the true target (failed).
+\item The use criterion requires that the active $J_6$ in the plain task be at least 0.01, and that in the folded task the active $J_3$ be at least 0.005 and $|J_6| \le 0.25J_3$ (passed).
+\end{itemize}
+
+\section{Computing the Period}
+\label{app:computation}
+
+The algorithm scans the scales in increasing order, and introduces a free integral variable at every new edge. When a triangle closes, its signed sum is one homogeneous relation among the remaining free variables, and unimodular B\'ezout operations reduce it to a single pivot, which we eliminate. Every surviving cocycle is thus parametrized over the integers, with no rounding of rational solutions to a sublattice. Coboundaries vanish on $\gamma$, and so $d$ is the gcd of the coefficients of the evaluation on $\gamma$. Edges of equal length are processed together before the next event is reported. The integral elimination is exact with respect to the order of events determined by the distances, which were computed in floating point.
+
+A separate checker uses the path $0,\dots,11$ as a spanning tree at eligible scales, deletes its edge coordinates and forms the triangle relations. If appending the closing edge does not increase the rank, then $d=0$. Otherwise $d$ is the ratio of the torsion orders after and before appending, by Smith normal form, since quotienting a finitely generated abelian group by an element of infinite order keeps the old torsion and multiplies its order by the content of the element in the free quotient.
+
+We checked in this way both endpoints of every eligible segment of constant period, over 288 non-permuted profiles (1,074 checks, with some matrices recurring), and by nesting the periods in between are then determined as well. The recomputed swap and fit statistics also agree. The two-band formula was checked on 455 graphs with $4 \le m \le 15$, and the chord criterion on 602 exact orderings of squared distances.
+
+\section{Code and Data}
+\label{app:repro}
+
+The code and data package contains the scripts, the seeds, all 16 sets of weights (12 of the four tasks and 4 of the comparison models), the event tables for every evaluation sample, the training logs and the protocol, and allows the evaluation to be rerun without further training. In the code, the tasks are named C1 (plain), C2 (folded), F2 (folded sensor) and S1 (square).
+
+\end{document}

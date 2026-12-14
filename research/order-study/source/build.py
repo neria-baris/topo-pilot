@@ -21,8 +21,16 @@ accent='#06685d'
 copper='#a04725'
 mid='#496172'
 light='#c3d2d3'
+HE={}  # chart labels, English to Hebrew; empty while the English files are built
 def text(x,y,s,col=ink,size=15,anchor='middle',bold=0):
-    return f'<text x="{x}" y="{y}" text-anchor="{anchor}" fill="{col}" style="font-size:{size}px;font-weight:{700 if bold else 400}">{escape(s)}</text>'
+    rtl=''
+    if HE:
+        s=HE.get(s) or re.sub('|'.join(map(re.escape,sorted(HE,key=len,reverse=True))),lambda m:HE[m.group()],s)
+        if re.search('[\u0590-\u05ff]',s):
+            # a right-to-left label keeps its place: the anchor names the other end
+            rtl=' direction="rtl"'
+            anchor={'start':'end','end':'start'}.get(anchor,anchor)
+    return f'<text x="{x}" y="{y}"{rtl} text-anchor="{anchor}" fill="{col}" style="font-size:{size}px;font-weight:{700 if bold else 400}">{escape(s)}</text>'
 def line(x,y,u,v,col=light,width=1):
     return f'<path d="M{x},{y} L{u},{v}" stroke="{col}" fill="none" stroke-width="{width}"/>'
 def point(x,y,col,r=4):
@@ -135,7 +143,9 @@ def hypotheses():
     it+=[text(10,y+45,'Geometric ⇒ topological where certainty stays above zero.   Geometric ⇒ availability of certainty, not of entropy.',ink,12.5,'start'),
          text(10,y+64,'Availability and use are independent.   Use ⇒ geometric only with accurate prediction and full mediation.',ink,12.5,'start')]
     return svg(y+76,it)
-charts={'history':history(),'skill':score(),'design':design(),'bridge':bridge(),'hypotheses':hypotheses()}
+def draw():
+    return {'history':history(),'skill':score(),'design':design(),'bridge':bridge(),'hypotheses':hypotheses()}
+charts=draw()
 for k,s in charts.items():write(k+'.svg',s)
 css="""
 @page{size:A4;margin:0}
@@ -179,8 +189,39 @@ figure{margin:.68em 0 .37em}
 @media print{body{background:white}section{margin:0;box-shadow:none}}
 @media screen{section{box-shadow:0 2px 9px #bcc7ce}}
 """
+css_he="body{direction:rtl}h1{letter-spacing:0}th,td,th:not(:first-child){text-align:right}span[dir=ltr]{white-space:nowrap}span.w{white-space:normal}"
+def ltr(s,a,b,c):
+    # Hebrew build: isolate each left-to-right run (formula, signed number, Latin words) inside right-to-left text
+    def run(r):
+        # a bracketed remark after a plain number is a run of its own, so the two keep their reading order
+        n=re.match(r'[\d.,%/\s]+\s(?=\()',r)
+        if n:return n.group()+run(r[n.end():])
+        # so is each item of a list that is not inside brackets: the items then follow one another right to left
+        d=0
+        for k,ch in enumerate(r):
+            d+=(ch in '([{')-(ch in ')]}')
+            if r[k:k+2]==', ' and d<=0 and r[:k].count('<su')==r[:k].count('</su') and r[:k].strip(' (') and r[k+2:].strip():
+                return run(r[:k+1])+run(r[k+1:])
+        i,j=0,len(r)
+        while i<j:
+            p=r.count('(',i,j)-r.count(')',i,j)
+            q=r.count('[',i,j)-r.count(']',i,j)
+            if r[i] in ' .,;:!?"\'–—-)]' or r[i]=='(' and p>0 or r[i]=='[' and q>0:i+=1
+            elif r[j-1] in ' .,;:!?"\'–—-([' or r[j-1]==')' and p<0 or r[j-1]==']' and q<0:j-=1
+            else:break
+        # plain numbers need no isolation
+        if not re.search(r'[^\d.,%/\s]',r[i:j]):return r
+        return r[:i]+(a if j-i<=28 else b)+r[i:j]+c+r[j:]
+    # each sentence is a run of its own
+    return '**'.join(''.join(re.sub('[^֐-׿]+',lambda m:run(m.group()),u) for u in re.split(r'(?<=[.;:!?])(?=\s)',t)) for t in s.split('**'))
+assert ltr('C = 0.92 עד 0.95, A = 1.11 עד 1.27 וגם (σ, s) ו־x<sub>a, b</sub>','<','<','>')=='<C = 0.92> עד 0.95, <A = 1.11> עד 1.27 וגם <(σ, s)> ו־<x<sub>a, b</sub>>'
+assert ltr('ערך −0.5, ו־M<sub>1</sub> (ראו E.3).','<','<','>')=='ערך <−0.5>, ו־<M<sub>1</sub>> (ראו <E.3>).'
+assert ltr('ראו [12, 35–38]. Shai ועמיתיו','<','<','>')=='ראו <[12, 35–38]>. <Shai> ועמיתיו'
+assert ltr('נסמן p = (1 − s)/4, כך','<','<','>')=='נסמן <p = (1 − s)/4>, כך'
+assert ltr('בין 0.66 עד 0.68 (R² 0.9) **ב־12 תאים**','<','<','>')=='בין 0.66 עד 0.68 <(R² 0.9)> **ב־12 תאים**'
 def refs(lo,hi):
     x='<h1>References</h1>' if lo==1 else '<h1>References continued</h1>'
+    if HE:x='<h1>מקורות</h1>' if lo==1 else '<h1>מקורות, המשך</h1>'
     for i in range(lo,hi+1):
         a,y,t,j,url=sources[i]
         x+=f'<div class="citation" id="ref{i}" lang="en"><span class="id">[{i}]</span><div><strong>{escape(a)} ({y}).</strong> <a href="{url}">{escape(t)}.</a> <span class="venue">{escape(j)}.</span></div></div>'
@@ -192,8 +233,10 @@ def rich(s):
             return m.group()
         links=', '.join(f'<a href="{sources[i][-1]}">{i}</a>' for i in ids)
         return '<span class="ref">['+links+']</span>'
+    if HE:s=ltr(s,'\x01','\x02','\x03')
     s=re.sub(r'\[(\d+(?:,\s*\d+)*)\]',cite,escape(s))
     s=re.sub(r'&lt;(/?)(sub|sup)&gt;',r'<\1\2>',s)
+    s=s.replace('\x01','<span dir="ltr">').replace('\x02','<span dir="ltr" class="w">').replace('\x03','</span>')
     return re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',s)
 def page(s):
     body=[]
@@ -205,7 +248,7 @@ def page(s):
             b+='<tr>'
             assert len(row)==len(rows[0])
             for col,v in enumerate(row):
-                b+=('<td>'+rich(v)+'</td>') if col==0 or re.search('[a-zA-Z]{3}',v) else '<td class="ltr">'+escape(v)+'</td>'
+                b+=('<td>'+rich(v)+'</td>') if col==0 or re.search('[a-zA-Z]{3}|[\u0590-\u05ff]',v) else '<td class="ltr">'+escape(v)+'</td>'
             b+='</tr>'
         rows.clear()
         return b+'</tbody></table>'
@@ -226,6 +269,7 @@ def make(fn,txt,tag,bibliography=True,date='13 December 2026'):
     title=escape(txt.splitlines()[0][2:])
     pages=[page(s) for s in txt.split('---')]+([refs(1,HALF),refs(HALF+1,NREF)] if bibliography else [])
     parts=['<!doctype html><html dir="ltr" lang="en"><head><meta charset="utf-8"><title>'+title+'</title><style>'+css+'</style></head><body>']
+    if HE:parts=[parts[0].replace('dir="ltr" lang="en"','dir="rtl" lang="he"').replace('</style>',css_he+'</style>')]
     for i,content in enumerate(pages):
         cc='cover' if not i else 'bib' if bibliography and i>=len(pages)-2 else ''
         parts.append(f'<section class="{cc}"><header><span>{tag}</span><b dir="ltr">TOPO-PILOT</b></header><main><article>{content}</article></main><footer><span>{date}</span><b dir="ltr">{i+1:02} / {len(pages):02}</b></footer></section>')
@@ -240,20 +284,37 @@ def make(fn,txt,tag,bibliography=True,date='13 December 2026'):
     })}
     fit();document.fonts.ready.then(fit);window.addEventListener('beforeprint',fit)
     </script></body></html>""")
+    if HE:
+        # in a right-to-left page a wide equation overflows on the start side, which scrollWidth does not count
+        wide='a.scrollWidth>m.clientWidth+2'
+        assert wide in parts[-1]
+        parts[-1]=parts[-1].replace(wide,wide+'||[...a.querySelectorAll(".eq")].some(e=>e.scrollWidth>e.clientWidth+2)')
     write(fn+'.html',''.join(parts))
     md=[]
+    S=('<span dir="ltr">',)*2+('</span>',)
     for l in txt.splitlines():
-        if l.startswith('@'):l='!['+l[1:]+']('+l[1:]+'.svg)'
+        if HE and l.startswith('|'):l='|'.join(ltr(c,*S) for c in l.split('|'))
+        elif HE and l[:1] not in ('@','!') and l!='---':
+            mark=re.match('#+ |> |:|',l).group()
+            l=mark+ltr(l[len(mark):],*S)
+        if l.startswith('@'):l='!['+l[1:]+']('+l[1:]+('-he' if HE else '')+'.svg)'
         if l.startswith(':'):l='*'+l[1:]+'*'
         if l.startswith('! '):l='<div dir="ltr" align="center">'+l[2:]+'</div>'
         if l.startswith('|') and not md[-1].startswith('|'):
             md.append(l)
             md.append('|'+' --- |'*(l.count('|')-1))
         else:md.append(l)
-    if bibliography:md.append('# References')
+    if bibliography:md.append('# מקורות' if HE else '# References')
     for i,(a,y,t,j,u) in (sources.items() if bibliography else []):
         md.append(f'<p dir="ltr">[{i}] {escape(a)} ({y}). <a href="{u}">{escape(t)}</a>. {escape(j)}.</p>')
     write(fn+'.md',re.sub(r'\|\n\n\|','|\n|','\n\n'.join(md))+'\n')
 
 make('Topo-Pilot-Article-v4.1-EN',read('article.txt'),'Research paper   /   Version 4.1',date='14 December 2026')
 make('Topo-Pilot-Review-and-Design-EN',read('review.txt'),'Supplement   /   Review and design',False)
+
+# Hebrew translation of the article: the same pipeline, set right to left, with Hebrew chart labels
+if (W/'article_he.txt').exists():
+    HE.update(json.loads(read('labels_he.json')))
+    charts=draw()
+    for k,s in charts.items():write(k+'-he.svg',s)
+    make('Topo-Pilot-Article-v4.1-HE',read('article_he.txt'),'מאמר מחקר   /   גרסה 4.1',date='14 בדצמבר 2026')

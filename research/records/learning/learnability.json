@@ -1,0 +1,174 @@
+{
+ "S0": {
+  "protocol_sha256": "CBE3117F70DD7BA95046FA11D510132682A377782321A97723BE77E269C1C90B",
+  "execution_commit": "019b1f04a476f93420ab7a959bc9b5ac311c5a15",
+  "checkout_head": "019b1f04a476f93420ab7a959bc9b5ac311c5a15",
+  "dirty": [],
+  "diff": [
+   "A\tsrc/topo_pilot/learner/multihorizon.py",
+   "M\tsrc/topo_pilot/learner/trainer.py",
+   "A\ttests/d2a/AUTHORSHIP_A.md",
+   "A\ttests/d2a/AUTHORSHIP_B.md",
+   "A\ttests/d2a/test_a_pad.py",
+   "A\ttests/d2a/test_a_targets.py",
+   "A\ttests/d2a/test_a_templates.py",
+   "A\ttests/d2a/test_a_world.py",
+   "A\ttests/d2a/test_b_behaviour.py",
+   "A\ttests/d2a/test_b_resource.py",
+   "A\ttests/d2a/test_b_rules_decide.py",
+   "A\ttests/d2a/test_b_rules_flags.py",
+   "A\ttests/d2a/test_b_rules_qualifiers.py",
+   "A\ttests/d2a/test_b_targets.py",
+   "A\ttests/learner/golden_default_trainer.json",
+   "A\ttests/learner/test_multihorizon.py",
+   "A\ttests/learner/test_trainer_golden.py",
+   "A\ttools/d2a/API.md",
+   "A\ttools/d2a/d2a_decide.py",
+   "A\ttools/d2a/d2a_eval.py",
+   "A\ttools/d2a/d2a_targets.py",
+   "A\ttools/d2a/d2a_train.py",
+   "A\ttools/d2a/d2a_world.py"
+  ],
+  "violations": [],
+  "collisions": [],
+  "job_id": "0033",
+  "task_sha256": "15444C92CD460A3B8BFCDC0E3C61ADEAB8097077F0CBAC0503000B5F23A191D2",
+  "checks": {
+   "protocol_hash": true,
+   "identity": true,
+   "commit_pinned": true,
+   "protected_diff": true,
+   "masters_fresh": true
+  },
+  "status": "PASS"
+ },
+ "models": {
+  "d2a-s1-H3": {
+   "status": "COMPLETE",
+   "checkpoint_id": "5cfb1dff637217b0",
+   "beta1": 0.3934902277738779,
+   "beta1_ci": [
+    0.27752288251537444,
+    0.5002780221090946
+   ],
+   "beta1_w8": 0.6791605429520314,
+   "kappa1": -0.890383987700874,
+   "diff_ci": [
+    -0.38378783425621127,
+    -0.18904525095694868
+   ],
+   "diff_lo": -0.38378783425621127,
+   "learned": "FAIL",
+   "R_pi": {
+    "16": 0.15000182168258946,
+    "28": 0.08821414999141963
+   },
+   "beta2_direct": {
+    "16": -0.8524088146907779,
+    "28": -0.19237558403825547
+   },
+   "dev_ce": [
+    {
+     "step": 0,
+     "checkpoint_id": "805059e66803cc02",
+     "dev_ce": 1.61215278506279,
+     "payload_sha256": "51db6097641ad16997f964e97b5f5beb492e2af0f57404b821d5c5ba61f76234"
+    },
+    {
+     "step": 1000,
+     "checkpoint_id": "0154dc49d381b5b9",
+     "dev_ce": 1.1201812624931335,
+     "payload_sha256": "692af1d6584819c265d0388875b942d52d818acdcdecef8af9a325a7406c4f27"
+    },
+    {
+     "step": 2500,
+     "checkpoint_id": "95f048f60caa5365",
+     "dev_ce": 1.1222451329231262,
+     "payload_sha256": "631bf322397a0d1aa4bb571cb33eee9cf20cc5d61bb287d0303b2bffb5c09279"
+    },
+    {
+     "step": 5000,
+     "checkpoint_id": "455a32e13b16e700",
+     "dev_ce": 1.1199769526720047,
+     "payload_sha256": "030d8259f16f7e224edd468320d165926d8bc8b84de88db0b86b181b04b5726e"
+    },
+    {
+     "step": 7500,
+     "checkpoint_id": "1cdd92fd526b6cab",
+     "dev_ce": 1.1188750863075256,
+     "payload_sha256": "27e10ef4bc5229fd11fb98733b7ddc3d3d33c32768aff77c8b40e63fd257e6ec"
+    },
+    {
+     "step": 10000,
+     "checkpoint_id": "5cfb1dff637217b0",
+     "dev_ce": 1.1186562031507492,
+     "payload_sha256": "07ff59383771cb92ad45bd7b6621b68126d91bd32685fe9df827033848a50c2c"
+    }
+   ]
+  },
+  "d2a-s2-H3": {
+   "status": "COMPLETE",
+   "checkpoint_id": "506db489e99df489",
+   "beta1": 0.2616436977916239,
+   "beta1_ci": [
+    0.13648548835820146,
+    0.37679224808676476
+   ],
+   "beta1_w8": 0.6791605429520314,
+   "kappa1": -1.3013263674049442,
+   "diff_ci": [
+    -0.520775507213513,
+    -0.322122592434112
+   ],
+   "diff_lo": -0.520775507213513,
+   "learned": "FAIL",
+   "R_pi": {
+    "16": 0.18375484301437606,
+    "28": 0.09191910490305466
+   },
+   "beta2_direct": {
+    "16": -0.7759260760578944,
+    "28": -0.1130305848934529
+   },
+   "dev_ce": [
+    {
+     "step": 0,
+     "checkpoint_id": "f43e6f78fb9ac069",
+     "dev_ce": 1.6523137092590332,
+     "payload_sha256": "8e0e3ce2001b111dc6a7c538e1fc6ca5093dc0bf76eee18540a1fd20cc938126"
+    },
+    {
+     "step": 1000,
+     "checkpoint_id": "5276f3d00bb805e6",
+     "dev_ce": 1.122746855020523,
+     "payload_sha256": "b989500301fdb6e307c92b3b599b184e75d324cb4d6c3daceb90f69465eebad5"
+    },
+    {
+     "step": 2500,
+     "checkpoint_id": "569f11b038fead92",
+     "dev_ce": 1.122130885720253,
+     "payload_sha256": "8e345886151070ee5fdbc257c6016fe66c126dc636e2762bb3ae759b19b67927"
+    },
+    {
+     "step": 5000,
+     "checkpoint_id": "a22cc505180bae20",
+     "dev_ce": 1.120856612920761,
+     "payload_sha256": "7908c6810ae37f8e55ef0d5f4eeff09903f2f60795cb37ddb99faff300711bd5"
+    },
+    {
+     "step": 7500,
+     "checkpoint_id": "d9c9857149e9c124",
+     "dev_ce": 1.1206784546375275,
+     "payload_sha256": "7049d3181e0e2ea79be2d54fb6a2f882e79728cbea0275ffc52abb122dca1a6f"
+    },
+    {
+     "step": 10000,
+     "checkpoint_id": "506db489e99df489",
+     "dev_ce": 1.120387241244316,
+     "payload_sha256": "c20d338264ea15e737b12ab4f84d0707fbdfd1f1335741fc418d6ecf48f45ef5"
+    }
+   ]
+  }
+ },
+ "decision": "NOT_LEARNED"
+}

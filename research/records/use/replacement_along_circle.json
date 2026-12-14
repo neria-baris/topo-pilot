@@ -1,0 +1,60 @@
+{
+ "criterion_met": false,
+ "full_status": "INCONCLUSIVE/FAMILY_UNMATCHED",
+ "gate": "M2-cal",
+ "reason": "FAMILY_UNMATCHED",
+ "status": "INCONCLUSIVE",
+ "utc": "2026-10-16T08:09:42Z",
+ "values": {
+  "models": {
+   "1729": {
+    "Dw_C": 0.0007520779059670016,
+    "Dw_T": 0.31112765165612205,
+    "Dy_C": 0.083630921363576,
+    "Dy_T": 2.5393509487369856,
+    "criteria": {
+     "dispersion": false,
+     "family": false,
+     "matching": false,
+     "primary": false
+    },
+    "frames_ok": 6,
+    "leakage": -0.003938297691298283,
+    "leakage_active": false,
+    "status": "INCONCLUSIVE/FAMILY_UNMATCHED"
+   },
+   "2718": {
+    "Dw_C": 0.0006474072695695323,
+    "Dw_T": 0.3890956457015259,
+    "Dy_C": 0.10089535642988653,
+    "Dy_T": 3.189217061775209,
+    "criteria": {
+     "dispersion": false,
+     "family": false,
+     "matching": false,
+     "primary": false
+    },
+    "frames_ok": 0,
+    "leakage": 0.16633719753960988,
+    "leakage_active": false,
+    "status": "INCONCLUSIVE/FAMILY_UNMATCHED"
+   },
+   "3141": {
+    "Dw_C": 0.00040511412976057553,
+    "Dw_T": 0.28606872596452054,
+    "Dy_C": 0.08082355439890865,
+    "Dy_T": 2.457432287578562,
+    "criteria": {
+     "dispersion": false,
+     "family": false,
+     "matching": false,
+     "primary": false
+    },
+    "frames_ok": 4,
+    "leakage": -0.0023653901637935497,
+    "leakage_active": false,
+    "status": "INCONCLUSIVE/FAMILY_UNMATCHED"
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "annotations": [],
+ "details": {
+  "reason": "{\"620631\": {\"n\": 512, \"n_supported\": 512, \"fidelity\": 0.9421600940668611, \"bins\": [67, 30, 42, 47, 53, 51, 22, 22, 44, 45, 40, 49], \"resultant\": 0.09129861639863371, \"criteria\": {\"support\": true, \"fidelity\": true, \"bins\": true, \"resultant\": true}, \"status\": \"PASS\", \"direct_diagnostics\": {\"m\": 509, \"n\": 512, \"lift_kind\": \"centered_exact\", \"excluded_ids\": [\"3596835691578785793\", \"3596835691578786076\", \"3596835691578786278\"], \"n_components\": 4, \"component_sizes\": [509, 1, 1, 1], \"alignment\": 0.0}},"
+ },
+ "gate": "C0-VAL",
+ "label": "INCONCLUSIVE/CHART_UNAVAILABLE",
+ "licence": "The models learned (L1 PASS), but in model n/a the K4b chart rule did not yield a chart passing C0-cal/C0-val (criterion C0-VAL) on fresh histories.",
+ "lineage_disclosure": "HWSG follows K4b (EXCLUSION in w0, comparator below the margin), stage A (worlds by oracle criteria), stage B (pilot in w*) and stage C (SUPPORT 3/3 in w*). HWSG's worlds were chosen by a rule fixed before any HWSG data, from stage-A oracle records only; the planners knew stage C's result. HWSG's models, histories, charts and decisions are its own. No threshold, margin, chart parameter or recipe setting was changed in response to any earlier result; the capture floor 1/2 was set at planning.",
+ "outcome": "INCONCLUSIVE/CHART_UNAVAILABLE",
+ "p1_passed": false,
+ "protocol_sha256": "3a673898e210e204febca4b688a1f93697606d843d76eb7a11b06e4a8c2d6989",
+ "stage": "E1",
+ "world": "W12-q1-s2.5-p0.5"
+}

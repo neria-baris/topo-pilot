@@ -1,0 +1,38 @@
+{
+ "attempts_without_completion": [
+  "charts"
+ ],
+ "first_non_pass": {
+  "criterion_met": false,
+  "gate": "chart_calibration",
+  "reason": "graph at the selected scale is disconnected",
+  "status": "INCONCLUSIVE",
+  "utc": "2026-10-15T04:12:02Z"
+ },
+ "gates": [
+  {
+   "criterion_met": true,
+   "gate": "identity",
+   "joined_rows": 4096,
+   "status": "PASS",
+   "utc": "2026-10-15T04:06:03Z"
+  },
+  {
+   "criterion_met": true,
+   "gate": "process_and_reference",
+   "status": "PASS",
+   "utc": "2026-10-15T04:11:21Z"
+  },
+  {
+   "criterion_met": false,
+   "gate": "chart_calibration",
+   "reason": "graph at the selected scale is disconnected",
+   "status": "INCONCLUSIVE",
+   "utc": "2026-10-15T04:12:02Z"
+  }
+ ],
+ "integrity_refusals": [],
+ "killed_operations": [],
+ "overall": "INCONCLUSIVE",
+ "scope": "operational-assay feasibility only; no Delta4 support, causal use or topology necessity is implied"
+}

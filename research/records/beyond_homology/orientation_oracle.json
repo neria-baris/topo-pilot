@@ -1,0 +1,643 @@
+{
+ "S0": {
+  "hashes": {
+   "requests/coord-d1-oracle-proof-20261015.md": "45B0E80152E324D2A0833DC5BC3B75853E1E9FD18B27C152887E41346CEB7528",
+   "responses/D1-FROZEN-v1.coordinator-addendum-2.md": "2258ED96222B151E5E3F416DA8C66FF1DD0A60303FF0E5A25254328DD69C3F6F",
+   "responses/D1-FROZEN-v1.coordinator-addendum.md": "1EE0291D7AEB071BAE961E963950A75743EF8259DD889C7134E1C886983D2669",
+   "responses/D1-FROZEN-v1.md": "68EBD82F9FD8E3C82114ADEF713F3AA9F7283BEBFF7AE38C5FFB266E62E10B21"
+  },
+  "hashes_ok": true,
+  "head": "7cb687bacd6ee5a35cf94833fafd13e1294c4fe8",
+  "kernel_diff_empty": true
+ },
+ "cpu_s": 156.53125,
+ "first_failed": null,
+ "gates": {
+  "G0": {
+   "status": "PASS",
+   "values": {
+    "checks": {
+     "C_T_exact": true,
+     "C_chi_betti": true,
+     "C_counts": true,
+     "C_d1d2": true,
+     "C_degrees": true,
+     "C_edges": true,
+     "C_pi_uniform": true,
+     "E_blocks": true,
+     "E_literal": true,
+     "M_T_exact": true,
+     "M_chi_betti": true,
+     "M_counts": true,
+     "M_d1d2": true,
+     "M_degrees": true,
+     "M_edges": true,
+     "M_pi_uniform": true,
+     "degree_multisets": true,
+     "mu": true,
+     "offseam_equal": true,
+     "seam_symdiff": true
+    },
+    "edges_C": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      11
+     ]
+    ],
+    "edges_M": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      11
+     ]
+    ]
+   }
+  },
+  "G0O": {
+   "status": "PASS",
+   "values": {
+    "C": {
+     "boundary_components": 2,
+     "consistent": true,
+     "nullity_gf2": 1,
+     "rank_gf3": 7
+    },
+    "M": {
+     "boundary_components": 1,
+     "consistent": false,
+     "nullity_gf2": 1,
+     "rank_gf3": 8
+    },
+    "checks": {
+     "C": true,
+     "M": true
+    }
+   }
+  },
+  "G0S": {
+   "status": "PASS",
+   "values": {
+    "C": [
+     [
+      "arc",
+      3
+     ],
+     [
+      "cycle",
+      4
+     ],
+     [
+      "arc",
+      3
+     ],
+     [
+      "arc",
+      3
+     ],
+     [
+      "cycle",
+      4
+     ],
+     [
+      "arc",
+      3
+     ],
+     [
+      "arc",
+      3
+     ],
+     [
+      "cycle",
+      4
+     ],
+     [
+      "arc",
+      3
+     ],
+     [
+      "arc",
+      3
+     ],
+     [
+      "cycle",
+      4
+     ],
+     [
+      "arc",
+      3
+     ]
+    ],
+    "M": [
+     [
+      "arc",
+      3
+     ],
+     [
+      "cycle",
+      4
+     ],
+     [
+      "arc",
+      3
+     ],
+     [
+      "arc",
+      3
+     ],
+     [
+      "cycle",
+      4
+     ],
+     [
+      "arc",
+      3
+     ],
+     [
+      "arc",
+      3
+     ],
+     [
+      "cycle",
+      4
+     ],
+     [
+      "arc",
+      3
+     ],
+     [
+      "arc",
+      3
+     ],
+     [
+      "cycle",
+      4
+     ],
+     [
+      "arc",
+      3
+     ]
+    ],
+    "checks": {
+     "C_edge_links": true,
+     "C_vertex_links": true,
+     "M_edge_links": true,
+     "M_vertex_links": true
+    }
+   }
+  },
+  "G1": {
+   "status": "PASS",
+   "values": {
+    "checks": {
+     "C_J0": true,
+     "C_J1": true,
+     "C_J2": true,
+     "C_J_star": true,
+     "C_lemma1": true,
+     "C_lemma1p": true,
+     "C_thmA_rows": true,
+     "M_J0": true,
+     "M_J1": true,
+     "M_J2": true,
+     "M_J_star": true,
+     "M_lemma1": true,
+     "M_lemma1p": true,
+     "M_thmA_rows": true,
+     "thmC_offseam": true,
+     "thmC_seam": true
+    }
+   }
+  },
+  "G2": {
+   "status": "PASS",
+   "values": {
+    "D_t": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "1/625",
+     "2/625",
+     "66/15625",
+     "364/78125"
+    ],
+    "HI_mass_t": [
+     "0",
+     "0",
+     "2/25",
+     "18/125",
+     "116/625",
+     "132/625",
+     "3542/15625",
+     "18438/78125"
+    ],
+    "HI_t": [
+     0,
+     0,
+     4,
+     16,
+     68,
+     264,
+     1028,
+     3968
+    ],
+    "N_t": [
+     2,
+     8,
+     32,
+     124,
+     480,
+     1852,
+     7144,
+     27548
+    ],
+    "control_counters": {
+     "pi_not_half": 2832,
+     "tv1_nonzero": 4596,
+     "tv2_nonzero_HI": 5132
+    },
+    "joint_pos_marginal_zero": 0,
+    "max_branch_count": 56,
+    "named": {
+     "h_max": [
+      "3/500000",
+      "2/5"
+     ],
+     "h_star": [
+      "3/100",
+      "1/2"
+     ]
+    },
+    "named_reached": true,
+    "named_values_ok": true,
+    "violations": {
+     "D2": 0,
+     "F1": 0,
+     "F2": 0,
+     "lemmaB": 0,
+     "mixture": 0,
+     "thmA": 0,
+     "thmCa": 0,
+     "thmCb": 0
+    }
+   }
+  },
+  "G3": {
+   "status": "PASS",
+   "values": {
+    "KL": "0.021972245773362193827904904738",
+    "KL_rev": "0.021972245773362193827904904738",
+    "MI": "0.005232481437645478365168072249",
+    "checks": {
+     "F3": true,
+     "chain_identity": true,
+     "h_edge": true,
+     "h_star": true,
+     "logs": true,
+     "pair": true
+    }
+   }
+  },
+  "G4": {
+   "status": "PASS",
+   "values": {
+    "checks": {
+     "belief": true,
+     "evidence_rel": true,
+     "finite_nonnegative": true,
+     "future": true,
+     "log_evidence": true,
+     "mixture_future": true,
+     "onestep": true,
+     "pi_block": true,
+     "pi_expit": true,
+     "sums": true,
+     "tv": true
+    },
+    "edge_tv1": 0.10000000000000002,
+    "max_errors": {
+     "belief": 2.220446049250313e-16,
+     "evidence_rel": 4.218847493575595e-15,
+     "future": 2.220446049250313e-16,
+     "log_evidence": 3.552713678800501e-15,
+     "mixture_future": 3.3306690738754696e-16,
+     "onestep": 2.220446049250313e-16,
+     "pi_block": 2.220446049250313e-16,
+     "pi_expit": 7.216449660063518e-16,
+     "sums": 4.440892098500626e-16,
+     "tv": 1.6653345369377348e-16
+    },
+    "pair_tv": 0.010000000000000045,
+    "tolerances": {
+     "belief": 1e-12,
+     "evidence_rel": 1e-10,
+     "future": 1e-12,
+     "log_evidence": 1e-10,
+     "mixture_future": 1e-12,
+     "onestep": 1e-12,
+     "pi_block": 1e-11,
+     "pi_expit": 1e-10,
+     "sums": 1e-12,
+     "tv": 1e-12
+    }
+   }
+  },
+  "G5": {
+   "status": "PASS",
+   "values": {
+    "checks": {
+     "count_650": true,
+     "within_1e-45": true
+    },
+    "histories": 650,
+    "max_abs_error": "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   }
+  },
+  "G6": {
+   "status": "PASS",
+   "values": {
+    "L1": {
+     "E_blocks_check": false,
+     "pi_A": "1/4",
+     "thmCa_violations_K1": 2
+    },
+    "L2": {
+     "row_3_0": [
+      "1/5",
+      "0",
+      "3/5",
+      "3/20",
+      "1/20"
+     ],
+     "row_3_2": [
+      "1/5",
+      "0",
+      "3/5",
+      "1/20",
+      "3/20"
+     ],
+     "thmA_rows_check": false
+    },
+    "N1": {
+     "D_t": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "tv2_nonzero_all_nodes": 0,
+     "violations": {
+      "D2": 0,
+      "F1": 5132,
+      "F2": 5132,
+      "lemmaB": 0,
+      "mixture": 0,
+      "pi_not_half": 0,
+      "thmA": 0,
+      "thmCa": 4234,
+      "thmCb": 2832,
+      "tv1_nonzero": 0,
+      "tv2_nonzero_HI": 0
+     }
+    },
+    "N2": {
+     "D_t": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "violations": {
+      "D2": 0,
+      "F1": 5348,
+      "F2": 5348,
+      "lemmaB": 0,
+      "mixture": 0,
+      "pi_not_half": 0,
+      "thmA": 0,
+      "thmCa": 0,
+      "thmCb": 0,
+      "tv1_nonzero": 0,
+      "tv2_nonzero_HI": 0
+     }
+    },
+    "N3": {
+     "D_t": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "informed_ratio_PC_PM": "7/5",
+     "violations": {
+      "D2": 0,
+      "F1": 0,
+      "F2": 0,
+      "lemmaB": 0,
+      "mixture": 0,
+      "pi_not_half": 1088,
+      "thmA": 0,
+      "thmCa": 0,
+      "thmCb": 0,
+      "tv1_nonzero": 2240,
+      "tv2_nonzero_HI": 3880
+     }
+    },
+    "P1": {
+     "h_edge_tv1": "1/10"
+    },
+    "checks": {
+     "L1": true,
+     "L2": true,
+     "N1": true,
+     "N1_D_zero": true,
+     "N2": true,
+     "N2_D_zero": true,
+     "N3": true,
+     "N3_D_zero": true,
+     "P1": true
+    }
+   }
+  }
+ },
+ "model_sha256": {
+  "E": "c0f766a9b388e97e8314743fa35c1624f66c9b8be4ebb4994a406c5a6d417994",
+  "T_C": "a8e3d2f800878f0eba24afbceb2012e8f6b275c569eeec0211719da973d6ffe3",
+  "T_M": "0b8e83c2de80668ad388bbd811b3fbcdad9939f8d77f306ae7da455c37611b31",
+  "mu": "98b9cf6e24af87afcb622578f7cd94dc87293d11a1e3cfa64f9fae0cc2b0a24d"
+ },
+ "preflight": {
+  "check_file_sizes": true,
+  "d1_seam_tests": true,
+  "decimal_trap": true,
+  "file_size_test": true,
+  "geometry_guards": true,
+  "registry_hygiene": true,
+  "regression_world_process_oracle_oracle_profile": true
+ },
+ "protocol": "D1-FROZEN-v1 (+ addenda 1, 2)",
+ "verdict": "PASS"
+}

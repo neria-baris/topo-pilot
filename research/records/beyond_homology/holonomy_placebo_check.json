@@ -1,0 +1,271 @@
+{
+ "_note": "Extract. Bulk tables and machine details omitted; the sha256 of the full record is in research/records/README.md.",
+ "protocol_id": "X6ZC-DESIGN-v1",
+ "protocol_sha256": "2a711d16d0c3b5e7cdfc0c96e7342a86c0e500b3f31592868ba5b661ef324193",
+ "outcome": "UNEXPLAINED/NOT_NA_INVARIANT",
+ "n": 1024,
+ "cells": {
+  "P": {
+   "b": 0.2068328319161007,
+   "b_interval": [
+    0.20464339145815957,
+    0.2090537141758453
+   ],
+   "beta_pp": 0.2068328319161007,
+   "beta_sb": {
+    "hi": 0.11111778605779359,
+    "lo": 0.10819000416332474,
+    "point": 0.10965297194385876
+   },
+   "descriptive": false,
+   "family": "W2",
+   "licence": "ZC-s1's response replicated (\u03b2_PP = 0.2068) and is not invariant to loop-sign reversal (r_v = MM 0.0603, PM 0.1817, MP 0.8306, intervals MM [0.0546, 0.0661]; PM [0.1766, 0.1867]; MP [0.8267, 0.8344]), but it does not reverse sign when both loops are reversed; it matches neither the NA oracle nor a sign-symmetric Z\u2083 counting error.",
+   "model": "ZC-s1",
+   "n": 1024,
+   "not_licensed": "Any mechanism; \"NA-direction\"; \"Z\u2083 error\"",
+   "outcome": "UNEXPLAINED/NOT_NA_INVARIANT",
+   "qualifiers": [],
+   "r": {
+    "MM": {
+     "hi": 0.06605886521712163,
+     "lo": 0.054640647663414796,
+     "n_defined": 5000,
+     "point": 0.06030528062718983
+    },
+    "MP": {
+     "hi": 0.8344354969212621,
+     "lo": 0.8266907597673998,
+     "n_defined": 5000,
+     "point": 0.830644878409614
+    },
+    "PM": {
+     "hi": 0.1866533664419864,
+     "lo": 0.17657428227077385,
+     "n_defined": 5000,
+     "point": 0.18165810206009805
+    }
+   },
+   "rule": "R8b",
+   "undefined_frac": 0.0
+  },
+  "S3": {
+   "b": 0.1313464959284439,
+   "b_interval": [
+    0.12945303297027133,
+    0.1332182520816985
+   ],
+   "beta_pp": -0.1313464959284439,
+   "beta_sb": {
+    "hi": -0.048340734799878535,
+    "lo": -0.051271155212324136,
+    "point": -0.04979236171321762
+   },
+   "descriptive": false,
+   "family": "W1",
+   "licence": "ZC-s3's W1 response replicated on 1024 unused prefixes and reverses sign when both crossings are reversed (r_MM = -0.2418, interval below 0), so it is not an NA-direction response. W1's members differ in one visited vertex, so this pattern fits an order-dependent Z\u2083 counting error or an order-free token-identity effect; W1 cannot separate the two. The four NA models' W1 r_v values are printed beside the cell.",
+   "model": "ZC-s3",
+   "n": 1024,
+   "not_licensed": "\"Order use\" by the control; a Z\u2083 mechanism specifically",
+   "outcome": "ZC_NOT_COMMUTATIVE/NOT_NA_DIRECTION",
+   "qualifiers": [
+    "ORIGIN_UNRESOLVED",
+    "LOW_FEASIBILITY(S3)"
+   ],
+   "r": {
+    "MM": {
+     "hi": -0.21592457948568503,
+     "lo": -0.2681594467714602,
+     "n_defined": 5000,
+     "point": -0.24181667183045477
+    },
+    "MP": {
+     "hi": -1.5291739187987645,
+     "lo": -1.5985575151888594,
+     "n_defined": 5000,
+     "point": -1.5633851890775523
+    },
+    "PM": {
+     "hi": 0.28285241321345195,
+     "lo": 0.2708040773136229,
+     "n_defined": 5000,
+     "point": 0.276829041917616
+    }
+   },
+   "rule": "R8",
+   "undefined_frac": 0.0
+  },
+  "S4": {
+   "b": 0.21523903672947664,
+   "b_interval": [
+    0.21225474595949564,
+    0.2182515057486704
+   ],
+   "beta_pp": -0.21523903672947664,
+   "beta_sb": {
+    "hi": -0.103472442036101,
+    "lo": -0.10620140696698908,
+    "point": -0.10483463238302188
+   },
+   "descriptive": false,
+   "family": "W1",
+   "licence": "ZC-s4's W1 response replicated on 1024 unused prefixes and reverses sign when both crossings are reversed (r_MM = -0.0259, interval below 0), so it is not an NA-direction response. W1's members differ in one visited vertex, so this pattern fits an order-dependent Z\u2083 counting error or an order-free token-identity effect; W1 cannot separate the two. The four NA models' W1 r_v values are printed beside the cell.",
+   "model": "ZC-s4",
+   "n": 1024,
+   "not_licensed": "\"Order use\" by the control; a Z\u2083 mechanism specifically",
+   "outcome": "ZC_NOT_COMMUTATIVE/NOT_NA_DIRECTION",
+   "qualifiers": [
+    "ORIGIN_UNRESOLVED"
+   ],
+   "r": {
+    "MM": {
+     "hi": -0.024404360360107163,
+     "lo": -0.027395174091621226,
+     "n_defined": 5000,
+     "point": -0.025877145930704285
+    },
+    "MP": {
+     "hi": -0.8010451370966566,
+     "lo": -0.841471398493849,
+     "n_defined": 5000,
+     "point": -0.821159437966762
+    },
+    "PM": {
+     "hi": -0.27630371517048546,
+     "lo": -0.29689148042246016,
+     "n_defined": 5000,
+     "point": -0.2864821041524547
+    }
+   },
+   "rule": "R8",
+   "undefined_frac": 0.0
+  }
+ },
+ "r_w1_p": {
+  "hi": -0.05785485311547984,
+  "label": "W2_ONLY",
+  "lo": -0.06472242342866434,
+  "point": -0.0612400103977641,
+  "undefined_frac": 0.0
+ },
+ "k0": {
+  "status": "PASS"
+ },
+ "k6": {
+  "W1": true,
+  "W2": true,
+  "values": {
+   "W1": {
+    "AB-s1": -0.0012797497384473351,
+    "AB-s2": -0.0006816287099163913,
+    "AB-s3": -0.011148691522524365,
+    "AB-s4": 0.000369525015208792,
+    "ZC-s1": -0.012666444777141,
+    "ZC-s2": -0.006225176716198048,
+    "init-s1": 3.588992785458587e-05,
+    "init-s2": -1.4174223879949119e-05,
+    "init-s3": 1.1115906332757249e-05,
+    "init-s4": 2.511485980425373e-05
+   },
+   "W2": {
+    "AB-s1": 0.0028189771423990885,
+    "AB-s2": -0.00010005711792896314,
+    "AB-s3": 0.0008160704717881437,
+    "AB-s4": -0.0023887203014892576,
+    "ZC-s2": 0.0010574344863938973,
+    "ZC-s3": 0.0011120364210016962,
+    "ZC-s4": -0.0052726272714063065,
+    "init-s1": -2.8469999280971207e-05,
+    "init-s2": -9.878655818841412e-06,
+    "init-s3": -8.291639660440947e-06,
+    "init-s4": -1.6207030643955536e-05
+   }
+  }
+ },
+ "f1": {
+  "W1": {
+   "failed": [],
+   "kinds": {
+    "M1": {
+     "far": true,
+     "r_mm_minus_one": true
+    },
+    "M2a": {
+     "far": true,
+     "r_mm_minus_one": true
+    },
+    "M2b": {
+     "far": true,
+     "r_mm_minus_one": true
+    },
+    "M4": {
+     "far": true,
+     "r_mm_minus_one": true
+    },
+    "M6": {
+     "far": true,
+     "r_mm_minus_one": true
+    }
+   },
+   "m0_ok": true,
+   "passed": true
+  },
+  "W2": {
+   "failed": [],
+   "kinds": {
+    "M1": {
+     "far": true,
+     "r_mm_minus_one": true
+    },
+    "M2a": {
+     "far": true,
+     "r_mm_minus_one": true
+    },
+    "M2b": {
+     "far": true,
+     "r_mm_minus_one": true
+    },
+    "M4": {
+     "far": true,
+     "r_mm_minus_one": true
+    },
+    "M6": {
+     "far": true,
+     "r_mm_minus_one": true
+    }
+   },
+   "m0_ok": true,
+   "passed": true
+  }
+ },
+ "global_rule": null,
+ "reuse_verdict": {
+  "amendment_1_mark": null,
+  "amendments": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "axis1": "VALID",
+  "axis2": "FIT_WITH_AMENDMENT",
+  "statement": "the W2/W1 pipeline may be reused as a behavioural contrast with explicit empirical controls. It must not be described as automatically excluding every predictor trained on a commutative process."
+ },
+ "sensitivity": {
+  "A4": {
+   "P": "UNEXPLAINED/NOT_NA_INVARIANT",
+   "S3": "ZC_NOT_COMMUTATIVE/NOT_NA_DIRECTION",
+   "S4": "ZC_NOT_COMMUTATIVE/NOT_NA_DIRECTION"
+  },
+  "DPREFIX": {
+   "P": "UNEXPLAINED/NOT_NA_INVARIANT",
+   "S3": "ZC_NOT_COMMUTATIVE/NOT_NA_DIRECTION",
+   "S4": "ZC_NOT_COMMUTATIVE/NOT_NA_DIRECTION"
+  }
+ },
+ "x6s1_statement": [
+  "The registered outcome stays INCONCLUSIVE (rule 9), with CONTROL_LIMITED(designed, s1) and DESIGNED_UNRESOLVED(1).",
+  "ordD(s1) stays UNRESOLVED, and no seed is relabelled FAIL.",
+  "Nothing here turns rule 9 into rule 8. ZC-s1's control result is not removed or replaced.",
+  "No claim about topology, internal representation or causal necessity."
+ ]
+}

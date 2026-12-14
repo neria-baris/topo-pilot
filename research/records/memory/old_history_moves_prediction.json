@@ -1,0 +1,198 @@
+{
+ "N": 4096,
+ "bounds": {
+  "620301:AF": {
+   "L": 0.05954783720165842,
+   "U": 0.06718121537757521,
+   "g": 1e-09,
+   "mean": 0.0632370816666905,
+   "rank_L": 67,
+   "rank_U": 19934
+  },
+  "620301:ZR010": {
+   "L": 0.05322568999803445,
+   "U": 0.059929395548267775,
+   "g": 1e-09,
+   "mean": 0.056463358574726466,
+   "rank_L": 67,
+   "rank_U": 19934
+  },
+  "620301:ZR030": {
+   "L": 0.04053367484999441,
+   "U": 0.04551248712810871,
+   "g": 1e-09,
+   "mean": 0.042915912390798436,
+   "rank_L": 67,
+   "rank_U": 19934
+  },
+  "620302:AF": {
+   "L": 0.056288194252031916,
+   "U": 0.06354600477299999,
+   "g": 1e-09,
+   "mean": 0.059806640896467915,
+   "rank_L": 67,
+   "rank_U": 19934
+  },
+  "620302:ZR010": {
+   "L": 0.04996467349859401,
+   "U": 0.05629169593235203,
+   "g": 1e-09,
+   "mean": 0.05303291780450389,
+   "rank_L": 67,
+   "rank_U": 19934
+  },
+  "620302:ZR030": {
+   "L": 0.03729062032585356,
+   "U": 0.04181996970276803,
+   "g": 1e-09,
+   "mean": 0.03948547162057586,
+   "rank_L": 67,
+   "rank_U": 19934
+  },
+  "620303:AF": {
+   "L": 0.058771819713736934,
+   "U": 0.06652907833981647,
+   "g": 1e-09,
+   "mean": 0.06252125508805095,
+   "rank_L": 67,
+   "rank_U": 19934
+  },
+  "620303:ZR010": {
+   "L": 0.05244255079538501,
+   "U": 0.05926431486501467,
+   "g": 1e-09,
+   "mean": 0.055747531996086945,
+   "rank_L": 67,
+   "rank_U": 19934
+  },
+  "620303:ZR030": {
+   "L": 0.03978314374324405,
+   "U": 0.04476106654984501,
+   "g": 1e-09,
+   "mean": 0.042200085812158894,
+   "rank_L": 67,
+   "rank_U": 19934
+  }
+ },
+ "contract_of_sha256": "c60b5839b76b3df049ae9beebfe9d78bdd5c0acfa2b8e96c530d919da1b360db",
+ "contract_sha256": "1dad880fabfa25292eab7750b655222f7bbc7df64d0765c6a47e061d6e4fe02e",
+ "cpu_s": 149.40625,
+ "descriptives": {
+  "cross_check": {
+   "620301": {
+    "pair": 0.0632370816666905,
+    "row": 0.06312608981498558
+   },
+   "620302": {
+    "pair": 0.059806640896467915,
+    "row": 0.05997662202136532
+   },
+   "620303": {
+    "pair": 0.06252125508805095,
+    "row": 0.06278020062762882
+   }
+  },
+  "interval95": {
+   "620301": {
+    "L": 0.919033619503657,
+    "U": 0.9481137466880611
+   },
+   "620302": {
+    "L": 0.8695468333602473,
+    "U": 0.8964088156419463
+   },
+   "620303": {
+    "L": 0.909724931868489,
+    "U": 0.9363134256271939
+   }
+  },
+  "sign_agreement": {
+   "620301": 0.99267578125,
+   "620302": 0.993408203125,
+   "620303": 0.993408203125
+  },
+  "tails": {
+   "kurtosis": 46.75607375434343,
+   "top1pct_share": 0.13304701923401918
+  },
+  "theta_hat": {
+   "620301": 0.9335646114868728,
+   "620302": 0.8829212544489645,
+   "620303": 0.9229969137980086
+  }
+ },
+ "disclosure": "[redacted]",
+ "does_not_establish": "protocol 7.3 items 1-11, printed in every report",
+ "family": {
+  "alpha": "1/300",
+  "family_error": "0.02 <= 0.05",
+  "fw_events_per_model": 2
+ },
+ "freeze_of_sha256": "294f2ac2c1647051925538613574062112609e17b4f945c2948cd1e3fa1c8766",
+ "freeze_sha256": "06663a37f76cf70aee570d64de2c0c17a88e46dc43679566274db000fb77be17",
+ "gates": {
+  "ENDPOINT": "PASS",
+  "H2-FRESH-U": "PASS",
+  "NUM": "PASS",
+  "RELEASE-B": "PASS",
+  "RESERVATION": "PASS",
+  "S7": "PASS",
+  "T-PRE": "PASS"
+ },
+ "k": 1,
+ "ko_test": {
+  "categories": {
+   "KO1": "RESPONDS",
+   "KO2": "LOW_RESPONSE",
+   "KO3": "WEAK_RESPONSE"
+  },
+  "identities": {
+   "KO1": true,
+   "KO2": true,
+   "KO3": true
+  },
+  "tails": {
+   "kurtosis": 46.75607375434343,
+   "top1pct_share": 0.13304701923401918
+  }
+ },
+ "licences": {
+  "disclosure": "[redacted]",
+  "does_not_establish": "protocol 7.3 items 1-11, printed in every report",
+  "response": "In 3 of the 3 stage-C models (masters 620301, 620302, 620303), when only the history before the last four symbols changes, the next-symbol prediction at position 32 moves in the direction of the oracle's change by more than 0.30 of the oracle's own discrimination: theta-hat = 0.9335646114868728, 0.8829212544489645, 0.9229969137980086, one-sided (1 - 1/300) lower bounds 0.04053367484999441, 0.03729062032585356, 0.03978314374324405. A predictor reading only the last four symbols would show theta = 0 on these pairs. The prediction therefore depends on earlier history, aligned with the belief. Pairs are natural histories of world w* that share their last four symbols; each arm is a draw from the process. Any predictor or code that depends only on the last four symbols has zero effect on these pairs, so every effect stated here depends on the history before the last four symbols. The share outcomes concern the frozen, nuisance-excluding linear code defined by the FIT fit and projector of the stage-C chart phase. They do not exclude predictive use of beyond-four information in excluded directions, higher harmonics, interactions or other encodings.",
+  "rule6": null,
+  "share": "The share question (how much of the response runs through the circle code) was not assessed: the oracle-only feasibility stage found that the share arrays could not be powered within the registered precision ladder, so the share family was dropped before any model was measured (protocol 4.1, S3). This is not evidence for or against use of the circle code. Pairs are natural histories of world w* that share their last four symbols; each arm is a draw from the process. Any predictor or code that depends only on the last four symbols has zero effect on these pairs, so every effect stated here depends on the history before the last four symbols. The share outcomes concern the frozen, nuisance-excluding linear code defined by the FIT fit and projector of the stage-C chart phase. They do not exclude predictive use of beyond-four information in excluded directions, higher harmonics, interactions or other encodings."
+ },
+ "of_accept_sha256": "7052bc5dbf855b14630af7eac71cba2fb9fa8c0732564b90dccb4733d9ed4751",
+ "outcome": "RESPONDS",
+ "protocol_sha256": "9efbabdfae58b2ac893bbfbc66aa0cb25e419e10aff9fbf34f45123314af88eb",
+ "response": {
+  "coarse": {
+   "620301": [
+    "theta > 0.10"
+   ],
+   "620302": [
+    "theta > 0.10"
+   ],
+   "620303": [
+    "theta > 0.10"
+   ]
+  },
+  "dissent": [],
+  "outcome": "RESPONDS",
+  "per_model": {
+   "620301": "RESPONDS_j",
+   "620302": "RESPONDS_j",
+   "620303": "RESPONDS_j"
+  },
+  "qualifiers": [],
+  "rule6": null
+ },
+ "schema": "hwsu-report-v1",
+ "share": {
+  "of_accept_sha256": "7052bc5dbf855b14630af7eac71cba2fb9fa8c0732564b90dccb4733d9ed4751",
+  "outcome": "INCONCLUSIVE/ORACLE_FEASIBILITY",
+  "source": "OF_ACCEPT.json"
+ },
+ "written_utc": "2026-11-03T22:55:55Z"
+}

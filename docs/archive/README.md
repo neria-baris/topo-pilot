@@ -8,26 +8,25 @@ These documents belong to earlier stages of the work. They are kept since some o
 | --- | --- |
 | [`README-experiment-record.md`](README-experiment-record.md) | the former front page, with the full account of the first experiment |
 | [`superseded/`](superseded/) | drafts, plans and protocols that a later version replaced, or that describe stages that were not carried out |
-| [`internal/`](internal/) | instructions for running the project, templates, and the planning rounds that led to the protocols. They contain no results |
 
 Protocols that the code or the records cite are in [`docs/protocols/`](../protocols/), in [`docs/proposals/`](../proposals/), in [`docs/x6/`](../x6/) and in the directories of the studies under [`tools/`](../../tools/).
 
 ## Where the files were before
 
-The protocols and the decision log cite many of these files by their former paths, and the hashes recorded for the protocols do not allow the text to be changed. The files were moved on 14 December 2026. Working documents that were written in Hebrew are no longer part of the current version. They are marked *history only* in the table, and can be found at their former paths in commit `2b2729d`.
+The protocols and the decision log cite many of these files by their former paths, and the hashes recorded for the protocols do not allow the text to be changed. The files were moved on 14 December 2026. Working documents that were written in Hebrew, and internal instructions and planning notes that contain no results, are no longer part of the current version. They are marked *history only* in the table, and can be found at their former paths in commit `2b2729d`.
 
 | Former path | Present path |
 | --- | --- |
 | `ORCHESTRATOR_PROMPT.md` | history only |
-| `ORCHESTRATOR_PROMPT_EN.md` | [`archive/internal/ORCHESTRATOR_PROMPT_EN.md`](internal/ORCHESTRATOR_PROMPT_EN.md) |
+| `ORCHESTRATOR_PROMPT_EN.md` | history only |
 | `README_HE.md` | history only |
-| `README_HE_EN.md` | [`archive/internal/README_HE_EN.md`](internal/README_HE_EN.md) |
-| `agents/` | [`archive/internal/agents/`](internal/agents/) |
-| `docs/HANDOFF.md` | [`archive/internal/HANDOFF.md`](internal/HANDOFF.md) |
-| `docs/PREREGISTRATION_TEMPLATE.md` | [`archive/internal/PREREGISTRATION_TEMPLATE.md`](internal/PREREGISTRATION_TEMPLATE.md) |
+| `README_HE_EN.md` | history only |
+| `agents/` | history only |
+| `docs/HANDOFF.md` | history only |
+| `docs/PREREGISTRATION_TEMPLATE.md` | history only |
 | `docs/REMEDIATION_PLAN_HE.md` | history only |
 | `docs/RESEARCH_PLAN_HE.md` | history only |
-| `docs/c1prime/OUTPUTS_0026.md` | [`archive/internal/OUTPUTS_0026.md`](internal/OUTPUTS_0026.md) |
+| `docs/c1prime/OUTPUTS_0026.md` | history only |
 | `docs/maintenance/REMEDIATION_VERIFICATION_20261017.json` | [`archive/superseded/REMEDIATION_VERIFICATION_20261017.json`](superseded/REMEDIATION_VERIFICATION_20261017.json) |
 | `docs/proposals/ARCHITECTURES_AND_GDL_OPTIONS_HE.md` | history only |
 | `docs/proposals/C2_CONSTRAINED_CIRCULAR_INTERVENTION_HE.md` | history only |
@@ -58,7 +57,7 @@ The protocols and the decision log cite many of these files by their former path
 | `docs/proposals/X5_G1_TRAINING_IMPLEMENTATION_PLAN_V3.md` | [`archive/superseded/X5_G1_TRAINING_IMPLEMENTATION_PLAN_V3.md`](superseded/X5_G1_TRAINING_IMPLEMENTATION_PLAN_V3.md) |
 | `docs/proposals/X5_G1_TRAINING_IMPLEMENTATION_PLAN_V4.md` | [`archive/superseded/X5_G1_TRAINING_IMPLEMENTATION_PLAN_V4.md`](superseded/X5_G1_TRAINING_IMPLEMENTATION_PLAN_V4.md) |
 | `docs/proposals/X6_NONABELIAN_HOLONOMY_PROTOCOL_DRAFT.md` | [`archive/superseded/X6_NONABELIAN_HOLONOMY_PROTOCOL_DRAFT.md`](superseded/X6_NONABELIAN_HOLONOMY_PROTOCOL_DRAFT.md) |
-| `docs/proposals/planning/` | [`archive/internal/planning/`](internal/planning/) |
+| `docs/proposals/planning/` | history only |
 | `docs/proposals/planning/responses/C1-FROZEN-v1.md` | [`archive/superseded/C1-FROZEN-v1.md`](superseded/C1-FROZEN-v1.md) |
 | `docs/proposals/planning/responses/C1-FROZEN-v1.sha256` | [`archive/superseded/C1-FROZEN-v1.sha256`](superseded/C1-FROZEN-v1.sha256) |
 | `docs/proposals/planning/responses/C2-FROZEN-v1.md` | [`archive/superseded/C2-FROZEN-v1.md`](superseded/C2-FROZEN-v1.md) |

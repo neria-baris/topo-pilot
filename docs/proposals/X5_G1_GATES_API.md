@@ -1,6 +1,6 @@
 # X5 G1 gates — public API specification (builder and independent test writer)
 
-**Authority.** This implements the frozen [x5g1-feas-v2](X5_G1_FEASIBILITY_PROTOCOL_V2.md) and [plan v2](X5_G1_IMPLEMENTATION_PLAN_V2.md) (D-065). The protocol governs. This file adds signatures only, never numbers.
+**Authority.** This implements the frozen [x5g1-feas-v2](X5_G1_FEASIBILITY_PROTOCOL_V2.md) and [plan v2](../archive/superseded/X5_G1_IMPLEMENTATION_PLAN_V2.md) (D-065). The protocol governs. This file adds signatures only, never numbers.
 
 **Conventions.**
 

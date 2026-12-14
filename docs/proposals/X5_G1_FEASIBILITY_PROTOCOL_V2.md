@@ -6,9 +6,9 @@
 
 **Relation to other documents.**
 
-* It supersedes [x5g1-feas-draft-1](X5_G1_FEASIBILITY_PROTOCOL_DRAFT.md), which is kept byte-identical. §10 lists every change.
+* It supersedes [x5g1-feas-draft-1](../archive/superseded/X5_G1_FEASIBILITY_PROTOCOL_DRAFT.md), which is kept byte-identical. §10 lists every change.
 * Basis: [X5_GEOMETRY_OPTIMIZATION.md](X5_GEOMETRY_OPTIMIZATION.md).
-* Training is out of scope here; see [X5_G1_IMPLEMENTATION_PLAN_V2.md](X5_G1_IMPLEMENTATION_PLAN_V2.md) §6, which is NOT frozen.
+* Training is out of scope here; see [X5_G1_IMPLEMENTATION_PLAN_V2.md](../archive/superseded/X5_G1_IMPLEMENTATION_PLAN_V2.md) §6, which is NOT frozen.
 
 **Choices adopted from the review of job 0004:**
 

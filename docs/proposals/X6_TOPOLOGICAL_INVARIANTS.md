@@ -154,7 +154,7 @@ Take the known cycle C_L as base (or a good-cover nerve), stalk R at vertices/ed
 
 This is a precise constrained extension obstruction. Twisted absolute H1(C_L;R_g) is zero, so it must not be described as a nonzero absolute H1 class. If cohomological reporting is wanted, explicitly construct the relative complex for the anchor subspace: the connecting map from prescribed anchor data to relative H1 carries the extension obstruction. Until that contract/solver is defined, report the algebraic nonextension and monodromy only.
 
-The observable anchor task above couples that known cycle product to a future law. It therefore gives local-to-global mathematics a predictive consequence without imposing a sheaf on arbitrary activations. General O(d) holonomy around contractible loops can come from curvature; the flat Z2 face relations and winding sign here instead expose global transport. Architecture reuse is detailed in [CasesB/D](RESEARCH_HARNESS_ARCHITECTURE.md).
+The observable anchor task above couples that known cycle product to a future law. It therefore gives local-to-global mathematics a predictive consequence without imposing a sheaf on arbitrary activations. General O(d) holonomy around contractible loops can come from curvature; the flat Z2 face relations and winding sign here instead expose global transport. Architecture reuse is detailed in [CasesB/D](../archive/superseded/RESEARCH_HARNESS_ARCHITECTURE.md).
 
 ## Interfaces, artifacts and stop rules
 

@@ -6,8 +6,8 @@
 
 **Governing documents.**
 
-* It supersedes [x4f-exec-v1](X4F_EXECUTION_PROTOCOL.md), which is kept unchanged as a record. Changes v1 → v2 are listed in §13; changes draft-1 → v1 remain in v1 §12.
-* [x4f-draft-1](X4F_COORDINATE_CAUSAL_PROTOCOL_DRAFT.md) and all historical results are unchanged.
+* It supersedes [x4f-exec-v1](../archive/superseded/X4F_EXECUTION_PROTOCOL.md), which is kept unchanged as a record. Changes v1 → v2 are listed in §13; changes draft-1 → v1 remain in v1 §12.
+* [x4f-draft-1](../archive/superseded/X4F_COORDINATE_CAUSAL_PROTOCOL_DRAFT.md) and all historical results are unchanged.
 * Base design: [X4_CAUSAL.md](X4_CAUSAL.md), Short experiment F.
 
 **No scientific computation was performed** in preparing this contract.

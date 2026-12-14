@@ -12,9 +12,9 @@ Throughout this package: **[R]** verified repository finding; **[M]** establishe
 
 ## Evidence boundary and current knowledge
 
-Authoritative sources read: [research decisions](../RESEARCH_SUMMARY.md), [full plan and literature table](../RESEARCH_PLAN_HE.md), [primary preregistration](../../PREREGISTRATION.md), [X4 preregistration and D-040 corrections](../../PREREGISTRATION_X4.md), [decision log](../../state/DECISIONS.md), [stage definitions](../STAGES.md), [data schemas](../DATA_SCHEMAS.md), [extension plans](../EXTENSIONS.md), base/stage/extension YAML, all twelve module SPEC files, and E0/E2/E3 reports and exploratory notes. Code checks included the actual readout algebra, model forward path, future operators, lattice registry, transition builder, and schema restrictions.
+Authoritative sources read: [research decisions](../RESEARCH_SUMMARY.md), [full plan and literature table](../RESEARCH_PLAN_EN.md), [primary preregistration](../../PREREGISTRATION.md), [X4 preregistration and D-040 corrections](../../PREREGISTRATION_X4.md), [decision log](../../state/DECISIONS.md), [stage definitions](../STAGES.md), [data schemas](../DATA_SCHEMAS.md), [extension plans](../EXTENSIONS.md), base/stage/extension YAML, all twelve module SPEC files, and E0/E2/E3 reports and exploratory notes. Code checks included the actual readout algebra, model forward path, future operators, lattice registry, transition builder, and schema restrictions.
 
-**[R] Latest verified milestone is E4.** The current PROGRESS/DECISIONS, final reports, README, git history and annotated E4 tag confirm owner acceptance in D-050 and publication at f8afc2a. This is evidence of recorded results and approval, not an independent replication. [Revision log](REVISION_AFTER_E4.md) reconciles the old E3 programme before the changes below. G-H remains FAIL; owner acceptance does not waive it. No new proposal has been executed.
+**[R] Latest verified milestone is E4.** The current PROGRESS/DECISIONS, final reports, README, git history and annotated E4 tag confirm owner acceptance in D-050 and publication at f8afc2a. This is evidence of recorded results and approval, not an independent replication. [Revision log](../archive/superseded/REVISION_AFTER_E4.md) reconciles the old E3 programme before the changes below. G-H remains FAIL; owner acceptance does not waive it. No new proposal has been executed.
 
 | Evidence | Verified result | Interpretation limit |
 |---|---|---|
@@ -53,7 +53,7 @@ The central open question is **when representations retain globally structured i
 | Missing direct R1 circular comparison | Require symbol/spatial controls before history-origin claims | Permutation null superiority alone is weak evidence |
 | G-H FAIL: 307 shared artifacts matched under registered comparison, one historical timing record absent originally | Preserve failure and provenance | Same environment,1/17 training rerun; six gate verdicts, nine E0/E2/E3 report outputs, not all E4 text |
 
-Primary evidence is in [E4 summary](../../reports/E4/summary.md) and [interpretation](../../reports/E4/interpretation.md); detailed artifact IDs and comparison semantics are in [revision log](REVISION_AFTER_E4.md). “Bitwise” refers to the stored comparison policy, with declared timing exemptions; gate verdict equality is not byte equality. No whole-store785-payload audit was repeated here.
+Primary evidence is in [E4 summary](../../reports/E4/summary.md) and [interpretation](../../reports/E4/interpretation.md); detailed artifact IDs and comparison semantics are in [revision log](../archive/superseded/REVISION_AFTER_E4.md). “Bitwise” refers to the stored comparison policy, with declared timing exemptions; gate verdict equality is not byte equality. No whole-store785-payload audit was repeated here.
 
 ## Mathematical points already settled
 
@@ -126,7 +126,7 @@ Bibliography and claim scope were checked against primary records on 13 October 
 
 Predictive-state/HMM belief work supplies the notion of future-equivalent information, not proof that the pilot learned its latent complex. World-model coherence and recent manifold interventions are close empirical precedents; novelty must lie in a precise controlled horizon/function test, not “a Transformer has geometry.” Geometric deep learning organizes architectural symmetries/inductive biases; this programme first examines representations of an unchanged architecture. Topological deep learning and sheaf neural networks explicitly use cells/restrictions in models; using such mathematics in a generator/evaluator does not make our Transformer a sheaf network. [Hansen–Ghrist](https://arxiv.org/abs/1808.01513) and [Neural Sheaf Diffusion](https://proceedings.neurips.cc/paper_files/paper/2022/hash/75c45fca2aa416ada062b26cc4fb7641-Abstract-Conference.html) provide precise machinery and prior art, not evidence of learned gluing obstruction.
 
-Mechanistic interpretability contributes interventions and their failure modes; controls must distinguish generic information damage from topology changes. Sampling/reach/persistence theorems require their assumptions; they do not certify correlated finite activation clouds. The [harness](RESEARCH_HARNESS_ARCHITECTURE.md) standardizes scientific gates/provenance while retaining these property-specific assumptions. It is an architectural proposal, not an independent contribution claim.
+Mechanistic interpretability contributes interventions and their failure modes; controls must distinguish generic information damage from topology changes. Sampling/reach/persistence theorems require their assumptions; they do not certify correlated finite activation clouds. The [harness](../archive/superseded/RESEARCH_HARNESS_ARCHITECTURE.md) standardizes scientific gates/provenance while retaining these property-specific assumptions. It is an architectural proposal, not an independent contribution claim.
 
 ## Mathematical and methodological references
 

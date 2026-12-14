@@ -102,7 +102,7 @@ Every study below is closed with its registered outcome; nothing is running. Out
 - **Which toy world to train in? (world sweep, stage A):** an oracle-only calculation (no model) selected one world, w*, where the beyond-four information is large enough to test. It makes no claim that any model learns that world (review).
 - **Training pilot in that world (stage B):** two pilot models passed all their registered checks (HWSB_PASS). They are not part of the final test (review).
 - **Full test in that world (stage C):** the registered outcome is SUPPORT in all three new models. After the certified margin, the lower bound of the beyond-four covariance (about 0.040) is above 0.01, and about 0.9 of the oracle comparator is reached. On the rows tested, the circle coordinate is not a function of the last four observations, and it depends on earlier observations in a direction aligned with the oracle. For two models the untrained-network control was unavailable (annotated). This does not establish that the prediction uses the information, and K4b's EXCLUSION in the original models stands (review).
-- **Earlier closed studies (unchanged):** D-2a NOT_LEARNED (review); C1' INCONCLUSIVE/FAMILY_UNMATCHED (review). Process-monitoring and map-validation repairs are described in the [repair record](../../docs/REMEDIATION_PLAN_HE.md); closed verdicts stand.
+- **Earlier closed studies (unchanged):** D-2a NOT_LEARNED (review); C1' INCONCLUSIVE/FAMILY_UNMATCHED (review). Process-monitoring and map-validation repairs are described in the repair record (in Hebrew, at commit `2b2729d`); closed verdicts stand.
 - **Planned next (planning only, nothing run yet):** (1) whether the stage-C models' predictions actually use the beyond-four information carried by the circle; (2) when that information appears during training, using the saved stage-C checkpoints, with no new training. Each run needs an explicit owner approval after its execution freeze. Repeating the full test in more worlds is the next candidate.
 
 ## After E4
@@ -150,7 +150,7 @@ Decision ids refer to [`state/DECISIONS.md`](../../state/DECISIONS.md). Paths st
 - **X4-F.**
   - The m32-targeted eraser removed linear recoverability, but a fixed RBF recovery stayed at 0.998 (LINEAR_COMPONENT_ONLY).
   - 0 of 10,000 random erasers fell inside the frozen damage-matching window, so the comparison family is unmatched. The causal endpoint was **not run**.
-  - Records: [`docs/proposals/X4F_FEASIBILITY_GATES_REPORT.md`](../../docs/proposals/X4F_FEASIBILITY_GATES_REPORT.md) and the governing [`docs/proposals/X4F_COORDINATOR_REVIEW_ADDENDUM.md`](../../docs/proposals/X4F_COORDINATOR_REVIEW_ADDENDUM.md).
+  - Records: [`docs/proposals/X4F_FEASIBILITY_GATES_REPORT.md`](../../docs/proposals/X4F_FEASIBILITY_GATES_REPORT.md) and the governing [`docs/proposals/X4F_COORDINATOR_REVIEW_ADDENDUM.md`](superseded/X4F_COORDINATOR_REVIEW_ADDENDUM.md).
 - **Oracle profile (job 0014).**
   - B_K = E‖m32 − m_K‖ for K = 1, 2, 4, 8, 16, 32 on calibration: 0.369, 0.198, 0.067, 0.0092, 0.00018, 0 (validation is similar).
   - The first-harmonic oracle posterior converges quickly relative to 32 observations. Practical headroom against the 0.01 reference holds only among the evaluated K ≤ 4.

@@ -155,7 +155,7 @@ Cost estimate from [E2/E3 timings](../../reports/E3/condition_P.md): a baseline 
 
 ## Shared harness mapping and interpretation boundary
 
-A is the same cylinder complex plus separate metric metadata; B is the weighted kernel with fixed numeric E, uniform π and μ0; C reuses exact HMM tasks/oracles; D reuses the current Transformer; E defines geometry and the process contrast; F calibrates PH/learning endpoints; G declares metadata-only G0, T-changing G1 and separate E-changing G2; H reports typed regret/τ/geometry with pairing/censoring/provenance. See [architecture CaseC](RESEARCH_HARNESS_ARCHITECTURE.md#c--worked-future-stress-test-x5-g1).
+A is the same cylinder complex plus separate metric metadata; B is the weighted kernel with fixed numeric E, uniform π and μ0; C reuses exact HMM tasks/oracles; D reuses the current Transformer; E defines geometry and the process contrast; F calibrates PH/learning endpoints; G declares metadata-only G0, T-changing G1 and separate E-changing G2; H reports typed regret/τ/geometry with pairing/censoring/provenance. See [architecture CaseC](../archive/superseded/RESEARCH_HARNESS_ARCHITECTURE.md#c--worked-future-stress-test-x5-g1).
 
 X5 G1 is the proposed **first architectural stress test**, after X4 and selection of one scientific follow-up, because it reuses the existing oracle semantics and changes a familiar process input. This does not authorize or require it. Multimodal/hierarchical/density alternatives remain deferred.
 

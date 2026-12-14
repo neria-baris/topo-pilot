@@ -1,6 +1,6 @@
 # X4-Causal: predictive information, topology and computation
 
-13 October 2026; snapshot `f8afc2a5e43309aa4bf2d402f2be4e38470df180`. **Preregistration-ready proposal, not an approved preregistration. Nothing has been run.** Evidence labels [R/M/L/H/S] and bibliography are defined in [Research Landscape](RESEARCH_LANDSCAPE.md). Original F1/H2–H4 and X4 decisions are unchanged. The proposed tests were motivated by E3 and revised after the completed E4 review. See [revision log](REVISION_AFTER_E4.md); E4 is published and tagged, with G-H still FAIL.
+13 October 2026; snapshot `f8afc2a5e43309aa4bf2d402f2be4e38470df180`. **Preregistration-ready proposal, not an approved preregistration. Nothing has been run.** Evidence labels [R/M/L/H/S] and bibliography are defined in [Research Landscape](RESEARCH_LANDSCAPE.md). Original F1/H2–H4 and X4 decisions are unchanged. The proposed tests were motivated by E3 and revised after the completed E4 review. See [revision log](../archive/superseded/REVISION_AFTER_E4.md); E4 is published and tagged, with G-H still FAIL.
 
 ## Claim and experimental sequence
 
@@ -10,7 +10,7 @@ Competing explanations: all recoverable future information is already available 
 
 **[H4C-F, primary short follow-up hypothesis]** At a fixed intermediate hook, erasing a prespecified predictive circular coordinate raises oracle-relative one-step regret by more than rank- and displacement-matched random erasure. The primary hypothesis is about this coordinate and this frozen computation. It does not say the abstract invariant H1 is necessary.
 
-The programme has three X4 gates: mathematical observability; held-out auxiliary decoding; then intervention. These map to the common definition/observability/reference, representation and function gates in the [harness](RESEARCH_HARNESS_ARCHITECTURE.md). Failure of an upstream gate stops the corresponding downstream claim. The informative negative result is allowed to be “a loop-bearing representation is dispensable for the measured computation.”
+The programme has three X4 gates: mathematical observability; held-out auxiliary decoding; then intervention. These map to the common definition/observability/reference, representation and function gates in the [harness](../archive/superseded/RESEARCH_HARNESS_ARCHITECTURE.md). Failure of an upstream gate stops the corresponding downstream claim. The informative negative result is allowed to be “a loop-bearing representation is dispensable for the measured computation.”
 
 ## What E4 changes and what it leaves open
 
@@ -32,7 +32,7 @@ Full-simplex null directions do not establish reachable collisions. On calibrati
 
 ### Audit-only boundary and explicit outcomes
 
-The first proposed execution is **Phase B only** in [X4_NEXT_EXPERIMENT.md](X4_NEXT_EXPERIMENT.md): float64 G1/G2, full left-null tangent calculation, stored-test and existing-dev reachable diagnostics, complete provenance and a stop report. No decoder fitting, new histories, intervention or training precedes GO.
+The first proposed execution is **Phase B only** in [X4_NEXT_EXPERIMENT.md](../archive/superseded/X4_NEXT_EXPERIMENT.md): float64 G1/G2, full left-null tangent calculation, stored-test and existing-dev reachable diagnostics, complete provenance and a stop report. No decoder fitting, new histories, intervention or training precedes GO.
 
 GO requires stable algebra allowing the gap and a declared practical reachable gap with adequate coverage, or a rigorous reachable witness. NO-GO is exact practically conditioned factorization or no material gap in the adequately covered declared sample; the latter is sample-scoped. Rank instability, missing lineage or insufficient near-neighbor coverage is INCONCLUSIVE. Proposed screening distances/coverage are separate prospective choices, not changes to J. Near-Q1 equality does not prove strict insufficiency. See the implementation-ready document for fixed candidate settings, dimensions, precision reconciliation and known-answer validations.
 
@@ -85,7 +85,7 @@ MSE averages over histories and 1296 target entries. Define target variance as t
 
 **Decision criterion:** H4C-I supported for the fixed cylinder-O cohort iff in every run (i) J≥0.10, (ii) its paired trajectory-bootstrap 95% lower bound exceeds zero, and (iii) J exceeds the 95th percentile of the 20 random-feature-control J values. Other world/condition cells are secondary and cannot rescue a failed primary. If the upper bound is below 0.10 in any run, the stated all-three practical-effect hypothesis is rejected; otherwise classify it inconclusive. Control anomalies invalidate interpretation rather than being excluded.
 
-This affine test can be positive when a nonlinear decoder of Q1 alone would suffice. It establishes added **linear accessibility**, not strict information-theoretic nonsufficiency. The algebraic audit and a **mandatory separately labeled nonlinear-Q1 comparison** address that distinction; do not redefine the primary after seeing the result. [X4_NEXT_EXPERIMENT.md](X4_NEXT_EXPERIMENT.md) specifies the small GELU MLP, identical data/optimizer/validation, parameter budgets and equal-budget nonlinear augmented comparator. A finite tested-family failure cannot prove impossibility. Exact b32G2 is a fit-free ceiling; add oracle b1 and embedding R1. Primary random features must match column count, fit-only rank/covariance and scale, not merely dimension.
+This affine test can be positive when a nonlinear decoder of Q1 alone would suffice. It establishes added **linear accessibility**, not strict information-theoretic nonsufficiency. The algebraic audit and a **mandatory separately labeled nonlinear-Q1 comparison** address that distinction; do not redefine the primary after seeing the result. [X4_NEXT_EXPERIMENT.md](../archive/superseded/X4_NEXT_EXPERIMENT.md) specifies the small GELU MLP, identical data/optimizer/validation, parameter budgets and equal-budget nonlinear augmented comparator. A finite tested-family failure cannot prove impossibility. Exact b32G2 is a fit-free ceiling; add oracle b1 and embedding R1. Primary random features must match column count, fit-only rank/covariance and scale, not merely dimension.
 
 ## Short experiment F: coordinate-associated causal use
 
@@ -195,6 +195,6 @@ Planning estimates: final-null algebra/rank audit minutes to 30 minutes CPU; aux
 
 ## Harness scope and limits of justified claims
 
-X4 is the reference case for [M1–M8](RESEARCH_HARNESS_ARCHITECTURE.md#minimal-contracts-x4-first); implement only B's M1–M3/M7 first. C and D adapters are conditional. No new world, generalized oracle, learner framework or sheaf structure belongs in the immediate X4 implementation.
+X4 is the reference case for [M1–M8](../archive/superseded/RESEARCH_HARNESS_ARCHITECTURE.md#minimal-contracts-x4-first); implement only B's M1–M3/M7 first. C and D adapters are conditional. No new world, generalized oracle, learner framework or sheaf structure belongs in the immediate X4 implementation.
 
 Information-test success establishes the specified accessibility advantage; finite nonlinear controls strengthen it only within those tested families. Causal success establishes use of a calibrated coordinate-associated component in this frozen suffix; it does not establish necessity of H1. A calibrated strong no-effect result can establish dispensability under the tested interventions, not the irrelevance of every alternative encoding. All previous native p31 and model/trajectory statistical contracts remain in force.

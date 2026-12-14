@@ -1,6 +1,6 @@
 # X4-F gates: public API specification for builder and independent test writer
 
-**Authority.** This spec implements the frozen [x4f-exec-v2](X4F_EXECUTION_PROTOCOL_V2.md) (D-061) and [addendum v2](X4F_IMPLEMENTATION_PLAN_ADDENDUM_V2.md). Where they differ, the protocol governs. This document adds signatures only, never numbers.
+**Authority.** This spec implements the frozen [x4f-exec-v2](X4F_EXECUTION_PROTOCOL_V2.md) (D-061) and [addendum v2](../archive/superseded/X4F_IMPLEMENTATION_PLAN_ADDENDUM_V2.md). Where they differ, the protocol governs. This document adds signatures only, never numbers.
 
 **Conventions.**
 

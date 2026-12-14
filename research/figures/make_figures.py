@@ -72,7 +72,9 @@ def programme():
          badge(566, 372, "5", "what it remembers", "start"),
          badge(780, 310, "6", "what is read", dy=32),
          badge(911, 193, "2", "", "start"),
-         text(931, 189, "certified", 13, INK, "start"), text(931, 205, "loops", 13, INK, "start")]
+         text(931, 189, "certified", 13, INK, "start"), text(931, 205, "loops", 13, INK, "start"),
+         text(109, 136, "structure of the world", 14), text(781, 20, "structure induced by the task", 14, TEAL),
+         text(996, 377, "structure formed in training", 14, RUST, "end")]
     save("programme.svg", 1024, 400, "The objects of the programme and the seven questions", b)
 
 

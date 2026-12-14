@@ -2,7 +2,7 @@
 
 14 December 2026 · Version 4.1 of the manuscript, with offline replay of the order study and of the exploratory intervention analysis, and numerical checks of the mathematics
 
-[Paper in English](paper/Topo-Pilot-Article-v4.1-EN.pdf) · [Referee synthesis and proposed study in English, 5 pages](paper/Topo-Pilot-Review-and-Design-EN.pdf) · [Experiment design in English](NEXT_EXPERIMENT.md) · [Prospective order-test plan](standalone/PLAN.md) · [Protocol of the exploratory intervention analysis](bridge/PROTOCOL.md)
+[Paper in English](paper/Topo-Pilot-Article-v4.1-EN.pdf) · [Hebrew translation of the paper](paper/Topo-Pilot-Article-v4.1-HE.pdf) · [Referee synthesis and proposed study in English, 5 pages](paper/Topo-Pilot-Review-and-Design-EN.pdf) · [Experiment design in English](NEXT_EXPERIMENT.md) · [Prospective order-test plan](standalone/PLAN.md) · [Protocol of the exploratory intervention analysis](bridge/PROTOCOL.md)
 
 ## What we learned
 
@@ -60,4 +60,4 @@ The full run was developed with Python 3.10.6, NumPy 2.2.6, PyTorch 2.14.1+cpu, 
 
 The manuscript explicitly separates the older gates, the prospectively specified statistics, and analyses chosen after seeing the data. The historical failed reproducibility gate stands. The additional analyses reuse observed cases and cannot establish generalization to new training seeds. No pending-study data are included.
 
-To regenerate the English Markdown, HTML and SVG files from the text, numeric tables and 34 bibliographic entries, run `python -B source/build.py`. The supplied PDFs are print versions of the HTML. The PDFs and sources in this directory supersede the earlier drafts and revisions.
+To regenerate the English and Hebrew Markdown, HTML and SVG files from the text, numeric tables and 38 bibliographic entries, run `python -B source/build.py`. The Hebrew text is `source/article_he.txt`, a line-by-line translation of `source/article.txt`; the English paper is the authoritative version. The supplied PDFs are print versions of the HTML. The PDFs and sources in this directory supersede the earlier drafts and revisions.

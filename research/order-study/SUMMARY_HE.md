@@ -1,6 +1,6 @@
 # סיכום בעברית: גרסה 4.1, הגרסה הסופית של המאמר
 
-14 בדצמבר 2026. המאמר עצמו באנגלית: [PDF](paper/Topo-Pilot-Article-v4.1-EN.pdf), [Markdown](paper/Topo-Pilot-Article-v4.1-EN.md). המסמך הזה מסכם בקצרה מה השתנה מגרסה 4 ומה המאמר טוען.
+14 בדצמבר 2026. המאמר עצמו באנגלית: [PDF](paper/Topo-Pilot-Article-v4.1-EN.pdf), [Markdown](paper/Topo-Pilot-Article-v4.1-EN.md). תרגום מלא לעברית: [PDF](paper/Topo-Pilot-Article-v4.1-HE.pdf), [Markdown](paper/Topo-Pilot-Article-v4.1-HE.md); במקרה של אי־התאמה, הנוסח האנגלי קובע. המסמך הזה מסכם בקצרה מה השתנה מגרסה 4 ומה המאמר טוען.
 
 ## התרומה המדעית בשלושה משפטים
 

@@ -2,7 +2,7 @@
 
 - Source: [research/figures/make_figures.py](../../../../../research/figures/make_figures.py)
 - Kind: python
-- Lines: 243
+- Lines: 245
 
 ## Module docstring
 
@@ -58,10 +58,10 @@
 - **function `dot`** [L26-27]: `def dot(x, y, r=4, fill=TEAL)`
 - **function `arrow`** [L30-32]: `def arrow(x1, y1, x2, y2, stroke=INK, w=1.8, extra='')`
 - **function `save`** [L35-43]: `def save(name, w, h, title, body)`
-- **function `programme`** [L46-76]: `def programme()`
-- **function `worlds`** [L79-107]: `def worlds()`
-- **function `two_band`** [L110-154]: `def two_band()`
-- **function `memory`** [L157-185]: `def memory()`
-- **function `ceiling`** [L188-214]: `def ceiling()`
-- **function `order`** [L217-237]: `def order()`
+- **function `programme`** [L46-78]: `def programme()`
+- **function `worlds`** [L81-109]: `def worlds()`
+- **function `two_band`** [L112-156]: `def two_band()`
+- **function `memory`** [L159-187]: `def memory()`
+- **function `ceiling`** [L190-216]: `def ceiling()`
+- **function `order`** [L219-239]: `def order()`
 

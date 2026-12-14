@@ -5,7 +5,6 @@
 | `_2d` | function | `_2d` | [tools/hwbm/hwbm_numblocks.py:22](../../tools/hwbm/hwbm_numblocks.py#L22) |  |
 | `_2d` | function | `_2d` | [tools/hwbm/hwbm_numbound.py:42](../../tools/hwbm/hwbm_numbound.py#L42) |  |
 | `__add__` | method | `Sym.__add__` | [tools/c1prime/c1_bounds.py:125](../../tools/c1prime/c1_bounds.py#L125) |  |
-| `__call__` | method | `Axis.__call__` | [reports/he_summary/charts.py:102](../../reports/he_summary/charts.py#L102) |  |
 | `__call__` | method | `CheckpointSaver.__call__` | [tools/hwsb/hwsb_train.py:134](../../tools/hwsb/hwsb_train.py#L134) |  |
 | `__call__` | method | `Disk.__call__` | [tests/k4b/test_b_meter.py:170](../../tests/k4b/test_b_meter.py#L170) |  |
 | `__call__` | method | `FakeSleep.__call__` | [tests/hwsb/test_b_hold.py:79](../../tests/hwsb/test_b_hold.py#L79) |  |
@@ -60,7 +59,6 @@
 | `__init__` | method | `ActivationStage.__init__` | [src/topo_pilot/activations/_stage.py:31](../../src/topo_pilot/activations/_stage.py#L31) |  |
 | `__init__` | method | `AnalysisJob.__init__` | [src/topo_pilot/experiment/s4_analysis.py:65](../../src/topo_pilot/experiment/s4_analysis.py#L65) |  |
 | `__init__` | method | `ArtifactStore.__init__` | [src/topo_pilot/contracts/store.py:74](../../src/topo_pilot/contracts/store.py#L74) |  |
-| `__init__` | method | `Axis.__init__` | [reports/he_summary/charts.py:99](../../reports/he_summary/charts.py#L99) |  |
 | `__init__` | method | `BayesFilter.__init__` | [src/topo_pilot/oracle/_filter.py:53](../../src/topo_pilot/oracle/_filter.py#L53) |  |
 | `__init__` | method | `Block.__init__` | [src/topo_pilot/learner/model.py:55](../../src/topo_pilot/learner/model.py#L55) |  |
 | `__init__` | method | `Budget.__init__` | [src/topo_pilot/experiment/x4b_run.py:107](../../src/topo_pilot/experiment/x4b_run.py#L107) |  |
@@ -3168,7 +3166,6 @@
 | `array_npz` | function | `array_npz` | [tests/hwsd/test_b_util.py:187](../../tests/hwsd/test_b_util.py#L187) |  |
 | `arrays_one` | function | `arrays_one` | [tools/hwsd/hwsd_score.py:168](../../tools/hwsd/hwsd_score.py#L168) |  |
 | `arrays_sha256` | function | `arrays_sha256` | [tools/hwsb/hwsb_data.py:124](../../tools/hwsb/hwsb_data.py#L124) |  |
-| `arrow` | function | `arrow` | [reports/he_summary/charts.py:76](../../reports/he_summary/charts.py#L76) |  |
 | `arrow` | function | `arrow` | [research/figures/make_figures.py:30](../../research/figures/make_figures.py#L30) |  |
 | `Artifact` | class | `Artifact` | [src/topo_pilot/contracts/base.py:99](../../src/topo_pilot/contracts/base.py#L99) | Base of every typed artifact (each subclass is a frozen dataclass). |
 | `artifact_root` | method | `ResolvedConfig.artifact_root` | [src/topo_pilot/experiment/config.py:42](../../src/topo_pilot/experiment/config.py#L42) | Store root: ``local.yaml: artifact_root`` if set, else ``<repo>/artifacts``. |
@@ -3232,7 +3229,6 @@
 | `authorized_worker` | function | `authorized_worker` | [tools/c1prime/c1_release.py:114](../../tools/c1prime/c1_release.py#L114) | The executing worker session (protocol §18: "the authorized executing worker session"). |
 | `authorized_worker` | function | `authorized_worker` | [tools/k4b/k4b_release.py:38](../../tools/k4b/k4b_release.py#L38) |  |
 | `avoid_counts` | function | `avoid_counts` | [tools/x6_stage0/x6_dp.py:52](../../tools/x6_stage0/x6_dp.py#L52) |  |
-| `Axis` | class | `Axis` | [reports/he_summary/charts.py:98](../../reports/he_summary/charts.py#L98) |  |
 | `axis_state_perm` | function | `axis_state_perm` | [src/topo_pilot/process/emission.py:68](../../src/topo_pilot/process/emission.py#L68) | State permutation of P: ``state_perm[x*n1 + y] = sx[x]*n1 + sy[y]``. |
 | `AxisPermuted` | class | `AxisPermuted` | [src/topo_pilot/process/emission.py:167](../../src/topo_pilot/process/emission.py#L167) | P: ``E_P[(x, y)] = E_O[(sx(x), sy(y))]`` with world-scoped ``sx, sy``. |
 | `b1` | function | `b1` | [tools/hwsb/hwsb_eval.py:88](../../tools/hwsb/hwsb_eval.py#L88) |  |
@@ -3411,12 +3407,10 @@
 | `bounds` | function | `bounds` | [tools/k4b/k4b_stats.py:44](../../tools/k4b/k4b_stats.py#L44) | L (rank 84) of the X- draws, U (rank 4,917) of the X+ draws, central 95% of both. |
 | `bounds_for` | function | `bounds_for` | [tests/k4b/test_b_endpoint.py:161](../../tests/k4b/test_b_endpoint.py#L161) |  |
 | `bounds_row` | function | `bounds_row` | [tools/hwsd/hwsd_dry.py:135](../../tools/hwsd/hwsd_dry.py#L135) | The statement row of one checkpoint: bootstraps on the dry seeds (inside a dry binding). |
-| `box` | function | `box` | [reports/he_summary/charts.py:65](../../reports/he_summary/charts.py#L65) |  |
 | `box` | function | `box` | [tests/experiment/test_x5g1t_usage_files.py:80](../../tests/experiment/test_x5g1t_usage_files.py#L80) |  |
 | `box` | function | `box` | [tests/oracle_profile/test_builder_controls.py:24](../../tests/oracle_profile/test_builder_controls.py#L24) |  |
 | `bridge` | function | `bridge` | [tools/hwsu/hwsu_pairs.py:56](../../tools/hwsu/hwsu_pairs.py#L56) |  |
 | `broken_decoys` | function | `broken_decoys` | [tools/c2_nd/nd_dry.py:232](../../tools/c2_nd/nd_dry.py#L232) | Wrong g_D, another model's projector, transposed P_S and the J-built decoy must fail M0-D |
-| `browser` | function | `browser` | [reports/he_summary/build.py:31](../../reports/he_summary/build.py#L31) |  |
 | `brute_layers` | function | `brute_layers` | [tests/x6_stage0/test_x6_stage0_dp.py:42](../../tests/x6_stage0/test_x6_stage0_dp.py#L42) |  |
 | `brute_marginal` | function | `brute_marginal` | [tests/oracle/test_oracle.py:28](../../tests/oracle/test_oracle.py#L28) | (evidence, posterior of last state) for a sequence. |
 | `brute_tally` | function | `brute_tally` | [tests/x6_stage0/test_x6_stage0_dp.py:55](../../tests/x6_stage0/test_x6_stage0_dp.py#L55) |  |
@@ -3567,7 +3561,7 @@
 | `caught` | function | `caught` | [tests/c1prime/test_a_exceptions.py:58](../../tests/c1prime/test_a_exceptions.py#L58) |  |
 | `causal_sentence` | function | `causal_sentence` | [tools/hwbm/hwbm_decide.py:289](../../tools/hwbm/hwbm_decide.py#L289) |  |
 | `CausalSelfAttention` | class | `CausalSelfAttention` | [src/topo_pilot/learner/model.py:35](../../src/topo_pilot/learner/model.py#L35) | Multi-head causal self-attention: softmax(Q K^T / sqrt(d_head) + causal mask) V. |
-| `ceiling` | function | `ceiling` | [research/figures/make_figures.py:188](../../research/figures/make_figures.py#L188) |  |
+| `ceiling` | function | `ceiling` | [research/figures/make_figures.py:190](../../research/figures/make_figures.py#L190) |  |
 | `ceiling` | function | `ceiling` | [tools/theory_exact/kappa_ceiling.py:17](../../tools/theory_exact/kappa_ceiling.py#L17) |  |
 | `cell` | function | `cell` | [tests/x6zc/test_x6zc_decide.py:35](../../tests/x6zc/test_x6zc_decide.py#L35) | Cell statistics in the API §8 cell_statistics layout; b is already σ·β_PP. |
 | `cell` | function | `cell` | [tools/code_index/render_pages.py:13](../../tools/code_index/render_pages.py#L13) |  |
@@ -3617,23 +3611,14 @@
 | `changed_of` | function | `changed_of` | [tests/hws/test_a_classify.py:76](../../tests/hws/test_a_classify.py#L76) |  |
 | `Chart` | class | `Chart` | [tools/x4_circle_history/chart.py:45](../../tools/x4_circle_history/chart.py#L45) |  |
 | `chart_agreement` | function | `chart_agreement` | [tools/hwbm/hwbm_carrier.py:160](../../tools/hwbm/hwbm_carrier.py#L160) | CFID statistic (ruling OQ-3, job 0265): A = mean over supported VAL rows of |
-| `chart_baselines` | function | `chart_baselines` | [reports/he_summary/charts.py:534](../../reports/he_summary/charts.py#L534) | reports/E2/summary.md, ratio of baseline median D to model median D. |
 | `chart_cfg` | method | `RealEnv.chart_cfg` | [tools/hwbm/hwbm_real.py:218](../../tools/hwbm/hwbm_real.py#L218) |  |
 | `chart_cfg` | function | `chart_cfg` | [tools/c1prime/c1_config.py:44](../../tools/c1prime/c1_config.py#L44) | The cfg dict for the frozen chart/cochain kernels (lift cap +inf; operation wall 600). |
 | `chart_cfg` | function | `chart_cfg` | [tools/c2_readout/c2_config.py:83](../../tools/c2_readout/c2_config.py#L83) | The C1' CONTRACT chart block (f8df2e43...a379), unchanged. |
 | `chart_cfg` | function | `chart_cfg` | [tools/k4b/k4b_config.py:84](../../tools/k4b/k4b_config.py#L84) | The kernel cfg (12 CHART_KERNEL_KEYS, lift cap +inf, operation wall 600 s). |
-| `chart_circular` | function | `chart_circular` | [reports/he_summary/charts.py:658](../../reports/he_summary/charts.py#L658) | reports/E4/summary.md §5 (median agreement with the latent x angle). |
-| `chart_dynamics` | function | `chart_dynamics` | [reports/he_summary/charts.py:557](../../reports/he_summary/charts.py#L557) | data/dyn.json (S6 MetricRecords, panel 1, primary hook). |
-| `chart_e0` | function | `chart_e0` | [reports/he_summary/charts.py:448](../../reports/he_summary/charts.py#L448) | reports/E0/summary.md |
-| `chart_e1` | function | `chart_e1` | [reports/he_summary/charts.py:472](../../reports/he_summary/charts.py#L472) | README.md, E1 table (replicate 1729, σ = 1.25, 8 panels). |
-| `chart_f1_panels` | function | `chart_f1_panels` | [reports/he_summary/charts.py:500](../../reports/he_summary/charts.py#L500) | data/d.json (per-panel D, read from the store) + u_r from reports/E2, E3. |
 | `chart_fidelity` | method | `RealEnv.chart_fidelity` | [tools/hwbm/hwbm_real.py:293](../../tools/hwbm/hwbm_real.py#L293) | CF: k4b_charts.c0_val_gate on the VAL landmark rows, one direct chart per model. |
 | `chart_from_arrays` | function | `chart_from_arrays` | [tools/x4_circle_history/chart.py:329](../../tools/x4_circle_history/chart.py#L329) |  |
 | `chart_gates` | function | `chart_gates` | [tools/x4_circle_history/chart.py:259](../../tools/x4_circle_history/chart.py#L259) | Support, fidelity, bins and overall-resultant criteria (API.md chart_gates). |
-| `chart_layers` | function | `chart_layers` | [reports/he_summary/charts.py:604](../../reports/he_summary/charts.py#L604) | reports/E3/summary.md layer sweep: median D per replicate, per hook. |
 | `chart_one` | function | `chart_one` | [tools/hwsd/hwsd_score.py:113](../../tools/hwsd/hwsd_score.py#L113) |  |
-| `chart_oracle` | function | `chart_oracle` | [reports/he_summary/charts.py:680](../../reports/he_summary/charts.py#L680) | README 'After E4', oracle profile job 0014 (calibration). |
-| `chart_probes` | function | `chart_probes` | [reports/he_summary/charts.py:633](../../reports/he_summary/charts.py#L633) | reports/E4/summary.md §4 (median test R² over 6 runs). |
 | `chart_to_arrays` | function | `chart_to_arrays` | [tools/x4_circle_history/chart.py:303](../../tools/x4_circle_history/chart.py#L303) | Arrays for an immutable NPZ; info travels as a JSON string in a unicode array (no pickle). |
 | `charts` | function | `charts` | [tools/c2_readout/c2_stage_base.py:171](../../tools/c2_readout/c2_stage_base.py#L171) |  |
 | `charts_identity` | function | `charts_identity` | [tools/hwsu/u2/hwsu_model.py:115](../../tools/hwsu/u2/hwsu_model.py#L115) |  |
@@ -3720,7 +3705,6 @@
 | `child_env_u` | function | `child_env_u` | [tools/hwsu/hwsu_meter_bind.py:47](../../tools/hwsu/hwsu_meter_bind.py#L47) |  |
 | `child_main` | function | `child_main` | [tools/d2a/d2a_train.py:263](../../tools/d2a/d2a_train.py#L263) | One training (CLI ``child RUN``): threads first, then train, saving every checkpoint. |
 | `child_of` | function | `child_of` | [src/topo_pilot/experiment/s2.py:66](../../src/topo_pilot/experiment/s2.py#L66) | The unique ``cls`` artifact with ``parent`` among its parents and matching config. |
-| `chip` | function | `chip` | [reports/he_summary/charts.py:88](../../reports/he_summary/charts.py#L88) |  |
 | `choose_N` | function | `choose_N` | [tools/hwsc/hwsc_gates.py:179](../../tools/hwsc/hwsc_gates.py#L179) |  |
 | `choose_n` | function | `choose_n` | [tools/x6zc/x6zc_decide.py:74](../../tools/x6zc/x6zc_decide.py#L74) |  |
 | `Chord` | class | `Chord` | [src/topo_pilot/topology/metrics.py:79](../../src/topo_pilot/topology/metrics.py#L79) | Euclidean distance between L2-normalised rows. A zero row raises ``zero_vector``. |
@@ -4327,7 +4311,6 @@
 | `emission` | function | `emission` | [tools/x6_stage0/x6_model.py:158](../../tools/x6_stage0/x6_model.py#L158) |  |
 | `emission_A` | function | `emission_A` | [tools/x2a_stage0/x2a_model.py:79](../../tools/x2a_stage0/x2a_model.py#L79) |  |
 | `emission_diagnostics` | function | `emission_diagnostics` | [src/topo_pilot/process/_diagnostics.py:46](../../src/topo_pilot/process/_diagnostics.py#L46) | Diagnostics under the uniform state distribution ``pi = 1/N`` (natural log). |
-| `emission_grid` | function | `emission_grid` | [reports/he_summary/charts.py:340](../../reports/he_summary/charts.py#L340) |  |
 | `emission_identity` | function | `emission_identity` | [tools/x4_oracle_profile/inputs.py:125](../../tools/x4_oracle_profile/inputs.py#L125) | Rebuild E_canon = softmax_j(-d(z, c_j)^2 / 2 sigma^2) on the x-periodic flat chart. |
 | `emission_local` | function | `emission_local` | [tools/x2a_stage0/x2a_model.py:92](../../tools/x2a_stage0/x2a_model.py#L92) |  |
 | `emission_pref` | function | `emission_pref` | [tools/x2a_stage0/x2a_model.py:95](../../tools/x2a_stage0/x2a_model.py#L95) |  |
@@ -4416,7 +4399,6 @@
 | `error_entry` | function | `error_entry` | [tools/x4_oracle_profile/meter.py:173](../../tools/x4_oracle_profile/meter.py#L173) |  |
 | `ErrorCode` | class | `ErrorCode` | [src/topo_pilot/contracts/errors.py:10](../../src/topo_pilot/contracts/errors.py#L10) | Codes carried by :class:`StageFailure`. The value equals the name. |
 | `errs` | function | `errs` | [tests/hwbm/numcert_ref_a.py:318](../../tests/hwbm/numcert_ref_a.py#L318) | Elementwise \|float64 - reference\| as a float array (inf where a finite value meets nan). |
-| `esc` | function | `esc` | [reports/he_summary/charts.py:28](../../reports/he_summary/charts.py#L28) |  |
 | `est` | function | `est` | [tests/hwsd/test_a_hwsd_ref.py:87](../../tests/hwsd/test_a_hwsd_ref.py#L87) |  |
 | `est` | function | `est` | [tools/hwsd/hwsd_statements.py:16](../../tools/hwsd/hwsd_statements.py#L16) |  |
 | `est_loss` | function | `est_loss` | [tests/hwsd/test_a_hwsd_ref.py:284](../../tests/hwsd/test_a_hwsd_ref.py#L284) |  |
@@ -4517,7 +4499,6 @@
 | `export_bundle` | function | `export_bundle` | [src/topo_pilot/contracts/_bundle.py:52](../../src/topo_pilot/contracts/_bundle.py#L52) | Tar every file of the selected artifacts under ``artifacts/<type>/<id>/`` plus an index. |
 | `export_c` | function | `export_c` | [tools/hwsc/hwsc_records.py:326](../../tools/hwsc/hwsc_records.py#L326) |  |
 | `export_cache` | function | `export_cache` | [tools/x4_circle_history/reference_cache.py:55](../../tools/x4_circle_history/reference_cache.py#L55) | JSON-able cache: identity, row table and sorted exact entries. |
-| `export_figures` | function | `export_figures` | [reports/he_summary/build.py:66](../../reports/he_summary/build.py#L66) | One cropped PDF per SVG; the page size equals the SVG viewBox (1 user unit = 1 px). |
 | `export_g` | function | `export_g` | [tools/hwsg/hwsg_records.py:307](../../tools/hwsg/hwsg_records.py#L307) |  |
 | `export_summary` | function | `export_summary` | [tools/x4_circle_history/precision_stage.py:125](../../tools/x4_circle_history/precision_stage.py#L125) |  |
 | `ExportIncomplete` | class | `ExportIncomplete` | [src/topo_pilot/experiment/x5g1t_exports.py:24](../../src/topo_pilot/experiment/x5g1t_exports.py#L24) | A prerequisite export is missing, stopped, tampered or has unexpected files. |
@@ -4611,14 +4592,6 @@
 | `fetch` | method | `LocalExecutor.fetch` | [src/topo_pilot/executors/local.py:93](../../src/topo_pilot/executors/local.py#L93) | Wait for the subprocess; return the output ids (already in the shared store). |
 | `fetch` | method | `SSHExecutor.fetch` | [src/topo_pilot/executors/ssh.py:120](../../src/topo_pilot/executors/ssh.py#L120) | Download the outputs and import them (same checks as ``BundleExecutor``). |
 | `field_e` | function | `field_e` | [tools/x2a_stage0/x2a_model.py:74](../../tools/x2a_stage0/x2a_model.py#L74) |  |
-| `fig_dcontrast` | function | `fig_dcontrast` | [reports/he_summary/charts.py:426](../../reports/he_summary/charts.py#L426) |  |
-| `fig_decision` | function | `fig_decision` | [reports/he_summary/charts.py:235](../../reports/he_summary/charts.py#L235) | F1 decision rule as a flow chart. |
-| `fig_emission` | function | `fig_emission` | [reports/he_summary/charts.py:360](../../reports/he_summary/charts.py#L360) |  |
-| `fig_followups` | function | `fig_followups` | [reports/he_summary/charts.py:270](../../reports/he_summary/charts.py#L270) |  |
-| `fig_ph` | function | `fig_ph` | [reports/he_summary/charts.py:388](../../reports/he_summary/charts.py#L388) | Schematic: ring point cloud -> barcode -> S. |
-| `fig_pipeline` | function | `fig_pipeline` | [reports/he_summary/charts.py:140](../../reports/he_summary/charts.py#L140) | Overall research flow: generator -> two branches (model / oracle) -> analysis -> verdicts. |
-| `fig_stages` | function | `fig_stages` | [reports/he_summary/charts.py:189](../../reports/he_summary/charts.py#L189) | Stages S0..S8, gates, owner checkpoints and exit points (vertical timeline). |
-| `fig_world` | function | `fig_world` | [reports/he_summary/charts.py:300](../../reports/he_summary/charts.py#L300) | Square vs cylinder lattice with emission centres. |
 | `file_sha` | function | `file_sha` | [tools/c2_readout/c2_data.py:189](../../tools/c2_readout/c2_data.py#L189) |  |
 | `file_sha` | function | `file_sha` | [tools/x4_circle_history/env_identity.py:95](../../tools/x4_circle_history/env_identity.py#L95) |  |
 | `files_md` | function | `files_md` | [tools/code_index/render_lists.py:20](../../tools/code_index/render_lists.py#L20) |  |
@@ -4998,3 +4971,31 @@
 | `h4_class` | function | `h4_class` | [src/topo_pilot/experiment/s6.py:61](../../src/topo_pilot/experiment/s6.py#L61) | D-034 classification of one run: ``consistent``, ``violated``, ``no_rise`` or |
 | `h4_status` | function | `h4_status` | [src/topo_pilot/experiment/report_e3.py:67](../../src/topo_pilot/experiment/report_e3.py#L67) |  |
 | `h4_table` | function | `h4_table` | [src/topo_pilot/experiment/report_e3.py:78](../../src/topo_pilot/experiment/report_e3.py#L78) | Per run: G_C, u_r, t_history, t_rise (V0; and V1/V5, descriptive), D-034 class and the |
+| `h4_verdict` | function | `h4_verdict` | [src/topo_pilot/experiment/s6.py:71](../../src/topo_pilot/experiment/s6.py#L71) | D-034 verdict over the cylinder runs: ``(SUPPORTED\|REJECTED\|INCONCLUSIVE, reason)``. |
+| `h5` | function | `h5` | [tools/c1prime/c1_driver.py:277](../../tools/c1prime/c1_driver.py#L277) |  |
+| `h5` | function | `h5` | [tools/c1prime/c1_endpoint.py:88](../../tools/c1prime/c1_endpoint.py#L88) |  |
+| `h5` | function | `h5` | [tools/c2_nd/nd_stage_pre.py:126](../../tools/c2_nd/nd_stage_pre.py#L126) |  |
+| `h5` | function | `h5` | [tools/c2_readout/c2_stage_pre.py:121](../../tools/c2_readout/c2_stage_pre.py#L121) |  |
+| `h5_bounds` | function | `h5_bounds` | [tools/c2_nd/nd_split.py:140](../../tools/c2_nd/nd_split.py#L140) | Rank-250 lower bounds (5,000 draws, seed 630518, one call per pair) of mean G \| E. |
+| `h5_bounds` | function | `h5_bounds` | [tools/c2_readout/c2_stage_base.py:306](../../tools/c2_readout/c2_stage_base.py#L306) |  |
+| `h5_bounds` | function | `h5_bounds` | [tools/hwsu/u2/hwsu_gates.py:266](../../tools/hwsu/u2/hwsu_gates.py#L266) |  |
+| `h5_u` | function | `h5_u` | [tools/hwsu/u2/hwsu_gates.py:273](../../tools/hwsu/u2/hwsu_gates.py#L273) |  |
+| `haar_frames` | function | `haar_frames` | [tools/c1prime/c1_fit.py:94](../../tools/c1prime/c1_fit.py#L94) |  |
+| `haar_frames` | function | `haar_frames` | [tools/c2_readout/c2_code.py:269](../../tools/c2_readout/c2_code.py#L269) | P_R = Sigma^1/2 Q Q' Sigma^-1/2, Q = qr_pos of the frame stream's p x 6 normal draw. |
+| `half_dot` | function | `half_dot` | [tools/c2_readout/c2_attrib.py:43](../../tools/c2_readout/c2_attrib.py#L43) | 1/2 sum_v d_v v_v with the ordered C4 kernel of c1_endpoint.A_hat. |
+| `halfwidth` | function | `halfwidth` | [tools/x6zc/x6zc_decide.py:71](../../tools/x6zc/x6zc_decide.py#L71) |  |
+| `hand` | function | `hand` | [tests/hwsu/test_a_u2_p1.py:41](../../tests/hwsu/test_a_u2_p1.py#L41) |  |
+| `hand_distance_matrix` | function | `hand_distance_matrix` | [tests/circle_history/test_cochain.py:74](../../tests/circle_history/test_cochain.py#L74) |  |
+| `hand_hellinger` | function | `hand_hellinger` | [tests/analysis/test_sensitivity_circular.py:102](../../tests/analysis/test_sensitivity_circular.py#L102) |  |
+| `hand_ln` | function | `hand_ln` | [tests/analysis/test_readout.py:17](../../tests/analysis/test_readout.py#L17) | Reference LayerNorm without affine part (population variance). |
+| `hand_means` | function | `hand_means` | [tests/oracle_profile/test_oracle_profile_kernels.py:128](../../tests/oracle_profile/test_oracle_profile_kernels.py#L128) |  |
+| `hand_softmax` | function | `hand_softmax` | [tests/analysis/test_readout.py:271](../../tests/analysis/test_readout.py#L271) |  |
+| `hand_sqrt_js` | function | `hand_sqrt_js` | [tests/analysis/test_sensitivity_circular.py:106](../../tests/analysis/test_sensitivity_circular.py#L106) |  |
+| `handoff` | function | `handoff` | [tests/hwsc/test_a_law.py:55](../../tests/hwsc/test_a_law.py#L55) |  |
+| `handoff_record` | function | `handoff_record` | [tools/hwsb/hwsb_gates.py:375](../../tools/hwsb/hwsb_gates.py#L375) |  |
+| `handoff_rows` | function | `handoff_rows` | [tools/x6_stage1/x6s1_registry.py:270](../../tools/x6_stage1/x6s1_registry.py#L270) | REG1 (b): X6-valid 32/33-element lists (first 32 symbols) of every handoff JSON. |
+| `handoff_sources` | function | `handoff_sources` | [tools/c1prime_registry/c1_registry_sources.py:171](../../tools/c1prime_registry/c1_registry_sources.py#L171) | Source (c): every JSON under agent-handoff (excluding .git and CLI logs) scanned for |
+| `hardware_info` | function | `hardware_info` | [src/topo_pilot/executors/entry.py:28](../../src/topo_pilot/executors/entry.py#L28) | Host description recorded in the RunManifest (stdlib only; GPU via ``nvidia-smi``). |
+| `harmonic_basis` | function | `harmonic_basis` | [tools/hwbm/hwbm_oracle.py:235](../../tools/hwbm/hwbm_oracle.py#L235) |  |
+| `harmonics` | function | `harmonics` | [tools/c2_readout/c2_code.py:37](../../tools/c2_readout/c2_code.py#L37) | (cos phi, sin phi, cos 2 phi, sin 2 phi, ..., cos K phi, sin K phi). |
+| `has_double_two` | function | `has_double_two` | [tests/oracle_profile/test_oracle_profile.py:76](../../tests/oracle_profile/test_oracle_profile.py#L76) |  |

@@ -2,34 +2,6 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
-| `h4_verdict` | function | `h4_verdict` | [src/topo_pilot/experiment/s6.py:71](../../src/topo_pilot/experiment/s6.py#L71) | D-034 verdict over the cylinder runs: ``(SUPPORTED\|REJECTED\|INCONCLUSIVE, reason)``. |
-| `h5` | function | `h5` | [tools/c1prime/c1_driver.py:277](../../tools/c1prime/c1_driver.py#L277) |  |
-| `h5` | function | `h5` | [tools/c1prime/c1_endpoint.py:88](../../tools/c1prime/c1_endpoint.py#L88) |  |
-| `h5` | function | `h5` | [tools/c2_nd/nd_stage_pre.py:126](../../tools/c2_nd/nd_stage_pre.py#L126) |  |
-| `h5` | function | `h5` | [tools/c2_readout/c2_stage_pre.py:121](../../tools/c2_readout/c2_stage_pre.py#L121) |  |
-| `h5_bounds` | function | `h5_bounds` | [tools/c2_nd/nd_split.py:140](../../tools/c2_nd/nd_split.py#L140) | Rank-250 lower bounds (5,000 draws, seed 630518, one call per pair) of mean G \| E. |
-| `h5_bounds` | function | `h5_bounds` | [tools/c2_readout/c2_stage_base.py:306](../../tools/c2_readout/c2_stage_base.py#L306) |  |
-| `h5_bounds` | function | `h5_bounds` | [tools/hwsu/u2/hwsu_gates.py:266](../../tools/hwsu/u2/hwsu_gates.py#L266) |  |
-| `h5_u` | function | `h5_u` | [tools/hwsu/u2/hwsu_gates.py:273](../../tools/hwsu/u2/hwsu_gates.py#L273) |  |
-| `haar_frames` | function | `haar_frames` | [tools/c1prime/c1_fit.py:94](../../tools/c1prime/c1_fit.py#L94) |  |
-| `haar_frames` | function | `haar_frames` | [tools/c2_readout/c2_code.py:269](../../tools/c2_readout/c2_code.py#L269) | P_R = Sigma^1/2 Q Q' Sigma^-1/2, Q = qr_pos of the frame stream's p x 6 normal draw. |
-| `half_dot` | function | `half_dot` | [tools/c2_readout/c2_attrib.py:43](../../tools/c2_readout/c2_attrib.py#L43) | 1/2 sum_v d_v v_v with the ordered C4 kernel of c1_endpoint.A_hat. |
-| `halfwidth` | function | `halfwidth` | [tools/x6zc/x6zc_decide.py:71](../../tools/x6zc/x6zc_decide.py#L71) |  |
-| `hand` | function | `hand` | [tests/hwsu/test_a_u2_p1.py:41](../../tests/hwsu/test_a_u2_p1.py#L41) |  |
-| `hand_distance_matrix` | function | `hand_distance_matrix` | [tests/circle_history/test_cochain.py:74](../../tests/circle_history/test_cochain.py#L74) |  |
-| `hand_hellinger` | function | `hand_hellinger` | [tests/analysis/test_sensitivity_circular.py:102](../../tests/analysis/test_sensitivity_circular.py#L102) |  |
-| `hand_ln` | function | `hand_ln` | [tests/analysis/test_readout.py:17](../../tests/analysis/test_readout.py#L17) | Reference LayerNorm without affine part (population variance). |
-| `hand_means` | function | `hand_means` | [tests/oracle_profile/test_oracle_profile_kernels.py:128](../../tests/oracle_profile/test_oracle_profile_kernels.py#L128) |  |
-| `hand_softmax` | function | `hand_softmax` | [tests/analysis/test_readout.py:271](../../tests/analysis/test_readout.py#L271) |  |
-| `hand_sqrt_js` | function | `hand_sqrt_js` | [tests/analysis/test_sensitivity_circular.py:106](../../tests/analysis/test_sensitivity_circular.py#L106) |  |
-| `handoff` | function | `handoff` | [tests/hwsc/test_a_law.py:55](../../tests/hwsc/test_a_law.py#L55) |  |
-| `handoff_record` | function | `handoff_record` | [tools/hwsb/hwsb_gates.py:375](../../tools/hwsb/hwsb_gates.py#L375) |  |
-| `handoff_rows` | function | `handoff_rows` | [tools/x6_stage1/x6s1_registry.py:270](../../tools/x6_stage1/x6s1_registry.py#L270) | REG1 (b): X6-valid 32/33-element lists (first 32 symbols) of every handoff JSON. |
-| `handoff_sources` | function | `handoff_sources` | [tools/c1prime_registry/c1_registry_sources.py:171](../../tools/c1prime_registry/c1_registry_sources.py#L171) | Source (c): every JSON under agent-handoff (excluding .git and CLI logs) scanned for |
-| `hardware_info` | function | `hardware_info` | [src/topo_pilot/executors/entry.py:28](../../src/topo_pilot/executors/entry.py#L28) | Host description recorded in the RunManifest (stdlib only; GPU via ``nvidia-smi``). |
-| `harmonic_basis` | function | `harmonic_basis` | [tools/hwbm/hwbm_oracle.py:235](../../tools/hwbm/hwbm_oracle.py#L235) |  |
-| `harmonics` | function | `harmonics` | [tools/c2_readout/c2_code.py:37](../../tools/c2_readout/c2_code.py#L37) | (cos phi, sin phi, cos 2 phi, sin 2 phi, ..., cos K phi, sin K phi). |
-| `has_double_two` | function | `has_double_two` | [tests/oracle_profile/test_oracle_profile.py:76](../../tests/oracle_profile/test_oracle_profile.py#L76) |  |
 | `has_sha` | function | `has_sha` | [tests/k4b/test_b_store_reader.py:123](../../tests/k4b/test_b_store_reader.py#L123) |  |
 | `hb` | function | `hb` | [tests/hwbm/test_a_common.py:18](../../tests/hwbm/test_a_common.py#L18) | Import tools/hwbm/<name>; a missing module is a test failure (not a skip). |
 | `head` | method | `RealEnv.head` | [tools/hwbm/hwbm_real.py:244](../../tools/hwbm/hwbm_real.py#L244) |  |
@@ -491,7 +463,6 @@
 | `ledoit_wolf` | function | `ledoit_wolf` | [tools/c2_readout/c2_code.py:83](../../tools/c2_readout/c2_code.py#L83) |  |
 | `Legacy` | class | `Legacy` | [tests/k4b/test_b_meter.py:157](../../tests/k4b/test_b_meter.py#L157) |  |
 | `legacy` | function | `legacy` | [tests/c1prime/test_a_release_meter.py:241](../../tests/c1prime/test_a_release_meter.py#L241) |  |
-| `legend` | function | `legend` | [reports/he_summary/charts.py:120](../../reports/he_summary/charts.py#L120) | items: [(label, color, kind)] laid out right-to-left starting at x (right edge). |
 | `lemma_p_arrays` | function | `lemma_p_arrays` | [tools/hwsu/hwsu_oracle.py:157](../../tools/hwsu/hwsu_oracle.py#L157) |  |
 | `lengths` | function | `lengths` | [tests/d2a/test_b_rules_decide.py:87](../../tests/d2a/test_b_rules_decide.py#L87) |  |
 | `letter` | function | `letter` | [tests/x6_stage0/test_x6_stage0.py:54](../../tests/x6_stage0/test_x6_stage0.py#L54) |  |
@@ -693,8 +664,6 @@
 | `mailbox` | function | `mailbox` | [tests/k4b/test_b_registry.py:214](../../tests/k4b/test_b_registry.py#L214) |  |
 | `mailbox` | function | `mailbox` | [tests/k4b/test_b_registry_fixes.py:57](../../tests/k4b/test_b_registry_fixes.py#L57) |  |
 | `mailbox` | function | `mailbox` | [tests/k4b/test_b_registry_rules.py:315](../../tests/k4b/test_b_registry_rules.py#L315) |  |
-| `main` | function | `main` | [reports/he_summary/build.py:102](../../reports/he_summary/build.py#L102) |  |
-| `main` | function | `main` | [reports/he_summary/extract_data.py:24](../../reports/he_summary/extract_data.py#L24) |  |
 | `main` | function | `main` | [src/topo_pilot/executors/entry.py:128](../../src/topo_pilot/executors/entry.py#L128) | CLI wrapper around :func:`entry`. |
 | `main` | function | `main` | [src/topo_pilot/executors/run_bundle_script.py:88](../../src/topo_pilot/executors/run_bundle_script.py#L88) | CLI entry. |
 | `main` | function | `main` | [src/topo_pilot/experiment/circ_audit.py:271](../../src/topo_pilot/experiment/circ_audit.py#L271) |  |
@@ -854,7 +823,7 @@
 | `members` | function | `members` | [tools/x6_stage0/x6_exact.py:95](../../tools/x6_stage0/x6_exact.py#L95) |  |
 | `memo_clear` | function | `memo_clear` | [tools/x6_stage0/x6_dp.py:115](../../tools/x6_stage0/x6_dp.py#L115) |  |
 | `memo_key` | function | `memo_key` | [tools/x6_stage0/x6_dp.py:100](../../tools/x6_stage0/x6_dp.py#L100) |  |
-| `memory` | function | `memory` | [research/figures/make_figures.py:157](../../research/figures/make_figures.py#L157) |  |
+| `memory` | function | `memory` | [research/figures/make_figures.py:159](../../research/figures/make_figures.py#L159) |  |
 | `memory_bytes` | method | `FakeTree.memory_bytes` | [tests/x6_stage1/test_b_nb_s0_ops.py:290](../../tests/x6_stage1/test_b_nb_s0_ops.py#L290) |  |
 | `memory_bytes` | method | `TrainingProcess.memory_bytes` | [tools/d2a/process_tree.py:68](../../tools/d2a/process_tree.py#L68) | Peak per-process committed memory, including processes that already exited. |
 | `memory_cap` | function | `memory_cap` | [tools/hwsc/hwsc_meter_bind.py:35](../../tools/hwsc/hwsc_meter_bind.py#L35) |  |
@@ -892,7 +861,6 @@
 | `mixture` | function | `mixture` | [tools/x2a_stage0/x2a_model.py:100](../../tools/x2a_stage0/x2a_model.py#L100) |  |
 | `mk` | function | `mk` | [tests/hwbm/test_b_patching.py:221](../../tests/hwbm/test_b_patching.py#L221) |  |
 | `mk_key` | function | `mk_key` | [tests/x6zc/test_x6zc_core.py:221](../../tests/x6zc/test_x6zc_core.py#L221) |  |
-| `ML` | function | `ML` | [reports/he_summary/charts.py:51](../../reports/he_summary/charts.py#L51) |  |
 | `mod` | function | `mod` | [tests/hwsg/test_b_common.py:25](../../tests/hwsg/test_b_common.py#L25) |  |
 | `mod` | function | `mod` | [tests/hwsu/test_a_u2_estimand.py:28](../../tests/hwsu/test_a_u2_estimand.py#L28) |  |
 | `mod` | function | `mod` | [tests/hwsu/test_a_u2_family.py:27](../../tests/hwsu/test_a_u2_family.py#L27) |  |
@@ -1200,7 +1168,7 @@
 | `ord_d` | function | `ord_d` | [tools/x6_stage1/x6s1_decide.py:107](../../tools/x6_stage1/x6s1_decide.py#L107) |  |
 | `ord_rows` | function | `ord_rows` | [tests/x6_stage1/test_a_pairs.py:140](../../tests/x6_stage1/test_a_pairs.py#L140) |  |
 | `ordd` | function | `ordd` | [tests/x6_stage1/test_a_rules.py:97](../../tests/x6_stage1/test_a_rules.py#L97) |  |
-| `order` | function | `order` | [research/figures/make_figures.py:217](../../research/figures/make_figures.py#L217) |  |
+| `order` | function | `order` | [research/figures/make_figures.py:219](../../research/figures/make_figures.py#L219) |  |
 | `order` | function | `order` | [tests/hwsd/test_a_hwsd_ref.py:149](../../tests/hwsd/test_a_hwsd_ref.py#L149) |  |
 | `order` | function | `order` | [tools/hwsd/hwsd_statements.py:88](../../tools/hwsd/hwsd_statements.py#L88) |  |
 | `ordered_half_dot` | function | `ordered_half_dot` | [tests/c1prime/test_a_oracle_named.py:76](../../tests/c1prime/test_a_oracle_named.py#L76) | 0.5 * osum_v fl(d_v * x_v), left to right in column order (protocol C3/C4). |
@@ -1335,7 +1303,6 @@
 | `patched_logits` | function | `patched_logits` | [tools/c2_readout/c2_model.py:90](../../tools/c2_readout/c2_model.py#L90) | forward_with_patch at (site, 32) with rep [n, 128]; logits at position 32. |
 | `patched_logits_at` | function | `patched_logits_at` | [tools/hwbm/hwbm_intervention.py:117](../../tools/hwbm/hwbm_intervention.py#L117) |  |
 | `PatchedOutput` | class | `PatchedOutput` | [src/topo_pilot/learner/patch.py:22](../../src/topo_pilot/learner/patch.py#L22) | ``logits [R, L, vocab_out]`` at every position and the requested ``hooks`` (each |
-| `path_arrow` | function | `path_arrow` | [reports/he_summary/charts.py:82](../../reports/he_summary/charts.py#L82) |  |
 | `path_letters` | function | `path_letters` | [tools/x6_stage0/x6_model.py:225](../../tools/x6_stage0/x6_model.py#L225) |  |
 | `path_prob` | function | `path_prob` | [tests/k4b/test_a_lemma_t.py:71](../../tests/k4b/test_a_lemma_t.py#L71) |  |
 | `paths` | function | `paths` | [tests/hwsb/test_b_meter_law.py:144](../../tests/hwsb/test_b_meter_law.py#L144) |  |
@@ -1540,7 +1507,6 @@
 | `primary_section` | function | `primary_section` | [src/topo_pilot/experiment/report_e4.py:85](../../src/topo_pilot/experiment/report_e4.py#L85) |  |
 | `primitive` | function | `primitive` | [tests/circle_history/test_cochain.py:156](../../tests/circle_history/test_cochain.py#L156) |  |
 | `primitive_class` | function | `primitive_class` | [tools/x4_circle_history/cochain.py:205](../../tools/x4_circle_history/cochain.py#L205) | Primitive integer class beta with alpha = g*beta + delta q (API.md primitive_class). |
-| `print_pdf` | function | `print_pdf` | [reports/he_summary/build.py:38](../../reports/he_summary/build.py#L38) |  |
 | `prior` | function | `prior` | [tools/c2_nd/nd_stage_base.py:230](../../tools/c2_nd/nd_stage_base.py#L230) | The first exclusion, CNHS or stop for (j, fam); report-only records never apply |
 | `prior` | function | `prior` | [tools/c2_readout/c2_stage_base.py:104](../../tools/c2_readout/c2_stage_base.py#L104) | The first exclusion, CNHS or stop applying to (j, fam) (§7 scope; variants never). |
 | `prob` | function | `prob` | [tools/c2_readout/c2_stage_base.py:216](../../tools/c2_readout/c2_stage_base.py#L216) | The frozen FIT projector problem p of model j ({"ok": False} unless F1 PASS and alive). |
@@ -1932,7 +1898,6 @@
 | `remote_fail` | function | `remote_fail` | [tests/executors/test_bundle.py:41](../../tests/executors/test_bundle.py#L41) |  |
 | `remote_ok` | function | `remote_ok` | [tests/executors/test_bundle.py:36](../../tests/executors/test_bundle.py#L36) |  |
 | `render` | function | `render` | [tools/code_index/render_deps.py:65](../../tools/code_index/render_deps.py#L65) |  |
-| `render_all` | function | `render_all` | [reports/he_summary/charts.py:711](../../reports/he_summary/charts.py#L711) |  |
 | `rep` | function | `rep` | [tests/analysis/test_f1_rule.py:69](../../tests/analysis/test_f1_rule.py#L69) |  |
 | `repair_ok` | function | `repair_ok` | [tools/x6_stage1/x6s1_run.py:95](../../tools/x6_stage1/x6s1_run.py#L95) | §8 S0 (iv): P ancestor of R; blobs at H = REPAIR_BLOBS (= FREEZE's); tools/d2a P = H. |
 | `replaced` | function | `replaced` | [tests/oracle_profile/test_oracle_profile_kernels.py:38](../../tests/oracle_profile/test_oracle_profile_kernels.py#L38) |  |
@@ -2853,7 +2818,6 @@
 | `survival` | function | `survival` | [tools/c2_nd/nd_stage_pre.py:291](../../tools/c2_nd/nd_stage_pre.py#L291) |  |
 | `survival` | function | `survival` | [tools/c2_readout/c2_stage_pre.py:292](../../tools/c2_readout/c2_stage_pre.py#L292) | Each family needs >= 2 ok models; the FEAS per-model, per-family coverage tally. |
 | `suspended` | function | `suspended` | [tools/hwsc/hwsc_bind.py:138](../../tools/hwsc/hwsc_bind.py#L138) | Unbound for the block inside an active bound_stage_c, re-bound after (D-0184-1: KC7 |
-| `svg` | function | `svg` | [reports/he_summary/charts.py:57](../../reports/he_summary/charts.py#L57) |  |
 | `Sym` | class | `Sym` | [tools/c1prime/c1_bounds.py:109](../../tools/c1prime/c1_bounds.py#L109) | Counting value for L5: nodes, formal monomials (with multiplicity) and degree. |
 | `sym_arrays` | function | `sym_arrays` | [tools/x6zc/x6zc_core.py:283](../../tools/x6zc/x6zc_core.py#L283) |  |
 | `symbol_law` | function | `symbol_law` | [tools/hws/hws_exact.py:35](../../tools/hws/hws_exact.py#L35) |  |
@@ -2883,7 +2847,6 @@
 | `synthetic_root_u` | function | `synthetic_root_u` | [tools/hwsu/u2/hwsu_dry2c.py:36](../../tools/hwsu/u2/hwsu_dry2c.py#L36) | The phase-1 synthetic root with the phase-2 authority fixtures added. |
 | `SyntheticPredictor` | class | `SyntheticPredictor` | [tools/x6zc/x6zc_core.py:243](../../tools/x6zc/x6zc_core.py#L243) |  |
 | `SyntheticShapes` | class | `SyntheticShapes` | [src/topo_pilot/topology/shapes.py:55](../../src/topo_pilot/topology/shapes.py#L55) | Samples of shapes with known Betti numbers, embedded in ``R^ambient``. |
-| `T` | function | `T` | [reports/he_summary/charts.py:32](../../reports/he_summary/charts.py#L32) | Text with a *visual* anchor: 'left' = text starts at x and runs right, |
 | `t_base_exact` | function | `t_base_exact` | [tools/x6_stage0/x6_model.py:144](../../tools/x6_stage0/x6_model.py#L144) |  |
 | `t_pre` | method | `RealGates.t_pre` | [tools/hwbm/hwbm_real_gates.py:125](../../tools/hwbm/hwbm_real_gates.py#L125) |  |
 | `t_pre` | function | `t_pre` | [tools/c2_nd/nd_stage_post.py:73](../../tools/c2_nd/nd_stage_post.py#L73) | §3 row 29 in order; FAIL_TECHNICAL ends it at once, unmet criteria give TEST_GATE; X1 |
@@ -4284,3 +4247,32 @@
 | `test_finalization_only_for_export` | test | `test_finalization_only_for_export` | [tests/circle_history/test_builder_guards.py:91](../../tests/circle_history/test_builder_guards.py#L91) |  |
 | `test_finalization_reserve_binding` | test | `test_finalization_reserve_binding` | [tests/circle_history/test_builder_guards.py:81](../../tests/circle_history/test_builder_guards.py#L81) |  |
 | `test_finite_f_with_infinite_residual_is_technical` | test | `test_finite_f_with_infinite_residual_is_technical` | [tests/c1prime/test_a_chart_exceptions.py:138](../../tests/c1prime/test_a_chart_exceptions.py#L138) |  |
+| `test_finite_f_with_nan_residual_is_technical` | test | `test_finite_f_with_nan_residual_is_technical` | [tests/c1prime/test_a_chart_exceptions.py:148](../../tests/c1prime/test_a_chart_exceptions.py#L148) | A NaN normaliser makes the residual NaN while f stays finite. |
+| `test_finite_smoothing_residual_above_tolerance_is_chart_unavailable` | test | `test_finite_smoothing_residual_above_tolerance_is_chart_unavailable` | [tests/c1prime/test_a_chart_exceptions.py:112](../../tests/c1prime/test_a_chart_exceptions.py#L112) |  |
+| `test_first_candidate_passes` | test | `test_first_candidate_passes` | [tests/analysis/test_sigma_calibrator.py:30](../../tests/analysis/test_sigma_calibrator.py#L30) |  |
+| `test_first_fails_in_one_world_second_passes` | test | `test_first_fails_in_one_world_second_passes` | [tests/analysis/test_sigma_calibrator.py:36](../../tests/analysis/test_sigma_calibrator.py#L36) |  |
+| `test_first_match_ladder` | test | `test_first_match_ladder` | [tests/d2a/test_b_rules_decide.py:302](../../tests/d2a/test_b_rules_decide.py#L302) | All of rules 5-9 hold; removing one condition at a time walks down the order. |
+| `test_first_model_failing_k1` | test | `test_first_model_failing_k1` | [tests/hwsc/test_a_learning.py:166](../../tests/hwsc/test_a_learning.py#L166) |  |
+| `test_first_moment_only_needs_both_harmonic_families_live` | test | `test_first_moment_only_needs_both_harmonic_families_live` | [tests/hwbm/test_t_decide_fixes.py:29](../../tests/hwbm/test_t_decide_fixes.py#L29) |  |
+| `test_first_non_pass_stops_and_later_gates_not_run` | test | `test_first_non_pass_stops_and_later_gates_not_run` | [tests/k4b/test_b_flow.py:172](../../tests/k4b/test_b_flow.py#L172) |  |
+| `test_first_step` | test | `test_first_step` | [tests/experiment/test_s6_rules.py:11](../../tests/experiment/test_s6_rules.py#L11) |  |
+| `test_first_token_ok_is_check_first_token_not_raising` | test | `test_first_token_ok_is_check_first_token_not_raising` | [tests/c1prime/test_b_registry.py:160](../../tests/c1prime/test_b_registry.py#L160) |  |
+| `test_first_token_p_detects_bias` | test | `test_first_token_p_detects_bias` | [tests/experiment/test_x4b2.py:54](../../tests/experiment/test_x4b2.py#L54) |  |
+| `test_fit_carrier_exact_planted` | test | `test_fit_carrier_exact_planted` | [tests/hwbm/test_a_carrier_probes.py:24](../../tests/hwbm/test_a_carrier_probes.py#L24) |  |
+| `test_fit_carrier_unidentifiable` | test | `test_fit_carrier_unidentifiable` | [tests/hwbm/test_a_carrier_probes.py:38](../../tests/hwbm/test_a_carrier_probes.py#L38) |  |
+| `test_fit_chart_bar_radius_and_edges` | test | `test_fit_chart_bar_radius_and_edges` | [tests/circle_history/test_chart.py:175](../../tests/circle_history/test_chart.py#L175) |  |
+| `test_fit_chart_certificates_explicit` | test | `test_fit_chart_certificates_explicit` | [tests/circle_history/test_chart.py:206](../../tests/circle_history/test_chart.py#L206) |  |
+| `test_fit_chart_cocycle_matches_ripser_rows` | test | `test_fit_chart_cocycle_matches_ripser_rows` | [tests/circle_history/test_chart.py:192](../../tests/circle_history/test_chart.py#L192) |  |
+| `test_fit_chart_duplicate_counts_at_distance_zero` | test | `test_fit_chart_duplicate_counts_at_distance_zero` | [tests/circle_history/test_chart.py:241](../../tests/circle_history/test_chart.py#L241) |  |
+| `test_fit_chart_exists` | test | `test_fit_chart_exists` | [tests/circle_history/test_chart.py:163](../../tests/circle_history/test_chart.py#L163) |  |
+| `test_fit_chart_extension_scale_recomputed` | test | `test_fit_chart_extension_scale_recomputed` | [tests/circle_history/test_chart.py:232](../../tests/circle_history/test_chart.py#L232) |  |
+| `test_fit_chart_invalid_inputs` | test | `test_fit_chart_invalid_inputs` | [tests/circle_history/test_chart.py:253](../../tests/circle_history/test_chart.py#L253) |  |
+| `test_fit_chart_phi_ascending_up_to_reflection` | test | `test_fit_chart_phi_ascending_up_to_reflection` | [tests/circle_history/test_chart.py:220](../../tests/circle_history/test_chart.py#L220) |  |
+| `test_fit_chart_spread_clusters_positive_bandwidth` | test | `test_fit_chart_spread_clusters_positive_bandwidth` | [tests/circle_history/test_chart.py:287](../../tests/circle_history/test_chart.py#L287) |  |
+| `test_fit_chart_zero_bandwidth_unresolved` | test | `test_fit_chart_zero_bandwidth_unresolved` | [tests/circle_history/test_chart.py:278](../../tests/circle_history/test_chart.py#L278) |  |
+| `test_fit_D_known` | test | `test_fit_D_known` | [tests/hwbm/test_a_carrier_probes.py:65](../../tests/hwbm/test_a_carrier_probes.py#L65) |  |
+| `test_fit_decoder_recipe_and_equivalence` | test | `test_fit_decoder_recipe_and_equivalence` | [tests/c2_readout/test_b_fwl_l1.py:206](../../tests/c2_readout/test_b_fwl_l1.py#L206) |  |
+| `test_fit_gauge_alignment_zero_unresolved` | test | `test_fit_gauge_alignment_zero_unresolved` | [tests/circle_history/test_chart.py:329](../../tests/circle_history/test_chart.py#L329) |  |
+| `test_fit_gauge_exact_tie_chooses_plus` | test | `test_fit_gauge_exact_tie_chooses_plus` | [tests/circle_history/test_chart.py:321](../../tests/circle_history/test_chart.py#L321) |  |
+| `test_fit_gauge_invalid_inputs` | test | `test_fit_gauge_invalid_inputs` | [tests/circle_history/test_chart.py:335](../../tests/circle_history/test_chart.py#L335) |  |
+| `test_fit_gauge_sign_shift_alignment` | test | `test_fit_gauge_sign_shift_alignment` | [tests/circle_history/test_chart.py:300](../../tests/circle_history/test_chart.py#L300) |  |

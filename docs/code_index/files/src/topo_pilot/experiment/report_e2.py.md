@@ -45,7 +45,6 @@
 
 ## Imported by
 
-- [reports/he_summary/extract_data.py](../../../reports/he_summary/extract_data.py.md) (line 17, import)
 - [src/topo_pilot/experiment/cli.py](cli.py.md) (line 25, import)
 - [src/topo_pilot/experiment/report_e3.py](report_e3.py.md) (line 25, import)
 - [src/topo_pilot/experiment/report_e4.py](report_e4.py.md) (line 18, import)

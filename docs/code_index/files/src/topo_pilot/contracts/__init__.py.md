@@ -47,7 +47,6 @@
 ## Imported by
 
 - [docs/proposals/X4F_GATES_OUTPUTS/family_diagnostic_script.py](../../../docs/proposals/X4F_GATES_OUTPUTS/family_diagnostic_script.py.md) (line 7, import)
-- [reports/he_summary/extract_data.py](../../../reports/he_summary/extract_data.py.md) (line 16, import)
 - [src/topo_pilot/activations/_extractor.py](../activations/_extractor.py.md) (line 10, import)
 - [src/topo_pilot/activations/_stage.py](../activations/_stage.py.md) (line 10, import)
 - [src/topo_pilot/analysis/baselines.py](../analysis/baselines.py.md) (line 8, import)

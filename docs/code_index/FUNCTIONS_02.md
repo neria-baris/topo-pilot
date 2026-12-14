@@ -2,6 +2,9 @@
 
 | Name | Kind | Qualified name | Location | First docstring line |
 |---|---|---|---|---|
+| `h4_verdict` | function | `h4_verdict` | [src/topo_pilot/experiment/s6.py:71](../../src/topo_pilot/experiment/s6.py#L71) | D-034 verdict over the cylinder runs: ``(SUPPORTED\|REJECTED\|INCONCLUSIVE, reason)``. |
+| `h5` | function | `h5` | [tools/c1prime/c1_driver.py:277](../../tools/c1prime/c1_driver.py#L277) |  |
+| `h5` | function | `h5` | [tools/c1prime/c1_endpoint.py:88](../../tools/c1prime/c1_endpoint.py#L88) |  |
 | `h5` | function | `h5` | [tools/c2_nd/nd_stage_pre.py:126](../../tools/c2_nd/nd_stage_pre.py#L126) |  |
 | `h5` | function | `h5` | [tools/c2_readout/c2_stage_pre.py:121](../../tools/c2_readout/c2_stage_pre.py#L121) |  |
 | `h5_bounds` | function | `h5_bounds` | [tools/c2_nd/nd_split.py:140](../../tools/c2_nd/nd_split.py#L140) | Rank-250 lower bounds (5,000 draws, seed 630518, one call per pair) of mean G \| E. |
@@ -520,6 +523,7 @@
 | `limit_reason` | function | `limit_reason` | [tools/x4_oracle_profile/meter.py:81](../../tools/x4_oracle_profile/meter.py#L81) | (kill reason or None, control state). HOLD never kills; STOP/INVALID always do. |
 | `Limits` | class | `Limits` | [tools/d2a/d2a_train.py:143](../../tools/d2a/d2a_train.py#L143) |  |
 | `limits` | function | `limits` | [tools/x6_stage1/x6s1_run.py:299](../../tools/x6_stage1/x6s1_run.py#L299) |  |
+| `line` | function | `line` | [research/figures/make_figures.py:21](../../research/figures/make_figures.py#L21) |  |
 | `lineage` | method | `RestrictedE4Adapter.lineage` | [tools/x4_circle_history/adapter.py:91](../../tools/x4_circle_history/adapter.py#L91) |  |
 | `lineage` | function | `lineage` | [tools/hwbm/hwbm_gates.py:152](../../tools/hwbm/hwbm_gates.py#L152) | H2 / H2F: tables (canon, ids) or HIST-form disjoint from `registry` and from each other |
 | `lineage_c` | function | `lineage_c` | [tools/hwsc/hwsc_records.py:99](../../tools/hwsc/hwsc_records.py#L99) |  |
@@ -850,6 +854,7 @@
 | `members` | function | `members` | [tools/x6_stage0/x6_exact.py:95](../../tools/x6_stage0/x6_exact.py#L95) |  |
 | `memo_clear` | function | `memo_clear` | [tools/x6_stage0/x6_dp.py:115](../../tools/x6_stage0/x6_dp.py#L115) |  |
 | `memo_key` | function | `memo_key` | [tools/x6_stage0/x6_dp.py:100](../../tools/x6_stage0/x6_dp.py#L100) |  |
+| `memory` | function | `memory` | [research/figures/make_figures.py:157](../../research/figures/make_figures.py#L157) |  |
 | `memory_bytes` | method | `FakeTree.memory_bytes` | [tests/x6_stage1/test_b_nb_s0_ops.py:290](../../tests/x6_stage1/test_b_nb_s0_ops.py#L290) |  |
 | `memory_bytes` | method | `TrainingProcess.memory_bytes` | [tools/d2a/process_tree.py:68](../../tools/d2a/process_tree.py#L68) | Peak per-process committed memory, including processes that already exited. |
 | `memory_cap` | function | `memory_cap` | [tools/hwsc/hwsc_meter_bind.py:35](../../tools/hwsc/hwsc_meter_bind.py#L35) |  |
@@ -1195,6 +1200,7 @@
 | `ord_d` | function | `ord_d` | [tools/x6_stage1/x6s1_decide.py:107](../../tools/x6_stage1/x6s1_decide.py#L107) |  |
 | `ord_rows` | function | `ord_rows` | [tests/x6_stage1/test_a_pairs.py:140](../../tests/x6_stage1/test_a_pairs.py#L140) |  |
 | `ordd` | function | `ordd` | [tests/x6_stage1/test_a_rules.py:97](../../tests/x6_stage1/test_a_rules.py#L97) |  |
+| `order` | function | `order` | [research/figures/make_figures.py:217](../../research/figures/make_figures.py#L217) |  |
 | `order` | function | `order` | [tests/hwsd/test_a_hwsd_ref.py:149](../../tests/hwsd/test_a_hwsd_ref.py#L149) |  |
 | `order` | function | `order` | [tools/hwsd/hwsd_statements.py:88](../../tools/hwsd/hwsd_statements.py#L88) |  |
 | `ordered_half_dot` | function | `ordered_half_dot` | [tests/c1prime/test_a_oracle_named.py:76](../../tests/c1prime/test_a_oracle_named.py#L76) | 0.5 * osum_v fl(d_v * x_v), left to right in column order (protocol C3/C4). |
@@ -1580,6 +1586,7 @@
 | `profile` | function | `profile` | [tools/x4_oracle_profile/run_profile.py:120](../../tools/x4_oracle_profile/run_profile.py#L120) |  |
 | `profile_point` | function | `profile_point` | [tools/x4_oracle_profile/oracle_profile.py:182](../../tools/x4_oracle_profile/oracle_profile.py#L182) | ``{"B": {K: mean norm}, "V": {K: mean sq}}`` as Python floats. |
 | `ProfileError` | class | `ProfileError` | [tools/x4_oracle_profile/oracle_profile.py:24](../../tools/x4_oracle_profile/oracle_profile.py#L24) | Every validation failure of this module. |
+| `programme` | function | `programme` | [research/figures/make_figures.py:46](../../research/figures/make_figures.py#L46) |  |
 | `project` | function | `project` | [src/topo_pilot/experiment/x5g1_scorebench.py:91](../../src/topo_pilot/experiment/x5g1_scorebench.py#L91) | Frozen corrected projection (protocol §4); v1 terms other than scoring kept. |
 | `project` | function | `project` | [src/topo_pilot/experiment/x5g1_techbench.py:142](../../src/topo_pilot/experiment/x5g1_techbench.py#L142) | Frozen projection (protocol §4), CPU seconds. |
 | `project_disk` | function | `project_disk` | [tools/hwbm/hwbm_probes.py:90](../../tools/hwbm/hwbm_probes.py#L90) |  |
@@ -2322,6 +2329,7 @@
 | `sampler_law` | function | `sampler_law` | [tools/x6_stage1/x6s1_pairs.py:160](../../tools/x6_stage1/x6s1_pairs.py#L160) |  |
 | `save` | method | `ArtifactStore.save` | [src/topo_pilot/contracts/store.py:90](../../src/topo_pilot/contracts/store.py#L90) | Validate, derive the id, and write; idempotent for identical content. |
 | `save` | method | `QStarCache.save` | [tools/x6zc/x6zc_core.py:218](../../tools/x6zc/x6zc_core.py#L218) |  |
+| `save` | function | `save` | [research/figures/make_figures.py:35](../../research/figures/make_figures.py#L35) |  |
 | `save` | function | `save` | [tests/c2_nd/test_b_registry.py:46](../../tests/c2_nd/test_b_registry.py#L46) |  |
 | `save_array` | function | `save_array` | [tools/hwsu/hwsu_resv.py:49](../../tools/hwsu/hwsu_resv.py#L49) |  |
 | `save_block` | function | `save_block` | [tools/hwsb/hwsb_data.py:302](../../tools/hwsb/hwsb_data.py#L302) |  |
@@ -4276,8 +4284,3 @@
 | `test_finalization_only_for_export` | test | `test_finalization_only_for_export` | [tests/circle_history/test_builder_guards.py:91](../../tests/circle_history/test_builder_guards.py#L91) |  |
 | `test_finalization_reserve_binding` | test | `test_finalization_reserve_binding` | [tests/circle_history/test_builder_guards.py:81](../../tests/circle_history/test_builder_guards.py#L81) |  |
 | `test_finite_f_with_infinite_residual_is_technical` | test | `test_finite_f_with_infinite_residual_is_technical` | [tests/c1prime/test_a_chart_exceptions.py:138](../../tests/c1prime/test_a_chart_exceptions.py#L138) |  |
-| `test_finite_f_with_nan_residual_is_technical` | test | `test_finite_f_with_nan_residual_is_technical` | [tests/c1prime/test_a_chart_exceptions.py:148](../../tests/c1prime/test_a_chart_exceptions.py#L148) | A NaN normaliser makes the residual NaN while f stays finite. |
-| `test_finite_smoothing_residual_above_tolerance_is_chart_unavailable` | test | `test_finite_smoothing_residual_above_tolerance_is_chart_unavailable` | [tests/c1prime/test_a_chart_exceptions.py:112](../../tests/c1prime/test_a_chart_exceptions.py#L112) |  |
-| `test_first_candidate_passes` | test | `test_first_candidate_passes` | [tests/analysis/test_sigma_calibrator.py:30](../../tests/analysis/test_sigma_calibrator.py#L30) |  |
-| `test_first_fails_in_one_world_second_passes` | test | `test_first_fails_in_one_world_second_passes` | [tests/analysis/test_sigma_calibrator.py:36](../../tests/analysis/test_sigma_calibrator.py#L36) |  |
-| `test_first_match_ladder` | test | `test_first_match_ladder` | [tests/d2a/test_b_rules_decide.py:302](../../tests/d2a/test_b_rules_decide.py#L302) | All of rules 5-9 hold; removing one condition at a time walks down the order. |

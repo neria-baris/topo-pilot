@@ -1,20 +1,20 @@
 {
  "counts": {
   "classes": 359,
-  "code files": 843,
+  "code files": 844,
   "dynamic imports, dynamic expression or unresolved": 56,
   "dynamic imports, internal": 77,
   "dynamic imports, stdlib/external literal": 2,
-  "files indexed": 1264,
-  "functions and methods (incl. tests)": 12452,
+  "files indexed": 1330,
+  "functions and methods (incl. tests)": 12463,
   "import cycles (strongly connected components)": 19,
   "import statements, external": 1173,
   "import statements, internal ambiguous": 6,
   "import statements, internal resolved": 4464,
   "import statements, internal unresolved": 0,
-  "import statements, standard library": 3853,
+  "import statements, standard library": 3856,
   "internal edges (file to file, with kind and line)": 4559,
-  "python files": 842
+  "python files": 843
  },
  "cycles": [
   [
@@ -27537,9 +27537,9 @@
   },
   "README.md": {
    "kind": "markdown",
-   "lines": 255,
-   "purpose": "topo-pilot: topology of a latent world in transformer representations",
-   "sha256": "b1733669536e732dd2206cb5932173b95dc06bdb7bf468da16cac30458faed45"
+   "lines": 76,
+   "purpose": "Topology, hidden worlds and prediction",
+   "sha256": "d9c64803d2610065f8c1f52fc04cb0661f9ae624dc0b1fc5d2b765ce9c81558e"
   },
   "README_HE.md": {
    "kind": "markdown",
@@ -27672,6 +27672,12 @@
    "lines": 102,
    "purpose": "Stages: build waves, run stages, gates, exit points",
    "sha256": "c397fbde26d14d85a09cab1dbe3e73a38c5fedbf112b97563dfa903314baf693"
+  },
+  "docs/archive/README-experiment-record.md": {
+   "kind": "markdown",
+   "lines": 257,
+   "purpose": "topo-pilot: topology of a latent world in transformer representations",
+   "sha256": "e748dcade31bc143708551e36b9753d7a2c7e49e919eba439b9549e244f4a861"
   },
   "docs/c1prime/OUTPUTS_0026.md": {
    "kind": "markdown",
@@ -28903,6 +28909,114 @@
    "purpose": "X6-MERGED-v3: X6 stage 0, exact observability of non-abelian holonomy on a 4×4 torus with one flux face (oracle only, no training)",
    "sha256": "61dda37bf5b23648894440b4016f80191c56b6626f04cd2d5a4178d46ef2b572"
   },
+  "papers/README.md": {
+   "kind": "markdown",
+   "lines": 23,
+   "purpose": "Papers",
+   "sha256": "29d26a374e8f9077f399742af4373325acc17d68edf592b26504b1936fa77756"
+  },
+  "papers/circle-and-uncertainty-followup/Learning-the-Circle-Followup.pdf": {
+   "bytes": 479486,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "06a1cde868d15f28b3db22e228dd6fc084ba32cc70a84e1c47fbcfdc2da62010"
+  },
+  "papers/earlier-versions/Learning-the-Circle-v3.md": {
+   "kind": "markdown",
+   "lines": 585,
+   "purpose": "What does a loop reveal about a predictor?",
+   "sha256": "d1795cf08ac5de42661d2e24726ddbe1eb7112d9bd34ad36df6a86b1315cbe4c"
+  },
+  "papers/earlier-versions/Learning-the-Circle-v3.pdf": {
+   "bytes": 606108,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "82534eee61cddf27eac9d313ee721853d8abf018c3e5347294f32919bf5b652c"
+  },
+  "papers/earlier-versions/One-World-Turn-draft-1.pdf": {
+   "bytes": 442340,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "571008e8a98ceac1e852100008f559de9879a3c5337ab87bb685c38c82756830"
+  },
+  "papers/earlier-versions/One-World-Turn-draft-2.pdf": {
+   "bytes": 447090,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "793bd19c86b7a0b9297918e2917a24907f5c46124ba19c0ec0a206c1823a9477"
+  },
+  "papers/earlier-versions/design.svg": {
+   "kind": "svg",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "0f6704a630fe2b42dd2fd2abe58a0669ea3af0a2c1b1239d31d404ce12e0d8a4"
+  },
+  "papers/earlier-versions/history.svg": {
+   "kind": "svg",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "f3f5fd1728a6b6709974ced3d0f7b3bc233e88c5b49f73ff97ef183e0c537ca5"
+  },
+  "papers/earlier-versions/skill.svg": {
+   "kind": "svg",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "2f623dc632b034b2fbf54382bf2df61f7973c581e76d1df0554b2f7f9198adf9"
+  },
+  "papers/topology-of-prediction/You-Spin-Me-Round-Twice.pdf": {
+   "bytes": 526559,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "aa9c5e01154359db244f7b045a48045c52a33ac4a9ae8c818f9358b5dbbe87f9"
+  },
+  "papers/topology-of-prediction/profiles.svg": {
+   "kind": "svg",
+   "lines": 109,
+   "purpose": "",
+   "sha256": "055b0d81a0e70e4e0599f7d3293b167e429fbb962be6dc285fd1cdc6fbbe81ec"
+  },
+  "papers/topology-of-prediction/source/figures/fig1.pdf": {
+   "bytes": 84546,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "dfc00a52aba36f15e9c6670f38a432ec433a353c7f7a3c08d59f6458f008f562"
+  },
+  "papers/topology-of-prediction/source/figures/fig2.pdf": {
+   "bytes": 123912,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "b7895f0da03ace23b484eb0c23ede281858352af33e99ba05297b0967533ddd2"
+  },
+  "papers/topology-of-prediction/source/icml2026.bst": {
+   "kind": "bst",
+   "lines": 1443,
+   "purpose": "",
+   "sha256": "0ec3d5eb9b02efb7e0b44a32f3775882f42a743d0bdc618f34e6936309b98764"
+  },
+  "papers/topology-of-prediction/source/icml2026.sty": {
+   "kind": "sty",
+   "lines": 767,
+   "purpose": "",
+   "sha256": "7cdcf90f6a59c5219e7f15c88f7ed09fcaf598dad91e6cdddc4dc3cb0e397a95"
+  },
+  "papers/topology-of-prediction/source/main.bbl": {
+   "kind": "bbl",
+   "lines": 130,
+   "purpose": "",
+   "sha256": "adabb3cfb7f551aa058d0bb83ceeded8f97f7552760993ade47e77f94b671382"
+  },
+  "papers/topology-of-prediction/source/main.tex": {
+   "kind": "latex",
+   "lines": 474,
+   "purpose": "",
+   "sha256": "8740651230fe6fb179b8c268e02f59079a9c53adbb732e3d28d1c62d63a367dc"
+  },
+  "papers/topology-of-prediction/source/references.bib": {
+   "kind": "bib",
+   "lines": 18,
+   "purpose": "",
+   "sha256": "e2ae93ecfb241543dfbbf7e44d4e4fe5144df524cefb6d5128d4c9c803acc00a"
+  },
   "pyproject.toml": {
    "kind": "toml",
    "lines": 38,
@@ -29178,6 +29292,288 @@
    "lines": 40,
    "purpose": "",
    "sha256": "2e2d4db3526b53d0a08f947d2ed1c8d27573735455b492667ec34dbb9f64ff14"
+  },
+  "research/01-circle-in-a-forecast.md": {
+   "kind": "markdown",
+   "lines": 90,
+   "purpose": "1. The circle in a forecast",
+   "sha256": "00eeba06f1853ef56944da1cfcffe0c5ff7e190a0f7c80ead222abd0de4c444f"
+  },
+  "research/02-certificates-for-loops.md": {
+   "kind": "markdown",
+   "lines": 58,
+   "purpose": "2. Certificates for loops",
+   "sha256": "fe2dd391e90693203ea45a8208b6ce98d25cfdb59c569bd41c8288403db61f72"
+  },
+  "research/03-beyond-homology.md": {
+   "kind": "markdown",
+   "lines": 74,
+   "purpose": "3. Beyond homology",
+   "sha256": "adca64064d4d7ed5dc3d2caf67722da5a7390626a24e4e2f70e6007a0cc07f7b"
+  },
+  "research/04-learning-the-circle.md": {
+   "kind": "markdown",
+   "lines": 75,
+   "purpose": "4. Learning the circle",
+   "sha256": "976f4d72c6b4da57e9f55c9643f6141617107b1a18a9b2a100e471cc827608ef"
+  },
+  "research/05-memory-and-order.md": {
+   "kind": "markdown",
+   "lines": 72,
+   "purpose": "5. Memory and order",
+   "sha256": "dfb2b4014d005e5941b832dce05e7e8f75487009776536797977c7b9fd45a8b6"
+  },
+  "research/06-what-the-prediction-uses.md": {
+   "kind": "markdown",
+   "lines": 53,
+   "purpose": "6. What the prediction uses",
+   "sha256": "641dc2fb9d6a68eaa3aeacc9312abf0fa8619603fea6065481da13c48153faab"
+  },
+  "research/07-belief-forecast-uncertainty.md": {
+   "kind": "markdown",
+   "lines": 87,
+   "purpose": "7. Belief, forecast and uncertainty",
+   "sha256": "57fbd064cc6079bb9feb10ef4ca4547bcf4b70ec17c4a6b2ab3d3dabb4be245b"
+  },
+  "research/archive.md": {
+   "kind": "markdown",
+   "lines": 64,
+   "purpose": "Map of the material",
+   "sha256": "a63d55aeba21e424110fa0725cebc3f026498772d7fdbd500e2b50bbed2f9230"
+  },
+  "research/claims.md": {
+   "kind": "markdown",
+   "lines": 99,
+   "purpose": "Register of claims",
+   "sha256": "69e8028d65c07c71e9914b035c906efcf6cceb37874bbd294f0735ba30977365"
+  },
+  "research/failed-and-void.md": {
+   "kind": "markdown",
+   "lines": 51,
+   "purpose": "Failed and void results",
+   "sha256": "bdaa310a152b9018f314d85ff0599a788d9729c88d0633930299af1ac06c9e05"
+  },
+  "research/figures/ceiling.svg": {
+   "kind": "svg",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "4ea3dbacc360f64453bf7b663c5aff4e70d1ebc22de0c49f8a5523b17a7e2268"
+  },
+  "research/figures/make_figures.py": {
+   "kind": "python",
+   "lines": 243,
+   "purpose": "Draw the diagrams and plots of the research pages as static SVG.",
+   "sha256": "94fa7a8e4db79a9f60cee994c2e2c4d35584817b5e343864adf0a879970a1516"
+  },
+  "research/figures/memory.svg": {
+   "kind": "svg",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "bb2b37349ed4186718b28dc2cee8f2dd0c574123c008635b0051686563ab0234"
+  },
+  "research/figures/order.svg": {
+   "kind": "svg",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "aeb1400320a66536a4de44dc9fe8a7300af4e90a643f8b10986ce713cca42e15"
+  },
+  "research/figures/programme.svg": {
+   "kind": "svg",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "c0844f932d1181f508e91f9db97cb8e39fae62e6749cfcdc47b2a147ebf2860e"
+  },
+  "research/figures/two_band.svg": {
+   "kind": "svg",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "b2936222ab0781c67fbad7b6934d264c53010862387f0abf2ad04b837d89db8c"
+  },
+  "research/figures/worlds.svg": {
+   "kind": "svg",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "ad8856ca6e22865526ef7cc82242e9bab5d305301620a365b529e1d5ab15574e"
+  },
+  "research/open-questions.md": {
+   "kind": "markdown",
+   "lines": 33,
+   "purpose": "Open questions",
+   "sha256": "16f0245faa81b89e46a29a60d562f76d45ae2655577cc7138f57be72665dc2e7"
+  },
+  "research/proofs/finite-memory.md": {
+   "kind": "markdown",
+   "lines": 47,
+   "purpose": "What the last few observations leave out",
+   "sha256": "4a5e03523707f4832b42347d3b3dd323bf180495193ea156005c2fa04b94080c"
+  },
+  "research/proofs/holonomy.md": {
+   "kind": "markdown",
+   "lines": 92,
+   "purpose": "Holonomy and the order of events",
+   "sha256": "c3920b6f7ccd9b7c8819a7de5ba3413831ccb3d9da5cdbae09897c62dd835123"
+  },
+  "research/proofs/loop-certificates.md": {
+   "kind": "markdown",
+   "lines": 94,
+   "purpose": "Loop certificates and what they do not force",
+   "sha256": "d8f81863b8e1daad5178e5bf1a8ffcc3457a1cbaa39578f5c6b7cc85990d95e9"
+  },
+  "research/proofs/orientation-and-gluing.md": {
+   "kind": "markdown",
+   "lines": 75,
+   "purpose": "Orientation and gluing",
+   "sha256": "0d773f63496f494194aff7d47fa241269f97242725ccf05b90f4ce3bfd3d09fc"
+  },
+  "research/records/README.md": {
+   "kind": "markdown",
+   "lines": 49,
+   "purpose": "Outcome records",
+   "sha256": "98951a1cb39691674e2881c216066cc15f83114036790148c191f49d58784df6"
+  },
+  "research/records/beyond_homology/dehn_twist_oracle.json": {
+   "kind": "json",
+   "lines": 6579,
+   "purpose": "",
+   "sha256": "f3bd4d90831e41cebb277f9b1a930227e63a86be33df1691bb3da311699f4154"
+  },
+  "research/records/beyond_homology/holonomy_oracle.json": {
+   "kind": "json",
+   "lines": 3391,
+   "purpose": "",
+   "sha256": "af40b7adda14bc13511b6876010460d7703e7ecd11b878113a7978f8cce94cd3"
+  },
+  "research/records/beyond_homology/holonomy_placebo_check.json": {
+   "kind": "json",
+   "lines": 271,
+   "purpose": "",
+   "sha256": "da5d5cb3c85152d1491e3a3103bceabfafdc73871de232faa66c839e580b3758"
+  },
+  "research/records/beyond_homology/holonomy_trained.json": {
+   "kind": "json",
+   "lines": 3655,
+   "purpose": "",
+   "sha256": "097d54afa4885888743c9caced044f5aa751df9afd3129dffd1b6b10dd18da0c"
+  },
+  "research/records/beyond_homology/orientation_oracle.json": {
+   "kind": "json",
+   "lines": 643,
+   "purpose": "",
+   "sha256": "d2b6e3f6b5a1cdab3747bba46898572113b6e5e6cdf7cdcc89a83207ebd4914a"
+  },
+  "research/records/learning/kernel_pair_result.json": {
+   "kind": "json",
+   "lines": 295,
+   "purpose": "",
+   "sha256": "ed7fd4439eb523779e4bad8c4c55db3a8d30eb51bcb61c7869b3b0fd7c67247d"
+  },
+  "research/records/learning/kernel_pair_verdict.json": {
+   "kind": "json",
+   "lines": 4,
+   "purpose": "",
+   "sha256": "5d1c7032b976630527a670230a7e5ecff276fda031ad05eb02d582d1c3ba37a7"
+  },
+  "research/records/learning/learnability.json": {
+   "kind": "json",
+   "lines": 174,
+   "purpose": "",
+   "sha256": "ea10acb11cf8870808400d767b8fa0e573be72d7318231106fc07988b32b8bcf"
+  },
+  "research/records/memory/first_attempt_feasibility.json": {
+   "kind": "json",
+   "lines": 38,
+   "purpose": "",
+   "sha256": "3f3bfdfeaa7b479b6e7a0e042560a00db2ea163883d205a31a722cd7f9bc9211"
+  },
+  "research/records/memory/noisier_sensor.json": {
+   "kind": "json",
+   "lines": 746,
+   "purpose": "",
+   "sha256": "79b712add8c804b9f75c562094a0589ca5de0892b945ff514b81e0ea0c794b83"
+  },
+  "research/records/memory/noisier_sensor_ratio.json": {
+   "kind": "json",
+   "lines": 57,
+   "purpose": "",
+   "sha256": "26d6465c7d03dd9db7f8826b2794723deee96380c126b3292604124a011c844a"
+  },
+  "research/records/memory/noisiest_sensor.json": {
+   "kind": "json",
+   "lines": 15,
+   "purpose": "",
+   "sha256": "1f3dd75cb9af9ff3c793ffeedbd5a5e8494f798299f0d2669bafe86199bbabf4"
+  },
+  "research/records/memory/old_history_moves_prediction.json": {
+   "kind": "json",
+   "lines": 198,
+   "purpose": "",
+   "sha256": "c33ac34fc4c6e8890a707d8708d49ee13469f978f34d15821e8d3a95a684e837"
+  },
+  "research/records/memory/onset_in_training.json": {
+   "kind": "json",
+   "lines": 9139,
+   "purpose": "",
+   "sha256": "2ee16157b8c0d313fc53ec28dc9ac0d03ef7757659bac7d5e79b9b98ae91261f"
+  },
+  "research/records/memory/original_world.json": {
+   "kind": "json",
+   "lines": 695,
+   "purpose": "",
+   "sha256": "c167d37a60abd7e03f360a3b27c308c915a97c4defd2f68595b43340b4b8e2c4"
+  },
+  "research/records/memory/pilot_wider_sensor.json": {
+   "kind": "json",
+   "lines": 571,
+   "purpose": "",
+   "sha256": "6ef37e61a50689ecb209c8a62a29a669f37ee2e770669315abcbb5a6c355e866"
+  },
+  "research/records/memory/slow_walk.json": {
+   "kind": "json",
+   "lines": 777,
+   "purpose": "",
+   "sha256": "88e8967773b2d47e36c9f639a39188a2129216446ba8a2ed4fe2224533ad0022"
+  },
+  "research/records/memory/slow_walk_ratio.json": {
+   "kind": "json",
+   "lines": 57,
+   "purpose": "",
+   "sha256": "b1ace62742d2fd8fd93dcde5acf41b725b0cb05431de4e3170f2edc4c2742fdd"
+  },
+  "research/records/memory/wider_sensor.json": {
+   "kind": "json",
+   "lines": 768,
+   "purpose": "",
+   "sha256": "5098a1a7e2708d282441bf78db93cbd032196bd72044f7c2ab37bd3f29c9cdb4"
+  },
+  "research/records/memory/world_sweep_oracle.json": {
+   "kind": "json",
+   "lines": 3203,
+   "purpose": "",
+   "sha256": "028a2df856902e0d55ff9f44f714d45b084e0a375580f8a5fc487e7b36a28176"
+  },
+  "research/records/use/exchange.json": {
+   "kind": "json",
+   "lines": 2608,
+   "purpose": "",
+   "sha256": "9f1cefe0ccdf92c5e55fc7f7e3d143e536d705efaa3ca8f840bb3563428c1b6d"
+  },
+  "research/records/use/removal_and_complement.json": {
+   "kind": "json",
+   "lines": 3089,
+   "purpose": "",
+   "sha256": "9410285e7a1c98963038c81b4d7a6bc1146c1d5d43005948cde9b418a26e767d"
+  },
+  "research/records/use/replacement_along_circle.json": {
+   "kind": "json",
+   "lines": 60,
+   "purpose": "",
+   "sha256": "fed95282e432e8746370ae0e3b7b15932f50b66eb53753d69cdac0feaad04ac1"
+  },
+  "research/reproduce.md": {
+   "kind": "markdown",
+   "lines": 58,
+   "purpose": "Reproducing the results",
+   "sha256": "4d942bf5b88e48c295c5b8e39e6084a270707ee4e2f30961459112bcd9b256de"
   },
   "src/topo_pilot/__init__.py": {
    "kind": "python",
@@ -36049,6 +36445,178 @@
      "qual": "main",
      "sig": "def main() -> None",
      "start": 24
+    }
+   ],
+   "syspath": []
+  },
+  "research/figures/make_figures.py": {
+   "constants": [
+    "FONT",
+    "HERE",
+    "REC",
+    "ROOT"
+   ],
+   "doc": "Draw the diagrams and plots of the research pages as static SVG.",
+   "doc1": "Draw the diagrams and plots of the research pages as static SVG.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "",
+     "names": [
+      "math"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "math"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 18,
+     "kind": "function",
+     "name": "text",
+     "qual": "text",
+     "sig": "def text(x, y, s, size=14, fill=INK, anchor='middle', extra='')",
+     "start": 17
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 23,
+     "kind": "function",
+     "name": "line",
+     "qual": "line",
+     "sig": "def line(x1, y1, x2, y2, stroke=INK, w=1.5, extra='')",
+     "start": 21
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 27,
+     "kind": "function",
+     "name": "dot",
+     "qual": "dot",
+     "sig": "def dot(x, y, r=4, fill=TEAL)",
+     "start": 26
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 32,
+     "kind": "function",
+     "name": "arrow",
+     "qual": "arrow",
+     "sig": "def arrow(x1, y1, x2, y2, stroke=INK, w=1.8, extra='')",
+     "start": 30
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 43,
+     "kind": "function",
+     "name": "save",
+     "qual": "save",
+     "sig": "def save(name, w, h, title, body)",
+     "start": 35
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 76,
+     "kind": "function",
+     "name": "programme",
+     "qual": "programme",
+     "sig": "def programme()",
+     "start": 46
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 107,
+     "kind": "function",
+     "name": "worlds",
+     "qual": "worlds",
+     "sig": "def worlds()",
+     "start": 79
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 154,
+     "kind": "function",
+     "name": "two_band",
+     "qual": "two_band",
+     "sig": "def two_band()",
+     "start": 110
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 185,
+     "kind": "function",
+     "name": "memory",
+     "qual": "memory",
+     "sig": "def memory()",
+     "start": 157
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 214,
+     "kind": "function",
+     "name": "ceiling",
+     "qual": "ceiling",
+     "sig": "def ceiling()",
+     "start": 188
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 237,
+     "kind": "function",
+     "name": "order",
+     "qual": "order",
+     "sig": "def order()",
+     "start": 217
     }
    ],
    "syspath": []
@@ -338938,5 +339506,5 @@
    ]
   }
  },
- "sources_digest": "ec4a1aef940255cbeeb69a642082ee0c04cae2b4debd55db851557629b14b250"
+ "sources_digest": "4b5e33ddc1a32a5d83fd3354ce9f1c7bef05e941a2bb9f96d6cd78e8723cfc72"
 }

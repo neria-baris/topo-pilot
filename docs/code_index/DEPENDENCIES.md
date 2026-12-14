@@ -38,6 +38,9 @@ Edge counts are file-to-file edges between different subpackages.
 ### `reports/he_summary/extract_data.py`
 - -> src/topo_pilot/contracts/__init__.py, src/topo_pilot/experiment/report_e2.py, src/topo_pilot/experiment/report_e3.py
 - <- none
+### `research/figures/make_figures.py`
+- -> none
+- <- none
 ### `src/topo_pilot/__init__.py`
 - -> none
 - <- src/topo_pilot/experiment/x4f_run.py, src/topo_pilot/experiment/x5g1_main.py, src/topo_pilot/experiment/x5g1_scorebench.py, src/topo_pilot/experiment/x5g1_verify.py, tools/x4_circle_history/live_context.py, tools/x4_oracle_profile/inputs.py, tools/x6zc/x6zc_guard.py
@@ -2859,6 +2862,12 @@ reports/he_summary/extract_data.py
             src/topo_pilot/contracts/__init__.py (see above)
             src/topo_pilot/experiment/report.py (see above)
             src/topo_pilot/experiment/report_e2.py (see above)
+```
+
+### other: research/figures
+
+```text
+research/figures/make_figures.py
 ```
 
 ### tests/activations

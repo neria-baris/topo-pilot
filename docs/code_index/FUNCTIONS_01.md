@@ -3169,6 +3169,7 @@
 | `arrays_one` | function | `arrays_one` | [tools/hwsd/hwsd_score.py:168](../../tools/hwsd/hwsd_score.py#L168) |  |
 | `arrays_sha256` | function | `arrays_sha256` | [tools/hwsb/hwsb_data.py:124](../../tools/hwsb/hwsb_data.py#L124) |  |
 | `arrow` | function | `arrow` | [reports/he_summary/charts.py:76](../../reports/he_summary/charts.py#L76) |  |
+| `arrow` | function | `arrow` | [research/figures/make_figures.py:30](../../research/figures/make_figures.py#L30) |  |
 | `Artifact` | class | `Artifact` | [src/topo_pilot/contracts/base.py:99](../../src/topo_pilot/contracts/base.py#L99) | Base of every typed artifact (each subclass is a frozen dataclass). |
 | `artifact_root` | method | `ResolvedConfig.artifact_root` | [src/topo_pilot/experiment/config.py:42](../../src/topo_pilot/experiment/config.py#L42) | Store root: ``local.yaml: artifact_root`` if set, else ``<repo>/artifacts``. |
 | `artifact_root` | function | `artifact_root` | [tests/k4b/test_b_registry.py:254](../../tests/k4b/test_b_registry.py#L254) |  |
@@ -3566,6 +3567,7 @@
 | `caught` | function | `caught` | [tests/c1prime/test_a_exceptions.py:58](../../tests/c1prime/test_a_exceptions.py#L58) |  |
 | `causal_sentence` | function | `causal_sentence` | [tools/hwbm/hwbm_decide.py:289](../../tools/hwbm/hwbm_decide.py#L289) |  |
 | `CausalSelfAttention` | class | `CausalSelfAttention` | [src/topo_pilot/learner/model.py:35](../../src/topo_pilot/learner/model.py#L35) | Multi-head causal self-attention: softmax(Q K^T / sqrt(d_head) + causal mask) V. |
+| `ceiling` | function | `ceiling` | [research/figures/make_figures.py:188](../../research/figures/make_figures.py#L188) |  |
 | `ceiling` | function | `ceiling` | [tools/theory_exact/kappa_ceiling.py:17](../../tools/theory_exact/kappa_ceiling.py#L17) |  |
 | `cell` | function | `cell` | [tests/x6zc/test_x6zc_decide.py:35](../../tests/x6zc/test_x6zc_decide.py#L35) | Cell statistics in the API §8 cell_statistics layout; b is already σ·β_PP. |
 | `cell` | function | `cell` | [tools/code_index/render_pages.py:13](../../tools/code_index/render_pages.py#L13) |  |
@@ -4141,6 +4143,7 @@
 | `donors` | function | `donors` | [tools/c1prime/c1_oracle.py:44](../../tools/c1prime/c1_oracle.py#L44) |  |
 | `donors4` | function | `donors4` | [tools/c2_readout/c2_data.py:93](../../tools/c2_readout/c2_data.py#L93) | (H, H+, H-, H^Y) in ROLES order (c1_oracle.donors for the first three). |
 | `dose_states` | function | `dose_states` | [tools/hwbm/hwbm_intervention.py:21](../../tools/hwbm/hwbm_intervention.py#L21) | a_pm = a +- dose * (c B1^T); asserts B1^+ (a_pm - a0) = (1 +- dose) c and a_perp fixed. |
+| `dot` | function | `dot` | [research/figures/make_figures.py:26](../../research/figures/make_figures.py#L26) |  |
 | `dot` | function | `dot` | [tests/hwsc/test_a_k4b_known_bound.py:147](../../tests/hwsc/test_a_k4b_known_bound.py#L147) |  |
 | `dot` | function | `dot` | [tests/hwsu/test_a_of_lemmas.py:61](../../tests/hwsu/test_a_of_lemmas.py#L61) |  |
 | `dot` | function | `dot` | [tests/hwsu/test_a_u2_lemmas.py:70](../../tests/hwsu/test_a_u2_lemmas.py#L70) |  |
@@ -4995,6 +4998,3 @@
 | `h4_class` | function | `h4_class` | [src/topo_pilot/experiment/s6.py:61](../../src/topo_pilot/experiment/s6.py#L61) | D-034 classification of one run: ``consistent``, ``violated``, ``no_rise`` or |
 | `h4_status` | function | `h4_status` | [src/topo_pilot/experiment/report_e3.py:67](../../src/topo_pilot/experiment/report_e3.py#L67) |  |
 | `h4_table` | function | `h4_table` | [src/topo_pilot/experiment/report_e3.py:78](../../src/topo_pilot/experiment/report_e3.py#L78) | Per run: G_C, u_r, t_history, t_rise (V0; and V1/V5, descriptive), D-034 class and the |
-| `h4_verdict` | function | `h4_verdict` | [src/topo_pilot/experiment/s6.py:71](../../src/topo_pilot/experiment/s6.py#L71) | D-034 verdict over the cylinder runs: ``(SUPPORTED\|REJECTED\|INCONCLUSIVE, reason)``. |
-| `h5` | function | `h5` | [tools/c1prime/c1_driver.py:277](../../tools/c1prime/c1_driver.py#L277) |  |
-| `h5` | function | `h5` | [tools/c1prime/c1_endpoint.py:88](../../tools/c1prime/c1_endpoint.py#L88) |  |

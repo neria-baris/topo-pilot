@@ -1,6 +1,6 @@
 # Loop certificates and what they do not force
 
-This note gives the statements and proofs behind [Certificates for loops](../02-certificates-for-loops.md), together with the two results on prediction and representation that depend on them. The proofs were written in Hebrew during the project ([theory track](../../docs/proposals/THEORY_TRACK_HE.md), [mathematical topics](../../docs/proposals/THEORY_TOPICS_HE.md)) and are rendered here in English. Each of them assembles known tools in a few lines. We did not find Theorem 1 and Corollary 2 stated in the literature, but the search covered abstracts and only some full texts, and so we present them as elementary observations and make no claim of priority. The proofs were checked inside the project and have not been refereed.
+This note gives the statements and proofs behind [Certificates for loops](../02-certificates-for-loops.md), together with the two results on prediction and representation that depend on them. The proofs were written in Hebrew during the project and are rendered here in English. Each of them assembles known tools in a few lines. We did not find Theorem 1 and Corollary 2 stated in the literature, but the search covered abstracts and only some full texts, and so we present them as elementary observations and make no claim of priority. The proofs were checked inside the project and have not been refereed.
 
 ## Conventions
 
@@ -22,9 +22,11 @@ That is, a closed walk in small steps that goes around the circle, together with
 
 Three extensions follow from the same argument.
 
-- **Several loops.** If the matrix of winding numbers of $k$ maps on a family of chains has rank $k$, and $`\max_j\delta_j<\min_i r_i^*`$, then at least $k$ bars cover $`[\max_j\delta_j,\min_i r_i^*)`$.
-- **Finite fields.** The cocycle $\alpha$ is cohomologous to an integral cocycle with the same value $w$ on $\gamma$. The statement therefore holds over $`\mathbb F_p`$ whenever $p\nmid w$.
-- **An amplitude bound.** If $f=\arg(Au+c)$ for a linear map $A$, and $|Au+c|\ge\rho$ on the cloud, then $`r^*\ge\sqrt3\,\rho/\|A\|`$.
+If the matrix of winding numbers of $k$ maps on a family of chains has rank $k$, and $`\max_j\delta_j<\min_i r_i^*`$, then at least $k$ bars cover $`[\max_j\delta_j,\min_i r_i^*)`$.
+
+The cocycle $\alpha$ is cohomologous to an integral cocycle with the same value $w$ on $\gamma$. The statement therefore holds over $`\mathbb F_p`$ whenever $p\nmid w$.
+
+Finally, if $f=\arg(Au+c)$ for a linear map $A$, and $|Au+c|\ge\rho$ on the cloud, then $`r^*\ge\sqrt3\,\rho/\|A\|`$.
 
 The constant $2\pi/3$ is sharp. Three points at angles $0,2\pi/3,4\pi/3$ violate the cocycle condition, in agreement with the first change of homotopy type of the Vietoris–Rips complex of the circle, at one third of the circumference (Adamaszek and Adams).
 
@@ -80,10 +82,13 @@ The first part holds for any network with a linear-softmax readout, however badl
 
 ## Open questions
 
-- **Growth of noise loops.** On beliefs of the square world the mean ceiling was 2.11, 2.29 and 2.50 for 500, 1,000 and 2,000 histories. We conjecture that it grows at most logarithmically in the number of histories, while the certified ratio on the cylinder grows as a power. Three sample sizes do not distinguish a logarithm from a small power, and for uniform samples in a cube the rate is known (Bobrowski, Kahle and Skraba).
-- **A converse.** Circular coordinates built from the strongest bar reached 82–99% of the ceiling. Whether the best map always reaches a fixed fraction of it is open.
-- **The population limit.** Every certificate here concerns a finite sample. Whether the set of all beliefs on the cylinder carries a loop of definite size, and what its ratio is, has not been proved.
-- **Random codes in a fixed dimension.** Theorem 3 uses one scalar that grows with the number of histories. A version in which the representation must remain bounded in a fixed dimension has not been proved.
+On beliefs of the square world the mean ceiling was 2.11, 2.29 and 2.50 for 500, 1,000 and 2,000 histories. We conjecture that it grows at most logarithmically in the number of histories, while the certified ratio on the cylinder grows as a power. Three sample sizes do not distinguish a logarithm from a small power, and for uniform samples in a cube the rate is known (Bobrowski, Kahle and Skraba).
+
+Circular coordinates built from the strongest bar reached 82–99% of the ceiling. Whether the best map always reaches a fixed fraction of it is open.
+
+Every certificate here concerns a finite sample. Whether the set of all beliefs on the cylinder carries a loop of definite size, and what its ratio is, has not been proved.
+
+Theorem 3 uses one scalar that grows with the number of histories. A version in which the representation must remain bounded in a fixed dimension has not been proved.
 
 ## Computation
 

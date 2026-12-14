@@ -6,7 +6,7 @@
 
 Can one distinguish a code for a location, a posterior over locations, and a smaller code that suffices for the entire observable future? These explanations can coexist in different layers. In the original cylinder study, a good next-symbol forecast almost determines the first posterior moment. Here the target can discard an entire harmonic of that posterior. A circle can occur on either side of this distinction.
 
-The earlier [D-1 and horizon proposal](../../docs/proposals/GAP_CLOSING_EXPERIMENTS_EN.md) already contains an exact distinction between one-step and joint predictions. The proposed contrast here is between **two different quotients of the very same reachable posterior family**, at equal predictive entropy. Compare the winding of a learned coordinate and the information surviving inside exact predictive equivalence classes. One can then change which posterior component matters while leaving the input population fixed.
+The earlier [D-1 and horizon proposal](../../docs/archive/superseded/GAP_CLOSING_EXPERIMENTS_EN.md) already contains an exact distinction between one-step and joint predictions. The proposed contrast here is between **two different quotients of the very same reachable posterior family**, at equal predictive entropy. Compare the winding of a learned coordinate and the information surviving inside exact predictive equivalence classes. One can then change which posterior component matters while leaving the input population fixed.
 
 ## Reachable paired histories
 

@@ -49,9 +49,9 @@ and so on to `S8`, followed by `topo-pilot report`. The complete list with durat
 
 ## Not reproducible from here
 
-The later studies of trained networks (memory, use, holonomy, radius) have their full code and protocols in [`tools/`](../tools/) and their outcomes in [`records/`](records/README.md). Their checkpoints, activations and histories are in a local archive of many gigabytes, and the programs check that archive before they run. The code can be read, its tests can be run, and the outcome files can be compared with the text, but the studies cannot be repeated without retraining.
+The later studies of trained networks (memory, use, holonomy, radius) have their code and protocols in [`tools/`](../tools/) and [`docs/protocols/`](../docs/protocols/), and their outcomes in [`records/`](records/README.md). Their checkpoints, activations and histories are in an archive of many gigabytes outside the repository, and the programs check that archive before they run. The code can be read, its tests can be run, and the outcome files can be compared with the text. Except for the three networks of the order study, the analyses cannot be repeated from here without retraining.
 
-The weights and tables behind *You Spin Me Round (Twice)* and the code of the follow-up manuscript are not in the repository.
+The weights, tables and programs behind *You Spin Me Round (Twice)* and the follow-up manuscript have not been collected yet. [Availability of materials](materials.md) lists what exists for each study, and where.
 
 ## How the studies were controlled
 

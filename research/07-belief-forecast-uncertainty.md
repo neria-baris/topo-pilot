@@ -2,8 +2,6 @@
 
 [Programme](../README.md) · previous: [What the prediction uses](06-what-the-prediction-uses.md) · next: [Register of claims](claims.md)
 
-## The question
-
 A belief about the walker has a direction, where it probably is, and a certainty, how sure we are. On the circle the two appear together in one complex number, the first moment
 
 ```math
@@ -58,8 +56,6 @@ The direction of the loop was again followed more faithfully than its radius, in
 
 The manuscript then tests a related idea on a law designed for the purpose. After the usual 32 symbols the network predicts two further symbols. One kind of network is trained on the joint law of the two, and the other on the product of their separate laws. The product does not change when the direction of the belief is turned by half a circle, and the joint law does. The question is whether the direction, including the sign that the first target ignores, can be read from the state by comparing a history with its half-turn. With two seeds of each kind, it can be read with $R^2$ of 0.99 from the networks trained on the joint law and 0.97 from the others, against 0.83 from an untrained network. The difference between the two targets was below the 0.10 fixed in advance, and so we found no clear effect of the target on what can be read from the state. Since the second number is already close to 1, the test could hardly have found one. It is also no equivalence result, and it does not test the theorem on the original walk.
 
-## A smaller pilot on evidence that is not needed
-
 A separate project, called Three Graphs, asks what becomes of evidence that bears on the world but not on the forecast. In a world of seven rooms, one hidden bit was needed for the answer and another, equally well supported by the observations, was not. Four networks of two blocks were trained, from two initialisations.
 
 The needed evidence became fully readable in all four. The other became less readable by a linear decoder in three of the four, from 0.81 to 0.19 in one of them, and it stayed above chance level. Similar partial suppression was reported before in other settings ([Hermann and Lampinen, 2020](https://arxiv.org/abs/2006.12433); [Lambrechts, Bolland and Ernst, 2022](https://arxiv.org/abs/2208.03520)), and we claim nothing new about networks. The larger experiment that had been planned was cancelled, because its most probable outcome was already known.
@@ -78,10 +74,10 @@ The pilot also raised two methodological points. A test intended to show that a 
 | Four new networks; separate and joint targets | prospective rules, two seeds in the second part | [manuscript](../papers/circle-and-uncertainty-followup/Learning-the-Circle-Followup.pdf) |
 | Three Graphs | exploratory, four small networks | not checkable here, since the repository of the project is not public |
 
-The code and weights of the later manuscript are not in this repository.
+The code and weights of the later manuscript have [not been collected](materials.md) yet.
 
-## Open questions
+## Connections and open questions
 
-- Whether a network trained on joint observations uses the additional coordinates, beyond having them.
-- A setting in which the certainty of the belief and the certainty of the forecast move in opposite directions. On the present task they cannot.
-- Whether a rotation can be found in trained networks that matches the filter in size as well as in direction. A [proposed experiment](order-study/NEXT_EXPERIMENT.md) is written and was not run.
+The count of coordinates continues [page 1](01-circle-in-a-forecast.md), where a target that repeats hides half of the turn. The gain from two symbols observed jointly has a parallel on [page 3](03-beyond-homology.md), where at certain histories the forecast of one step does not see the orientation and the forecast of two steps does.
+
+It is open whether a network trained on joint observations uses the additional coordinates, beyond having them. A task in which the certainty of the belief and the certainty of the forecast move in opposite directions would separate the two, which the present task cannot do. One may also ask whether some rotation in trained networks matches the filter in size as well as in direction. A [proposed experiment](order-study/NEXT_EXPERIMENT.md) is written and was not run.

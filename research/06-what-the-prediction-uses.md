@@ -2,8 +2,6 @@
 
 [Programme](../README.md) · previous: [Memory and order](05-memory-and-order.md) · next: [Belief, forecast and uncertainty](07-belief-forecast-uncertainty.md)
 
-## The question
-
 A circle can be present in the states of a network and play no part in its predictions. It might be a by-product of training that the output layer ignores. To decide this, one has to change the circle and watch the prediction.
 
 ## What was done
@@ -25,7 +23,7 @@ Four controls accompany the exchange. The same replacement is made in random sub
 
 The share varies between 0.84 and 0.94 across the projections that had been fixed as alternatives, and the number 0.85 depends on the one chosen. On this world, more than half of the response of the prediction to a shifted history thus passes through six coordinates tied to the circle, which is what the registered rule asked. The last row is a check of the method. When the output layer ignores a code that is still present and decodable, the measured share is close to zero.
 
-**Rotation overshoots.** Turning the code by one column of cells, or 30 degrees, moves the prediction by 1.33–1.35 times the amount by which the exact forecast moves, and turning it by two columns by 1.18–1.20 times. This part of the study was descriptive, and the ratio need not equal 1 even for a network that uses the circle perfectly, since only the code is turned. The [next page](07-belief-forecast-uncertainty.md) compares rotation and scaling in other networks and with another reference.
+Rotation overshoots. Turning the code by one column of cells, or 30 degrees, moves the prediction by 1.33–1.35 times the amount by which the exact forecast moves, and turning it by two columns by 1.18–1.20 times. This part of the study was descriptive, and the ratio need not equal 1 even for a network that uses the circle perfectly, since only the code is turned. The [next page](07-belief-forecast-uncertainty.md) compares rotation and scaling in other networks and with another reference.
 
 ## What did not work
 
@@ -46,8 +44,8 @@ The first intervention did not remove the angle completely, and the second distu
 | Erasure with matched damage | registered, stopped at feasibility | [report](../docs/proposals/X4F_FEASIBILITY_GATES_REPORT.md) |
 | Replacement along a fitted circle | registered, inconclusive | [`tools/c1prime/`](../tools/c1prime/) |
 
-## Open questions
+## Connections and open questions
 
-- Whether the exchange carries the same share in the slow and noisy worlds, where old observations matter. The old part of the angle was shown to be present there, and its passage through the circle into the prediction was not tested.
-- Why the response to a rotation is larger than that of the exact filter, and how much of the excess comes from turning the code alone.
-- Where in the network the circle is first computed. Only the last two layers were intervened on.
+The exchange shows that the six coordinates are used and does not say what they represent. [Page 7](07-belief-forecast-uncertainty.md) takes up this question by changing the direction and the radius of the loop separately. The dependence on old observations, on [page 5](05-memory-and-order.md), was found in other worlds than the one used here.
+
+It is open whether the exchange carries the same share in the slow and noisy worlds. The old part of the angle was shown to be present there, and its passage through the circle into the prediction was not tested. We do not know why the response to a rotation is larger than that of the exact filter, or how much of the excess comes from turning the code alone. Nor do we know where in the network the circle is first computed, since only the last two layers were intervened on.

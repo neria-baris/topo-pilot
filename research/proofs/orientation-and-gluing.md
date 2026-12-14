@@ -45,7 +45,7 @@ If two histories have the same beliefs within each world, then the forecasts of 
 
 The witness pair of histories has the same one-step forecast and the same beliefs within each world, and posterior probabilities $\frac14$ and $\frac34$ for the Möbius strip. The two-step laws of the two worlds differ by $\frac1{50}$ in total variation after the witness history, which is the largest value that Theorem 3 allows. At a history that ends in column 2, next to the reading column, the one-step laws can already differ, by $\frac1{10}$ in the example that was computed. The two histories of the pair differ by $\frac1{100}$ in their two-step forecast. The check enumerated 37,190 histories with rational arithmetic.
 
-**Evidence.** [`tools/d1_seam/`](../../tools/d1_seam/) (code and [output manifest](../../tools/d1_seam/OUTPUTS_0020.md)); [record of the exact run](../records/beyond_homology/orientation_oracle.json).
+*Evidence.* [`tools/d1_seam/`](../../tools/d1_seam/) (code and [output manifest](../../tools/d1_seam/OUTPUTS_0020.md)); [record of the exact run](../records/beyond_homology/orientation_oracle.json).
 
 ## Part II. Two tori and a Dehn twist
 
@@ -72,4 +72,4 @@ Accuracy reaches 0.639 after 8 symbols and 0.830 after 32. A comparator that mul
 
 A persistence computation on the beliefs given each component finds two loops in 8 of 8 samples. The mixture beliefs, which a predictor would hold, do not separate into two clusters.
 
-**Evidence.** [`tools/x2a_stage0/`](../../tools/x2a_stage0/) (code and [output manifest](../../tools/x2a_stage0/OUTPUTS_0025.md)); [record of the run](../records/beyond_homology/dehn_twist_oracle.json).
+*Evidence.* [`tools/x2a_stage0/`](../../tools/x2a_stage0/) (code and [output manifest](../../tools/x2a_stage0/OUTPUTS_0025.md)); [record of the run](../records/beyond_homology/dehn_twist_oracle.json).

@@ -85,8 +85,10 @@ At length 32 the advantage of the exact filter over the best predictor that uses
 
 ## Open questions
 
-- A direct proof that the information carried by windows of every length is the same in all four worlds. It is observed numerically, and should follow from the fact that the posterior is always a permutation of the same vector.
-- A closed form or generating function for the number of lazy walks on $`\mathbb Z_4^2`$ that avoid the anchor, which governs all the exact laws. The first values are 4, 16, 76, 352, 1684, 7984.
-- A reading of Theorem 2 through $`\pi_1(T^\circ)\cong F_2`$, in which the local system is a homomorphism $`F_2\to S_3`$ and the order of events is visible exactly when it does not factor through $\mathbb Z^2$. The correspondence is standard, but a written proof on this cell complex is missing.
+We have no direct proof that the information carried by windows of every length is the same in all four worlds. The equality is observed numerically, and should follow from the fact that the posterior is always a permutation of the same vector.
 
-**Evidence.** [`tools/x6_stage0/`](../../tools/x6_stage0/) (exact computation), [protocol draft](../../docs/proposals/X6_NONABELIAN_HOLONOMY_PROTOCOL_DRAFT.md), [extract of the run](../records/beyond_homology/holonomy_oracle.json). The statements in Hebrew are in section 6 of the [mathematical topics](../../docs/proposals/THEORY_TOPICS_HE.md).
+The number of lazy walks on $`\mathbb Z_4^2`$ that avoid the anchor governs all the exact laws, and we know no closed form or generating function for it. The first values are 4, 16, 76, 352, 1684, 7984.
+
+Theorem 2 should also have a reading through $`\pi_1(T^\circ)\cong F_2`$, in which the local system is a homomorphism $`F_2\to S_3`$ and the order of events is visible exactly when it does not factor through $\mathbb Z^2$. The correspondence is standard, but a written proof on this cell complex is missing.
+
+*Evidence.* [`tools/x6_stage0/`](../../tools/x6_stage0/) (exact computation), [protocol draft](../../docs/archive/superseded/X6_NONABELIAN_HOLONOMY_PROTOCOL_DRAFT.md), [extract of the run](../records/beyond_homology/holonomy_oracle.json).

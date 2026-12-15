@@ -1,0 +1,4 @@
+Local research protocol saved and hashed at 2026-12-15T11:51:41Z before fitting or reading numerical outcomes.
+Initial LOCK.sha256 SHA-256: 7bd6ffa756409c6ba3bb984c7485b60b023c78c833c8a74d62c26036865a1be3.
+The raw protocol, period, training, chain and exact distribution scripts were not altered after the lock.
+The reporting and replay scripts were separate from the frozen experiment. No experimental exclusion, retraining, selection, or tuning was performed after results.

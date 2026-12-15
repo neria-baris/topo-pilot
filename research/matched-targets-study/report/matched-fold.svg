@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img">
+<title>Marked widths under fixed KL signal</title>
+<rect width="100%" height="100%" fill="#fffdf9"/>
+<text x="64" y="41" font-family="sans-serif" fill="#252527" font-size="24" >Geometry across harmonic mixtures</text>
+<text x="64" y="67" font-family="sans-serif" fill="#252527" font-size="14" >Matched low signal (0.015 nat), across all 3 seeds and 2 held-out panels</text>
+<path d="M120 330.0 H749" stroke="#ddd8cf" />
+<text x="113" y="334.0" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="end">0.0</text>
+<path d="M120 301.5 H749" stroke="#ddd8cf" />
+<text x="113" y="305.5" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="end">0.1</text>
+<path d="M120 273.0 H749" stroke="#ddd8cf" />
+<text x="113" y="277.0" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="end">0.2</text>
+<path d="M120 244.5 H749" stroke="#ddd8cf" />
+<text x="113" y="248.5" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="end">0.3</text>
+<path d="M120 216.0 H749" stroke="#ddd8cf" />
+<text x="113" y="220.0" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="end">0.4</text>
+<path d="M120 187.5 H749" stroke="#ddd8cf" />
+<text x="113" y="191.5" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="end">0.5</text>
+<path d="M120 159.0 H749" stroke="#ddd8cf" />
+<text x="113" y="163.0" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="end">0.6</text>
+<path d="M120 130.5 H749" stroke="#ddd8cf" />
+<text x="113" y="134.5" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="end">0.7</text>
+<path d="M120 102.0 H749" stroke="#ddd8cf" />
+<text x="113" y="106.0" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="end">0.8</text>
+<polyline points="135,189.38 285,192.02 435,218.12 585,267.16 735,292.36" stroke="#2755a5" stroke-width="3"  fill="none"/>
+<circle cx="135.0" cy="189.3829357049921" r="4.5" fill="#2755a5"/>
+<circle cx="285.0" cy="192.02435775525288" r="4.5" fill="#2755a5"/>
+<circle cx="435.0" cy="218.12281350225925" r="4.5" fill="#2755a5"/>
+<circle cx="585.0" cy="267.16344827943016" r="4.5" fill="#2755a5"/>
+<circle cx="735.0" cy="292.35896621222724" r="4.5" fill="#2755a5"/>
+<path d="M775 142 H806" stroke="#2755a5" stroke-width="3" />
+<text x="819" y="146" font-family="sans-serif" fill="#252527" font-size="15" >state, period 1</text>
+<polyline points="135,330 285,330 435,330 585,330 735,317.11" stroke="#a84819" stroke-width="3"  fill="none"/>
+<circle cx="135.0" cy="330.0" r="4.5" fill="#a84819"/>
+<circle cx="285.0" cy="330.0" r="4.5" fill="#a84819"/>
+<circle cx="435.0" cy="330.0" r="4.5" fill="#a84819"/>
+<circle cx="585.0" cy="330.0" r="4.5" fill="#a84819"/>
+<circle cx="735.0" cy="317.10524023121394" r="4.5" fill="#a84819"/>
+<path d="M775 173 H806" stroke="#a84819" stroke-width="3" />
+<text x="819" y="177" font-family="sans-serif" fill="#252527" font-size="15" >state, period 2</text>
+<polyline points="135,169.84 285,183.83 435,240.55 585,326.81 735,330" stroke="#44659a" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+<path d="M775 204 H806" stroke="#44659a" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="819" y="208" font-family="sans-serif" fill="#252527" font-size="15" >oracle, period 1</text>
+<polyline points="135,330 285,330 435,330 585,330 735,256.77" stroke="#a2644c" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+<path d="M775 235 H806" stroke="#a2644c" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="819" y="239" font-family="sans-serif" fill="#252527" font-size="15" >oracle, period 2</text>
+<text x="135.0" y="353" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="middle">0.0</text>
+<text x="285.0" y="353" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="middle">0.25</text>
+<text x="435.0" y="353" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="middle">0.5</text>
+<text x="585.0" y="353" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="middle">0.75</text>
+<text x="735.0" y="353" font-family="sans-serif" fill="#252527" font-size="15" text-anchor="middle">1.0</text>
+<text x="435" y="386" font-family="sans-serif" fill="#252527" font-size="16" text-anchor="middle">Fraction of target amplitude on harmonic 2</text>
+<text x="37" y="230" font-family="sans-serif" fill="#252527" font-size="16" transform="rotate(-90 37 230)">Normalized width</text>
+</svg>

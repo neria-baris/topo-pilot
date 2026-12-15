@@ -2,7 +2,7 @@
 
 Excluded by project rule (public research summary and external article package, for external readers only): `00_READ_ME_FIRST_Research_Summary_So_Far/`, `docs/research_summary/`, `research/order-study/`. These paths are never opened or indexed.
 
-The generated index itself (`docs/code_index/`) is not indexed. 1227 tracked files; 841 code files (linked to their pages).
+The generated index itself (`docs/code_index/`) is not indexed. 1485 tracked files; 863 code files (linked to their pages).
 
 ## (repo root)
 
@@ -353,10 +353,10 @@ The generated index itself (`docs/code_index/`) is not indexed. 1227 tracked fil
 | `06-what-the-prediction-uses.md` | markdown | 51 lines | 6. What the prediction uses |
 | `07-belief-forecast-uncertainty.md` | markdown | 83 lines | 7. Belief, forecast and uncertainty |
 | `README.md` | markdown | 46 lines | How the questions connect |
-| `archive.md` | markdown | 64 lines | Map of the material |
+| `archive.md` | markdown | 67 lines | Map of the material |
 | `claims.md` | markdown | 93 lines | Register of claims |
 | `failed-and-void.md` | markdown | 43 lines | Failed and void results |
-| `materials.md` | markdown | 51 lines | Availability of materials |
+| `materials.md` | markdown | 52 lines | Availability of materials |
 | `open-questions.md` | markdown | 33 lines | Open questions |
 | `reproduce.md` | markdown | 58 lines | Reproducing the results |
 
@@ -371,6 +371,125 @@ The generated index itself (`docs/code_index/`) is not indexed. 1227 tracked fil
 | `programme.svg` | svg | 1 lines |  |
 | `two_band.svg` | svg | 1 lines |  |
 | `worlds.svg` | svg | 1 lines |  |
+
+## research/matched-targets-study/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `CONCLUSIONS.md` | markdown | 58 lines | When does the network learn the shape of the forecast, and when the shape of the world? |
+| `ENVIRONMENT.txt` | text | 7 lines |  |
+| `LOCK-NOTE.txt` | text | 4 lines |  |
+| `LOCK.sha256` | sha256 | 5 lines |  |
+| `PROTOCOL.md` | markdown | 29 lines | TOPO-PILOT sequel: which circle is learned? |
+| `README.md` | markdown | 59 lines | TOPO-PILOT: matched targets, pinned chains, and hidden twists |
+| `SHA256SUMS.txt` | text | 98 lines |  |
+| `THEORY.md` | markdown | 61 lines | Twisted worlds that a predictor cannot distinguish uniformly |
+| [fixed_chain.py](files/research/matched-targets-study/fixed_chain.py.md) | python | 91 lines | A world-grounded chain test on the three public slow-walk networks. |
+| [period.py](files/research/matched-targets-study/period.py.md) | python | 81 lines | Independent marked period via spanning tree and Smith normal form. |
+| [plot.py](files/research/matched-targets-study/plot.py.md) | python | 45 lines | Static SVG for the calibrated low-signal series (standard library only). |
+| [run.py](files/research/matched-targets-study/run.py.md) | python | 251 lines | Train small matched transformers without access to the author packages. |
+| [summarize.py](files/research/matched-targets-study/summarize.py.md) | python | 80 lines | Frozen primary gate plus descriptive metrics. Uses only JSON records. |
+| [test_theory.py](files/research/matched-targets-study/test_theory.py.md) | python | 39 lines | Independent numerical regressions for the two new mechanisms. |
+| `train-91301.log` | log | 16 lines |  |
+| `train-91302.log` | log | 16 lines |  |
+| `train-91303.log` | log | 16 lines |  |
+| `twist.csv` | csv | 33 lines |  |
+| [twist.py](files/research/matched-targets-study/twist.py.md) | python | 89 lines | Exact finite observation laws for an orientable and a twisted surface. |
+| `verification.log` | log | 24 lines |  |
+| [verify.py](files/research/matched-targets-study/verify.py.md) | python | 58 lines | No-retraining verification of parameters, conditional profiles and JSON metrics. |
+
+## research/matched-targets-study/fits/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `91301-hi0-weights.npz` | npz | 166539 bytes |  |
+| `91301-hi0.json` | json | 99 lines |  |
+| `91301-hi0.npz` | npz | 28526 bytes |  |
+| `91301-hi100-weights.npz` | npz | 166559 bytes |  |
+| `91301-hi100.json` | json | 99 lines |  |
+| `91301-hi100.npz` | npz | 28686 bytes |  |
+| `91301-lo0-weights.npz` | npz | 166522 bytes |  |
+| `91301-lo0.json` | json | 99 lines |  |
+| `91301-lo0.npz` | npz | 28377 bytes |  |
+| `91301-lo100-weights.npz` | npz | 166463 bytes |  |
+| `91301-lo100.json` | json | 99 lines |  |
+| `91301-lo100.npz` | npz | 28522 bytes |  |
+| `91301-lo25-weights.npz` | npz | 166517 bytes |  |
+| `91301-lo25.json` | json | 99 lines |  |
+| `91301-lo25.npz` | npz | 28524 bytes |  |
+| `91301-lo50-weights.npz` | npz | 166502 bytes |  |
+| `91301-lo50.json` | json | 99 lines |  |
+| `91301-lo50.npz` | npz | 28630 bytes |  |
+| `91301-lo75-weights.npz` | npz | 166512 bytes |  |
+| `91301-lo75.json` | json | 99 lines |  |
+| `91301-lo75.npz` | npz | 28615 bytes |  |
+| `91301-square-weights.npz` | npz | 166592 bytes |  |
+| `91301-square.json` | json | 99 lines |  |
+| `91301-square.npz` | npz | 28604 bytes |  |
+| `91302-hi0-weights.npz` | npz | 166522 bytes |  |
+| `91302-hi0.json` | json | 99 lines |  |
+| `91302-hi0.npz` | npz | 28595 bytes |  |
+| `91302-hi100-weights.npz` | npz | 166544 bytes |  |
+| `91302-hi100.json` | json | 99 lines |  |
+| `91302-hi100.npz` | npz | 28828 bytes |  |
+| `91302-lo0-weights.npz` | npz | 166490 bytes |  |
+| `91302-lo0.json` | json | 99 lines |  |
+| `91302-lo0.npz` | npz | 28445 bytes |  |
+| `91302-lo100-weights.npz` | npz | 166564 bytes |  |
+| `91302-lo100.json` | json | 99 lines |  |
+| `91302-lo100.npz` | npz | 28618 bytes |  |
+| `91302-lo25-weights.npz` | npz | 166522 bytes |  |
+| `91302-lo25.json` | json | 99 lines |  |
+| `91302-lo25.npz` | npz | 28517 bytes |  |
+| `91302-lo50-weights.npz` | npz | 166536 bytes |  |
+| `91302-lo50.json` | json | 99 lines |  |
+| `91302-lo50.npz` | npz | 28668 bytes |  |
+| `91302-lo75-weights.npz` | npz | 166534 bytes |  |
+| `91302-lo75.json` | json | 99 lines |  |
+| `91302-lo75.npz` | npz | 28691 bytes |  |
+| `91302-square-weights.npz` | npz | 166551 bytes |  |
+| `91302-square.json` | json | 99 lines |  |
+| `91302-square.npz` | npz | 28730 bytes |  |
+| `91303-hi0-weights.npz` | npz | 166543 bytes |  |
+| `91303-hi0.json` | json | 99 lines |  |
+| `91303-hi0.npz` | npz | 28681 bytes |  |
+| `91303-hi100-weights.npz` | npz | 166580 bytes |  |
+| `91303-hi100.json` | json | 99 lines |  |
+| `91303-hi100.npz` | npz | 28796 bytes |  |
+| `91303-lo0-weights.npz` | npz | 166492 bytes |  |
+| `91303-lo0.json` | json | 99 lines |  |
+| `91303-lo0.npz` | npz | 28509 bytes |  |
+| `91303-lo100-weights.npz` | npz | 166502 bytes |  |
+| `91303-lo100.json` | json | 99 lines |  |
+| `91303-lo100.npz` | npz | 28558 bytes |  |
+| `91303-lo25-weights.npz` | npz | 166544 bytes |  |
+| `91303-lo25.json` | json | 99 lines |  |
+| `91303-lo25.npz` | npz | 28607 bytes |  |
+| `91303-lo50-weights.npz` | npz | 166535 bytes |  |
+| `91303-lo50.json` | json | 99 lines |  |
+| `91303-lo50.npz` | npz | 28735 bytes |  |
+| `91303-lo75-weights.npz` | npz | 166526 bytes |  |
+| `91303-lo75.json` | json | 99 lines |  |
+| `91303-lo75.npz` | npz | 28688 bytes |  |
+| `91303-square-weights.npz` | npz | 166464 bytes |  |
+| `91303-square.json` | json | 99 lines |  |
+| `91303-square.npz` | npz | 28742 bytes |  |
+
+## research/matched-targets-study/fixed-chain/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `fixed-chain-scores.csv` | csv | 29 lines |  |
+| `fixed-chains.json` | json | 61 lines |  |
+
+## research/matched-targets-study/report/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `all_panels.csv` | csv | 49 lines |  |
+| `decision.json` | json | 141 lines |  |
+| `matched-fold.svg` | svg | 53 lines |  |
+| `median_by_arm.csv` | csv | 9 lines |  |
 
 ## research/proofs/
 
@@ -430,6 +549,220 @@ The generated index itself (`docs/code_index/`) is not indexed. 1227 tracked fil
 | `exchange.json` | json | 2608 lines |  |
 | `removal_and_complement.json` | json | 3089 lines |  |
 | `replacement_along_circle.json` | json | 60 lines |  |
+
+## research/topology-study/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `EVAL.sha256` | sha256 | 4 lines |  |
+| `LICENSE` | other | 21 lines |  |
+| `LOCK.sha256` | sha256 | 6 lines |  |
+| `MANIFEST.sha256` | sha256 | 119 lines |  |
+| `PROTOCOL.md` | markdown | 16 lines | TPA-1 \| Separate algebraic topology track, not an edit |
+| `README.md` | markdown | 53 lines | TPA-1 \| One World Turn, Two Representation Turns |
+| `TRAIN.sha256` | sha256 | 2 lines |  |
+| [algebra_checks.py](files/research/topology-study/algebra_checks.py.md) | python | 37 lines | Finite certificate checks of the two-band H1 proposition. Not a proof. |
+| [evaluate.py](files/research/topology-study/evaluate.py.md) | python | 78 lines |  |
+| [figures.py](files/research/topology-study/figures.py.md) | python | 47 lines | Paper figures, based solely on saved tables and states. |
+| [net.py](files/research/topology-study/net.py.md) | python | 199 lines | Decoder-only pre-LN transformer with named residual-stream hooks. |
+| [summary.py](files/research/topology-study/summary.py.md) | python | 29 lines |  |
+| [topology.py](files/research/topology-study/topology.py.md) | python | 90 lines | Exact integral periods for a marked cycle in an arbitrary finite flag filtration. |
+| [verify.py](files/research/topology-study/verify.py.md) | python | 76 lines | Independent replay of marked degrees: integer Smith form, no import of topology/world or training. |
+| [world.py](files/research/topology-study/world.py.md) | python | 107 lines | Partial-observation lattice. Adapted from the preceding TOPO-PILOT scripts under LICENSE. |
+
+## research/topology-study/data/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `841301A.csv` | csv | 83 lines |  |
+| `841301A.json` | json | 1 lines |  |
+| `841302A.csv` | csv | 83 lines |  |
+| `841302A.json` | json | 1 lines |  |
+| `841401A.csv` | csv | 83 lines |  |
+| `841401A.json` | json | 1 lines |  |
+| `841402A.csv` | csv | 83 lines |  |
+| `841402A.json` | json | 1 lines |  |
+| `92701C1.csv` | csv | 83 lines |  |
+| `92701C1.json` | json | 1 lines |  |
+| `92701C2.csv` | csv | 83 lines |  |
+| `92701C2.json` | json | 1 lines |  |
+| `92701F2.csv` | csv | 83 lines |  |
+| `92701F2.json` | json | 1 lines |  |
+| `92701S1.csv` | csv | 83 lines |  |
+| `92701S1.json` | json | 1 lines |  |
+| `92702C1.csv` | csv | 83 lines |  |
+| `92702C1.json` | json | 1 lines |  |
+| `92702C2.csv` | csv | 83 lines |  |
+| `92702C2.json` | json | 1 lines |  |
+| `92702F2.csv` | csv | 83 lines |  |
+| `92702F2.json` | json | 1 lines |  |
+| `92702S1.csv` | csv | 83 lines |  |
+| `92702S1.json` | json | 1 lines |  |
+| `92703C1.csv` | csv | 83 lines |  |
+| `92703C1.json` | json | 1 lines |  |
+| `92703C2.csv` | csv | 83 lines |  |
+| `92703C2.json` | json | 1 lines |  |
+| `92703F2.csv` | csv | 83 lines |  |
+| `92703F2.json` | json | 1 lines |  |
+| `92703S1.csv` | csv | 83 lines |  |
+| `92703S1.json` | json | 1 lines |  |
+
+## research/topology-study/freeze/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `abstract.tex` | latex | 3 lines |  |
+| `main.pdf` | pdf | 383744 bytes |  |
+| `main.tex` | latex | 292 lines |  |
+| `main.txt` | text | 537 lines |  |
+
+## research/topology-study/logs/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `C1.txt` | text | 21 lines |  |
+| `C2.txt` | text | 21 lines |  |
+| `F2.txt` | text | 21 lines |  |
+| `S1.txt` | text | 21 lines |  |
+| `algebra.txt` | text | 2 lines |  |
+| `check.txt` | text | 18 lines |  |
+| `evalA.txt` | text | 8 lines |  |
+| `evalC1.txt` | text | 6 lines |  |
+| `evalC2.txt` | text | 6 lines |  |
+| `evalF2.txt` | text | 6 lines |  |
+| `evalS1.txt` | text | 6 lines |  |
+| `evalfreeze.txt` | text | 2 lines |  |
+| `summary.txt` | text | 67 lines |  |
+| `verifyA.txt` | text | 4 lines |  |
+| `verifyNew.txt` | text | 12 lines |  |
+
+## research/topology-study/models/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `841301A.npz` | npz | 3010623 bytes |  |
+| `841302A.npz` | npz | 3010470 bytes |  |
+| `841401A.npz` | npz | 3010450 bytes |  |
+| `841402A.npz` | npz | 3010188 bytes |  |
+| `92701C1.loss` | loss | 800 lines |  |
+| `92701C1.npz` | npz | 3009202 bytes |  |
+| `92701C2.loss` | loss | 800 lines |  |
+| `92701C2.npz` | npz | 3009259 bytes |  |
+| `92701F2.loss` | loss | 800 lines |  |
+| `92701F2.npz` | npz | 3008843 bytes |  |
+| `92701S1.loss` | loss | 800 lines |  |
+| `92701S1.npz` | npz | 3009448 bytes |  |
+| `92702C1.loss` | loss | 800 lines |  |
+| `92702C1.npz` | npz | 3008957 bytes |  |
+| `92702C2.loss` | loss | 800 lines |  |
+| `92702C2.npz` | npz | 3009474 bytes |  |
+| `92702F2.loss` | loss | 800 lines |  |
+| `92702F2.npz` | npz | 3008641 bytes |  |
+| `92702S1.loss` | loss | 800 lines |  |
+| `92702S1.npz` | npz | 3009622 bytes |  |
+| `92703C1.loss` | loss | 800 lines |  |
+| `92703C1.npz` | npz | 3008965 bytes |  |
+| `92703C2.loss` | loss | 800 lines |  |
+| `92703C2.npz` | npz | 3009231 bytes |  |
+| `92703F2.loss` | loss | 800 lines |  |
+| `92703F2.npz` | npz | 3008605 bytes |  |
+| `92703S1.loss` | loss | 800 lines |  |
+| `92703S1.npz` | npz | 3009345 bytes |  |
+
+## research/topology-study/paper/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `abstract.tex` | latex | 3 lines |  |
+| `main.pdf` | pdf | 388742 bytes |  |
+| `main.tex` | latex | 302 lines |  |
+| `main.txt` | text | 586 lines |  |
+| `paths.pdf` | pdf | 21732 bytes |  |
+| `widths.pdf` | pdf | 26713 bytes |  |
+
+## research/uncertainty-study/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `ANALYSIS.sha256` | sha256 | 2 lines |  |
+| `LICENSE` | other | 21 lines |  |
+| `LOCK.sha256` | sha256 | 3 lines |  |
+| `MANIFEST.sha256` | sha256 | 191 lines |  |
+| `PROTOCOL.md` | markdown | 12 lines | Frozen prospective analysis, TP41-F1 |
+| `README.md` | markdown | 59 lines | TOPO-PILOT · TP41-F1 · private author package |
+| [analyse.py](files/research/uncertainty-study/analyse.py.md) | python | 279 lines | Pre-evaluation implementation of F1; no model selection or threshold tuning. |
+| `analysis_lock.log` | log | 5 lines |  |
+| `checks.log` | log | 6 lines |  |
+| [core.py](files/research/uncertainty-study/core.py.md) | python | 151 lines | F1 frozen training and sensor. No other project data required. |
+| [figures.py](files/research/uncertainty-study/figures.py.md) | python | 47 lines | Render diagnostics strictly from the committed rows; no model/data generation. |
+| `lane0.log` | log | 40 lines |  |
+| `lane1.log` | log | 40 lines |  |
+| `monitor.log` | log | 84 lines |  |
+| [net.py](files/research/uncertainty-study/net.py.md) | python | 199 lines | Decoder-only pre-LN transformer with named residual-stream hooks. |
+| `preflight.log` | log | 8 lines |  |
+| [solver.py](files/research/uncertainty-study/solver.py.md) | python | 43 lines |  |
+| [verify_rows.py](files/research/uncertainty-study/verify_rows.py.md) | python | 48 lines | Independent arithmetic audit of released test sufficient statistics. Does not train. |
+
+## research/uncertainty-study/legacy/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `check_panels.log` | log | 2 lines |  |
+| `verify.log` | log | 212 lines |  |
+
+## research/uncertainty-study/models/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `841301A.loss` | loss | 1500 lines |  |
+| `841301A.npz` | npz | 3010623 bytes |  |
+| `841302A.loss` | loss | 1500 lines |  |
+| `841302A.npz` | npz | 3010470 bytes |  |
+| `841401A.loss` | loss | 1500 lines |  |
+| `841401A.npz` | npz | 3010450 bytes |  |
+| `841402A.loss` | loss | 1500 lines |  |
+| `841402A.npz` | npz | 3010188 bytes |  |
+| `842101J.loss` | loss | 1000 lines |  |
+| `842101J.npz` | npz | 3009965 bytes |  |
+| `842101P.loss` | loss | 1000 lines |  |
+| `842101P.npz` | npz | 3009205 bytes |  |
+| `842102J.loss` | loss | 1000 lines |  |
+| `842102J.npz` | npz | 3010141 bytes |  |
+| `842102P.loss` | loss | 1000 lines |  |
+| `842102P.npz` | npz | 3009521 bytes |  |
+
+## research/uncertainty-study/paper/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `appendices.tex` | latex | 83 lines |  |
+| `fancyhdr.sty` | sty | 456 lines |  |
+| `histories.pdf` | pdf | 26453 bytes |  |
+| `main.pdf` | pdf | 419263 bytes |  |
+| `main.tex` | latex | 215 lines |  |
+| `main.txt` | text | 528 lines |  |
+| `pairs.pdf` | pdf | 16546 bytes |  |
+| `references.tex` | latex | 56 lines |  |
+| `tmlr-license.txt` | text | 201 lines |  |
+| `tmlr.bst` | bst | 1440 lines |  |
+| `tmlr.sty` | sty | 206 lines |  |
+
+## research/uncertainty-study/results/
+
+| File | Kind | Size | Purpose |
+|---|---|---|---|
+| `841301.json` | json | 355 lines |  |
+| `841301.npz` | npz | 5240200 bytes |  |
+| `841302.json` | json | 355 lines |  |
+| `841302.npz` | npz | 5307425 bytes |  |
+| `841401.json` | json | 355 lines |  |
+| `841401.npz` | npz | 6496068 bytes |  |
+| `841402.json` | json | 355 lines |  |
+| `841402.npz` | npz | 6498922 bytes |  |
+| `842101.json` | json | 128 lines |  |
+| `842101.npz` | npz | 3128174 bytes |  |
+| `842102.json` | json | 128 lines |  |
+| `842102.npz` | npz | 3129652 bytes |  |
 
 ## src/topo_pilot/
 

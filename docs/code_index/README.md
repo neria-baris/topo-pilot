@@ -13,7 +13,7 @@ Excluded by project rule (public research summary and external article package, 
 
 Input: `git ls-files` minus the excluded prefixes and minus `docs/code_index/` itself. No code is imported or executed (Python is parsed with `ast`). Output is sorted, has no timestamps, uses `/` separators, LF newlines and UTF-8.
 
-Sources digest: `2fc26538447d6a73505dde6a7144412c7e2b1b6ec69684d8b7b81cc1b7e0dfb2`
+Sources digest: `4c22a792d49b06e9a220b25b0fed30b100263866ae02e3521278b9475f50e84b`
 
 ## Layout
 
@@ -35,17 +35,17 @@ Sources digest: `2fc26538447d6a73505dde6a7144412c7e2b1b6ec69684d8b7b81cc1b7e0dfb
 
 ## Counts at generation time
 
-- files indexed: 1227
-- code files: 841
-- python files: 840
-- classes: 358
-- functions and methods (incl. tests): 12426
-- internal edges (file to file, with kind and line): 4555
-- import statements, internal resolved: 4460
+- files indexed: 1485
+- code files: 863
+- python files: 862
+- classes: 373
+- functions and methods (incl. tests): 12555
+- internal edges (file to file, with kind and line): 4569
+- import statements, internal resolved: 4474
 - import statements, internal ambiguous: 6
 - import statements, internal unresolved: 0
-- import statements, standard library: 3840
-- import statements, external: 1172
+- import statements, standard library: 3923
+- import statements, external: 1220
 - dynamic imports, internal: 77
 - dynamic imports, stdlib/external literal: 2
 - dynamic imports, dynamic expression or unresolved: 56

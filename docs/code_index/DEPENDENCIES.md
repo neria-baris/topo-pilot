@@ -32,6 +32,72 @@ Edge counts are file-to-file edges between different subpackages.
 ### `research/figures/make_figures.py`
 - -> none
 - <- none
+### `research/matched-targets-study/fixed_chain.py`
+- -> src/topo_pilot/oracle/__init__.py
+- <- none
+### `research/matched-targets-study/period.py`
+- -> none
+- <- research/matched-targets-study/run.py, research/matched-targets-study/test_theory.py
+### `research/matched-targets-study/plot.py`
+- -> none
+- <- none
+### `research/matched-targets-study/run.py`
+- -> research/matched-targets-study/period.py
+- <- research/matched-targets-study/summarize.py, research/matched-targets-study/verify.py
+### `research/matched-targets-study/summarize.py`
+- -> research/matched-targets-study/run.py
+- <- research/matched-targets-study/verify.py
+### `research/matched-targets-study/test_theory.py`
+- -> research/matched-targets-study/period.py, research/matched-targets-study/twist.py
+- <- none
+### `research/matched-targets-study/twist.py`
+- -> none
+- <- research/matched-targets-study/test_theory.py
+### `research/matched-targets-study/verify.py`
+- -> research/matched-targets-study/run.py, research/matched-targets-study/summarize.py
+- <- none
+### `research/topology-study/algebra_checks.py`
+- -> research/topology-study/topology.py
+- <- none
+### `research/topology-study/evaluate.py`
+- -> research/topology-study/topology.py, research/topology-study/world.py
+- <- none
+### `research/topology-study/figures.py`
+- -> none
+- <- none
+### `research/topology-study/net.py`
+- -> none
+- <- research/topology-study/world.py
+### `research/topology-study/summary.py`
+- -> none
+- <- none
+### `research/topology-study/topology.py`
+- -> none
+- <- research/topology-study/algebra_checks.py, research/topology-study/evaluate.py
+### `research/topology-study/verify.py`
+- -> none
+- <- none
+### `research/topology-study/world.py`
+- -> research/topology-study/net.py
+- <- research/topology-study/evaluate.py
+### `research/uncertainty-study/analyse.py`
+- -> research/uncertainty-study/core.py, research/uncertainty-study/solver.py
+- <- none
+### `research/uncertainty-study/core.py`
+- -> research/uncertainty-study/net.py
+- <- research/uncertainty-study/analyse.py
+### `research/uncertainty-study/figures.py`
+- -> none
+- <- none
+### `research/uncertainty-study/net.py`
+- -> none
+- <- research/uncertainty-study/core.py
+### `research/uncertainty-study/solver.py`
+- -> none
+- <- research/uncertainty-study/analyse.py
+### `research/uncertainty-study/verify_rows.py`
+- -> none
+- <- none
 ### `src/topo_pilot/__init__.py`
 - -> none
 - <- src/topo_pilot/experiment/x4f_run.py, src/topo_pilot/experiment/x5g1_main.py, src/topo_pilot/experiment/x5g1_scorebench.py, src/topo_pilot/experiment/x5g1_verify.py, tools/x4_circle_history/live_context.py, tools/x4_oracle_profile/inputs.py, tools/x6zc/x6zc_guard.py
@@ -400,7 +466,7 @@ Edge counts are file-to-file edges between different subpackages.
 - <- src/topo_pilot/learner/__init__.py, src/topo_pilot/learner/multihorizon.py, src/topo_pilot/learner/stage.py, tests/learner/test_multihorizon.py, tests/learner/test_training.py, tests/x6_stage1/test_b_ingest_bundle.py, tests/x6_stage1/test_b_train_chain.py, tools/x6_stage1/x6s1_cloud.py, tools/x6_stage1/x6s1_ingest.py
 ### `src/topo_pilot/oracle/__init__.py`
 - -> src/topo_pilot/oracle/_filter.py, src/topo_pilot/oracle/_futures.py, src/topo_pilot/oracle/stage.py
-- <- src/topo_pilot/experiment/s2.py, src/topo_pilot/experiment/s7_dev.py, src/topo_pilot/experiment/x4b.py, src/topo_pilot/experiment/x4b2.py, src/topo_pilot/experiment/x4b_run.py, src/topo_pilot/experiment/x4f_data.py, src/topo_pilot/experiment/x5g1_oracle.py, src/topo_pilot/experiment/x5g1_run.py, src/topo_pilot/experiment/x5g1_verify.py, src/topo_pilot/experiment/x5g1t_oracle.py, tests/c1prime/test_a_oracle.py, tests/c1prime/test_a_oracle_named.py, tests/c1prime/test_b_cert_bounds.py, tests/c1prime/test_b_cert_oracle.py, tests/d2a/test_a_targets.py, tests/d2a/test_b_targets.py, tests/experiment/test_x5g1t_lineage_oracle.py, tests/hws/test_a_identities.py, tests/hws/test_b_exact.py, tests/oracle/test_oracle.py, tests/x2a_stage0/test_x2a_stage0.py, tests/x2a_stage0/test_x2a_stage0_ph.py, tools/c1prime/c1_oracle.py, tools/d1_seam/d1_seam_checks.py, tools/d2a/d2a_targets.py, tools/hws/hws_exact.py, tools/hws/hws_oracle.py, tools/hwsb/hwsb_kb.py, tools/hwsu/hwsu_oracle.py, tools/x2a_stage0/x2a_mc.py, tools/x6_stage0/x6_run.py, tools/x6_stage1/x6s1_pairs.py
+- <- research/matched-targets-study/fixed_chain.py, src/topo_pilot/experiment/s2.py, src/topo_pilot/experiment/s7_dev.py, src/topo_pilot/experiment/x4b.py, src/topo_pilot/experiment/x4b2.py, src/topo_pilot/experiment/x4b_run.py, src/topo_pilot/experiment/x4f_data.py, src/topo_pilot/experiment/x5g1_oracle.py, src/topo_pilot/experiment/x5g1_run.py, src/topo_pilot/experiment/x5g1_verify.py, src/topo_pilot/experiment/x5g1t_oracle.py, tests/c1prime/test_a_oracle.py, tests/c1prime/test_a_oracle_named.py, tests/c1prime/test_b_cert_bounds.py, tests/c1prime/test_b_cert_oracle.py, tests/d2a/test_a_targets.py, tests/d2a/test_b_targets.py, tests/experiment/test_x5g1t_lineage_oracle.py, tests/hws/test_a_identities.py, tests/hws/test_b_exact.py, tests/oracle/test_oracle.py, tests/x2a_stage0/test_x2a_stage0.py, tests/x2a_stage0/test_x2a_stage0_ph.py, tools/c1prime/c1_oracle.py, tools/d1_seam/d1_seam_checks.py, tools/d2a/d2a_targets.py, tools/hws/hws_exact.py, tools/hws/hws_oracle.py, tools/hwsb/hwsb_kb.py, tools/hwsu/hwsu_oracle.py, tools/x2a_stage0/x2a_mc.py, tools/x6_stage0/x6_run.py, tools/x6_stage1/x6s1_pairs.py
 ### `src/topo_pilot/oracle/_common.py`
 - -> src/topo_pilot/contracts/__init__.py
 - <- src/topo_pilot/oracle/_filter.py, src/topo_pilot/oracle/_futures.py, src/topo_pilot/oracle/stage.py
@@ -2799,6 +2865,107 @@ docs/proposals/X4F_GATES_OUTPUTS/family_diagnostic_script.py
 
 ```text
 research/figures/make_figures.py
+```
+
+### other: research/matched-targets-study
+
+```text
+research/matched-targets-study/fixed_chain.py
+    src/topo_pilot/oracle/__init__.py
+        src/topo_pilot/oracle/_filter.py
+            src/topo_pilot/contracts/__init__.py
+                src/topo_pilot/contracts/backends.py
+                    src/topo_pilot/contracts/errors.py
+                src/topo_pilot/contracts/base.py
+                    src/topo_pilot/contracts/errors.py (see above)
+                    src/topo_pilot/contracts/ids.py
+                        src/topo_pilot/contracts/errors.py (see above)
+                src/topo_pilot/contracts/errors.py (see above)
+                src/topo_pilot/contracts/ids.py (see above)
+                src/topo_pilot/contracts/layout.py
+                    src/topo_pilot/contracts/errors.py (see above)
+                src/topo_pilot/contracts/schemas.py
+                    src/topo_pilot/contracts/_schemas_data.py
+                        src/topo_pilot/contracts/_checks.py
+                            src/topo_pilot/contracts/errors.py (see above)
+                        src/topo_pilot/contracts/base.py (see above)
+                        src/topo_pilot/contracts/errors.py (see above)
+                        src/topo_pilot/contracts/ids.py (see above)
+                    src/topo_pilot/contracts/_schemas_results.py
+                        src/topo_pilot/contracts/_checks.py (see above)
+                        src/topo_pilot/contracts/base.py (see above)
+                        src/topo_pilot/contracts/errors.py (see above)
+                    src/topo_pilot/contracts/_schemas_world.py
+                        src/topo_pilot/contracts/_checks.py (see above)
+                        src/topo_pilot/contracts/base.py (see above)
+                        src/topo_pilot/contracts/errors.py (see above)
+                    src/topo_pilot/contracts/base.py (see above)
+                src/topo_pilot/contracts/store.py
+                    src/topo_pilot/contracts/_bundle.py
+                        src/topo_pilot/contracts/base.py (see above)
+                        src/topo_pilot/contracts/errors.py (see above)
+                        src/topo_pilot/contracts/ids.py (see above)
+                        src/topo_pilot/contracts/schemas.py (see above)
+                        src/topo_pilot/contracts/store.py (cycle)
+                    src/topo_pilot/contracts/backends.py (see above)
+                    src/topo_pilot/contracts/base.py (see above)
+                    src/topo_pilot/contracts/errors.py (see above)
+                    src/topo_pilot/contracts/ids.py (see above)
+                    src/topo_pilot/contracts/schemas.py (see above)
+            src/topo_pilot/oracle/_common.py
+                src/topo_pilot/contracts/__init__.py (see above)
+        src/topo_pilot/oracle/_futures.py
+            src/topo_pilot/contracts/__init__.py (see above)
+            src/topo_pilot/oracle/_common.py (see above)
+        src/topo_pilot/oracle/stage.py
+            src/topo_pilot/contracts/__init__.py (see above)
+            src/topo_pilot/oracle/_common.py (see above)
+            src/topo_pilot/oracle/_filter.py (see above)
+            src/topo_pilot/oracle/_futures.py (see above)
+research/matched-targets-study/period.py
+research/matched-targets-study/plot.py
+research/matched-targets-study/run.py
+    research/matched-targets-study/period.py (see above)
+research/matched-targets-study/summarize.py
+    research/matched-targets-study/run.py (see above)
+research/matched-targets-study/test_theory.py
+    research/matched-targets-study/period.py (see above)
+    research/matched-targets-study/twist.py
+research/matched-targets-study/twist.py (see above)
+research/matched-targets-study/verify.py
+    research/matched-targets-study/run.py (see above)
+    research/matched-targets-study/summarize.py (see above)
+```
+
+### other: research/topology-study
+
+```text
+research/topology-study/algebra_checks.py
+    research/topology-study/topology.py
+research/topology-study/evaluate.py
+    research/topology-study/topology.py (see above)
+    research/topology-study/world.py
+        research/topology-study/net.py
+research/topology-study/figures.py
+research/topology-study/net.py (see above)
+research/topology-study/summary.py
+research/topology-study/topology.py (see above)
+research/topology-study/verify.py
+research/topology-study/world.py (see above)
+```
+
+### other: research/uncertainty-study
+
+```text
+research/uncertainty-study/analyse.py
+    research/uncertainty-study/core.py
+        research/uncertainty-study/net.py
+    research/uncertainty-study/solver.py
+research/uncertainty-study/core.py (see above)
+research/uncertainty-study/figures.py
+research/uncertainty-study/net.py (see above)
+research/uncertainty-study/solver.py (see above)
+research/uncertainty-study/verify_rows.py
 ```
 
 ### tests/activations

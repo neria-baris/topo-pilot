@@ -1,20 +1,20 @@
 {
  "counts": {
-  "classes": 358,
-  "code files": 841,
+  "classes": 373,
+  "code files": 863,
   "dynamic imports, dynamic expression or unresolved": 56,
   "dynamic imports, internal": 77,
   "dynamic imports, stdlib/external literal": 2,
-  "files indexed": 1227,
-  "functions and methods (incl. tests)": 12426,
+  "files indexed": 1485,
+  "functions and methods (incl. tests)": 12555,
   "import cycles (strongly connected components)": 19,
-  "import statements, external": 1172,
+  "import statements, external": 1220,
   "import statements, internal ambiguous": 6,
-  "import statements, internal resolved": 4460,
+  "import statements, internal resolved": 4474,
   "import statements, internal unresolved": 0,
-  "import statements, standard library": 3840,
-  "internal edges (file to file, with kind and line)": 4555,
-  "python files": 840
+  "import statements, standard library": 3923,
+  "internal edges (file to file, with kind and line)": 4569,
+  "python files": 862
  },
  "cycles": [
   [
@@ -143,6 +143,90 @@
    "src/topo_pilot/experiment/x4f_data.py",
    "import",
    9
+  ],
+  [
+   "research/matched-targets-study/fixed_chain.py",
+   "src/topo_pilot/oracle/__init__.py",
+   "import",
+   49
+  ],
+  [
+   "research/matched-targets-study/run.py",
+   "research/matched-targets-study/period.py",
+   "import",
+   14
+  ],
+  [
+   "research/matched-targets-study/summarize.py",
+   "research/matched-targets-study/run.py",
+   "import",
+   8
+  ],
+  [
+   "research/matched-targets-study/test_theory.py",
+   "research/matched-targets-study/period.py",
+   "import",
+   9
+  ],
+  [
+   "research/matched-targets-study/test_theory.py",
+   "research/matched-targets-study/twist.py",
+   "import",
+   10
+  ],
+  [
+   "research/matched-targets-study/verify.py",
+   "research/matched-targets-study/run.py",
+   "import",
+   9
+  ],
+  [
+   "research/matched-targets-study/verify.py",
+   "research/matched-targets-study/summarize.py",
+   "import",
+   11
+  ],
+  [
+   "research/topology-study/algebra_checks.py",
+   "research/topology-study/topology.py",
+   "import",
+   3
+  ],
+  [
+   "research/topology-study/evaluate.py",
+   "research/topology-study/topology.py",
+   "import",
+   2
+  ],
+  [
+   "research/topology-study/evaluate.py",
+   "research/topology-study/world.py",
+   "import",
+   1
+  ],
+  [
+   "research/topology-study/world.py",
+   "research/topology-study/net.py",
+   "import",
+   4
+  ],
+  [
+   "research/uncertainty-study/analyse.py",
+   "research/uncertainty-study/core.py",
+   "import",
+   2
+  ],
+  [
+   "research/uncertainty-study/analyse.py",
+   "research/uncertainty-study/solver.py",
+   "import",
+   4
+  ],
+  [
+   "research/uncertainty-study/core.py",
+   "research/uncertainty-study/net.py",
+   "import",
+   7
   ],
   [
    "src/topo_pilot/activations/__init__.py",
@@ -27497,7 +27581,7 @@
    "kind": "markdown",
    "lines": 77,
    "purpose": "Topology, hidden worlds and prediction",
-   "sha256": "e44b1801873b2186c1c6f8c6c86ae7db3b631364e479428d20eef7b140faa0f5"
+   "sha256": "f056226783bd7b24a3a32c28e8ad43e3b6ee69e9bcf78d24d20fb80c73ca85a2"
   },
   "configs/base.yaml": {
    "kind": "yaml",
@@ -28637,7 +28721,7 @@
    "kind": "markdown",
    "lines": 84,
    "purpose": "1. The circle in a forecast",
-   "sha256": "66862823297b6c3db635ec173ad6b365075c05eb14fc1d7ec0df72bbaed8f653"
+   "sha256": "d586684a25a03823880fee9718ff3175a6ca938864deff977fa831b5ba354782"
   },
   "research/02-certificates-for-loops.md": {
    "kind": "markdown",
@@ -28673,7 +28757,7 @@
    "kind": "markdown",
    "lines": 83,
    "purpose": "7. Belief, forecast and uncertainty",
-   "sha256": "a92f208609c2de1055c025cd9099d57421943047fa2677a34c78cd3905a5fd31"
+   "sha256": "6682e642797732187855ba7c4e31277e5d105d47cc4fc1362a6ecdd4e8661edd"
   },
   "research/README.md": {
    "kind": "markdown",
@@ -28683,9 +28767,9 @@
   },
   "research/archive.md": {
    "kind": "markdown",
-   "lines": 64,
+   "lines": 67,
    "purpose": "Map of the material",
-   "sha256": "7b99638723e363598ce16892d450a6cd8a8447488424a7256c2daa3cc14232cb"
+   "sha256": "7bd4eedebf8e5bcb19299a96f527e6cc8b7a1f3c39af2baf9ca5fd1db2cdcdee"
   },
   "research/claims.md": {
    "kind": "markdown",
@@ -28741,11 +28825,605 @@
    "purpose": "",
    "sha256": "ad8856ca6e22865526ef7cc82242e9bab5d305301620a365b529e1d5ab15574e"
   },
+  "research/matched-targets-study/CONCLUSIONS.md": {
+   "kind": "markdown",
+   "lines": 58,
+   "purpose": "When does the network learn the shape of the forecast, and when the shape of the world?",
+   "sha256": "ff54f5a7a9eee18418c7d81628f20f0f31c1f43b60ca4958f44d6b89b3e437cf"
+  },
+  "research/matched-targets-study/ENVIRONMENT.txt": {
+   "kind": "text",
+   "lines": 7,
+   "purpose": "",
+   "sha256": "f7525fffabab81ad45dc864f67cf3c1f6e291c8dd0d7572b5d4cbbd04cf50828"
+  },
+  "research/matched-targets-study/LOCK-NOTE.txt": {
+   "kind": "text",
+   "lines": 4,
+   "purpose": "",
+   "sha256": "8742b4296c2d65d10d7f077ee0948e4c4781484466b299abd732cfc9df68331b"
+  },
+  "research/matched-targets-study/LOCK.sha256": {
+   "kind": "sha256",
+   "lines": 5,
+   "purpose": "",
+   "sha256": "7bd6ffa756409c6ba3bb984c7485b60b023c78c833c8a74d62c26036865a1be3"
+  },
+  "research/matched-targets-study/PROTOCOL.md": {
+   "kind": "markdown",
+   "lines": 29,
+   "purpose": "TOPO-PILOT sequel: which circle is learned?",
+   "sha256": "1fb187b377031acd66f33ade7b0f11be0d3a4b13a575c991a412c32c959c9cc6"
+  },
+  "research/matched-targets-study/README.md": {
+   "kind": "markdown",
+   "lines": 59,
+   "purpose": "TOPO-PILOT: matched targets, pinned chains, and hidden twists",
+   "sha256": "6936c6280bd031852e91cec62005b4634040b613e374c5aade38a4f3610688f6"
+  },
+  "research/matched-targets-study/SHA256SUMS.txt": {
+   "kind": "text",
+   "lines": 98,
+   "purpose": "",
+   "sha256": "6d166bdb70b27a1de6bfa6dc2e833d17badb6d2556319f5a74d029e5b7dcc83f"
+  },
+  "research/matched-targets-study/THEORY.md": {
+   "kind": "markdown",
+   "lines": 61,
+   "purpose": "Twisted worlds that a predictor cannot distinguish uniformly",
+   "sha256": "c0bcf67a52f8d3e281d441199a44774e5d509d106c712c140e50e7c66e0c2963"
+  },
+  "research/matched-targets-study/fits/91301-hi0-weights.npz": {
+   "bytes": 166539,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "c7e7c6b0b87bcc092d83d7681d5b502dc8baedfa7700abfdcbe136c63e906c22"
+  },
+  "research/matched-targets-study/fits/91301-hi0.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "ac412c0d324d2d42b089f52f014732a30af18ab171c28d246e44c2cdb26572cc"
+  },
+  "research/matched-targets-study/fits/91301-hi0.npz": {
+   "bytes": 28526,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "f5c8f7882d074ed7f47fdefd5b7deb498d2ff4aab6e582e2172479e275b4e53b"
+  },
+  "research/matched-targets-study/fits/91301-hi100-weights.npz": {
+   "bytes": 166559,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "874ea5a9ca9e2d748db7fdaaa7248df06b04ea25b3b4664672d4dc693da4ea19"
+  },
+  "research/matched-targets-study/fits/91301-hi100.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "ecf0685947e4324d34580b2002ff6a9919a2d6f0dbc8ccc5879f92b01d2b8a2c"
+  },
+  "research/matched-targets-study/fits/91301-hi100.npz": {
+   "bytes": 28686,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "11f63b362a7e223974de0acc3a86fcf2a1bb963eef7f2b21d80ee5bea5ca17ee"
+  },
+  "research/matched-targets-study/fits/91301-lo0-weights.npz": {
+   "bytes": 166522,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "cdb31637490f50bc1a1c423bf0c7d813afa9417947c58b4b765663d39fa185e0"
+  },
+  "research/matched-targets-study/fits/91301-lo0.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "e70531fc546984e610121f9f213ecb04d3d4bff406e5907625ab7470d8bd8512"
+  },
+  "research/matched-targets-study/fits/91301-lo0.npz": {
+   "bytes": 28377,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "f14be85f3a2c2d7dd20bfa31ce96a5950def9d95ce978cd69a80b843a75f55e0"
+  },
+  "research/matched-targets-study/fits/91301-lo100-weights.npz": {
+   "bytes": 166463,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "f8ca16280e98c110e1716dc6542b07d01d6dec870f2cb245cf31cf3c5e6d5049"
+  },
+  "research/matched-targets-study/fits/91301-lo100.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "f398f33a54ab601bf77b0d88bbf03318acf01d226a780cedd063bdba72b27059"
+  },
+  "research/matched-targets-study/fits/91301-lo100.npz": {
+   "bytes": 28522,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "14e5f4dc952de33564fe8eb74bf7fc017b59a714fcb3fb86d090b81885cffb8a"
+  },
+  "research/matched-targets-study/fits/91301-lo25-weights.npz": {
+   "bytes": 166517,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "47a7c20825b30ce49eb5ed81d4f33ee12174669376d4d3b75e0cf354ca65c996"
+  },
+  "research/matched-targets-study/fits/91301-lo25.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "d7e67ca83fbd1b53aff0029f4967df56a812f7b46205294fe01307cd8d608139"
+  },
+  "research/matched-targets-study/fits/91301-lo25.npz": {
+   "bytes": 28524,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "4c3be5c1cb41a7bf8668559fa6e962615e9b39bac0e55e0fe20bcaf1136c5820"
+  },
+  "research/matched-targets-study/fits/91301-lo50-weights.npz": {
+   "bytes": 166502,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "8691396707e7c0de0ee5ea3f65245c8228bdc20229c3c4c8c89ff1d83ad31af1"
+  },
+  "research/matched-targets-study/fits/91301-lo50.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "0645018f2a175e19272e9d3a7539bf3b3bcfbf138fbda053e9d1b8cedb190dce"
+  },
+  "research/matched-targets-study/fits/91301-lo50.npz": {
+   "bytes": 28630,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "f78d7a3e813e22efe8b1f5be3e96f237c50fe8d9eb02e212f83a4aa7ab43efe5"
+  },
+  "research/matched-targets-study/fits/91301-lo75-weights.npz": {
+   "bytes": 166512,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "80a30a9b51cbb938a09ae2bce5fb7438ba979bec73a42a133b4274e96f28df21"
+  },
+  "research/matched-targets-study/fits/91301-lo75.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "bbf624f6c17472845f2873fdb7be84807e85545327953036d697e7e590142255"
+  },
+  "research/matched-targets-study/fits/91301-lo75.npz": {
+   "bytes": 28615,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "8c39773cf78f3e10d022fc2ded1fa3cbbbe697b190530089b1b78a829293a8e2"
+  },
+  "research/matched-targets-study/fits/91301-square-weights.npz": {
+   "bytes": 166592,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "be210d0b8ef0f49c3f4f8c8c236762b30078e17859d6326f069f6423bcad9ae9"
+  },
+  "research/matched-targets-study/fits/91301-square.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "d811a4f7b8267cc9002b36934ffb2712d6c75bc526f1f948f281b3a6f56762ea"
+  },
+  "research/matched-targets-study/fits/91301-square.npz": {
+   "bytes": 28604,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "ac08d56861ba9938c58f584d8065bab832e9422de2f568dc5a707384dc6d2c57"
+  },
+  "research/matched-targets-study/fits/91302-hi0-weights.npz": {
+   "bytes": 166522,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "ace7b88187f4b16e9bd20cfacc60e767dd3f0b87272d9cb55016ff057b3a1914"
+  },
+  "research/matched-targets-study/fits/91302-hi0.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "63f24e79751947cb26f34556dcd99fd65fc00d3fbafab37748679025f6699914"
+  },
+  "research/matched-targets-study/fits/91302-hi0.npz": {
+   "bytes": 28595,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "2353b2788931d9403cc71bdc4c076848479aa1775845988ab4e438e2cf622ee8"
+  },
+  "research/matched-targets-study/fits/91302-hi100-weights.npz": {
+   "bytes": 166544,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "8b0e266cdf1a2b88700dab602a31ccae862158261bf6cad3306ddad31235b159"
+  },
+  "research/matched-targets-study/fits/91302-hi100.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "16281f9b0d309dc8905cb14c537e0a6cf707c3397ed807a23b05bb5f0b09e927"
+  },
+  "research/matched-targets-study/fits/91302-hi100.npz": {
+   "bytes": 28828,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "ad06e3ddf07713f54aa89c074108d11c6744708ddf3e86c07882b701fe7b57a2"
+  },
+  "research/matched-targets-study/fits/91302-lo0-weights.npz": {
+   "bytes": 166490,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "f32e942c2fe39b3beb4763d30d595efbc0163f005707491237598a6047b009da"
+  },
+  "research/matched-targets-study/fits/91302-lo0.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "d60c731db61074a141cb82e34bf35ec7fdca2b8aa98be15af20ce03ce3fb7c56"
+  },
+  "research/matched-targets-study/fits/91302-lo0.npz": {
+   "bytes": 28445,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "4a8808980f23f344e97f4dd1aefd7b150407fd10ab4d15c7cd1b3bf80369794e"
+  },
+  "research/matched-targets-study/fits/91302-lo100-weights.npz": {
+   "bytes": 166564,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "039aa18f3bb540d90b0d25dc50e16108ead0ed711e83629de13935f5b3d41e75"
+  },
+  "research/matched-targets-study/fits/91302-lo100.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "caea1f98156cb6d1a92afad8a7d27b07d0acbabfa422a29267f18d04ae73e00d"
+  },
+  "research/matched-targets-study/fits/91302-lo100.npz": {
+   "bytes": 28618,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "5cf149c96c59a2eae4e34171518dfd7fcb633cfb0e351acbece02cc644ee0979"
+  },
+  "research/matched-targets-study/fits/91302-lo25-weights.npz": {
+   "bytes": 166522,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "bb0f79bce8b5678a7f6b25e23621b55c6df700c1f6dffb737ae3b1e6b3faf52e"
+  },
+  "research/matched-targets-study/fits/91302-lo25.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "e5a9e173ce5a198ab5b15fc5c16ac7724a9694d9a62e43571e4254ce5d29e54a"
+  },
+  "research/matched-targets-study/fits/91302-lo25.npz": {
+   "bytes": 28517,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "721333765a20d16286e57209133defbe2d85a29d3ea4fd71914f81a432f3158f"
+  },
+  "research/matched-targets-study/fits/91302-lo50-weights.npz": {
+   "bytes": 166536,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "810b0bfc825783b3e3b86c33d8e10c425f6d2820701a44924dee7b7e54ba1cc7"
+  },
+  "research/matched-targets-study/fits/91302-lo50.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "2b222f3a32ff9e929cdcd9d3b78a9217d565544b5c24fa04d2ab9a71d617be02"
+  },
+  "research/matched-targets-study/fits/91302-lo50.npz": {
+   "bytes": 28668,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "c6685e14dac4fff094156c5cf3e074d425c8a2e85989e5011f5b62b23cfe91d5"
+  },
+  "research/matched-targets-study/fits/91302-lo75-weights.npz": {
+   "bytes": 166534,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "130abb7cff7760380fbefdebc4513b79dda948651bcbb799820fe22b1bdb7551"
+  },
+  "research/matched-targets-study/fits/91302-lo75.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "ed3d3144e298696ad595cef797d802a39d18f6fc970f221433d724b523702d5f"
+  },
+  "research/matched-targets-study/fits/91302-lo75.npz": {
+   "bytes": 28691,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "2d7862be762fe86137b6a8515c0e028b0e2ed1ce36487efc75b718c066524c16"
+  },
+  "research/matched-targets-study/fits/91302-square-weights.npz": {
+   "bytes": 166551,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "3130ec59a047264c80213f1f41c7413a3baccf7568abbbe34ef3c7671d746f04"
+  },
+  "research/matched-targets-study/fits/91302-square.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "d8a2dda18bf6486bd507d3eb944f79c3991543f85123cb836281bb7cb27e4c08"
+  },
+  "research/matched-targets-study/fits/91302-square.npz": {
+   "bytes": 28730,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "87bba9caedbcbd15a6e03ac3b1823c154fef7d945d4e84cb72b6fbf091e57b5b"
+  },
+  "research/matched-targets-study/fits/91303-hi0-weights.npz": {
+   "bytes": 166543,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "64effea1d389fa6764c0b7115305a8185aedb7970b44041bf91ceb20a16558a0"
+  },
+  "research/matched-targets-study/fits/91303-hi0.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "1e84468b555735fcca792deb5a57b19b27b845c76f2f10f3bd4f00dfcac94291"
+  },
+  "research/matched-targets-study/fits/91303-hi0.npz": {
+   "bytes": 28681,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "7fa28a4149a985e8a94ee55f7b68f01f2b857b50e918145a152d295becc6fc94"
+  },
+  "research/matched-targets-study/fits/91303-hi100-weights.npz": {
+   "bytes": 166580,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "d542f21b11660b02a4d99a650bdaa9fd3b539fc2ed863c8cec77248216070a92"
+  },
+  "research/matched-targets-study/fits/91303-hi100.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "6e178594ccc38702a3bd38b946cb3614293b4a87870d77fc3c66c1d42cb27711"
+  },
+  "research/matched-targets-study/fits/91303-hi100.npz": {
+   "bytes": 28796,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "d8f794fb9e2e3f26a2757ca07dfe02b593b30794df40823571a6d9e4c121f61c"
+  },
+  "research/matched-targets-study/fits/91303-lo0-weights.npz": {
+   "bytes": 166492,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "87c4eb3d144c6b61b70d7818a689bf4c3a0770b079430f00fca626d522b081a5"
+  },
+  "research/matched-targets-study/fits/91303-lo0.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "4b3065dd62528d93135ebba7f10c14979015dcb14bfdee9f50f618ed9837081a"
+  },
+  "research/matched-targets-study/fits/91303-lo0.npz": {
+   "bytes": 28509,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "ae24a2505d9cdd668187e514136d898bcf8f96f4847414cd635882d6a1003279"
+  },
+  "research/matched-targets-study/fits/91303-lo100-weights.npz": {
+   "bytes": 166502,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "0008bce3c8180feae97e7051c36ec16478745ba91126f418d0770e789b7dceeb"
+  },
+  "research/matched-targets-study/fits/91303-lo100.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "c6173f9a7d4e3d05c43b45fde451dd83325d5207f3e68639a81413d5a5acc39a"
+  },
+  "research/matched-targets-study/fits/91303-lo100.npz": {
+   "bytes": 28558,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "6f138e098c57786bc0c60000ef8189b475cd51417050041ba661ead8548cff41"
+  },
+  "research/matched-targets-study/fits/91303-lo25-weights.npz": {
+   "bytes": 166544,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "22bcaf7f8f8053783a2362deafe239ed1286caa99aaf0695ca78644c56ca5ad6"
+  },
+  "research/matched-targets-study/fits/91303-lo25.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "925b2bf6e22f416f6ee42c990b74af6dd7c35e9ea1e00fbcb2296a1ab58dc273"
+  },
+  "research/matched-targets-study/fits/91303-lo25.npz": {
+   "bytes": 28607,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "3ac5d9ccdff8295958884d978cf3d64fd8602e06168d930cfb2fa94251635326"
+  },
+  "research/matched-targets-study/fits/91303-lo50-weights.npz": {
+   "bytes": 166535,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "def355b2178961bc77fe2e2508719f68e0f18d58b0636235bc13dde9cacbf9b7"
+  },
+  "research/matched-targets-study/fits/91303-lo50.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "c1984d447728dad4f8ac54a07857c995b9ab8651d407bc2888c6dce544398e68"
+  },
+  "research/matched-targets-study/fits/91303-lo50.npz": {
+   "bytes": 28735,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "9d41b45b7f521277257d5f0d29fbcdd7ae1bc94908bd107a2d638a9110d3669b"
+  },
+  "research/matched-targets-study/fits/91303-lo75-weights.npz": {
+   "bytes": 166526,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "29da33630244c9d4cf26c4373123119b935d3b48c8cbca3393f4db0c7fdf9920"
+  },
+  "research/matched-targets-study/fits/91303-lo75.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "948979fd8069465417ec564ef3a4e4b68f44ec03e54d8d75c2f2ca5ccfb2356d"
+  },
+  "research/matched-targets-study/fits/91303-lo75.npz": {
+   "bytes": 28688,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "9bd24f2b06a77a9905de772e103688e71894b3eba4134ce3db8b8a1c94bb525b"
+  },
+  "research/matched-targets-study/fits/91303-square-weights.npz": {
+   "bytes": 166464,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "08fd116c5acf11e86a418533a44b571c8a0e26b8348b73092ac7de8a6821935b"
+  },
+  "research/matched-targets-study/fits/91303-square.json": {
+   "kind": "json",
+   "lines": 99,
+   "purpose": "",
+   "sha256": "c48ddb21a3f782f35d7d23102d84fb75df4bf74e8ce0e68926206d847f5ff558"
+  },
+  "research/matched-targets-study/fits/91303-square.npz": {
+   "bytes": 28742,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "aa37b8ae35ffee6ccaa59eb6d763eb8e24d83811307688be9eaae81dadb6a8d5"
+  },
+  "research/matched-targets-study/fixed-chain/fixed-chain-scores.csv": {
+   "kind": "csv",
+   "lines": 29,
+   "purpose": "",
+   "sha256": "668a6b6aac374d4f529eda9a11b5a1d10d1fd69758de6f28aa5f7666634ca6dc"
+  },
+  "research/matched-targets-study/fixed-chain/fixed-chains.json": {
+   "kind": "json",
+   "lines": 61,
+   "purpose": "",
+   "sha256": "74c4508c4ab1fbd0d875f49341a81d07820b11d9ffa5744eea730f285ed8f4f4"
+  },
+  "research/matched-targets-study/fixed_chain.py": {
+   "kind": "python",
+   "lines": 91,
+   "purpose": "A world-grounded chain test on the three public slow-walk networks.",
+   "sha256": "c61736e4a7f892575f229244986c7737d13d220b688099bd5e1d222861bb80d7"
+  },
+  "research/matched-targets-study/period.py": {
+   "kind": "python",
+   "lines": 81,
+   "purpose": "Independent marked period via spanning tree and Smith normal form.",
+   "sha256": "2c8d68f97f60d12d3235874a6659ecb6e3e010aaf6738972cb71eb84fe83829a"
+  },
+  "research/matched-targets-study/plot.py": {
+   "kind": "python",
+   "lines": 45,
+   "purpose": "Static SVG for the calibrated low-signal series (standard library only).",
+   "sha256": "ac2f441153a3662cf578445c2e347e87b4ea64202e8b79c4742171be9cc0005b"
+  },
+  "research/matched-targets-study/report/all_panels.csv": {
+   "kind": "csv",
+   "lines": 49,
+   "purpose": "",
+   "sha256": "1c43d76d9f19957c71f2a09ede375e6fc111b7de1579a63e38c9590892c7b9dc"
+  },
+  "research/matched-targets-study/report/decision.json": {
+   "kind": "json",
+   "lines": 141,
+   "purpose": "",
+   "sha256": "c88317f78b4ac24835a897c543584566f432fee45549163354ee0df7cb264c6e"
+  },
+  "research/matched-targets-study/report/matched-fold.svg": {
+   "kind": "svg",
+   "lines": 53,
+   "purpose": "",
+   "sha256": "4e5656881a14344dc2f67bf091bb4a24ee08ffee9534b6882a6f86ad39526340"
+  },
+  "research/matched-targets-study/report/median_by_arm.csv": {
+   "kind": "csv",
+   "lines": 9,
+   "purpose": "",
+   "sha256": "4330528fef7931d2061bc00ef03f425a771236b7eabadae767638f2218e90ab1"
+  },
+  "research/matched-targets-study/run.py": {
+   "kind": "python",
+   "lines": 251,
+   "purpose": "Train small matched transformers without access to the author packages.",
+   "sha256": "26d8d8e493308f1aebcb821ac48bfc07a8ecd75f622d1d5d57a79fa8cb08070f"
+  },
+  "research/matched-targets-study/summarize.py": {
+   "kind": "python",
+   "lines": 80,
+   "purpose": "Frozen primary gate plus descriptive metrics. Uses only JSON records.",
+   "sha256": "3c3e73c135c2931c0ca38cb87f44b186f9170283e717013b7a2044fc72fb2c9a"
+  },
+  "research/matched-targets-study/test_theory.py": {
+   "kind": "python",
+   "lines": 39,
+   "purpose": "Independent numerical regressions for the two new mechanisms.",
+   "sha256": "31bb698a4f4da29e57c587084ae57b64b59817da2e00f5dce810a2aceccea012"
+  },
+  "research/matched-targets-study/train-91301.log": {
+   "kind": "log",
+   "lines": 16,
+   "purpose": "",
+   "sha256": "aad00c10cf07b5dbcb8a7d9fdc25de9986f6508dca42994cc3502fb51591e8ca"
+  },
+  "research/matched-targets-study/train-91302.log": {
+   "kind": "log",
+   "lines": 16,
+   "purpose": "",
+   "sha256": "f8de7e22842bae31b953294b43b85e3d9bfe44f035564ed29abe385a0d9dfb7e"
+  },
+  "research/matched-targets-study/train-91303.log": {
+   "kind": "log",
+   "lines": 16,
+   "purpose": "",
+   "sha256": "e3dfd4f9765beb27e647c5f5744efe6234b64575c13adf03ae42283436d09d02"
+  },
+  "research/matched-targets-study/twist.csv": {
+   "kind": "csv",
+   "lines": 33,
+   "purpose": "",
+   "sha256": "8f80d3f6f0b52fe27de29988937d1d8d088949bc290582da9d559faa7ab83691"
+  },
+  "research/matched-targets-study/twist.py": {
+   "kind": "python",
+   "lines": 89,
+   "purpose": "Exact finite observation laws for an orientable and a twisted surface.",
+   "sha256": "1173f0be635eb2b1762aea37c826a498a1949662a0dd16d271d1a799a7cbc26f"
+  },
+  "research/matched-targets-study/verification.log": {
+   "kind": "log",
+   "lines": 24,
+   "purpose": "",
+   "sha256": "124e636785e78e2d4142a87feca9de44e25ce3b5c0a21a3835d252346eed4d15"
+  },
+  "research/matched-targets-study/verify.py": {
+   "kind": "python",
+   "lines": 58,
+   "purpose": "No-retraining verification of parameters, conditional profiles and JSON metrics.",
+   "sha256": "89abfa1f6b49fce64d905c89552f4db004b3f52b7bdb6aaa5286facc854a4037"
+  },
   "research/materials.md": {
    "kind": "markdown",
-   "lines": 51,
+   "lines": 52,
    "purpose": "Availability of materials",
-   "sha256": "0a020d083b0f6fa401fef5c7b7eff9b9e622fdc1884a14ae033b0e1eaf9a4866"
+   "sha256": "3ac61779ad5e2eb8dcac5b998c58637443120f1a2761df481373116fbc2e6eff"
   },
   "research/open-questions.md": {
    "kind": "markdown",
@@ -28931,7 +29609,961 @@
    "kind": "markdown",
    "lines": 58,
    "purpose": "Reproducing the results",
-   "sha256": "60bc5b0f0b048bd8e612b9fc70db58067de4eca279e8add461c0048712840ec6"
+   "sha256": "66b297ac6590ae765d9c483a009a93d1f2c3a5b642f8394cf39b374acfcf4d25"
+  },
+  "research/topology-study/EVAL.sha256": {
+   "kind": "sha256",
+   "lines": 4,
+   "purpose": "",
+   "sha256": "99d963337b9c9730cea5628aaf52379d51beae0a1dbb9907f8119743ce293b7f"
+  },
+  "research/topology-study/LICENSE": {
+   "kind": "other",
+   "lines": 21,
+   "purpose": "",
+   "sha256": "c2aa9a6d35b41aa011f99e08d7616f669b9539241f32b273622d1827c589aba1"
+  },
+  "research/topology-study/LOCK.sha256": {
+   "kind": "sha256",
+   "lines": 6,
+   "purpose": "",
+   "sha256": "642d7923337e80bf5b0d81a76451c323afde6fc83c6397c5e9beea71b68eb3b0"
+  },
+  "research/topology-study/MANIFEST.sha256": {
+   "kind": "sha256",
+   "lines": 119,
+   "purpose": "",
+   "sha256": "50d6829d443633b9ba566f6e50c45352e594382a5231dd49e0f1862cd2843e3f"
+  },
+  "research/topology-study/PROTOCOL.md": {
+   "kind": "markdown",
+   "lines": 16,
+   "purpose": "TPA-1 | Separate algebraic topology track, not an edit",
+   "sha256": "2ffce19e1bf3569e43ca3eb106e31a66b176471e9c43867136a2384a3be0894d"
+  },
+  "research/topology-study/README.md": {
+   "kind": "markdown",
+   "lines": 53,
+   "purpose": "TPA-1 | One World Turn, Two Representation Turns",
+   "sha256": "a819268c091fad21d9728760d7e7d9141882398b3cf818622d4a5933330a4a85"
+  },
+  "research/topology-study/TRAIN.sha256": {
+   "kind": "sha256",
+   "lines": 2,
+   "purpose": "",
+   "sha256": "5ccb5f63b7acccad26c790a5b03fa2346cc97a6b8408b370b797dec0d283f817"
+  },
+  "research/topology-study/algebra_checks.py": {
+   "kind": "python",
+   "lines": 37,
+   "purpose": "Finite certificate checks of the two-band H1 proposition. Not a proof.",
+   "sha256": "5f14553b6f0f05a7855f746a576b384c6f2196e8c9e1442d4ac12c062e7c6aac"
+  },
+  "research/topology-study/data/841301A.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "466427ed1aff1132cc5a29e1ab9f2f265644962a163166cb5bc3517dd2cad8a6"
+  },
+  "research/topology-study/data/841301A.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "6444597247d873af598897465fb174f97996b713a8edb691dd641f3d27326795"
+  },
+  "research/topology-study/data/841302A.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "784199b790bcda3ae6b8ae02468c89bbeca6675114a80927f904e662170611a6"
+  },
+  "research/topology-study/data/841302A.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "8bbf1b160f2a66d9a83ea707d2514a110960562de4b054ba45d3b6d292384534"
+  },
+  "research/topology-study/data/841401A.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "efbe66eafcfa45efa87223d305c56de4c8a711bf4d228638789a0f6549bf86a0"
+  },
+  "research/topology-study/data/841401A.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "775dca2c9473b4603798981de7159b0318e326ddb8a8e245cde6586eede8237d"
+  },
+  "research/topology-study/data/841402A.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "2c0ba56e8b8f58bbe65394b514e2e6d425594e09f1cd1da4974b0a8a46049b3d"
+  },
+  "research/topology-study/data/841402A.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "2241d61fded57e07dcd4b19d74f175d59740512a93be5f0e3e3fe65eb6d662c2"
+  },
+  "research/topology-study/data/92701C1.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "e4187d7e80b9a1340f678f25f3a8846b0519c7cba2ca3b201938c9a7175acb2f"
+  },
+  "research/topology-study/data/92701C1.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "f4e8f94de6c0cae73771eb8a0b410e3a17a29b420242f6a705b28f5a2e57da71"
+  },
+  "research/topology-study/data/92701C2.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "4a32ccd6e11c617201fde5e89f6b60d9a3bfc3feb95bd29b91f535c5d2a2cb53"
+  },
+  "research/topology-study/data/92701C2.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "7cf1a58be14aaa6284d75bad7614950f10c7cf1c1577868c2958ba858306a653"
+  },
+  "research/topology-study/data/92701F2.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "2406b43f334b757f7c99ad5dae166ccc2bb1bb5b6a50b45303cf2e5cfa7492cb"
+  },
+  "research/topology-study/data/92701F2.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "72d2ba25c9275a98f636e0036a138472e352ec54aeb0810d5254b5a84c4f4110"
+  },
+  "research/topology-study/data/92701S1.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "d4e9f94e87c8e5d4475b26882461f4bc0690e2f6774650f12a86f66b7e26f4d1"
+  },
+  "research/topology-study/data/92701S1.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "9eb03ef73545ac5b47d92f311aae2145cb794981e60cd0b447e3ac4399218d09"
+  },
+  "research/topology-study/data/92702C1.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "468402512b23d18727825743ad9c0f8cba400def5af740927c7c37bf20c5ba1f"
+  },
+  "research/topology-study/data/92702C1.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "db25268dc0c22aac69df995553696235cd2a21c5dc12ab6ca797e39375d73aef"
+  },
+  "research/topology-study/data/92702C2.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "d3a0c8448b0b05affd560dddd1b517d6eff4aa9b393e58e38f7b5bc21bcdb129"
+  },
+  "research/topology-study/data/92702C2.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "0cae3526a6823ca4648a4774f9b27d712bd5baea2d70f1fb571579f95f8e29cb"
+  },
+  "research/topology-study/data/92702F2.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "362c5f84844a347f2dc5de0d5c4374bfac0b67b4411dab94775ace5eaef7f26c"
+  },
+  "research/topology-study/data/92702F2.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "7a6637face340ef5ab940d7858132eafbc5b07bc2763fe25de2c56f1b08f85bd"
+  },
+  "research/topology-study/data/92702S1.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "4419ec0298c1232fd27221f56156a4f9229b1ac0a56da74d9c021dcceb96d4bf"
+  },
+  "research/topology-study/data/92702S1.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "85852c2dd5b796ffce363753b643fb33e41e5c013b9d863a7f6318e65ae57405"
+  },
+  "research/topology-study/data/92703C1.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "6a62e26ffca717f26d80d4455481d244b576f28b80480f6baa93b41a6dd73e5b"
+  },
+  "research/topology-study/data/92703C1.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "8ff1b918e88f1282153e040372d4a242eea074ccad1bba5152f9d97403b7f0a4"
+  },
+  "research/topology-study/data/92703C2.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "3d9576ba398747d5b1b7ec02bda18404143397043d676df0b1d387fd2bd0c3b2"
+  },
+  "research/topology-study/data/92703C2.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "72bc1f8c258298c632b164703b39b3ed9d17b9cc602d4a4ca5748033db0e38be"
+  },
+  "research/topology-study/data/92703F2.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "7b7d8bea225c9d6c1cba338cbb0ed03632b209627d9fe52678f3e3aa54234c5e"
+  },
+  "research/topology-study/data/92703F2.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "772a4ae52112ec1d1c2ea404fa421b5fa9338c0457a8bda6a8c7929efea2b2ae"
+  },
+  "research/topology-study/data/92703S1.csv": {
+   "kind": "csv",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "9d5146726a05ef241564833798e5ed0cdd051069541303ce246dcbad393bdb67"
+  },
+  "research/topology-study/data/92703S1.json": {
+   "kind": "json",
+   "lines": 1,
+   "purpose": "",
+   "sha256": "8d1ab5d22718a1a6fc3f309b90702b3d2bb52502d2b060516ec2fbb92bb84570"
+  },
+  "research/topology-study/evaluate.py": {
+   "kind": "python",
+   "lines": 78,
+   "purpose": "",
+   "sha256": "016bace75ded1d88aef2fd92ccc012d87d57b695ce0da1df7e5defe554fab858"
+  },
+  "research/topology-study/figures.py": {
+   "kind": "python",
+   "lines": 47,
+   "purpose": "Paper figures, based solely on saved tables and states.",
+   "sha256": "c803abd07c777b212420abbc755d43e434f9c828e08d94f577b251b3ac52c48f"
+  },
+  "research/topology-study/freeze/abstract.tex": {
+   "kind": "latex",
+   "lines": 3,
+   "purpose": "",
+   "sha256": "89a71451e18731a881ed7cb13f9b67424631dba0114dac7e971299025e0e2366"
+  },
+  "research/topology-study/freeze/main.pdf": {
+   "bytes": 383744,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "3acb037ff4c977f8a2ce9131513b28e4710371d211c1a06cfa36d370808cea2e"
+  },
+  "research/topology-study/freeze/main.tex": {
+   "kind": "latex",
+   "lines": 292,
+   "purpose": "",
+   "sha256": "9dd5528c3b374060615955b64e43c9b251260ae66422e7657e6db0f5871c7452"
+  },
+  "research/topology-study/freeze/main.txt": {
+   "kind": "text",
+   "lines": 537,
+   "purpose": "",
+   "sha256": "058e541d79c61aebe7dc377e922ae177e978c1c27b0d85787b5ace724246dabe"
+  },
+  "research/topology-study/logs/C1.txt": {
+   "kind": "text",
+   "lines": 21,
+   "purpose": "",
+   "sha256": "0e0efa91b7f500b7bc9d83034832b98e5d5c8087be1ccf36b45d7b3791170b60"
+  },
+  "research/topology-study/logs/C2.txt": {
+   "kind": "text",
+   "lines": 21,
+   "purpose": "",
+   "sha256": "cec0a4a223891ec9d28b3d4bc159dd5ccb9e694cef92054895283291b9294fed"
+  },
+  "research/topology-study/logs/F2.txt": {
+   "kind": "text",
+   "lines": 21,
+   "purpose": "",
+   "sha256": "3066863d6388f3d136145f01d6e49cbea92c4c8a11b5515417711dbe5fec0437"
+  },
+  "research/topology-study/logs/S1.txt": {
+   "kind": "text",
+   "lines": 21,
+   "purpose": "",
+   "sha256": "d31b3a2031070ad904b25f7f15e062386cb26058941f49c30b9a952136879a99"
+  },
+  "research/topology-study/logs/algebra.txt": {
+   "kind": "text",
+   "lines": 2,
+   "purpose": "",
+   "sha256": "d2470777ac1a04d7ddbf61c22880aca59456c830cfc40b9f0a70a8cfad0bbcd6"
+  },
+  "research/topology-study/logs/check.txt": {
+   "kind": "text",
+   "lines": 18,
+   "purpose": "",
+   "sha256": "5046e07005d12af8ec2ca7dc8e590e13f989fc4611b77a1d2d8f6ce2cfeefccb"
+  },
+  "research/topology-study/logs/evalA.txt": {
+   "kind": "text",
+   "lines": 8,
+   "purpose": "",
+   "sha256": "f5966f463ca2786407911eb2a9a685772ec4710cff1f6da9ef85627fb0215f00"
+  },
+  "research/topology-study/logs/evalC1.txt": {
+   "kind": "text",
+   "lines": 6,
+   "purpose": "",
+   "sha256": "3d3b5ac2972da5928dc5c8b2ac7ad67f3e010fcdbeb9fd7b29c9e068b1f5330f"
+  },
+  "research/topology-study/logs/evalC2.txt": {
+   "kind": "text",
+   "lines": 6,
+   "purpose": "",
+   "sha256": "0fdf912ef9dd38eaea79bb880dff15d63ae0d0d38b4002ac62f6a46a756273a2"
+  },
+  "research/topology-study/logs/evalF2.txt": {
+   "kind": "text",
+   "lines": 6,
+   "purpose": "",
+   "sha256": "bb5b64bc5ffe696b20c757f1a1b7a29d5b9513fd2c732be1355c14403014260e"
+  },
+  "research/topology-study/logs/evalS1.txt": {
+   "kind": "text",
+   "lines": 6,
+   "purpose": "",
+   "sha256": "2dabfd7db2cb96f9301401297c6e6e8d14ff1fa2860b69f90d34119786a9df21"
+  },
+  "research/topology-study/logs/evalfreeze.txt": {
+   "kind": "text",
+   "lines": 2,
+   "purpose": "",
+   "sha256": "6a1bdb91a344c2bceb75012dfaa064fda1b96d4b04a1198fd87a01d0cede3fa3"
+  },
+  "research/topology-study/logs/summary.txt": {
+   "kind": "text",
+   "lines": 67,
+   "purpose": "",
+   "sha256": "d357a370b530b49a3e62bf5d397d189b623ea330194a34eb8719a9705060aa0c"
+  },
+  "research/topology-study/logs/verifyA.txt": {
+   "kind": "text",
+   "lines": 4,
+   "purpose": "",
+   "sha256": "a21472d3105378440d4c18faa43a62304907f3a998403ec049875815d9bb6d75"
+  },
+  "research/topology-study/logs/verifyNew.txt": {
+   "kind": "text",
+   "lines": 12,
+   "purpose": "",
+   "sha256": "a3c5c979f258a70aa2b4f090fd89002b49b2af79851465cf9d0f07e148b7199e"
+  },
+  "research/topology-study/models/841301A.npz": {
+   "bytes": 3010623,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "02eb84561c912817e5f31de585031cba9b728fcf19c2108e95dd10e145b397a3"
+  },
+  "research/topology-study/models/841302A.npz": {
+   "bytes": 3010470,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "2ab2b7473c6e7748e988c36b597bc8eec23ecf2159b28f8c2726fd7375397a7b"
+  },
+  "research/topology-study/models/841401A.npz": {
+   "bytes": 3010450,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "0f231db0c895f76dffa95a487887225da4d4b27a6fd3c9420ccd1a0dfc1eb07e"
+  },
+  "research/topology-study/models/841402A.npz": {
+   "bytes": 3010188,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "b1e8cbb6f1a790773a17692a44204b4a7083e2aa974ed7041f1a61360d013d62"
+  },
+  "research/topology-study/models/92701C1.loss": {
+   "kind": "loss",
+   "lines": 800,
+   "purpose": "",
+   "sha256": "29e864f6ff92c023ee5421bfa4dd48b462638d28a23b4c3f35b95b428c44a194"
+  },
+  "research/topology-study/models/92701C1.npz": {
+   "bytes": 3009202,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "35c9272c30bdbaf95c20b1ef0f1c46aafa10c05a591a3a3764edbbff2f5f4187"
+  },
+  "research/topology-study/models/92701C2.loss": {
+   "kind": "loss",
+   "lines": 800,
+   "purpose": "",
+   "sha256": "c655cd5142af1251b651469fe548ec312f9eada5d4484234ac91e4a39fcf8dfd"
+  },
+  "research/topology-study/models/92701C2.npz": {
+   "bytes": 3009259,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "f76c0af4fb307fc36ede436fe42f374168c555916bca50f2d4407b3b0c53f849"
+  },
+  "research/topology-study/models/92701F2.loss": {
+   "kind": "loss",
+   "lines": 800,
+   "purpose": "",
+   "sha256": "15e871aebae4169e2d194a29c562bc8712a1bf61abc13322798a6f7be1051dea"
+  },
+  "research/topology-study/models/92701F2.npz": {
+   "bytes": 3008843,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "d1ed4d707af76bbd8e4b05b496a7e4702f5a86326bbd67450ae04cf1b7367d78"
+  },
+  "research/topology-study/models/92701S1.loss": {
+   "kind": "loss",
+   "lines": 800,
+   "purpose": "",
+   "sha256": "2e5e94ecb1c677fc607df5f06e004535372564633c22080f7aaf1a5f62b4ee77"
+  },
+  "research/topology-study/models/92701S1.npz": {
+   "bytes": 3009448,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "7b36952e5daa1da4246c1d1395512c3095ffeae2bc299587c53b441a819ffbb4"
+  },
+  "research/topology-study/models/92702C1.loss": {
+   "kind": "loss",
+   "lines": 800,
+   "purpose": "",
+   "sha256": "91db2fbc465623ff74a0ccf03f975765fe81fd27e0ddce0e4971d1df8271a011"
+  },
+  "research/topology-study/models/92702C1.npz": {
+   "bytes": 3008957,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "2707facf5c42ab3e070bcd4f882a5553615c606fa3f443635d5835c39a182324"
+  },
+  "research/topology-study/models/92702C2.loss": {
+   "kind": "loss",
+   "lines": 800,
+   "purpose": "",
+   "sha256": "cd564aefa13fabd2209448065233857c51b93ff79485bef66e88684f3a50e55b"
+  },
+  "research/topology-study/models/92702C2.npz": {
+   "bytes": 3009474,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "ef0b0478342ea947a4955cebeb217810abf56658799a6098c78ec0c991f0c749"
+  },
+  "research/topology-study/models/92702F2.loss": {
+   "kind": "loss",
+   "lines": 800,
+   "purpose": "",
+   "sha256": "2f3b63bd724e6e163e5da7b736e843b487a5c986fceba82582568f6efe8c830c"
+  },
+  "research/topology-study/models/92702F2.npz": {
+   "bytes": 3008641,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "f3cd3516b546f3a8ca534b16fcb6c42d2344fc771a3f305fab116e88c789312e"
+  },
+  "research/topology-study/models/92702S1.loss": {
+   "kind": "loss",
+   "lines": 800,
+   "purpose": "",
+   "sha256": "cbbf02991edde7a39a1f3687107ad886567a43e857f7d290fb81813d36ca9abb"
+  },
+  "research/topology-study/models/92702S1.npz": {
+   "bytes": 3009622,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "d06bd869f19143da4f196649238242583734f399bb100b33a0b18a3228360783"
+  },
+  "research/topology-study/models/92703C1.loss": {
+   "kind": "loss",
+   "lines": 800,
+   "purpose": "",
+   "sha256": "6806b44cc67104ba31b97119cee0f1638d03ab6432f54d1b9127098d66f7716f"
+  },
+  "research/topology-study/models/92703C1.npz": {
+   "bytes": 3008965,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "9927fb1a27af83c52ed7117d748eb5eb183bae0a3a28c10df31005e7291d2ef3"
+  },
+  "research/topology-study/models/92703C2.loss": {
+   "kind": "loss",
+   "lines": 800,
+   "purpose": "",
+   "sha256": "35882d6e44d889d6e65add028f177efc44ceb4e88eabab624fb0ada391f1e9da"
+  },
+  "research/topology-study/models/92703C2.npz": {
+   "bytes": 3009231,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "161ce51be7a3d00ba9b06c1e4c7bdd815a64075dee330c2721854baddf5b0ee6"
+  },
+  "research/topology-study/models/92703F2.loss": {
+   "kind": "loss",
+   "lines": 800,
+   "purpose": "",
+   "sha256": "9c91ea602eb355264761b22972c671ed9082ad7f09a065086586561fbd9b68e6"
+  },
+  "research/topology-study/models/92703F2.npz": {
+   "bytes": 3008605,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "61b0d6a7370e1777f308afeb57bd184b8e4580c3701b824b0a9b1653c5c130ae"
+  },
+  "research/topology-study/models/92703S1.loss": {
+   "kind": "loss",
+   "lines": 800,
+   "purpose": "",
+   "sha256": "1a6b4fd65312514c5b2f28a0781774a4b9c63cd441dd7be9eba5b3e9923de763"
+  },
+  "research/topology-study/models/92703S1.npz": {
+   "bytes": 3009345,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "9d91479e8fc33b2a0e0b3fd73135f92384a4025a211380c78dbe6031caa5a3ee"
+  },
+  "research/topology-study/net.py": {
+   "kind": "python",
+   "lines": 199,
+   "purpose": "Decoder-only pre-LN transformer with named residual-stream hooks.",
+   "sha256": "6897d73c83f8cedbd3fe0624fd170c85183de8cf122e80e1e501c90bddb42c8f"
+  },
+  "research/topology-study/paper/abstract.tex": {
+   "kind": "latex",
+   "lines": 3,
+   "purpose": "",
+   "sha256": "013ec8ee002aef41755de6915da9ceb82726c5e50cbd7fe5c9ddfd7fe4532a95"
+  },
+  "research/topology-study/paper/main.pdf": {
+   "bytes": 388742,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "34e7015e361dedd93e709fda19cea30081b47741e193edbaa6451a6c78a1a4dd"
+  },
+  "research/topology-study/paper/main.tex": {
+   "kind": "latex",
+   "lines": 302,
+   "purpose": "",
+   "sha256": "b0427b57526d34c440c653c5fe9227f1267be64514630289d22e85910715faff"
+  },
+  "research/topology-study/paper/main.txt": {
+   "kind": "text",
+   "lines": 586,
+   "purpose": "",
+   "sha256": "2eead87ca4fff346177b289e35371c6e0040cc3321c9c433d1071f8e0c11e009"
+  },
+  "research/topology-study/paper/paths.pdf": {
+   "bytes": 21732,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "83c221407504ebb58838378f7a7876b1f16580072f8864be891d0b4413b9e160"
+  },
+  "research/topology-study/paper/widths.pdf": {
+   "bytes": 26713,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "dfb40e5eca10646d518156e3c0de6b7f9f2762118bc53dc695fe9a61082874c5"
+  },
+  "research/topology-study/summary.py": {
+   "kind": "python",
+   "lines": 29,
+   "purpose": "",
+   "sha256": "2a491e83c72a9fcdd67a44b2e2547396cdd9c3f0547e2698eae890855acc8b21"
+  },
+  "research/topology-study/topology.py": {
+   "kind": "python",
+   "lines": 90,
+   "purpose": "Exact integral periods for a marked cycle in an arbitrary finite flag filtration.",
+   "sha256": "5591757a7057b5bb0118d962bdb1e4ac72dd0535ca800d5883ac2a7d28c79b63"
+  },
+  "research/topology-study/verify.py": {
+   "kind": "python",
+   "lines": 76,
+   "purpose": "Independent replay of marked degrees: integer Smith form, no import of topology/world or training.",
+   "sha256": "a6e60e2a15a64310e620c47b504767888db5e07e6ddbcb8b1ff282886e05253b"
+  },
+  "research/topology-study/world.py": {
+   "kind": "python",
+   "lines": 107,
+   "purpose": "Partial-observation lattice. Adapted from the preceding TOPO-PILOT scripts under LICENSE.",
+   "sha256": "6d8ac2ab1e87cd8f4171f26db9171f6e7f008f6345b6cfd2eb47a8fe611fe080"
+  },
+  "research/uncertainty-study/ANALYSIS.sha256": {
+   "kind": "sha256",
+   "lines": 2,
+   "purpose": "",
+   "sha256": "41b605c71dd7a4eb70943d5dffd3750d723a46df94fab3813648e81acfab3397"
+  },
+  "research/uncertainty-study/LICENSE": {
+   "kind": "other",
+   "lines": 21,
+   "purpose": "",
+   "sha256": "c2aa9a6d35b41aa011f99e08d7616f669b9539241f32b273622d1827c589aba1"
+  },
+  "research/uncertainty-study/LOCK.sha256": {
+   "kind": "sha256",
+   "lines": 3,
+   "purpose": "",
+   "sha256": "cab976e95ed695d3ef54ff6a7d40c2f60e11a4521e11140ec155e7b310c82c7e"
+  },
+  "research/uncertainty-study/MANIFEST.sha256": {
+   "kind": "sha256",
+   "lines": 191,
+   "purpose": "",
+   "sha256": "f61cb6fd1abff3dac98c57c88cb376fc44c9fc7230fc146d8e5bf67a1c48cb5e"
+  },
+  "research/uncertainty-study/PROTOCOL.md": {
+   "kind": "markdown",
+   "lines": 12,
+   "purpose": "Frozen prospective analysis, TP41-F1",
+   "sha256": "cbff5378e90db9025b9aa6023859653f7d66f7d3d23b64096715dce64995c194"
+  },
+  "research/uncertainty-study/README.md": {
+   "kind": "markdown",
+   "lines": 59,
+   "purpose": "TOPO-PILOT · TP41-F1 · private author package",
+   "sha256": "004a26fb007f0add8ecd89bedf3a9fbe3b149863459126b4e5a499303a587a91"
+  },
+  "research/uncertainty-study/analyse.py": {
+   "kind": "python",
+   "lines": 279,
+   "purpose": "Pre-evaluation implementation of F1; no model selection or threshold tuning.",
+   "sha256": "c6d9f94a6bc451b535f3e65bc1dcfda1719164d6dcb36da6132d543ba828db44"
+  },
+  "research/uncertainty-study/analysis_lock.log": {
+   "kind": "log",
+   "lines": 5,
+   "purpose": "",
+   "sha256": "d76be07c40b53995020a6a2d6f7a2ad59cd242226bbd2af97e6429d09bd6b197"
+  },
+  "research/uncertainty-study/checks.log": {
+   "kind": "log",
+   "lines": 6,
+   "purpose": "",
+   "sha256": "ddc6b22ccd06477f99bce7b9aea2bb0c7e0aea341e765c3cb874a9d40484039a"
+  },
+  "research/uncertainty-study/core.py": {
+   "kind": "python",
+   "lines": 151,
+   "purpose": "F1 frozen training and sensor. No other project data required.",
+   "sha256": "660277261723366b54f268d76f71ce9f0a7ae4b945ccf1977084f414fb3a4b03"
+  },
+  "research/uncertainty-study/figures.py": {
+   "kind": "python",
+   "lines": 47,
+   "purpose": "Render diagnostics strictly from the committed rows; no model/data generation.",
+   "sha256": "d0d82168ee3febe0ac6815994f6f825e13ccd4ea4bc13a69241baed5f162ad29"
+  },
+  "research/uncertainty-study/lane0.log": {
+   "kind": "log",
+   "lines": 40,
+   "purpose": "",
+   "sha256": "0b6fb8da17784601f0a774a9bc4d39e9cad8708494de8507aa9f4ec2803b0dc8"
+  },
+  "research/uncertainty-study/lane1.log": {
+   "kind": "log",
+   "lines": 40,
+   "purpose": "",
+   "sha256": "99f344dd097f0225b22d66e1427fbca0766ab033f1f3e1f12e6d99a8536a9dab"
+  },
+  "research/uncertainty-study/legacy/check_panels.log": {
+   "kind": "log",
+   "lines": 2,
+   "purpose": "",
+   "sha256": "1d6fd561cb9f6d13a1f9ca51dfe195b66c033c66b4310f7fe84375d67b8a56af"
+  },
+  "research/uncertainty-study/legacy/verify.log": {
+   "kind": "log",
+   "lines": 212,
+   "purpose": "",
+   "sha256": "aa339114d17f1d471b84e1e4477105368a482af53e30bf16501341c27b949e25"
+  },
+  "research/uncertainty-study/models/841301A.loss": {
+   "kind": "loss",
+   "lines": 1500,
+   "purpose": "",
+   "sha256": "ed972213f4a6a06618fa043b851501f26e573e0133a76f14b1777b98ad1dab1f"
+  },
+  "research/uncertainty-study/models/841301A.npz": {
+   "bytes": 3010623,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "02eb84561c912817e5f31de585031cba9b728fcf19c2108e95dd10e145b397a3"
+  },
+  "research/uncertainty-study/models/841302A.loss": {
+   "kind": "loss",
+   "lines": 1500,
+   "purpose": "",
+   "sha256": "0fdd7c492c4daa772ddf0fe508aa5883f3677d3cb413ddb688397a82b46ad7ea"
+  },
+  "research/uncertainty-study/models/841302A.npz": {
+   "bytes": 3010470,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "2ab2b7473c6e7748e988c36b597bc8eec23ecf2159b28f8c2726fd7375397a7b"
+  },
+  "research/uncertainty-study/models/841401A.loss": {
+   "kind": "loss",
+   "lines": 1500,
+   "purpose": "",
+   "sha256": "e054c26490c5d2f91a8ae65572eb2d299365036656829aab950ac149786ea9fc"
+  },
+  "research/uncertainty-study/models/841401A.npz": {
+   "bytes": 3010450,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "0f231db0c895f76dffa95a487887225da4d4b27a6fd3c9420ccd1a0dfc1eb07e"
+  },
+  "research/uncertainty-study/models/841402A.loss": {
+   "kind": "loss",
+   "lines": 1500,
+   "purpose": "",
+   "sha256": "dba005d811323b63f7b4cacc0bb83541dd80a94bc1bbf93f2f4d526ffffb02ef"
+  },
+  "research/uncertainty-study/models/841402A.npz": {
+   "bytes": 3010188,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "b1e8cbb6f1a790773a17692a44204b4a7083e2aa974ed7041f1a61360d013d62"
+  },
+  "research/uncertainty-study/models/842101J.loss": {
+   "kind": "loss",
+   "lines": 1000,
+   "purpose": "",
+   "sha256": "7544e59e7aa6165ac593fbfdcde252069c5fa1d6bc037cb570d2eb217d04343c"
+  },
+  "research/uncertainty-study/models/842101J.npz": {
+   "bytes": 3009965,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "b982a37f8e953fe26eff41d05d29b708381d0d872801ec5ccbbf62992e011e8c"
+  },
+  "research/uncertainty-study/models/842101P.loss": {
+   "kind": "loss",
+   "lines": 1000,
+   "purpose": "",
+   "sha256": "48ea719ba70d2da23ab99790af4903a62ba698cffa09e5f26faa9332802427d9"
+  },
+  "research/uncertainty-study/models/842101P.npz": {
+   "bytes": 3009205,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "cd8b83c0b1394ab3f6ed0269655f790ee49499af2240fa98a6b85922477f8aba"
+  },
+  "research/uncertainty-study/models/842102J.loss": {
+   "kind": "loss",
+   "lines": 1000,
+   "purpose": "",
+   "sha256": "491b702f63efcdb56007da366c6d59a0bbbf72d50bb835c5132d43260bf26dd6"
+  },
+  "research/uncertainty-study/models/842102J.npz": {
+   "bytes": 3010141,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "56fb60b2c5f8fbedb1d37d06801467b010e63a52a960bcb9e7a18a2ea6db92de"
+  },
+  "research/uncertainty-study/models/842102P.loss": {
+   "kind": "loss",
+   "lines": 1000,
+   "purpose": "",
+   "sha256": "c0eea367ae2cba6299e980bde7a8d5066e1ec8913bca11937fd7f08a9c1c6020"
+  },
+  "research/uncertainty-study/models/842102P.npz": {
+   "bytes": 3009521,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "55f948fa0bc4b6ed68e1514540b090007411dbfc34831b0fe147836140bf2f34"
+  },
+  "research/uncertainty-study/monitor.log": {
+   "kind": "log",
+   "lines": 84,
+   "purpose": "",
+   "sha256": "143c94f9559f8823f04dd927a94ca94739b48c51a94bc30b2de49c45c631de4c"
+  },
+  "research/uncertainty-study/net.py": {
+   "kind": "python",
+   "lines": 199,
+   "purpose": "Decoder-only pre-LN transformer with named residual-stream hooks.",
+   "sha256": "6897d73c83f8cedbd3fe0624fd170c85183de8cf122e80e1e501c90bddb42c8f"
+  },
+  "research/uncertainty-study/paper/appendices.tex": {
+   "kind": "latex",
+   "lines": 83,
+   "purpose": "",
+   "sha256": "ab6ddcae18653b3352fc0597bb4ac4ceee3f1a08d5a1fbe3b59957c01b98982d"
+  },
+  "research/uncertainty-study/paper/fancyhdr.sty": {
+   "kind": "sty",
+   "lines": 456,
+   "purpose": "",
+   "sha256": "3d2922548e0e5f1a6c5676eda6ebb6dc20d7d305b4d8c2be5f1c833fb1084e6d"
+  },
+  "research/uncertainty-study/paper/histories.pdf": {
+   "bytes": 26453,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "b9badcb93983e8b1ee7c7d2c6f6a04e72f337fb1e66ab0178ad31c6ebe376498"
+  },
+  "research/uncertainty-study/paper/main.pdf": {
+   "bytes": 419263,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "b42e4140b0e1e93c2c1bd6c51a3f2477991e3bded5ae0527355f933e635e3cb8"
+  },
+  "research/uncertainty-study/paper/main.tex": {
+   "kind": "latex",
+   "lines": 215,
+   "purpose": "",
+   "sha256": "d36dbe896f5f28b01dd9c26b8a26579515687ab6113d45243d57fa9afe344875"
+  },
+  "research/uncertainty-study/paper/main.txt": {
+   "kind": "text",
+   "lines": 528,
+   "purpose": "",
+   "sha256": "6c8ceeea2000298e89b636b3c15aacfc6ce61dcce4aca44b7be13d93ada27de5"
+  },
+  "research/uncertainty-study/paper/pairs.pdf": {
+   "bytes": 16546,
+   "kind": "pdf",
+   "purpose": "",
+   "sha256": "7e950a22f42d47e59b848b00627c23246d58c55db69bd2daf1a2ab7cc336bbff"
+  },
+  "research/uncertainty-study/paper/references.tex": {
+   "kind": "latex",
+   "lines": 56,
+   "purpose": "",
+   "sha256": "677d2179a137f818d95ea0d695c528b4f2c7c4b358566825332da7b4a280b705"
+  },
+  "research/uncertainty-study/paper/tmlr-license.txt": {
+   "kind": "text",
+   "lines": 201,
+   "purpose": "",
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "research/uncertainty-study/paper/tmlr.bst": {
+   "kind": "bst",
+   "lines": 1440,
+   "purpose": "",
+   "sha256": "306fd454cf40771bee01293eeb98d2c1cd5f4e11ed0cd7296b335f354fc45206"
+  },
+  "research/uncertainty-study/paper/tmlr.sty": {
+   "kind": "sty",
+   "lines": 206,
+   "purpose": "",
+   "sha256": "816214ff5919aa457b6b443bee52b15d9561421417b7f8a50cc84651519f0002"
+  },
+  "research/uncertainty-study/preflight.log": {
+   "kind": "log",
+   "lines": 8,
+   "purpose": "",
+   "sha256": "a5c5fd90fd00b71fd8dae085cd0b487a5dbdc5ccfdc60210552d9bff1a45c981"
+  },
+  "research/uncertainty-study/results/841301.json": {
+   "kind": "json",
+   "lines": 355,
+   "purpose": "",
+   "sha256": "ea27df93fde003ef80ef9be37d886bb7a18816f511b27342dc82468f71921901"
+  },
+  "research/uncertainty-study/results/841301.npz": {
+   "bytes": 5240200,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "46939e6cd21c29af059bb095349f674f01ed2fe91d2a817d054e61601bd071c6"
+  },
+  "research/uncertainty-study/results/841302.json": {
+   "kind": "json",
+   "lines": 355,
+   "purpose": "",
+   "sha256": "0d6a58a64d1d619fdcf1f68c45d1a1ead16951f331d7cb8def59b066799ec558"
+  },
+  "research/uncertainty-study/results/841302.npz": {
+   "bytes": 5307425,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "dbb5ea1bd8c857788832dc2a929960ace903da81af52bcf0a3ead30319450789"
+  },
+  "research/uncertainty-study/results/841401.json": {
+   "kind": "json",
+   "lines": 355,
+   "purpose": "",
+   "sha256": "69407bf598357e162ea6d10881c4b982dad4371697eb2583967ad4339e82bc6a"
+  },
+  "research/uncertainty-study/results/841401.npz": {
+   "bytes": 6496068,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "15cfdc129e393c6d2adacb70bdfb2078eb2d06c0b68854640a90fc078efb23fe"
+  },
+  "research/uncertainty-study/results/841402.json": {
+   "kind": "json",
+   "lines": 355,
+   "purpose": "",
+   "sha256": "62fa66f17a0a9738427ee9e955d86e0a6e0a49c63391d9bb38470d15850643ea"
+  },
+  "research/uncertainty-study/results/841402.npz": {
+   "bytes": 6498922,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "65af40a4c2303527f1739c35bfbb12467b29c618b2793e710b1ba1eda284713d"
+  },
+  "research/uncertainty-study/results/842101.json": {
+   "kind": "json",
+   "lines": 128,
+   "purpose": "",
+   "sha256": "75e31c8aba735331a47fce1d0e2614c8ed55c9b34ec28b166c0dae8aa2f8d1e5"
+  },
+  "research/uncertainty-study/results/842101.npz": {
+   "bytes": 3128174,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "f06df191f22b016e4d1ec7d23dc81ea5b1ff5f260283f7230af77d875e18b037"
+  },
+  "research/uncertainty-study/results/842102.json": {
+   "kind": "json",
+   "lines": 128,
+   "purpose": "",
+   "sha256": "7c950643cec19714f3fb7a07b0d753f29af6caff6e2caf75ecb6cad3c76a9a80"
+  },
+  "research/uncertainty-study/results/842102.npz": {
+   "bytes": 3129652,
+   "kind": "npz",
+   "purpose": "",
+   "sha256": "d7e6b77b3e1373dcf0c206ecf2436fce45830057a16f076a78c89bbf13188294"
+  },
+  "research/uncertainty-study/solver.py": {
+   "kind": "python",
+   "lines": 43,
+   "purpose": "",
+   "sha256": "87c026aa9c65f807f6fff073df7e29bbfb5afeb21096be2b001a41c167b96400"
+  },
+  "research/uncertainty-study/verify_rows.py": {
+   "kind": "python",
+   "lines": 48,
+   "purpose": "Independent arithmetic audit of released test sufficient statistics. Does not train.",
+   "sha256": "8c22d2457dab3f7bc91620cc937da56d102374dae207cc516359f43402cd7e67"
   },
   "src/topo_pilot/__init__.py": {
    "kind": "python",
@@ -35220,6 +36852,4018 @@
      "qual": "order",
      "sig": "def order()",
      "start": 219
+    }
+   ],
+   "syspath": []
+  },
+  "research/matched-targets-study/fixed_chain.py": {
+   "constants": [],
+   "doc": "A world-grounded chain test on the three public slow-walk networks.",
+   "doc1": "A world-grounded chain test on the three public slow-walk networks.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "argparse"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "argparse"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "csv"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "csv"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "hashlib",
+     "names": [
+      "sha256"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "hashlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "scipy.spatial.distance",
+     "names": [
+      "pdist"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "scipy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "scipy.special",
+     "names": [
+      "softmax"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "scipy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "unique basename",
+     "lazy": true,
+     "level": 0,
+     "line": 49,
+     "module": "",
+     "names": [
+      "oracle"
+     ],
+     "status": "internal",
+     "targets": [
+      "src/topo_pilot/oracle/__init__.py"
+     ],
+     "top": "oracle"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 64,
+     "module": "checkpoints",
+     "names": [
+      "MODEL",
+      "evaluate",
+      "torch"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "checkpoints"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 21,
+     "kind": "function",
+     "name": "fixed_chain",
+     "qual": "fixed_chain",
+     "sig": "def fixed_chain(theta)",
+     "start": 14
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 39,
+     "kind": "function",
+     "name": "score",
+     "qual": "score",
+     "sig": "def score(x, moment, chain)",
+     "start": 24
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 86,
+     "kind": "function",
+     "name": "main",
+     "qual": "main",
+     "sig": "def main()",
+     "start": 42
+    }
+   ],
+   "syspath": [
+    {
+     "dirs": [],
+     "expr": "str(src / 'standalone')",
+     "line": 48
+    },
+    {
+     "dirs": [],
+     "expr": "str(src)",
+     "line": 63
+    }
+   ]
+  },
+  "research/matched-targets-study/period.py": {
+   "constants": [
+    "EDGES",
+    "INDEX",
+    "NEEDED",
+    "TRI"
+   ],
+   "doc": "Independent marked period via spanning tree and Smith normal form.",
+   "doc1": "Independent marked period via spanning tree and Smith normal form.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "functools",
+     "names": [
+      "lru_cache"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "functools"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "itertools",
+     "names": [
+      "combinations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "itertools"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "math",
+     "names": [
+      "prod"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "math"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "scipy.spatial.distance",
+     "names": [
+      "pdist"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "scipy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "sympy",
+     "names": [
+      "Matrix",
+      "ZZ"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "sympy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "sympy.matrices.normalforms",
+     "names": [
+      "smith_normal_form"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "sympy"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 23,
+     "kind": "function",
+     "name": "smith",
+     "qual": "smith",
+     "sig": "def smith(rows)",
+     "start": 18
+    },
+    {
+     "decorators": [
+      "lru_cache(maxsize=8192)"
+     ],
+     "doc": "None if ineligible; otherwise nonnegative generator of eval(H^1; cycle).",
+     "end": 53,
+     "kind": "function",
+     "name": "marked",
+     "qual": "marked",
+     "sig": "def marked(edge_ids)",
+     "start": 27
+    },
+    {
+     "decorators": [],
+     "doc": "Collect normalized positive widths; group ties to relative tolerance 1e-10.",
+     "end": 80,
+     "kind": "function",
+     "name": "measure",
+     "qual": "measure",
+     "sig": "def measure(profile)",
+     "start": 56
+    }
+   ],
+   "syspath": []
+  },
+  "research/matched-targets-study/plot.py": {
+   "constants": [],
+   "doc": "Static SVG for the calibrated low-signal series (standard library only).",
+   "doc1": "Static SVG for the calibrated low-signal series (standard library only).",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "csv"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "csv"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "html",
+     "names": [
+      "escape"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "html"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 40,
+     "kind": "function",
+     "name": "main",
+     "qual": "main",
+     "sig": "def main(src, dst)",
+     "start": 8
+    }
+   ],
+   "syspath": []
+  },
+  "research/matched-targets-study/run.py": {
+   "constants": [
+    "ARMS",
+    "BATCH",
+    "LENGTH",
+    "N",
+    "SEEDS",
+    "SIDE",
+    "SYMS",
+    "UPDATES"
+   ],
+   "doc": "Train small matched transformers without access to the author packages.",
+   "doc1": "Train small matched transformers without access to the author packages.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "argparse"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "argparse"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "hashlib",
+     "names": [
+      "sha256"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "hashlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "math",
+     "names": [
+      "cos",
+      "pi"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "math"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "scipy.special",
+     "names": [
+      "softmax"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "scipy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "",
+     "names": [
+      "torch"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "torch",
+     "names": [
+      "nn"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
+     "module": "torch.nn",
+     "names": [
+      "functional"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 14,
+     "module": "period",
+     "names": [
+      "measure"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/matched-targets-study/period.py"
+     ],
+     "top": "period"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 34,
+     "kind": "function",
+     "name": "wrap",
+     "qual": "wrap",
+     "sig": "def wrap(d)",
+     "start": 33
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 46,
+     "kind": "function",
+     "name": "dynamics",
+     "qual": "dynamics",
+     "sig": "def dynamics(square=False)",
+     "start": 37
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 64,
+     "kind": "function",
+     "name": "draw",
+     "qual": "draw",
+     "sig": "def draw(T, E, count, seed, stratified=False)",
+     "start": 49
+    },
+    {
+     "decorators": [],
+     "doc": "Vectorized exact 144-state Bayesian recursion.",
+     "end": 73,
+     "kind": "function",
+     "name": "belief",
+     "qual": "belief",
+     "sig": "def belief(T, E, h)",
+     "start": 67
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 79,
+     "kind": "function",
+     "name": "target_kernel",
+     "qual": "target_kernel",
+     "sig": "def target_kernel(mix)",
+     "start": 76
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 83,
+     "kind": "function",
+     "name": "gain",
+     "qual": "gain",
+     "sig": "def gain(p)",
+     "start": 82
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 87,
+     "kind": "function",
+     "name": "forecast",
+     "qual": "forecast",
+     "sig": "def forecast(contrast, amp)",
+     "start": 86
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 100,
+     "kind": "function",
+     "name": "calibrate",
+     "qual": "calibrate",
+     "sig": "def calibrate(contrast, requested)",
+     "start": 90
+    },
+    {
+     "bases": [
+      "nn.Module"
+     ],
+     "decorators": [],
+     "doc": "",
+     "end": 116,
+     "kind": "class",
+     "name": "Block",
+     "qual": "Block",
+     "start": 103
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 108,
+     "kind": "method",
+     "name": "__init__",
+     "qual": "Block.__init__",
+     "sig": "def __init__(self)",
+     "start": 104
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 116,
+     "kind": "method",
+     "name": "forward",
+     "qual": "Block.forward",
+     "sig": "def forward(self, x)",
+     "start": 110
+    },
+    {
+     "bases": [
+      "nn.Module"
+     ],
+     "decorators": [],
+     "doc": "",
+     "end": 129,
+     "kind": "class",
+     "name": "Net",
+     "qual": "Net",
+     "start": 119
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 125,
+     "kind": "method",
+     "name": "__init__",
+     "qual": "Net.__init__",
+     "sig": "def __init__(self)",
+     "start": 120
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 129,
+     "kind": "method",
+     "name": "forward",
+     "qual": "Net.forward",
+     "sig": "def forward(self, h)",
+     "start": 127
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 133,
+     "kind": "function",
+     "name": "cross",
+     "qual": "cross",
+     "sig": "def cross(p, q)",
+     "start": 132
+    },
+    {
+     "decorators": [
+      "torch.inference_mode()"
+     ],
+     "doc": "",
+     "end": 143,
+     "kind": "function",
+     "name": "inference",
+     "qual": "inference",
+     "sig": "def inference(net, h)",
+     "start": 137
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 161,
+     "kind": "function",
+     "name": "panel",
+     "qual": "panel",
+     "sig": "def panel(h, exact, last_q, net, initial, arm, seed, rep, amp)",
+     "start": 146
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 206,
+     "kind": "function",
+     "name": "run",
+     "qual": "run",
+     "sig": "def run(arm, seed, out)",
+     "start": 164
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 223,
+     "kind": "function",
+     "name": "preflight",
+     "qual": "preflight",
+     "sig": "def preflight()",
+     "start": 209
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 246,
+     "kind": "function",
+     "name": "main",
+     "qual": "main",
+     "sig": "def main()",
+     "start": 226
+    }
+   ],
+   "syspath": []
+  },
+  "research/matched-targets-study/summarize.py": {
+   "constants": [],
+   "doc": "Frozen primary gate plus descriptive metrics. Uses only JSON records.",
+   "doc1": "Frozen primary gate plus descriptive metrics. Uses only JSON records.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "argparse"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "argparse"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "csv"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "csv"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "statistics",
+     "names": [
+      "median"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "statistics"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "run",
+     "names": [
+      "ARMS",
+      "SEEDS"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/matched-targets-study/run.py"
+     ],
+     "top": "run"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 23,
+     "kind": "function",
+     "name": "load_rows",
+     "qual": "load_rows",
+     "sig": "def load_rows(path)",
+     "start": 11
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 45,
+     "kind": "function",
+     "name": "conclusion",
+     "qual": "conclusion",
+     "sig": "def conclusion(rows)",
+     "start": 26
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 75,
+     "kind": "function",
+     "name": "main",
+     "qual": "main",
+     "sig": "def main()",
+     "start": 48
+    }
+   ],
+   "syspath": []
+  },
+  "research/matched-targets-study/test_theory.py": {
+   "constants": [],
+   "doc": "Independent numerical regressions for the two new mechanisms.",
+   "doc1": "Independent numerical regressions for the two new mechanisms.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "itertools",
+     "names": [
+      "combinations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "itertools"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "unittest"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "unittest"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "scipy.spatial.distance",
+     "names": [
+      "squareform",
+      "pdist"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "scipy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "scipy.special",
+     "names": [
+      "softmax"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "scipy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "period",
+     "names": [
+      "measure"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/matched-targets-study/period.py"
+     ],
+     "top": "period"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "twist",
+     "names": [
+      "parity_bound",
+      "tv"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/matched-targets-study/twist.py"
+     ],
+     "top": "twist"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "fractions",
+     "names": [
+      "Fraction"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "fractions"
+    }
+   ],
+   "symbols": [
+    {
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "decorators": [],
+     "doc": "",
+     "end": 35,
+     "kind": "class",
+     "name": "Extras",
+     "qual": "Extras",
+     "start": 14
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 19,
+     "kind": "test",
+     "name": "test_noiseless_torus_klein",
+     "qual": "Extras.test_noiseless_torus_klein",
+     "sig": "def test_noiseless_torus_klein(self)",
+     "start": 15
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 35,
+     "kind": "test",
+     "name": "test_uniform_bounds_with_inhomogeneous_samples",
+     "qual": "Extras.test_uniform_bounds_with_inhomogeneous_samples",
+     "sig": "def test_uniform_bounds_with_inhomogeneous_samples(self)",
+     "start": 21
+    }
+   ],
+   "syspath": []
+  },
+  "research/matched-targets-study/twist.py": {
+   "constants": [
+    "MOVES"
+   ],
+   "doc": "Exact finite observation laws for an orientable and a twisted surface.",
+   "doc1": "Exact finite observation laws for an orientable and a twisted surface.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "collections",
+     "names": [
+      "Counter"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "collections"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "fractions",
+     "names": [
+      "Fraction"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "fractions"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "math",
+     "names": [
+      "gcd"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "math"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 37,
+     "kind": "function",
+     "name": "law",
+     "qual": "law",
+     "sig": "def law(m, h, p, twist)",
+     "start": 13
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 45,
+     "kind": "function",
+     "name": "tv",
+     "qual": "tv",
+     "sig": "def tv(m, h, p)",
+     "start": 40
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 67,
+     "kind": "function",
+     "name": "parity_bound",
+     "qual": "parity_bound",
+     "sig": "def parity_bound(m, h, p)",
+     "start": 48
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 84,
+     "kind": "function",
+     "name": "main",
+     "qual": "main",
+     "sig": "def main()",
+     "start": 70
+    }
+   ],
+   "syspath": []
+  },
+  "research/matched-targets-study/verify.py": {
+   "constants": [],
+   "doc": "No-retraining verification of parameters, conditional profiles and JSON metrics.",
+   "doc1": "No-retraining verification of parameters, conditional profiles and JSON metrics.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "argparse"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "argparse"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "",
+     "names": [
+      "torch"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 9,
+     "module": "run",
+     "names": [
+      "ARMS",
+      "Net",
+      "SEEDS",
+      "belief",
+      "calibrate",
+      "draw",
+      "dynamics",
+      "forecast",
+      "inference",
+      "panel",
+      "target_kernel"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/matched-targets-study/run.py"
+     ],
+     "top": "run"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "summarize",
+     "names": [
+      "load_rows"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/matched-targets-study/summarize.py"
+     ],
+     "top": "summarize"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 23,
+     "kind": "function",
+     "name": "assert_equal",
+     "qual": "assert_equal",
+     "sig": "def assert_equal(a, b)",
+     "start": 14
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 53,
+     "kind": "function",
+     "name": "main",
+     "qual": "main",
+     "sig": "def main()",
+     "start": 26
+    }
+   ],
+   "syspath": []
+  },
+  "research/topology-study/algebra_checks.py": {
+   "constants": [],
+   "doc": "Finite certificate checks of the two-band H1 proposition. Not a proof.",
+   "doc1": "Finite certificate checks of the two-band H1 proposition. Not a proof.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "itertools"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "itertools"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "topology",
+     "names": [
+      "profile"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/topology-study/topology.py"
+     ],
+     "top": "topology"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": true,
+     "level": 0,
+     "line": 20,
+     "module": "fractions",
+     "names": [
+      "Fraction"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "fractions"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 7,
+     "kind": "function",
+     "name": "predicted",
+     "qual": "predicted",
+     "sig": "def predicted(m, a, b)",
+     "start": 4
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 36,
+     "kind": "function",
+     "name": "check",
+     "qual": "check",
+     "sig": "def check()",
+     "start": 8
+    }
+   ],
+   "syspath": []
+  },
+  "research/topology-study/evaluate.py": {
+   "constants": [],
+   "doc": "",
+   "doc1": "",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 1,
+     "module": "world",
+     "names": [
+      "*"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/topology-study/world.py"
+     ],
+     "top": "world"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "topology",
+     "names": [
+      "stats"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/topology-study/topology.py"
+     ],
+     "top": "topology"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "scipy.special",
+     "names": [
+      "softmax",
+      "log_softmax"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "scipy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "",
+     "names": [
+      "csv"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "csv"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 5,
+     "kind": "function",
+     "name": "mean",
+     "qual": "mean",
+     "sig": "def mean(z)",
+     "start": 5
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 6,
+     "kind": "function",
+     "name": "ce",
+     "qual": "ce",
+     "sig": "def ce(q, z)",
+     "start": 6
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 19,
+     "kind": "function",
+     "name": "swap",
+     "qual": "swap",
+     "sig": "def swap(q, z, t, p, w)",
+     "start": 7
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 27,
+     "kind": "function",
+     "name": "projector",
+     "qual": "projector",
+     "sig": "def projector(w)",
+     "start": 20
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 72,
+     "kind": "function",
+     "name": "process",
+     "qual": "process",
+     "sig": "def process(seed, arm)",
+     "start": 28
+    }
+   ],
+   "syspath": []
+  },
+  "research/topology-study/figures.py": {
+   "constants": [
+    "M"
+   ],
+   "doc": "Paper figures, based solely on saved tables and states.",
+   "doc1": "Paper figures, based solely on saved tables and states.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "matplotlib"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "matplotlib"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "matplotlib",
+     "names": [
+      "pyplot"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "matplotlib"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "",
+     "names": [
+      "csv"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "csv"
+    }
+   ],
+   "symbols": [],
+   "syspath": []
+  },
+  "research/topology-study/net.py": {
+   "constants": [
+    "HOOK_NAMES"
+   ],
+   "doc": "Decoder-only pre-LN transformer with named residual-stream hooks.",
+   "doc1": "Decoder-only pre-LN transformer with named residual-stream hooks.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "",
+     "names": [
+      "math"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "math"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "collections.abc",
+     "names": [
+      "Sequence"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "collections"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "dataclasses",
+     "names": [
+      "dataclass",
+      "field"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "dataclasses"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "",
+     "names": [
+      "torch"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "",
+     "names": [
+      "torch.nn.functional"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
+     "module": "torch",
+     "names": [
+      "nn"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 18,
+     "module": "typing",
+     "names": [
+      "Literal"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "typing"
+    }
+   ],
+   "symbols": [
+    {
+     "bases": [],
+     "decorators": [],
+     "doc": "",
+     "end": 15,
+     "kind": "class",
+     "name": "ErrorCode",
+     "qual": "ErrorCode",
+     "start": 14
+    },
+    {
+     "bases": [],
+     "decorators": [
+      "dataclass(frozen=True)"
+     ],
+     "doc": "Decoder-only transformer hyper-parameters.",
+     "end": 42,
+     "kind": "class",
+     "name": "ModelConfig",
+     "qual": "ModelConfig",
+     "start": 23
+    },
+    {
+     "decorators": [],
+     "doc": "Hook names for a model with ``n_layers`` blocks (equals ``HOOK_NAMES`` for 4).",
+     "end": 53,
+     "kind": "function",
+     "name": "hook_names",
+     "qual": "hook_names",
+     "sig": "def hook_names(n_layers: int) -> tuple[str, ...]",
+     "start": 51
+    },
+    {
+     "bases": [],
+     "decorators": [
+      "dataclass(frozen=True)"
+     ],
+     "doc": "Forward result: ``logits [B, n_ctx, vocab_out]`` and requested ``hooks`` (each",
+     "end": 62,
+     "kind": "class",
+     "name": "ModelOutput",
+     "qual": "ModelOutput",
+     "start": 57
+    },
+    {
+     "bases": [
+      "nn.Module"
+     ],
+     "decorators": [],
+     "doc": "Multi-head causal self-attention: softmax(Q K^T / sqrt(d_head) + causal mask) V.",
+     "end": 79,
+     "kind": "class",
+     "name": "CausalSelfAttention",
+     "qual": "CausalSelfAttention",
+     "start": 65
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 72,
+     "kind": "method",
+     "name": "__init__",
+     "qual": "CausalSelfAttention.__init__",
+     "sig": "def __init__(self, cfg: ModelConfig)",
+     "start": 68
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 79,
+     "kind": "method",
+     "name": "forward",
+     "qual": "CausalSelfAttention.forward",
+     "sig": "def forward(self, x: torch.Tensor) -> torch.Tensor",
+     "start": 74
+    },
+    {
+     "bases": [
+      "nn.Module"
+     ],
+     "decorators": [],
+     "doc": "Pre-LN block: ``x = x + Attn(LN(x)); x = x + MLP(LN(x))``.",
+     "end": 96,
+     "kind": "class",
+     "name": "Block",
+     "qual": "Block",
+     "start": 82
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 92,
+     "kind": "method",
+     "name": "__init__",
+     "qual": "Block.__init__",
+     "sig": "def __init__(self, cfg: ModelConfig)",
+     "start": 85
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 96,
+     "kind": "method",
+     "name": "forward",
+     "qual": "Block.forward",
+     "sig": "def forward(self, x: torch.Tensor) -> torch.Tensor",
+     "start": 94
+    },
+    {
+     "bases": [
+      "nn.Module"
+     ],
+     "decorators": [],
+     "doc": "Decoder-only, pre-LN, learned positional embeddings, final LN, untied unembedding.",
+     "end": 156,
+     "kind": "class",
+     "name": "TransformerLM",
+     "qual": "TransformerLM",
+     "start": 99
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 125,
+     "kind": "method",
+     "name": "__init__",
+     "qual": "TransformerLM.__init__",
+     "sig": "def __init__(self, cfg: ModelConfig)",
+     "start": 114
+    },
+    {
+     "decorators": [],
+     "doc": "N(0, 0.02) for embeddings and matrices; residual output projections scaled by",
+     "end": 136,
+     "kind": "method",
+     "name": "_init_weights",
+     "qual": "TransformerLM._init_weights",
+     "sig": "def _init_weights(self) -> None",
+     "start": 127
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 156,
+     "kind": "method",
+     "name": "forward",
+     "qual": "TransformerLM.forward",
+     "sig": "def forward(self, inputs: torch.Tensor, *, return_hooks: Sequence[str] = ()) -> ModelOutput",
+     "start": 138
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 171,
+     "kind": "function",
+     "name": "_validate",
+     "qual": "_validate",
+     "sig": "def _validate(cfg: ModelConfig) -> None",
+     "start": 159
+    },
+    {
+     "decorators": [
+      "torch.no_grad()"
+     ],
+     "doc": "Perturb one input position j of a random batch; logits at positions < j must not move.",
+     "end": 199,
+     "kind": "function",
+     "name": "check_causal",
+     "qual": "check_causal",
+     "sig": "def check_causal(model: TransformerLM, tol: float = 1e-06) -> None",
+     "start": 175
+    }
+   ],
+   "syspath": []
+  },
+  "research/topology-study/summary.py": {
+   "constants": [],
+   "doc": "",
+   "doc1": "",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 1,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "statistics",
+     "names": [
+      "median"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "statistics"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "csv"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "csv"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 8,
+     "kind": "function",
+     "name": "summar",
+     "qual": "summar",
+     "sig": "def summar(a, f, key)",
+     "start": 6
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 10,
+     "kind": "function",
+     "name": "get",
+     "qual": "get",
+     "sig": "def get(a, s, p, f, key)",
+     "start": 9
+    }
+   ],
+   "syspath": []
+  },
+  "research/topology-study/topology.py": {
+   "constants": [],
+   "doc": "Exact integral periods for a marked cycle in an arbitrary finite flag filtration.",
+   "doc1": "Exact integral periods for a marked cycle in an arbitrary finite flag filtration.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "math",
+     "names": [
+      "gcd",
+      "cos",
+      "pi",
+      "sin"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "math"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "itertools",
+     "names": [
+      "combinations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "itertools"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "operator",
+     "names": [
+      "itemgetter"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "operator"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "functools",
+     "names": [
+      "reduce"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "functools"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 11,
+     "kind": "function",
+     "name": "bezout",
+     "qual": "bezout",
+     "sig": "def bezout(x, y)",
+     "start": 7
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 18,
+     "kind": "function",
+     "name": "add",
+     "qual": "add",
+     "sig": "def add(x, y, c=1)",
+     "start": 12
+    },
+    {
+     "decorators": [],
+     "doc": "All row forms are functions of unrestricted independent integer variables.",
+     "end": 41,
+     "kind": "function",
+     "name": "restrict",
+     "qual": "restrict",
+     "sig": "def restrict(rows, t)",
+     "start": 19
+    },
+    {
+     "decorators": [],
+     "doc": "Return [radius, integer d or -1 if not eligible, rational beta1] at every event.",
+     "end": 67,
+     "kind": "function",
+     "name": "profile",
+     "qual": "profile",
+     "sig": "def profile(D)",
+     "start": 42
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 73,
+     "kind": "function",
+     "name": "widths",
+     "qual": "widths",
+     "sig": "def widths(p)",
+     "start": 68
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 90,
+     "kind": "function",
+     "name": "stats",
+     "qual": "stats",
+     "sig": "def stats(z, save=False)",
+     "start": 74
+    }
+   ],
+   "syspath": []
+  },
+  "research/topology-study/verify.py": {
+   "constants": [],
+   "doc": "Independent replay of marked degrees: integer Smith form, no import of topology/world or training.\nChecks endpoints of constant d segments. For an eligible cycle dZ is nested, forcing all intervening values.",
+   "doc1": "Independent replay of marked degrees: integer Smith form, no import of topology/world or training.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "",
+     "names": [
+      "csv"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "csv"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "",
+     "names": [
+      "itertools"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "itertools"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "",
+     "names": [
+      "math"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "math"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "sympy",
+     "names": [
+      "Matrix",
+      "ZZ"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "sympy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "sympy.matrices.normalforms",
+     "names": [
+      "smith_normal_form"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "sympy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "functools",
+     "names": [
+      "lru_cache"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "functools"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [
+      "lru_cache(maxsize=None)"
+     ],
+     "doc": "",
+     "end": 27,
+     "kind": "function",
+     "name": "smith",
+     "qual": "smith",
+     "sig": "def smith(edges)",
+     "start": 10
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 73,
+     "kind": "function",
+     "name": "verify",
+     "qual": "verify",
+     "sig": "def verify(base)",
+     "start": 28
+    }
+   ],
+   "syspath": []
+  },
+  "research/topology-study/world.py": {
+   "constants": [],
+   "doc": "Partial-observation lattice. Adapted from the preceding TOPO-PILOT scripts under LICENSE.",
+   "doc1": "Partial-observation lattice. Adapted from the preceding TOPO-PILOT scripts under LICENSE.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "math"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "math"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "torch"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "hashlib"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "hashlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "datetime"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "datetime"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "net",
+     "names": [
+      "TransformerLM",
+      "ModelConfig"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/topology-study/net.py"
+     ],
+     "top": "net"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "",
+     "names": [
+      "torch.nn.functional"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 13,
+     "kind": "function",
+     "name": "check",
+     "qual": "check",
+     "sig": "def check(file='LOCK.sha256')",
+     "start": 9
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 14,
+     "kind": "function",
+     "name": "digest",
+     "qual": "digest",
+     "sig": "def digest(f)",
+     "start": 14
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 15,
+     "kind": "function",
+     "name": "stamp",
+     "qual": "stamp",
+     "sig": "def stamp()",
+     "start": 15
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 16,
+     "kind": "function",
+     "name": "say",
+     "qual": "say",
+     "sig": "def say(*a)",
+     "start": 16
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 17,
+     "kind": "function",
+     "name": "wrap",
+     "qual": "wrap",
+     "sig": "def wrap(x)",
+     "start": 17
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 18,
+     "kind": "function",
+     "name": "perm",
+     "qual": "perm",
+     "sig": "def perm(seed)",
+     "start": 18
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 19,
+     "kind": "function",
+     "name": "tokens",
+     "qual": "tokens",
+     "sig": "def tokens(h, seed)",
+     "start": 19
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 21,
+     "kind": "function",
+     "name": "model",
+     "qual": "model",
+     "sig": "def model(seed)",
+     "start": 20
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 34,
+     "kind": "function",
+     "name": "settings",
+     "qual": "settings",
+     "sig": "def settings(arm, seed)",
+     "start": 22
+    },
+    {
+     "decorators": [],
+     "doc": "Reversible kernel, stationary time 31. Draw emissions backwards then reverse.",
+     "end": 49,
+     "kind": "function",
+     "name": "histories",
+     "qual": "histories",
+     "sig": "def histories(arm, seed, n, r, held=False)",
+     "start": 35
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 58,
+     "kind": "function",
+     "name": "predict",
+     "qual": "predict",
+     "sig": "def predict(arm, seed, h)",
+     "start": 50
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 76,
+     "kind": "function",
+     "name": "preflight",
+     "qual": "preflight",
+     "sig": "def preflight()",
+     "start": 59
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 103,
+     "kind": "function",
+     "name": "train",
+     "qual": "train",
+     "sig": "def train(arm, seed)",
+     "start": 77
+    }
+   ],
+   "syspath": []
+  },
+  "research/uncertainty-study/analyse.py": {
+   "constants": [],
+   "doc": "Pre-evaluation implementation of F1; no model selection or threshold tuning.",
+   "doc1": "Pre-evaluation implementation of F1; no model selection or threshold tuning.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "core",
+     "names": [
+      "*"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/uncertainty-study/core.py"
+     ],
+     "top": "core"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "scipy.special",
+     "names": [
+      "softmax",
+      "xlogy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "scipy"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "solver",
+     "names": [
+      "_damped_newton"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/uncertainty-study/solver.py"
+     ],
+     "top": "solver"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "collections",
+     "names": [
+      "defaultdict"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "collections"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 10,
+     "kind": "function",
+     "name": "desc",
+     "qual": "desc",
+     "sig": "def desc(x)",
+     "start": 10
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 11,
+     "kind": "function",
+     "name": "ci",
+     "qual": "ci",
+     "sig": "def ci(x)",
+     "start": 11
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 12,
+     "kind": "function",
+     "name": "cor",
+     "qual": "cor",
+     "sig": "def cor(a, b)",
+     "start": 12
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 20,
+     "kind": "function",
+     "name": "clean",
+     "qual": "clean",
+     "sig": "def clean(x)",
+     "start": 13
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 26,
+     "kind": "function",
+     "name": "fetch",
+     "qual": "fetch",
+     "sig": "def fetch(k, arm)",
+     "start": 21
+    },
+    {
+     "decorators": [
+      "torch.inference_mode()"
+     ],
+     "doc": "",
+     "end": 34,
+     "kind": "function",
+     "name": "states",
+     "qual": "states",
+     "sig": "def states(h, k, m)",
+     "start": 28
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 42,
+     "kind": "function",
+     "name": "dataset",
+     "qual": "dataset",
+     "sig": "def dataset(k, B=False)",
+     "start": 35
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 65,
+     "kind": "function",
+     "name": "tilt",
+     "qual": "tilt",
+     "sig": "def tilt(b, tgt)",
+     "start": 43
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 68,
+     "kind": "function",
+     "name": "spin",
+     "qual": "spin",
+     "sig": "def spin(t)",
+     "start": 66
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 76,
+     "kind": "function",
+     "name": "ridge",
+     "qual": "ridge",
+     "sig": "def ridge(x, y)",
+     "start": 69
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 78,
+     "kind": "function",
+     "name": "r2",
+     "qual": "r2",
+     "sig": "def r2(y, yp)",
+     "start": 77
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 82,
+     "kind": "function",
+     "name": "boot",
+     "qual": "boot",
+     "sig": "def boot(x, k)",
+     "start": 79
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 97,
+     "kind": "function",
+     "name": "regress",
+     "qual": "regress",
+     "sig": "def regress(y, features, k, storage, tag)",
+     "start": 83
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 98,
+     "kind": "function",
+     "name": "triple",
+     "qual": "triple",
+     "sig": "def triple(dp, dq)",
+     "start": 98
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 101,
+     "kind": "function",
+     "name": "acg",
+     "qual": "acg",
+     "sig": "def acg(v)",
+     "start": 99
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 105,
+     "kind": "function",
+     "name": "report",
+     "qual": "report",
+     "sig": "def report(dp, dq)",
+     "start": 102
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 107,
+     "kind": "function",
+     "name": "plane_residual",
+     "qual": "plane_residual",
+     "sig": "def plane_residual(dp, t)",
+     "start": 106
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 220,
+     "kind": "function",
+     "name": "testA",
+     "qual": "testA",
+     "sig": "def testA(k)",
+     "start": 108
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 264,
+     "kind": "function",
+     "name": "testB",
+     "qual": "testB",
+     "sig": "def testB(k)",
+     "start": 222
+    }
+   ],
+   "syspath": []
+  },
+  "research/uncertainty-study/core.py": {
+   "constants": [
+    "PHI",
+    "PLAN",
+    "RNG",
+    "TH",
+    "U"
+   ],
+   "doc": "F1 frozen training and sensor. No other project data required.",
+   "doc1": "F1 frozen training and sensor. No other project data required.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "datetime"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "datetime"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "math"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "math"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "time"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "time"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "sys"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "sys"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "hashlib"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "hashlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "os"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "os"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "",
+     "names": [
+      "torch"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "torch.nn",
+     "names": [
+      "functional"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "same directory",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "net",
+     "names": [
+      "ModelConfig",
+      "TransformerLM"
+     ],
+     "status": "internal",
+     "targets": [
+      "research/uncertainty-study/net.py"
+     ],
+     "top": "net"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 18,
+     "kind": "function",
+     "name": "cycle",
+     "qual": "cycle",
+     "sig": "def cycle(a)",
+     "start": 18
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 19,
+     "kind": "function",
+     "name": "sigma",
+     "qual": "sigma",
+     "sig": "def sigma(k)",
+     "start": 19
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 20,
+     "kind": "function",
+     "name": "perm",
+     "qual": "perm",
+     "sig": "def perm(k)",
+     "start": 20
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 21,
+     "kind": "function",
+     "name": "stamp",
+     "qual": "stamp",
+     "sig": "def stamp()",
+     "start": 21
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 22,
+     "kind": "function",
+     "name": "hasharr",
+     "qual": "hasharr",
+     "sig": "def hasharr(x)",
+     "start": 22
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 23,
+     "kind": "function",
+     "name": "digest",
+     "qual": "digest",
+     "sig": "def digest(p)",
+     "start": 23
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 28,
+     "kind": "function",
+     "name": "checklock",
+     "qual": "checklock",
+     "sig": "def checklock(file='LOCK.sha256')",
+     "start": 24
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 35,
+     "kind": "function",
+     "name": "sensor",
+     "qual": "sensor",
+     "sig": "def sensor(sig)",
+     "start": 29
+    },
+    {
+     "decorators": [],
+     "doc": "Independent stationary starts. Blocked emission draws by CDF; rejected y walks stay.",
+     "end": 48,
+     "kind": "function",
+     "name": "sample",
+     "qual": "sample",
+     "sig": "def sample(n, r, sig, length)",
+     "start": 36
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 57,
+     "kind": "function",
+     "name": "filtering",
+     "qual": "filtering",
+     "sig": "def filtering(h, sig)",
+     "start": 49
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 58,
+     "kind": "function",
+     "name": "shift",
+     "qual": "shift",
+     "sig": "def shift(h)",
+     "start": 58
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 59,
+     "kind": "function",
+     "name": "mx",
+     "qual": "mx",
+     "sig": "def mx(b)",
+     "start": 59
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 64,
+     "kind": "function",
+     "name": "continuation",
+     "qual": "continuation",
+     "sig": "def continuation(b, joint)",
+     "start": 60
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 67,
+     "kind": "function",
+     "name": "model",
+     "qual": "model",
+     "sig": "def model(k)",
+     "start": 65
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 69,
+     "kind": "function",
+     "name": "tokens",
+     "qual": "tokens",
+     "sig": "def tokens(h, k)",
+     "start": 68
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 70,
+     "kind": "function",
+     "name": "canonical",
+     "qual": "canonical",
+     "sig": "def canonical(z, k)",
+     "start": 70
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 77,
+     "kind": "function",
+     "name": "training_data",
+     "qual": "training_data",
+     "sig": "def training_data(k, arm)",
+     "start": 71
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 111,
+     "kind": "function",
+     "name": "precheck",
+     "qual": "precheck",
+     "sig": "def precheck()",
+     "start": 78
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 146,
+     "kind": "function",
+     "name": "train",
+     "qual": "train",
+     "sig": "def train(idx)",
+     "start": 112
+    }
+   ],
+   "syspath": []
+  },
+  "research/uncertainty-study/figures.py": {
+   "constants": [],
+   "doc": "Render diagnostics strictly from the committed rows; no model/data generation.",
+   "doc1": "Render diagnostics strictly from the committed rows; no model/data generation.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "matplotlib"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "matplotlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 5,
+     "module": "",
+     "names": [
+      "matplotlib.pyplot"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "matplotlib"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "matplotlib.ticker",
+     "names": [
+      "PercentFormatter"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "matplotlib"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "matplotlib.patches",
+     "names": [
+      "Rectangle"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "matplotlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "",
+     "names": [
+      "matplotlib.colors"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "matplotlib"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 45,
+     "kind": "function",
+     "name": "main",
+     "qual": "main",
+     "sig": "def main()",
+     "start": 10
+    }
+   ],
+   "syspath": []
+  },
+  "research/uncertainty-study/net.py": {
+   "constants": [
+    "HOOK_NAMES"
+   ],
+   "doc": "Decoder-only pre-LN transformer with named residual-stream hooks.",
+   "doc1": "Decoder-only pre-LN transformer with named residual-stream hooks.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 4,
+     "module": "__future__",
+     "names": [
+      "annotations"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "__future__"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 6,
+     "module": "",
+     "names": [
+      "math"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "math"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 7,
+     "module": "collections.abc",
+     "names": [
+      "Sequence"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "collections"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 8,
+     "module": "dataclasses",
+     "names": [
+      "dataclass",
+      "field"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "dataclasses"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 10,
+     "module": "",
+     "names": [
+      "torch"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 11,
+     "module": "",
+     "names": [
+      "torch.nn.functional"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 12,
+     "module": "torch",
+     "names": [
+      "nn"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "torch"
+    },
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 18,
+     "module": "typing",
+     "names": [
+      "Literal"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "typing"
+    }
+   ],
+   "symbols": [
+    {
+     "bases": [],
+     "decorators": [],
+     "doc": "",
+     "end": 15,
+     "kind": "class",
+     "name": "ErrorCode",
+     "qual": "ErrorCode",
+     "start": 14
+    },
+    {
+     "bases": [],
+     "decorators": [
+      "dataclass(frozen=True)"
+     ],
+     "doc": "Decoder-only transformer hyper-parameters.",
+     "end": 42,
+     "kind": "class",
+     "name": "ModelConfig",
+     "qual": "ModelConfig",
+     "start": 23
+    },
+    {
+     "decorators": [],
+     "doc": "Hook names for a model with ``n_layers`` blocks (equals ``HOOK_NAMES`` for 4).",
+     "end": 53,
+     "kind": "function",
+     "name": "hook_names",
+     "qual": "hook_names",
+     "sig": "def hook_names(n_layers: int) -> tuple[str, ...]",
+     "start": 51
+    },
+    {
+     "bases": [],
+     "decorators": [
+      "dataclass(frozen=True)"
+     ],
+     "doc": "Forward result: ``logits [B, n_ctx, vocab_out]`` and requested ``hooks`` (each",
+     "end": 62,
+     "kind": "class",
+     "name": "ModelOutput",
+     "qual": "ModelOutput",
+     "start": 57
+    },
+    {
+     "bases": [
+      "nn.Module"
+     ],
+     "decorators": [],
+     "doc": "Multi-head causal self-attention: softmax(Q K^T / sqrt(d_head) + causal mask) V.",
+     "end": 79,
+     "kind": "class",
+     "name": "CausalSelfAttention",
+     "qual": "CausalSelfAttention",
+     "start": 65
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 72,
+     "kind": "method",
+     "name": "__init__",
+     "qual": "CausalSelfAttention.__init__",
+     "sig": "def __init__(self, cfg: ModelConfig)",
+     "start": 68
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 79,
+     "kind": "method",
+     "name": "forward",
+     "qual": "CausalSelfAttention.forward",
+     "sig": "def forward(self, x: torch.Tensor) -> torch.Tensor",
+     "start": 74
+    },
+    {
+     "bases": [
+      "nn.Module"
+     ],
+     "decorators": [],
+     "doc": "Pre-LN block: ``x = x + Attn(LN(x)); x = x + MLP(LN(x))``.",
+     "end": 96,
+     "kind": "class",
+     "name": "Block",
+     "qual": "Block",
+     "start": 82
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 92,
+     "kind": "method",
+     "name": "__init__",
+     "qual": "Block.__init__",
+     "sig": "def __init__(self, cfg: ModelConfig)",
+     "start": 85
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 96,
+     "kind": "method",
+     "name": "forward",
+     "qual": "Block.forward",
+     "sig": "def forward(self, x: torch.Tensor) -> torch.Tensor",
+     "start": 94
+    },
+    {
+     "bases": [
+      "nn.Module"
+     ],
+     "decorators": [],
+     "doc": "Decoder-only, pre-LN, learned positional embeddings, final LN, untied unembedding.",
+     "end": 156,
+     "kind": "class",
+     "name": "TransformerLM",
+     "qual": "TransformerLM",
+     "start": 99
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 125,
+     "kind": "method",
+     "name": "__init__",
+     "qual": "TransformerLM.__init__",
+     "sig": "def __init__(self, cfg: ModelConfig)",
+     "start": 114
+    },
+    {
+     "decorators": [],
+     "doc": "N(0, 0.02) for embeddings and matrices; residual output projections scaled by",
+     "end": 136,
+     "kind": "method",
+     "name": "_init_weights",
+     "qual": "TransformerLM._init_weights",
+     "sig": "def _init_weights(self) -> None",
+     "start": 127
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 156,
+     "kind": "method",
+     "name": "forward",
+     "qual": "TransformerLM.forward",
+     "sig": "def forward(self, inputs: torch.Tensor, *, return_hooks: Sequence[str] = ()) -> ModelOutput",
+     "start": 138
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 171,
+     "kind": "function",
+     "name": "_validate",
+     "qual": "_validate",
+     "sig": "def _validate(cfg: ModelConfig) -> None",
+     "start": 159
+    },
+    {
+     "decorators": [
+      "torch.no_grad()"
+     ],
+     "doc": "Perturb one input position j of a random batch; logits at positions < j must not move.",
+     "end": 199,
+     "kind": "function",
+     "name": "check_causal",
+     "qual": "check_causal",
+     "sig": "def check_causal(model: TransformerLM, tol: float = 1e-06) -> None",
+     "start": 175
+    }
+   ],
+   "syspath": []
+  },
+  "research/uncertainty-study/solver.py": {
+   "constants": [],
+   "doc": "",
+   "doc1": "",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "Per-row damped Newton on fun(x, idx) = target[idx]; fun returns (value[k,2], jac[k,2,2])",
+     "end": 43,
+     "kind": "function",
+     "name": "_damped_newton",
+     "qual": "_damped_newton",
+     "sig": "def _damped_newton(fun, target, x0, tol, max_iter, bound=1000.0)",
+     "start": 3
+    }
+   ],
+   "syspath": []
+  },
+  "research/uncertainty-study/verify_rows.py": {
+   "constants": [
+    "M"
+   ],
+   "doc": "Independent arithmetic audit of released test sufficient statistics. Does not train.",
+   "doc1": "Independent arithmetic audit of released test sufficient statistics. Does not train.",
+   "dynamic": [],
+   "error": "",
+   "imports": [
+    {
+     "candidates": [],
+     "form": "from",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 2,
+     "module": "pathlib",
+     "names": [
+      "Path"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "pathlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "json"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "json"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "hashlib"
+     ],
+     "status": "stdlib",
+     "targets": [],
+     "top": "hashlib"
+    },
+    {
+     "candidates": [],
+     "form": "import",
+     "how": "",
+     "lazy": false,
+     "level": 0,
+     "line": 3,
+     "module": "",
+     "names": [
+      "numpy"
+     ],
+     "status": "external",
+     "targets": [],
+     "top": "numpy"
+    }
+   ],
+   "symbols": [
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 6,
+     "kind": "function",
+     "name": "same",
+     "qual": "same",
+     "sig": "def same(x, y)",
+     "start": 5
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 11,
+     "kind": "function",
+     "name": "scores",
+     "qual": "scores",
+     "sig": "def scores(x, y)",
+     "start": 7
+    },
+    {
+     "decorators": [],
+     "doc": "",
+     "end": 13,
+     "kind": "function",
+     "name": "r2",
+     "qual": "r2",
+     "sig": "def r2(y, z)",
+     "start": 12
     }
    ],
    "syspath": []
@@ -338109,5 +343753,5 @@
    ]
   }
  },
- "sources_digest": "2fc26538447d6a73505dde6a7144412c7e2b1b6ec69684d8b7b81cc1b7e0dfb2"
+ "sources_digest": "4c22a792d49b06e9a220b25b0fed30b100263866ae02e3521278b9475f50e84b"
 }

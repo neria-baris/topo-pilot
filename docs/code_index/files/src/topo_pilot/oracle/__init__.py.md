@@ -42,6 +42,7 @@
 
 ## Imported by
 
+- [research/matched-targets-study/fixed_chain.py](../../../research/matched-targets-study/fixed_chain.py.md) (line 49, import)
 - [src/topo_pilot/experiment/s2.py](../experiment/s2.py.md) (line 42, import)
 - [src/topo_pilot/experiment/s7_dev.py](../experiment/s7_dev.py.md) (line 34, import)
 - [src/topo_pilot/experiment/x4b.py](../experiment/x4b.py.md) (line 26, import)

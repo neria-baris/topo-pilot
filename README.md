@@ -72,6 +72,6 @@ A reader with a background in topology may begin with [the circle in a forecast]
 | [`tools/`](tools/) | the later studies, one directory for each, with protocols and code |
 | [`reports/`](reports/), [`docs/`](docs/README.md) | reports of the first experiment, plans and protocols, and the [archive](docs/archive/README.md) of earlier versions |
 
-A [map of the material](research/archive.md) says what each study directory and document is, and where its result is reported, and explains the short names used in the code. [Availability of materials](research/materials.md) lists the weights, data and logs of each study, and which of them are still missing here.
+A [map of the material](research/archive.md) says what each study directory and document is, and where its result is reported, and explains the short names used in the code. [Availability of materials](research/materials.md) lists the weights, data and logs of each study, and where each is kept.
 
 The code is under the [MIT licence](LICENSE), and the documentation under the terms in [LICENSE-docs](LICENSE-docs).

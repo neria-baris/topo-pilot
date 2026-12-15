@@ -51,7 +51,7 @@ and so on to `S8`, followed by `topo-pilot report`. The complete list with durat
 
 The later studies of trained networks (memory, use, holonomy, radius) have their code and protocols in [`tools/`](../tools/) and [`docs/protocols/`](../docs/protocols/), and their outcomes in [`records/`](records/README.md). Their checkpoints, activations and histories are in an archive of many gigabytes outside the repository, and the programs check that archive before they run. The code can be read, its tests can be run, and the outcome files can be compared with the text. Except for the three networks of the order study, the analyses cannot be repeated from here without retraining.
 
-The weights, tables and programs behind *You Spin Me Round (Twice)* and the follow-up manuscript have not been collected yet. [Availability of materials](materials.md) lists what exists for each study, and where.
+The two later manuscripts can be checked from here. Their packages, [`topology-study/`](topology-study/README.md) and [`uncertainty-study/`](uncertainty-study/README.md), contain the weights, protocols, programs, tables and logs, and their READMEs give the commands that check the tables without training. The same holds for the exploratory [matched-target study](matched-targets-study/README.md). [Availability of materials](materials.md) lists what exists for each study, and where.
 
 ## How the studies were controlled
 

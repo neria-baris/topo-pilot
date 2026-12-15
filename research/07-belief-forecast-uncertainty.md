@@ -74,7 +74,7 @@ The pilot also raised two methodological points. A test intended to show that a 
 | Four new networks; separate and joint targets | prospective rules, two seeds in the second part | [manuscript](../papers/circle-and-uncertainty-followup/Learning-the-Circle-Followup.pdf) |
 | Three Graphs | exploratory, four small networks | not checkable here, since the repository of the project is not public |
 
-The code and weights of the later manuscript have [not been collected](materials.md) yet.
+The code, weights, protocol and results of the later manuscript are in [`uncertainty-study/`](uncertainty-study/README.md) ([materials](materials.md)).
 
 ## Connections and open questions
 

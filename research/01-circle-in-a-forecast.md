@@ -75,10 +75,10 @@ Folding the sensor and folding the target are different operations. If columns $
 | A circle wider than the task requires | test failed | same |
 | World against sensor, harmonic shares | exact computation on samples | [`tools/theory_exact/`](../tools/theory_exact/), [outputs](../docs/proposals/THEORY_OUTPUTS/) |
 
-The trained weights and evaluation tables of the paper have [not been collected](materials.md) yet.
+The trained weights, evaluation tables, protocol and code of the paper are in [`topology-study/`](topology-study/README.md), and its checks reproduce Tables 2 and 3 ([materials](materials.md)).
 
 ## Connections and open questions
 
 The sensor folds twelve columns into six columns of symbols, and this is also why a single symbol determines only 5 of the 11 coordinates of a belief on [page 7](07-belief-forecast-uncertainty.md). A profile consists of twelve averages. For the cloud of all histories one needs the certificates of [page 2](02-certificates-for-loops.md). Since exact prediction is possible without a circle, its appearance in a network is a fact about training, which [page 4](04-learning-the-circle.md) studies. The forecast also inherits every [symmetry](proofs/symmetry.md) that the walk and the sensor share.
 
-We do not know where the period of a trained network switches when the target is a mixture of one turn and two. Only the two ends were trained, and the theorem places the switch of the curve at $1/\sqrt3$. Nor do we know which conditions on a training procedure make the circle of the forecast appear in the full state. For worlds with more than one circle the period becomes a matrix, and the analogue of the theorem is open.
+A later exploratory [study](matched-targets-study/CONCLUSIONS.md), with smaller networks trained for less time, matched the strength of the signal of the two targets. Its forecasts went to period 2 every time, but the full state met the criterion fixed in advance in only 4 of 12 comparisons, so the result of the paper may depend on depth, signal or training time. We do not know where the period of a trained network switches when the target is a mixture of one turn and two. Only the two ends were trained, and the theorem places the switch of the curve at $1/\sqrt3$. Nor do we know which conditions on a training procedure make the circle of the forecast appear in the full state. For worlds with more than one circle the period becomes a matrix, and the analogue of the theorem is open.

@@ -26,6 +26,9 @@ The repository grew by studies, and its directories carry the short names they w
 | [`tools/hwsg/`](../tools/hwsg/) | old memory in three further worlds | two supported, one inconclusive | [5](05-memory-and-order.md) |
 | [`tools/hwsd/`](../tools/hwsd/) | when the dependence appears in training | present from the first valid angle | [4](04-learning-the-circle.md) |
 | [`research/order-study/`](order-study/) | order of observations, intervention analysis, theorem on joint forecasts | supported, exploratory, proved | [5](05-memory-and-order.md), [7](07-belief-forecast-uncertainty.md) |
+| [`research/topology-study/`](topology-study/) | the paper *You Spin Me Round (Twice)*: period of the forecast and of the state, sixteen networks | criteria met, except the test of a wider circle | [1](01-circle-in-a-forecast.md), [4](04-learning-the-circle.md) |
+| [`research/uncertainty-study/`](uncertainty-study/) | the follow-up manuscript: certainty and direction, separate and joint targets, eight networks | as reported in the manuscript | [7](07-belief-forecast-uncertainty.md) |
+| [`research/matched-targets-study/`](matched-targets-study/) | period against strength of the target, chains fixed in advance, torus and Klein bottle | exploratory; full state met the criterion in 4 of 12 | [1](01-circle-in-a-forecast.md) |
 | [`tools/c1prime/`](../tools/c1prime/), [`tools/c1prime_registry/`](../tools/c1prime_registry/) | replacing the angle along a fitted circle | inconclusive | [6](06-what-the-prediction-uses.md) |
 | [`tools/c2_readout/`](../tools/c2_readout/) | exchange of the circle code | supported | [6](06-what-the-prediction-uses.md) |
 | [`tools/c2_nd/`](../tools/c2_nd/) | complement of the code, and copies edited to ignore it | supported | [6](06-what-the-prediction-uses.md) |

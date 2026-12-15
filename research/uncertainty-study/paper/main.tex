@@ -1,0 +1,215 @@
+\documentclass[10pt]{article}
+\usepackage[preprint]{tmlr}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\Ang}{\mathrm{ang}}
+\newcommand{\Rad}{\mathrm{rad}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\soft}{\operatorname{softmax}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\title{Learning the Circle, Representing Uncertainty:\\What a Predictive Transformer Uses}
+\author{\name Anonymous manuscript \email TOPO-PILOT / 4.1 follow-up}
+\begin{document}
+\maketitle
+\begin{abstract}
+A transformer predicting a hidden walk can encode angular position without representing a full posterior. We ask what its predictions use. On a twelve-cell periodic axis, the next-column law identifies five of eleven belief coordinates yet recovers the first circular moment within $0.005$ in five settings. Separate horizons identify nine coordinates; a joint forecast of two columns identifies all eleven, with poor conditioning. Across four fresh fits we compare rotations and rescalings of a supervised plane with corresponding minimum-divergence changes to a Bayesian filter. Increasing radius sharpens every eligible prediction. Yet only 97 of 14,654 rescalings meet a joint tolerance for response direction and size, versus 8,108 rotations. Neither meets the 80\% calibration criterion. In a controlled continuation, the product of two marginal forecasts preserves the second moment but cannot resolve the first moment's sign under a half-turn. Across two matched seeds that sign remains accessible to a paired state probe. The untrained state is already informative, and even the product-trained output leaks directional information. These tests separate decodability, sensitivity to an edit and fidelity to a Bayesian response.
+\end{abstract}
+
+\section{Introduction}
+Suppose a model places histories around a circle. Rotating a point shifts its next-symbol prediction around the circle. Moving the point outward sharpens the prediction. Does the prediction track the direction and certainty of a Bayesian observer's estimate? Direction here means angular position on the periodic axis, never direction of motion. A fixed-length direction code with an adjustable gain can exhibit both responses. Even an exact representation of the observer's first circular moment may be required by the prediction task itself.
+
+We study a transformer trained on observations from a walk around a cylinder. The observer knows the transition and emission laws. The transformer sees only a sequence of arbitrarily named tokens. We compare its last residual state with the exact Bayesian posterior after the same history. There are four hypotheses:
+\begin{description}
+\item[H1. Topological match.] The state admits a circular coordinate tracking one turn around the latent periodic axis, up to noise and orientation.
+\item[H2. Geometric match.] A fixed linear map of a centered two-dimensional code recovers the first posterior moment. A stronger, similarity-transform version requires the angle to track direction and the radius to scale with directional certainty.
+\item[H3. Availability.] Directional certainty or posterior entropy is readable from the state beyond direction and simple history statistics.
+\item[H4. Functional use.] Changing the angle or radius makes predictions change as they do under a corresponding change to the posterior. Direction of the response and agreement in magnitude are separate requirements.
+\end{description}
+H1 concerns the latent axis; H2 concerns the filter's estimate, which may be diffuse. H2 would imply exact access to the length of the moment in its exact form, but does not determine posterior entropy. A copied certainty coordinate could be ignored by the readout. Conversely a constant coordinate can have a large intervention effect without carrying any between-history variation in certainty.
+
+We generalize the earlier twelve-cell identification calculation to a family of periodic sensors. We then give a prospective test of a directional advantage under matched interventions, including a test on individual histories. Finally we compare reachable histories for which the prediction target either discards or retains the sign of the first moment by construction. We separate these tests from a historical comparison invalidated by a symbol-order mismatch (Appendix~\ref{legacy}).
+
+\section{Related work and scope of the claim}
+\citet{shai} recovered belief geometry, including information beyond the next token, from transformers trained on hidden Markov sources. \citet{piotr} related first-layer attention geometry to constrained belief updates. We do not infer an updating algorithm from geometry. We quantify how closely a single forecast already pins down the moment under study, then change that constraint. \citet{kary} distinguish information availability, dependence, accessibility and readout; our H1--H4 specialize the question to circular direction and uncertainty. Patching posterior-related subspaces is itself established \citep{balcells,ehrlich}.
+
+\citet{wur} link paths on activation and output manifolds in graph walks, including a cylinder. Their Appendix C.2 also finds concentric weekday structures with different output entropies. \citet{sar} study interventions on curved posterior manifolds in Gaussian inference. \citet{bren} identify a position-and-time computation in constrained walks and show that a spatial code remains causally relevant under partial observability. We therefore claim neither the first circular intervention nor the first demonstration that uncertainty and spatial position can be manipulated separately. The specific test here compares equal coordinate displacements with two changes from the \emph{same} information-projection family, and asks if the resulting responses agree at the scale of each history. The comparison is at the final readout; it cannot localize the circuit that computed the state \citep{mak}.
+
+Observable state descriptions from future tests are classical \citep{psr}. The difference between one-time and joint observation laws also figures in hidden Markov reduction \citep{gri}, and multi-step emission conditioning matters in partially observed learning \citep{liu}. Our contribution on identification is the exact count and a small explicit invertible minor for the present sensor, rather than the general principle of observability.
+
+\section{What a next-token predictor can already know}
+\subsection{The observer}
+A uniform walker occupies $(X,Y)\in\mathbb Z_{12}\times\{0,\ldots,11\}$. At each step it stays with probability $s$ and chooses each axial neighbor with probability $p=(1-s)/4$. A rejected vertical move stays put. With transition matrix $T$, emission matrix $E$, and row-vector belief $b$, the update and next forecast are
+\[
+ b_t \propto (b_{t-1}T)\odot E(:,w_t)^\top,\qquad q=b_tTE.
+\]
+Token $(a,d)$, $0\le a,d<6$, has weight $\exp[-\operatorname{dist}((X,Y),(2a+1/2,2d+1/2))^2/(2\sigma^2)]$, normalized over tokens. Distance wraps only horizontally. Let $\beta$ be the marginal of $b_t$ on $X$, $\theta_x=2\pi x/12$, and
+\[
+ M_k=\sum_x\beta_x e^{ik\theta_x},\qquad M_1=r_B e^{i\phi_B}.
+\]
+The resultant length $r_B$ is certainty about direction. It is not the entropy of the horizontal or full posterior. A uniform distribution and a balanced antipodal pair both have $M_1=0$, with entropies $\log 12$ and $\log 2$ respectively. Appendix~\ref{proof} gives bounds.
+
+\subsection{Which coordinates are identified?}
+Let $T_x$ and $E_x$ act on horizontal cells and token columns, respectively. The horizontal walk is Markov and the emissions factor, even though the two components of the walk need not be independent. The forecast operators for one time, separate horizons, and two consecutive observations have columns
+\begin{align}
+ O_1 &= T_xE_x,\quad O_{\rm single}=[T_xE_x,T_x^2E_x,\ldots],\nonumber\\
+ O_2(:,a,a') &= T_x\big[E_x(:,a)\odot (T_xE_x)(:,a')\big].\label{operators}
+\end{align}
+Identifiable dimensions are ranks on zero-sum belief differences. The result is for \emph{column forecasts} and arbitrary horizontal marginals, not a claim that a finite set of reachable histories contains exact collisions, nor that the full token cannot encode additional information through $Y$.
+
+\begin{proposition}\label{rank}
+For the same horizontal walk and wrapped Gaussian sensor on $2m$ cells, with centers $2a+1/2$ for $0\le a<m$, $m\ge3$, algebraic $0<s<1$ and algebraic $\sigma>0$, the ranks on differences are $m-1$, $2m-1-\gcd(2,m)$ and $2m-1$. Horizons one and two suffice for the middle rank. The $2m$ ordered adjacent column pairs alone give the last rank.
+\end{proposition}
+The spectral reason is that different horizons separate modes with distinct transition eigenvalues, but cannot restore directions invisible within an eigenspace. More generally, if $T_x=\sum_\lambda\lambda P_\lambda$ is diagonalizable, then
+\[
+  \operatorname{col}(O_{\rm single})=\bigoplus_{\lambda\ne0}\operatorname{col}(P_\lambda E_x).
+\]
+Each term on the right is a linear combination of finitely many positive powers applied to $E_x$, by interpolation on the distinct nonzero eigenvalues. Equation~\eqref{operators} for pairs instead multiplies columns entrywise, which can restore missing directions. The exact proof and conditioning checks are in Appendix~\ref{proof}.
+
+The column forecast's first moment $Z=\sum_{a}(\beta O_1)_a e^{i\theta_{2a+1/2}}$ obeys $Z=\alpha_1 M_1+i\alpha_7 M_7$ with real coefficients on twelve cells. Thus $|Z/\alpha_1-M_1|\le \epsilon=|\alpha_7/\alpha_1|$. In the two settings used for new interventions, $\epsilon<1.5\times10^{-4}$. For two beliefs and their full forecasts $q,q'$,
+\begin{equation}
+ |M_1-M_1'|\le 2\epsilon+2\TV(q,q')/|\alpha_1|. \label{obstruction}
+\end{equation}
+Indeed each moment of a probability difference is bounded by its $\ell_1$ norm and marginalization contracts that norm. This controls the complex moment, not its angle near zero. It also does not transfer unchanged to an approximate model: estimating $M_1$ from a model prediction $p_N$ incurs an additional error at most $\sqrt{2\KL(q\|p_N)}/|\alpha_1|$. A plot of a decodable circle alone is therefore weak evidence for a specifically posterior representation.
+
+\section{Experiment A: changing direction and certainty}
+\subsection{Protocol}
+We trained four new causal transformers, two at each of $\sigma=1.75$ and $2$, with $s=0.2$. Each training example has 33 observations; we score the next symbol at every position, starting with a beginning-of-sequence input. At evaluation, position 32 follows 32 observations. Each fit has 4,096 new calibration histories and 4,096 further test histories. The study is a prospective conceptual replication of a prior exploratory comparison. It uses the same architecture, but a shorter optimization schedule and a supervised phase in place of the historical data-derived coordinate. The protocol and training sources were locally hash-locked before training; analysis code was locked separately before test evaluation. No lock carries a third-party timestamp.
+
+We regress the last residual $a$ before final layer normalization on an intercept $a_0$ and the first three cosine/sine harmonics of $\phi_B$ on calibration histories. The first harmonic loading $B\in\R^{128\times2}$ defines coordinates $c=B^+(a-a_0)$ using the Moore--Penrose inverse. This choice deliberately gives the analyst the correct phase; it does not discover a loop. A patch replaces $a$ by $a+B(c'-c)$. For $\delta=2\arcsin(.05)$ we set $c'=R_{\pm\delta}c$ or $c'=(1\pm .1)c$. Both edits move $c$ by $.1\|c\|$; they need not move $a$ by the same length, nor produce equal KL changes in the reference. We match the residual displacement for each random-plane control separately.
+
+The reference $b^\pm$ minimizes $\KL(\tilde b\|b)$ at fixed $Y$ marginal and target $M_1^\pm=e^{\pm i\delta}M_1$ or $(1\pm .1)M_1$, respectively. This defines a particular change of belief, not a claim that an edited posterior must arise from another natural history. We use histories with nonzero first moment and feasible solutions in \emph{both} arms. There is no selection on entropy or output mode. The reference's prediction change is $\Delta q=(b^+-b^-)TE$ and the actual change is $\Delta p=p^+-p^-$. Stacking rows across the common test histories gives
+\[
+ C=\frac{\langle\Delta p,\Delta q\rangle}{\|\Delta p\|\,\|\Delta q\|},\qquad
+ G=\frac{\|\Delta p\|}{\|\Delta q\|},\qquad A=CG.
+\]
+Cosine $C$ measures directional agreement. Gain $G$ compares response sizes. $A$ is the regression coefficient through zero, not a fraction of a causal effect. A large $C$ can coexist with a poorly calibrated magnitude.
+
+The fixed rule requires in each valid fit $C_{\Ang}>.5$ and above all 32 random-plane controls, and lower 95\% paired bootstrap limits above $.05$ for $C_{\Ang}-C_{\Rad}$ and $.10$ for $G_{\Ang}-G_{\Rad}$. The second gate tests a larger angular response relative to its reference, not necessarily a closer size match. Separately, each history meets the joint response tolerance if $C_i\ge .8$ and $|G_i-1|\le .25$. We require at least 80\% of histories in every fit before describing an arm as calibrated to this tolerance. This is response calibration, not predictive reliability.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrrrrrr@{}}\toprule
+& & &\multicolumn{3}{c}{Angle}&\multicolumn{3}{c}{Radius}&\\
+Seed & $n$ & KL & $C$ & $G$ & $A$ & $C$ & $G$ & $A$ & largest angle null $C$\\\midrule
+841301 & 3,208 & .0101 & .947 & 1.199 & 1.136 & .848 & .464 & .393 & .318\\
+841302 & 3,255 & .0105 & .944 & 1.213 & 1.145 & .839 & .467 & .392 & .153\\
+841401 & 4,095 & .0092 & .941 & 1.170 & 1.101 & .852 & .544 & .463 & .199\\
+841402 & 4,096 & .0101 & .940 & 1.163 & 1.094 & .854 & .542 & .463 & .146\\\bottomrule
+\end{tabular}
+\caption{Prospective comparison against the filter. KL is the mean forward divergence in nats on all 4,096 test prefixes per fit. The first two seeds use $\sigma=1.75$, the last two $\sigma=2$. Each row uses exactly the same $n$ eligible histories for both arms.}
+\label{resA}
+\end{table}
+
+\subsection{A directional advantage without history-wise calibration}
+All four fits pass the angular-advantage rule (Table~\ref{resA}). Paired 95\% bootstrap intervals for the cosine difference, in table order, are $[.098,.101]$, $[.103,.107]$, $[.088,.091]$ and $[.085,.088]$. The respective gain-difference intervals are $[.730,.740]$, $[.740,.751]$, $[.622,.631]$ and $[.617,.625]$. Every exclusion (888, 841, 1 and 0) came from the enlarged moment leaving the feasible polygon; no interior solve failed. At $\sigma=1.75$ the test thus excludes many highly concentrated histories; at $\sigma=2$ it retains all but one history. The condition numbers of $B$ were 1.017--1.053, to rounding.
+
+Direction and size tell different stories (Figure~\ref{fig:hist}). Median individual cosines were $.956$--$.965$ for rotations and $.847$--$.859$ for rescalings. Yet the joint tolerance was met by only 48.7--60.0\% of rotations and 0.34--0.90\% of rescalings across fits. Neither arm meets the 80\% criterion. On every eligible history, increasing radius reduced entropy and decreasing it increased entropy. The Pearson correlation of \emph{how much} entropy changed with the filter's entropy change ranged from $-.175$ to $.012$. Consistency in sign does not establish the right effect size.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.96\linewidth]{histories.pdf}
+\caption{Individual history responses in all four fits. Darker bins indicate more histories on a logarithmic scale, separately by panel. The dashed box marks the prespecified tolerance; the cross is exact agreement. Of 14,654 eligible cases, 8,108 rotations and 97 rescalings fall in the box. The figure pools histories only for display; decisions were per fit.}
+\label{fig:hist}
+\end{figure}
+
+\subsection{Which part of the scale response is specific?}
+A temperature change can also sharpen the output. Our control removes the span of one specified finite temperature chord per history, not every possible gain change. For each history $i$ with unedited logits $\ell_i$ we form $t_i=\soft(1.1\ell_i)-\soft(.9\ell_i)$. We project $\Delta p_i$ and $\Delta q_i$ \emph{separately} off $t_i$ before pooling. Thus even a different scalar multiple of this direction at every history is removed. We precommitted to a residual-cosine lower bound above $.20$ and residual model energy fraction above $.05$ in every fit.
+
+The raw temperature response aligns with the radial filter reference at $.804$--$.816$, almost as well as the unadjusted radial edit. Yet only a fraction of the radial edit lies along that temperature direction: 73.9--76.3\% of model energy remains after projection, and 32.7--34.7\% of reference energy remains. The residual cosine is $.893$--$.918$, with all lower bounds above $.89$ and median individual residual cosines $.910$--$.936$. This passes the temperature-specific criterion. Projection changes both the numerator and denominator; a higher residual cosine does not mean a larger response. Nor does it exclude other doses along the nonlinear temperature curve, or a gain specific to one harmonic.
+
+Rescaling the full centered activation to the same norm as each radial edit gives $G<1.3\times10^{-6}$, as expected under layer normalization. Holding the normalization denominator fixed instead gives radial $G=.659$--$.766$ and $C=.954$--$.959$. Normalization attenuates part of the effect. Natural tail fractions under our last-symbol distance diagnostic are $.007$--$.011$ and patched fractions $.007$--$.013$ (rounded). A distance diagnostic cannot certify that an edited state corresponds to a realizable prefix.
+
+\subsection{Availability in unedited states}
+An affine ridge map from the calibrated plane to the moment gives $R^2=.963$--$.973$ and the mean cosine between the measured direction and $\phi_B$ is $.985$--$.992$. The leading signal is angular: radius and $r_B$ have Pearson correlations of only $.433$--$.635$. To test availability we use fixed ridge regressions (Appendix~\ref{methods}) with a baseline of last-token indicators, three harmonics of $\phi_B$, and the norms of the residual and of its feature-centered version. We add either the radius or the full residual. A lower paired bootstrap limit for the gain in $R^2$ must exceed $.02$ in every fit.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrrrrr@{}}\toprule
+&\multicolumn{4}{c}{Directional certainty $r_B$}&\multicolumn{4}{c}{Posterior entropy $H(b)$}\\
+Seed & Base & Norms & +Radius & +State & Base & Norms & +Radius & +State\\\midrule
+841301 & $-.014$ & .199 & .248 & .270 & .339 & .378 & .475 & .864\\
+841302 & $-.016$ & .203 & .224 & .226 & .326 & .341 & .436 & .830\\
+841401 & $-.005$ & .318 & .430 & .403 & .249 & .434 & .486 & .755\\
+841402 & $-.012$ & .295 & .392 & .359 & .278 & .463 & .556 & .798\\\bottomrule
+\end{tabular}
+\caption{Held-out $R^2$, all test histories. Base excludes the norms. Each addition starts independently from the Norms column. Radius is a nonlinear function of the state, so the two augmented linear feature families are not nested.}
+\label{avail}
+\end{table}
+
+Both extensions meet the criterion for posterior entropy. Neither meets it for directional certainty: for seed 841302 the gain intervals are $[.005,.037]$ with radius and $[-.014,.056]$ with the full residual. This is a failure to clear an incremental threshold, not evidence of absent information. A linear readout of model probabilities alone gives $R^2=.653$--$.752$ for entropy and $.007$--$.047$ for certainty; exact probabilities give $.630$--$.724$ and $-.006$ to $-.002$, respectively. The latter comparison is instructive: taking the norm of a recovered moment is nonlinear. Failure of a linear certainty readout does not contradict the bound on the complex moment. These tests neither condition on all possible history features nor prove information unavailable to a nonlinear forecast decoder.
+\section{Experiment B: identical immediate forecasts, opposite beliefs}
+Equation~\eqref{obstruction} rules out a large contrast in $M_1$ at equal immediate forecasts in the original sensor. We therefore change the observation rule \emph{after} the 32-token prefix, keeping the same cylinder, walk, input channels and transformer. This isolates the role of the target without adding a latent dimension. We use $s=.2,\sigma=1.75$.
+
+\subsection{A controlled continuation}
+Write $\psi_u=2\pi u/6$. Given the current hidden horizontal cell $x$, emit two terminal symbols $U,V\in\{0,\ldots,5\}$ with probability
+\[
+ P(U=u,V=v\mid x)=
+ \frac{1+.48\cos(\psi_u-2\theta_x)+.48(-1)^u\cos(\psi_v-\theta_x)}{36}.
+\]
+The numerator is at least $.04$. The target $J$ is this joint law averaged over the posterior. Target $P$ is the product of its two singleton marginals, an equivalent way to present the $U$ forecast replicated over a uniform $V$. Both use the same 36 logits. No observation of $U$ occurs before the model outputs a distribution.
+
+\begin{proposition}\label{pairs}
+Let $\tau h$ shift every observed horizontal column of the prefix by three modulo six. Both prefixes are possible and equally probable. Their first moments are negatives, their targets $P$ coincide, and
+\[
+ \E_J[(-1)^U e^{i\psi_V}\mid h]=.24 M_1(h).
+\]
+Any predictor of $M_1$ that depends only on the exact product target has squared error at least $|M_1(h)|^2$ on average over this pair.
+\end{proposition}
+\begin{proof}
+The uniform prior and transition law commute with a six-cell horizontal translation; the original emission law intertwines it with the three-column shift. Induction in the Bayesian update gives $b_{\tau h}(x,y)=b_h(x-6,y)$. The shifted $M_2$ agrees and $M_1$ reverses. In the terminal law the first cosine survives summation over $v$, while summing over $u$ gives uniform $V$. Thus $P$ sees only $M_2$: the positions $\theta$ and $\theta+\pi$ give the same $P$ but different $J$. Multiplying the joint law by $(-1)^u e^{i\psi_v}$ and summing leaves half the second cosine coefficient times $M_1$. For a common estimate $z$, the mean squared error is $(|z-M_1|^2+|z+M_1|^2)/2=|z|^2+|M_1|^2$.
+\end{proof}
+Even with identical inputs, the $J$ and $P$ objectives reward different information. This is the only comparison of single-time and joint losses. It is not a test of the theorem's poorly conditioned inverse on the unmodified walk.
+
+\subsection{Paired test}
+Two seeds each supply a matched pair of networks, initialized identically within seed. Training uses soft cross-entropy with exact $P$ or $J$ at the last position. The training targets are conditional distributions, not sampled futures; unlike experiment A this is an oracle-supervised forecasting task. For each seed we draw 4,096 calibration and 4,096 independent test prefixes, paired with their translates. We decode $M_1(h)$ by ridge regression from the half-difference $(f(h)-f(\tau h))/2$ of the last residual states or prediction probabilities. This tests an odd component under translation, not decodability from a single isolated vector. Baselines are the common untrained state, last-token indicators, and exact $P$ and $J$. We apply the fixed analytic moment readout of Proposition~\ref{pairs} to the same probability half-difference, including in the $P$ arm.
+
+Each fit must capture over half the available gain above uniform, measured by $1-\overline{\KL(q\|p_N)}/\overline{\KL(q\|\mathrm{unif})}$ for its own target $q$. Each bar averages over both members of every test pair. This ratio of means normalizes for unequal available gains. A readout is informative at lower 95\% bootstrap limit $R^2>.25$ in both seeds. We require a lower limit on improvement over initialization above $.10$ and, separately, a lower limit above $.10$ for the difference $R^2_J-R^2_P$ to infer substantial target dependence of hidden accessibility. These thresholds concern average prediction errors, not a null hypothesis of independence.
+
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Seed & Target & KL & Gain & Last & Init. & State & Output & Analytic\\ \midrule
+842101 & $P$ & .00120 & .942 & .563 & .834 & .971 & .339 & $-.0004$\\
+       & $J$ & .00091 & .987 & .563 & .834 & .994 & .994 & .994\\
+842102 & $P$ & .00149 & .927 & .568 & .835 & .971 & .321 & $-.0001$\\
+       & $J$ & .00078 & .988 & .568 & .835 & .995 & .995 & .994\\\bottomrule
+\end{tabular}
+\caption{Paired test. Gain is the fraction of improvement over uniform, distinct from intervention gain $G$. Last, Init., State and Output are paired probe $R^2$ on last symbols, untrained state, trained state and trained output. Analytic is the fixed joint-moment formula applied to the trained output in both arms.}
+\label{tableB}
+\end{table}
+
+All fits pass the prediction gate (Table~\ref{tableB}). The paired product targets agree to $3.5\times10^{-17}$ per component; mean posterior total variation is $.991$ and $.992$, and mean first-moment distance is 1.747 and 1.749. Exact product-target probes give $R^2$ between $-.001$ and zero; exact joint probes give $R^2$ above $.99999$. Thus the paired test has a known negative and positive control.
+
+The half-turn-odd component of the product-trained \emph{state} makes the direction accessible to this paired probe. Its readout improves over the initial state by $.138$ and $.136$ in $R^2$ (intervals $[.132,.143]$, $[.131,.142]$). The joint-trained improvement also clears $.10$ in both fits. However, the paired intervals for the difference between trained hidden readouts are only $[.021,.025]$ and $[.023,.026]$. The prespecified threshold for substantial target dependence is not met; this is not an equivalence result. A ceiling is relevant: with product-trained $R^2$ already above $.97$, no joint decoder could have improved on it by $.10$.
+
+The outputs tell a different story. Applying the fixed moment formula to the product-trained output gives no useful recovery, whereas a fitted linear probe on the same probabilities is informative in both seeds (lower limits $.325$ and $.306$). The paired product-trained outputs differ by $.018$ and $.019$ mean total variation even though their targets are identical. This is a measurable source of leakage. The corresponding joint-trained differences are $.265$ and $.266$, close to the exact mean of $.267$ to rounding. Approximation error can carry information; the result rules out an explanation of the measured component by a function of the \emph{exact product target alone}, not by a richer code for the input or the model's imperfect output.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.92\linewidth]{pairs.pdf}
+\caption{Top: difference in probability between a prefix and its half-turn, for the first test pair of seed 842101, in canonical order. The exact product difference is identically zero. Bottom: paired readout scores (circle: 842101, square: 842102) with conditional 95\% intervals, sometimes shorter than the markers. The untrained state is already informative.}
+\label{pairsfig}
+\end{figure}
+
+\section{Discussion}
+A weak test of belief representation can succeed twice for the wrong reason. On the original sensor the next forecast almost determines the moment. On the controlled sensor even a network trained to predict a law invariant to the half-turn makes direction accessible. A model can compute a folded direction from an intermediate unfolded direction, and a residual path can retain a token even if the readout no longer needs it. In B even the last token carries substantial signal. We do not identify whether the retained coordinate is part of a filtering algorithm.
+
+The evidence for H1 comes from the historical smooth-sensor experiments; it is conditional on how observations were assigned. H2 is supported for direction on a supervised chart, with weaker evidence for a rigid radial scale. H3 depends on the uncertainty functional and controls: full-state entropy is accessible beyond the chosen features, whereas neither augmented feature set clears the all-fit gate for extra directional certainty. H4 has a specific positive and a specific negative result. Compared with an equal fractional change of scale, rotation better matches the filter response. Rescaling yields a directional component outside the tested temperature direction and almost no histories with both correct direction and size. Neither coordinate is a calibrated stand-in for its Bayesian counterpart under the chosen tolerance. These edits do not establish that naturally varying certainty mediates prediction.
+
+\paragraph{Limitations and future work.}
+The observer defines the supervised plane and the counterfactual family. The experiments test final-readout behavior in one architecture over a small number of training seeds. Matching plane lengths does not match all possible notions of intervention strength. The enlarged-moment constraint induces selection; the joint gate concerns only a common feasible subset. The half-turn preserves entropy and resultant length: B separates \emph{direction}, not these two uncertainty functionals. Its exact supervision, unequal forecast gains and leakage into output errors preclude attributing every difference to information requirements. New questions about calibration under other reference families, unsupervised charts, or other architectures require a separate study.
+
+\paragraph{Reproducibility and impact.}
+All examples are synthetic. The companion code records the protocol, deterministic data generation, eight weight sets, row statistics, control outputs and historical audit boundary. Incorrectly equating a manipulable representation with calibrated uncertainty could mislead downstream users; no claim is made about deployed confidence estimation.
+
+\clearpage
+\input{references}
+\clearpage
+\input{appendices}
+\end{document}
+

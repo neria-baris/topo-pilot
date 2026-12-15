@@ -1,0 +1,83 @@
+\appendix
+\section{Proofs and conditioning}\label{proof}
+\subsection{Ranks of the horizontal forecast operators}
+\begin{proof}[Proof of Proposition~\ref{rank}]
+Let $D$ be the adjacency matrix of the $2m$-cycle; $T_x=(1-2p)I+pD$ has eigenvalues $1-2p+2p\cos(\pi k/m)$, all at least $s>0$. Each vertex sees the $m$ emission centers at distances $r+1/2$, $r=0,\ldots,m-1$, in some order. With $t=e^{-1/\sigma^2}$ the emission matrix is $F(t)/d(t)$, where $F$ has entries $t^{r(r+1)/2}$ and common row sum $d(t)>0$. At $t=0$, column $a$ of $F$ indicates the pair $2a,2a+1$. Any minor constructed using these polynomial entries and the algebraic entries of $T_x$ that is nonzero at zero is nonzero at the actual $t$: by Hermite--Lindemann, the exponential of this nonzero algebraic exponent is transcendental. The argument gives a sufficient condition; exceptional widths are not classified.
+
+First, $F(0)$ has rank $m$. Invertibility of $T_x$ transfers this to $O_1$. Second, the checkerboard vector $(-1)^x$ is antisymmetric under every reflection $x\mapsto4a+1-x$ about a column center and is an eigenvector of $T_x$. When $m$ is even the period-four vector repeating $(1,-1,-1,1)$ has the same two properties. These $\gcd(2,m)$ independent vectors annihilate every single-time column. To reach the bound, the first two horizons have the same rank as $[F,DF]$ after factoring out $T_x$ and applying column operations. At $t=0$, a left null vector of $F$ is $u_{2a}=d_a$, $u_{2a+1}=-d_a$. Annihilating $DF$ requires $d_{a+1}=d_{a-1}$ for each $a$, a space of dimension $\gcd(2,m)$. The minor argument now gives equality.
+
+Finally, before left multiplication by $T_x$, take the $2m$ columns $F_a\odot T_xF_{a\pm1}$. At zero, the two transitions out of pair $a$ to neighboring pairs each originate from one distinct member and have weight $p$. Ordered appropriately, the columns are $pI$, nonsingular. Factoring back $T_x$ and the common denominators gives full rank. In each case the column span contains the all-ones vector since the full forecasts sum to one. Restriction to differences therefore lowers each rank by exactly one.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Setting & $\sigma$ & $s$ & $\epsilon$ & $\sigma_{\min}(O_2)$ & $\kappa(O_2)$\\\midrule
+Original &1.25 & .2 & .001560 & $9.98\cdot10^{-4}$ & 653\\
+Wider &1.75 & .2 & .000048 & $1.52\cdot10^{-5}$ & 33,000\\
+Slow &1.25 & $5/6$ & .004972 & $8.66\cdot10^{-4}$ & 813\\
+Noisier &2.00 & .2 & .000147 & $2.14\cdot10^{-5}$ & 20,600\\
+Broadest &2.50 & .5 & .001341 & $8.51\cdot10^{-5}$ & 4,060\\\bottomrule
+\end{tabular}
+\caption{Absolute first-moment error bound and joint forecast conditioning (rounded). Singular values use an orthonormal basis of the zero-sum subspace; $O_2$ uses all 36 column pairs. The $5/9/11$ ranks are exact. Conditioning and calibration are separate issues.}
+\end{table}
+
+\paragraph{First-harmonic alias.}
+Write $f(x)=\sum_a O_1(x,a)e^{i\theta_{2a+1/2}}$. The relation $f(x+2)=e^{i\pi/3}f(x)$ permits only modes 1 and 7. Reflection gives $f(1-x)=e^{i\pi/6}\overline{f(x)}$, hence its mode-1 coefficient is real and its mode-7 coefficient imaginary. The coefficients are computed directly by the normalized discrete Fourier sum. The triangle inequality gives the bound since $|M_7|\le1$. As a check, a second horizon multiplies these coefficients by distinct eigenvalues $\lambda_1,\lambda_7$. Subtracting $\lambda_7Z$ from the second-horizon coefficient and dividing by $\alpha_1(\lambda_1-\lambda_7)$ recovers $M_1$ exactly. This does not imply the same for all moments. An $\ell_2$ error of size $\eta$ in the joint law can cause an inverse error bounded by $\eta/\sigma_{\min}$ for least-squares inversion on the difference space; the multiplier reaches about $66{,}000$ here.
+
+\paragraph{Entropy.}
+A largest horizontal atom of mass $a$ satisfies $r_B\ge 2a-1$. Hence the vector $((1+r_B)/2,(1-r_B)/2,0,\ldots)$ majorizes $\beta$. Its binary entropy bounds $H(\beta)$ below; antipodal support attains this when the specified direction is compatible with those cells. For an interior moment the maximum is attained by the exponential tilt of the uniform law with that moment. The entropy difference to any other feasible distribution equals its KL divergence to the maximizer. The full entropy adds $H(Y|X)$. These are constraints, not a conversion between entropy and resultant length.
+
+\subsection{Reference and readout derivatives}
+Let $u_x=(\cos\theta_x,\sin\theta_x)$ and $m_y=\sum_x b_{xy}$. The constrained reference is
+\[
+ b'_{xy}=m_y\,\frac{b_{xy}\exp(\lambda^\top u_x)}
+ {\sum_j b_{jy}\exp(\lambda^\top u_j)}.
+\]
+For an interior target the weighted log-partition Hessian is the average of the within-$y$ covariances of $u_x$, positive definite since the posterior is strictly positive. Subtracting the target linear functional yields a coercive objective: along any unit direction the support function of the polygon exceeds the target projection by a uniformly positive margin. At its minimum the moments match. For any feasible $\tilde b$, the log ratio $\log(b'/b)$ is affine in $u_x$ plus a $y$-dependent intercept, so its expectations under $\tilde b$ and $b'$ coincide. The KL difference is $\KL(\tilde b\|b')$, proving uniqueness \citep{cs}. We check the polygon's twelve supporting inequalities and exclude boundaries for this finite-parameter solve. Damped Newton uses up to 200 iterations and residual tolerance $10^{-10}$; we also check $Y$-marginal error below $10^{-12}$.
+
+Write $u(a)=a-\bar a\mathbf 1$, $s_a=(\|u(a)\|^2/128+\varepsilon_{\rm LN})^{1/2}$. The logits are $\ell=W(\gamma\odot u(a)/s_a+\beta_{\rm LN})$. In direction $v$,
+\[
+ d\ell = W(\gamma\odot u(v))/s_a -
+ \frac{\langle u(a),u(v)\rangle}{128s_a^2}(\ell-W\beta_{\rm LN}),\qquad
+ dH=-\operatorname{Cov}_{p_N}(\ell,d\ell).
+\]
+The second identity follows by differentiating the softmax and summing. A global positive infinitesimal logit multiplier thus decreases entropy by a variance term. Scaling a selected residual component also changes the layer-normalization denominator. Holding that denominator fixed is a diagnostic decomposition, not a natural state. Scaling the full centered activation is nearly canceled by normalization by construction, so a small response to that control is expected.
+
+\section{Training, inference and statistical procedure}\label{methods}
+The decoder has four pre-normalized blocks, four attention heads, width 128, a 512-wide GELU feedforward layer, learned token and position embeddings, no dropout, and an untied bias-free readout. Beginning-of-sequence has index 36. Inputs and predictions otherwise use a seed-specific permutation of 36 indices. The readout uses position 32, counting the beginning-of-sequence position as zero. Each run draws 131,072 sequences of length 33 and samples batches of 32 with replacement. In B the sampled 33rd symbol is discarded. All model weights are freshly initialized. Embeddings and matrices have normal standard deviation .02, reduced by $\sqrt{8}$ for attention output and final feedforward projections. AdamW uses default moments $(.9,.999)$, clipping at norm 1, weight decay .1 on linear matrices, peak learning rate .001, 100 warm-up updates and cosine decay. A uses 1,500 updates, B uses 1,000; no validation-based selection. Historical training ran 5,000 updates with larger batches. These results do not estimate the effect of optimization duration.
+
+The calibration/test RNG offsets are 30,000/40,000 from the training seed labels in the tables; data, permutation and batch offsets are 10,000, 5,000 and 20,000. We check for exact duplicates among calibration/test rows and overlap with the fit's training prefixes, including shifted rows in B. For A, a fit is valid only for mean $\KL(q\|p_N)<.05$ nats, condition number of $B$ at most 10, and at least 1,024 common test histories. For B the task-specific validity gate is as stated in the main text.
+
+The calibration ridge fit is affine in the supplied features. It standardizes them using calibration means and population standard deviations, leaves numerically constant columns unscaled and uses a free intercept. The criterion is mean squared error plus $.001$ times squared coefficient norm. $R^2$ uses the squared deviations from the test mean, summed over coordinates for the moment. Negative values are retained. B bootstraps the paired half-differences; both target arms share the same histories within seed. The independent unit is one original prefix. Percentile intervals from 2,000 resamples describe test-history uncertainty conditional on a fixed model, fixed chart and fitted probes. We resample both interventions together and both targets together within each applicable comparison, recomputing ratios of sums. These are not simultaneous confidence statements, and four fits or two paired seeds cannot establish a population law. The conjunctive thresholds were chosen as interpretive tolerances before training, not estimated as minimum perceptible effects.
+
+For a random plane we orthonormalize two independent Gaussian vectors against the columns of $B$, project the centered state into the complement plane, apply the corresponding edit there, and rescale its displacement to the true displacement length separately for each sign. The controls match perturbation length, not sensitivity of the readout, knowledge of the phase, or chart fitting. The support diagnostic compares the Euclidean distance to the last-symbol mean with the pooled 99th percentile of natural calibration distances. It does not test support in every direction.
+
+\section{Historical evidence and the symbol-order error}\label{legacy}
+These earlier measurements frame H1 and motivate A. They do not count as additional independent replications. The supplied archive does not support a raw replay of every earlier study; the statements below distinguish table checks from inference.
+
+\paragraph{Topology and source of the coordinate.}
+In the original study ($\sigma=1.25,s=.2$), each cloud of 512 states was scored by the longest finite one-dimensional persistence interval over $\mathbb F_2$ divided by the 95th percentile of positive pairwise distances. Median training changes on the cylinder minus those on a square were $.158,.176,.173$ across three seeds (eight panels each). The leading circular coordinate agreed with physical position at $.884$--$.892$ up to orientation and phase. A mapped readout of the output did better in all 24 panels. Reassignment of emissions failed to reproduce the contrast, and changing the boundary changes both motion and sensing. Evidence for H1 is thus conditional on a smooth sensor; it does not identify global topology from the state cloud. These are archived summaries. On the distinct slow-walk cohort the portable weights permit actual inference. Four panels per fit gave median loop scores $.404$--$.419$; their directions track the posterior direction, a different target. A supervised plane fitted in A does not independently establish H1.
+
+\paragraph{What happened.}
+Each training run applied a different bijection $\pi$ from canonical token labels to model labels. The ordinary predictive-quality test undid it. The historical radius-intervention branch applied softmax to the raw model logits and compared the result directly with canonical oracle probabilities. If $p^{\rm raw}$ is a vector in the model's labeling, the correct vector has $p_j=p^{\rm raw}_{\pi(j)}$. A check comparing two implementations of the same raw readout verified the arithmetic while missing the semantic mismatch. The defect also affected the old power calculation where it used this comparison. The frozen response, response-minus-placebo, and largest-plane values cannot test agreement. Eligibility defined by the oracle, within-model entropy ordering, mode retention, and analyses of representation against belief alone do not compare differently indexed arrays. The earlier exchange study used matched order. No corrected statistic has retroactively acquired confirmatory status.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+Seed & Invalid $A$ & Corrected $A$ & Corrected interval & Max random $A$ & Entropy order & Mode kept\\\midrule
+620301 & $-.009$ & .476 & [.473,.479] & $-.006$ & .9997 & .932\\
+620302 & .028 & .474 & [.472,.477] & $-.005$ & 1.0000 & .948\\
+620303 & .038 & .470 & [.468,.473] & $-.006$ & 1.0000 & .945\\
+620621 & .021 & .529 & [.526,.533] & $-.002$ & .9993 & .895\\
+620622 & .020 & .552 & [.549,.554] & $-.009$ & 1.0000 & .929\\
+620623 & .001 & .557 & [.555,.558] & $-.011$ & .9998 & .951\\\bottomrule
+\end{tabular}
+\caption{Historical radial response at 10\% dose, not results of experiment A. First three rows: wider sensor; remaining rows: noisier sensor. Corrections are exploratory. Intervals are pointwise 95\% bootstrap intervals. Random-plane maxima here are archived summaries.}
+\end{table}
+
+The old study used 8,192 test histories per environment; eligibility further required ordered reference entropies and an unchanged unique most probable reference token. There were 6,425 and 8,109 eligible histories in the two settings and none in the slow walk. The original rule required simultaneous lower bounds for $A>.10$, positive margins over 32 planes, entropy ordering above one half and mode retention above $.90$. Although five corrected point-estimate rows clear the numerical margins, seed 620621 misses retention, and pointwise intervals cannot replace the original simultaneous analysis. The bug was detected after viewing one fit's exploratory result. The corrected comparison was repeated with fresh histories on the same models; it did not test new training seeds. A later empty-population guard skipped random controls where no radial reference existed. The nine intervention checkpoints are not all available for new forward passes in the portable archive.
+
+\paragraph{Safeguards and audit boundary.}
+Before any new fit, we tested every permutation with asymmetric probabilities, one-hot labels, checks against the inverse map and both hard and soft cross-entropies. We separately compare the final module and reconstructed canonical natural and patched logits. The raw-order negative control deliberately reinstates the error: in A, mean KL rises from about $.009$--$.011$ nats in canonical order to $2.038$--$2.532$ in raw order. The maximum checked logit discrepancy in A is below $4.37\times10^{-6}$. The package records the historical replay of the two sets of main-dose per-history summaries (393 and 351 checks), the projector and identification checks, the order study and all 147,456 portable slow-walk logit vectors (maximum absolute discrepancy $5.73\times10^{-6}$ or less), plus the geometry and panel calculations. The older order test measured a small nonadditive residual; it did not establish mediation by a circular code. We do not use it to decide H4. The historical archive is separate from the eight new checkpoints.
+

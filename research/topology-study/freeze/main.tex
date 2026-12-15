@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\VR}{\operatorname{VR}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ccd}{\mathcal D}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\setlength{\parskip}{.24em}
+\setlength{\parindent}{1em}
+\title{\vspace{-2em}One World Turn, Two Representation Turns:\\Integral Periods in Predictive Transformers}
+\author{TOPO-PILOT \quad $\cdot$ \quad Independent topology study}
+\date{}
+\begin{document}
+\maketitle
+\input{abstract.tex}
+\section{Which turn survives prediction?}
+A walker moves on a cylinder. A predictor sees noisy symbols, never the walker's position. Suppose a statistical summary of the predictor's states lies on a circle. On travelling once around the world, do we traverse that circle once, twice, or not at all? A second walker on a square may give a similar picture if its sensor treats opposite ends as neighbours.
+
+We ask when learning to predict from partial observations preserves, distorts or erases latent topology. We narrow preservation to a test of one integral class. For evaluation alone, we observe the latent column at the end of each history. Averaging a chosen response at each column gives a profile with a physical order inherited from the world. At scales where adjacent columns map to neighbours, we evaluate every integral first cohomology class of a representation complex on that marked circuit. Primitive transport means a unit period is possible. Double transport means two is possible and one is not. Neither implies a faithful copy of the entire space.
+
+Our main result computes this distinction when the metric has two bands of short edges, near the diagonal and near antipodal pairs. It gives a sharp threshold for a fundamental signal mixed with its second harmonic, including a regime where first homology is infinite cyclic but the marked class is twice a generator. The empirical test asks whether changing only the prediction target moves a trained representation into that regime. We test the complete last normalized state separately from the two directions that drive a specified part of the logits.
+
+\section{The comparison map}
+\paragraph{World.}
+Give the cylinder the product cell structure $C_n\times I$, where $C_n$ is a polygonal circle and $I$ a subdivided interval. The square has $I'\times I$ instead, with $I'$ a path on $n$ vertices. The walk uses the one-skeleton and holding steps. The filled squares are part of the chosen geometry, not inferred from a transition matrix. The $12\times12$ cylindrical graph has $276-144+1=133$ independent cycles before filling; after filling it has one. Neither this graph nor the filled cylinder is the probability simplex of beliefs. The latter is contractible; a reachable subset need not be.
+
+\paragraph{Observation channel.}
+Let $H$ be a finite observation history, $X$ the current horizontal index, and $Y$ the current vertical index. Fix the walk, prior, observation channel and time. Define
+\[
+  Lf(x)=\sum_h \Pr(H=h\mid X=x) f(h).
+\]
+The vertical coordinate is integrated out according to its conditional law. The operator depends on the experiment. A realization of $X=x$ need not pick any particular history or activation. A one-hot statistic has discrete range while its conditional mean can trace a polygon. Conversely, equiprobable opposite vectors at each site can have constant mean while retaining position-dependent directions in their second moments. All empirical topology here is topology of these \emph{conditional means}, not of a raw activation cloud.
+
+\paragraph{Prediction.}
+Let $g(x)$ be the law of a future observation given $X=x$, assuming that observation is independent of $H$ given $X$. With conditional expectation $L^*$ in the opposite direction (the adjoint for the probability-weighted inner products), the Bayes target is $q=L^*g$. Histories are predictively equivalent if $q(h)=q(h')$. Their posterior laws may differ. In particular, $Lq=LL^*g$ is a smoothed target, not $g$ itself. For targets depending also on $Y$, use the full endpoint in the inner expectation and average over $Y$ afterwards. An internal state $f(H)$ need not factor through this predictive quotient, even at zero excess risk.
+
+\paragraph{Marking a Rips complex.}
+Write $z_x=Lf(x)$ and $D_{ij}=\|z_i-z_j\|_2$. Use the closed Vietoris--Rips complex $K_r$ on the $n$ labels at distance at most $r$, retaining repeated points as separate tags. Repeated tags span simplices and have identical neighbours; identifying them is a homotopy equivalence by contiguity. At $r\ge r_0=\max_x D_{x,x+1}$, indices modulo $n$, the vertex assignment induces a simplicial map $C_n\to K_r$. Compose with the cylinder projection, a homotopy equivalence onto the spine. Write $\gamma$ for the image of the oriented circuit. Set
+\[
+  \ccd_r=\{\langle u,\gamma\rangle:u\in H^1(K_r;\Z)\}=d_r\Z,\qquad d_r\ge0.
+\]
+This is the image of pullback to the spine. Equivalently $d_r$ is the gcd of the coordinates of $[\gamma]$ in free homology. Zero permits torsion in general. Before $r_0$ this map is undefined. A circular coordinate with winding one on the marked cycle exists precisely when $d_r=1$, by the classification of maps to $S^1$ up to homotopy. This concerns continuous coordinates, not linear decoding. On the square no such circuit is specified by the geometry; we label any artificial closure explicitly.
+
+If $r\le t$ are eligible then $\ccd_t\subseteq\ccd_r$ by restriction. With $D_{\max}=\max D_{ij}>0$, record $W_j=D_{\max}^{-1}\int_{r_0}^{D_{\max}}\mathbf1\{d_r=j\}\,dr$ for $j=1,2$. Put both widths zero for a constant cloud. If two labelled distance matrices differ entrywise by at most $\delta$, a constant period on $[l,u)$ for one persists at least on $[l+\delta,u-\delta)$ for the other: the middle complex lies between two complexes with the same marked image. This requires matched labels. It says nothing about sampling error unless such a bound is available.
+
+\section{A second band changes the integral image}
+For $2m$ cyclic labels ($m\ge4$), let $K(a,b)$ be the flag complex with allowed cyclic distances
+\[
+ \{1,\ldots,a\}\ \cup\ \{m-b,\ldots,m\},\quad
+ 1\le a<m,\quad -1\le b\le a,\quad a+b<m .
+\]
+Here $b=-1$ means no second band; $b=0$ adds only the antipodal edges.
+\begin{theorem}[Two-band calculation]\label{th:band}
+The pair $(H_1(K(a,b);\Z),d)$ is as follows. In every other case it is $(0,0)$.
+\[
+\begin{array}{lll}
+ b=-1,&3a<2m &: (\Z,1),\\
+ b=0,&2a<m &: (\Z^{m+1},1),\\
+ b\ge1,&2a+b<m &: (\Z,2).
+\end{array}
+\]
+In particular, isolated antipodal matches need not make the physical circuit divisible. The adjacent long edges are essential.
+\end{theorem}
+\begin{proof}
+Work with edge paths modulo triangle boundaries and backtracking. Every short edge of positive length $s\le a$ can be subdivided into $s$ unit steps by triangles, and likewise in reverse. With only short edges the circuit therefore generates. For $3a<2m$ the signed short increments sum to zero around every triangle and give winding one on the circuit after division by $2m$; every cycle has integral winding. For $3a\ge2m$ three positive lengths at most $a$ summing to $2m$ give a triangle killing the generator.
+
+When $b=0$ and $2a<m$, no triangle uses an antipodal edge. The $m$ additional edges freely add $m$ generators and leave the original one primitive. If $2a\ge m$, write $m=s+t$ with $1\le s,t\le a$. The antipodal edge can be replaced by either consecutive semicircle using a triangle and short subdivisions. Their difference kills the original circuit.
+
+For $b\ge1$ retain the unit edges and rungs $x\leftrightarrow x+m$. Each long edge of length $m-j$ with $1\le j\le b$ equals a rung followed by $j$ backward steps, by a triangle since $j\le a$. Each ladder square on consecutive unit edges and two rungs is filled by triangles using a length $m-1$ diagonal. Thus paths on the retained edges can slide rungs past unit steps and cancel successive rung pairs. At a fixed basepoint any loop reduces to a multiple of the walk $P$ of $m$ forward units followed by one rung: after sliding all rungs to the end, total signed unit displacement must be a multiple of $m$, and the parity of that multiple fixes the remaining rung. In particular $[\gamma]=2[P]$.
+
+For $2a+b<m$, assign a signed increment equal to the short displacement on a short edge, zero on a rung, and $-j$ for a positive $m-j$ step (opposite signs on reversal). A triangle with an even number of long edges has increment sum divisible by $2m$ and absolute value at most $3a<2m$. With an odd number, the sum would be $m$ modulo $2m$ and has absolute value at most $2a+b<m$, impossible. Cycle sums are multiples of $m$; division by $m$ gives an integral homomorphism taking $P$ to one. This proves the third row. Finally if $2a+b\ge m$, choose $s+t=m-b$ with $1\le s,t\le a$ (the gap condition gives $m-b>a$). The two short steps and the reverse $m-b$ edge bound a triangle that reduces to a semicircle and a rung. It kills $P$.
+\end{proof}
+
+\begin{cor}[A harmonic threshold]\label{cor:phase}
+For $x\in\Z/12$, let $z_x=(A e^{i\theta_x}, B e^{2i\theta_x})\in\mathbb C^2$, $\theta_x=2\pi x/12$, with $A,B\ge0$ not both zero. Set
+\[
+ h_j=2\sqrt{A^2\sin^2(\pi j/12)+B^2\sin^2(\pi j/6)}.
+\]
+The exact double-period interval is
+\[
+  \left[\max(h_1,h_5,h_6),\ \min(h_3,h_4)\right).
+\]
+It has positive length precisely when $B^2>A^2/\sqrt3$. Every other eligible scale has $d=1$ or $0$.
+\end{cor}
+\begin{proof}
+Squared chord lengths are the values of the concave function $4A^2u+16B^2u(1-u)$ at $u=\sin^2(\pi j/12)$, increasing in index for the argument $u$. Thus every eligible non-complete graph has a prefix and possibly a suffix. The suffix parameter satisfies $b\le a$: for $j\le3$, $h_j\le h_{6-j}$, so a suffix reaching the midpoint gives a complete graph. Apply Theorem~\ref{th:band}. A double period needs $b\ge1$ and $2a+b<6$, i.e., steps $1,5,6$ present and $3,4$ absent, with $2$ optional. Squaring the four relevant comparisons ($h_1\le h_5$), the binding condition is $h_5^2<h_3^2$, equivalently $(2+\sqrt3)A^2+B^2<2A^2+4B^2$; it implies all the others.
+\end{proof}
+A single circle with small neighbourhoods and a two-sheet signal can each have one infinite-cyclic group at a scale. In the latter case the world circuit can map to zero over $\mathbb F_2$ while the circle persists. Conversely, an injective mixed curve with $A>0$ can have a double interval. Divisibility at finite scale need not be exact aliasing.
+
+
+\paragraph{Identical barcodes, different transport.}
+Use six vertices of a regular hexagon twice each. Mark them in orders $0,0,1,1,\ldots,5,5$ and $0,1,\ldots,5,0,1,\ldots,5$. The unlabelled distance matrices agree up to permutation at every scale. Between side and short diagonal the tagged complexes retract to the hexagon. Both circuits exist, with periods one and two respectively. No statistic of the unmarked persistence diagram can distinguish them.
+
+\section{From a channel to a learned state}
+\paragraph{Which harmonics can pass?}
+Under a uniform prior on $\Z/n$, suppose unit shifts on $X$ act by relabelling histories and preserve the joint law. Then $LL^*$ commutes with shifts and acts on $e_k(x)=\exp(2\pi ikx/n)$ by the factor
+$\lambda_k=\|L^*e_k\|_2^2\in[0,1]$, since characters diagonalize shifts and conditional expectation contracts. For probabilities of the form $g=c+U(Ae_1,Be_2)$, with $U$ a real isometry into the zero-sum space, the Bayes profiles satisfy Corollary~\ref{cor:phase} with amplitudes $\lambda_1 A,\lambda_2 B$. If both vanish the cloud is a point. In a fully covariant experiment, relative channel attenuation could thus change the period even at fixed target.
+
+Our Gaussian sensors have exact covariance under \emph{two}-site shifts, not all one-site shifts. We therefore do not plug a scalar attenuation into the threshold as if it were exact. We instead bound the chord error against an ideal two-harmonic template. A separate exact consequence survives: if $\Pr(H\mid X=x)=\Pr(H\mid X=x+6)$, then \emph{all} conditional means agree on antipodes and the world circuit factors through the six-cycle twice. At eligible scales $d$ is even or zero. Folding the observation sensor enforces this for every state statistic. Folding only the prediction target does not: append to a Bayes predictor any history statistic ignored by its head and its risk stays unchanged.
+
+\begin{prop}[Readout transfer]\label{prop:bound}
+Let logits be $W^\top f(H)$ and $B_0$ have orthonormal columns orthogonal to constants. Suppose $M=WB_0$ has full column rank and set $T=(M^\top M)^{-1/2}$. The active projection is onto the column span of $M$. For true and fitted probabilities $q,\widehat q$ bounded entrywise below by $\eta>0$, define
+\[
+ a_x=L(TB_0^\top\log q)(x),\quad
+ \kappa_x=\E[\KL(q\|\widehat q)\mid X=x],\quad
+ \epsilon=\eta^{-1}\|T\|_{\rm op}\max_x\sqrt{2\kappa_x}.
+\]
+If the distances of $a_x$ differ by at most $\delta$ from those of an ideal template with a degree-two interval $[l,u)$, the active profile has degree two on
+$[l+\delta+2\epsilon,u-\delta-2\epsilon)$. At any common eligible \emph{raw} scale $d_{\rm state}$ divides $d_{\rm active}$ when the latter is positive. The same double interval holds for the full state after further trimming each end by the diameter of the complementary mean profile.
+\end{prop}
+\begin{proof}
+$MT$ is an orthonormal frame. Its coordinates on $f$ equal $TB_0^\top\log\widehat q$, since the normalization adds a constant vector to the logits. The log map is $\eta^{-1}$-Lipschitz on the indicated range. Jensen and Pinsker's inequality bound the resulting conditional mean error by $\epsilon$. Pairwise distances thus move by at most $2\epsilon$; the sandwich argument gives the interval. Projection contracts distances and preserves the vertex marking, so the active image ideal is contained in the state ideal. The reverse distance error is at most the stated complementary diameter.
+\end{proof}
+
+The estimate can be vacuous, especially at small $\eta$. We report direct finite-panel chord certificates below, not a claim that the risk estimate alone establishes a period. For observed means let $A,B$ be the RMS lengths of the first two real Fourier components. Equivalently $A=\sqrt2\|\widehat z_1\|_2$ and $B=\sqrt2\|\widehat z_2\|_2$ for Fourier coefficients with a $1/12$ prefactor. Define
+\[
+ \delta=\max_{x,j}|D_{x,x+j}-h_j|,\qquad
+ W_2\ \ge\ \frac{\big[\min(h_3,h_4)-\max(h_1,h_5,h_6)-2\delta\big]_+}{D_{\max}} .
+\]
+The energy ratio alone is insufficient: ellipticity, non-orthogonal components and other harmonics enter $\delta$.
+
+\section{A controlled forecasting task}
+\paragraph{Walk and histories.}
+We reuse the model and lattice infrastructure of TOPO-PILOT, leaving its earlier study unchanged. On a $12\times12$ grid choose stay, left, right, up or down equiprobably. A rejected boundary move stays put. Only the cylindrical column wraps. This kernel is symmetric, so uniform is stationary and a reversed walk samples past locations given an endpoint. Observations $(a,b)\in\{0,\ldots,5\}^2$ have probability proportional to
+\[
+ \exp\!\left[-\frac{\operatorname{wrap}(x-2a-\frac12)^2+
+ (y-2b-\frac12)^2}{2(1.25)^2}\right],
+\]
+with horizontal wrap modulo 12 into $[-6,6)$. We use the same sensor on the square. Thus the square breaks the physical seam while retaining a sensor that favours it. We integrate over $Y$ by drawing it uniformly at each endpoint.
+
+\paragraph{A future observation with controllable aliasing.}
+After 32 history tokens the walker takes one more step to column $x'$. A special future sensor draws $(a,b)$ with probability
+\[
+ \frac{1+0.8\cos(2\pi k x'/12-2\pi a/6)}{36}.
+\]
+We integrate over this step and the endpoint posterior by exact model-based filtering (floating point) and minimize cross-entropy against the resulting soft targets at the last position. This is supervised distillation of a future-symbol law, not ordinary next-token training. The output's first Fourier mode in $a$ is used in \emph{both} tasks. The physical frequency $k$ changes.
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule Arm & World & History sensor & Future frequency \\
+\midrule C1 & Cylinder & Gaussian & 1 \\
+C2 & Cylinder & Gaussian & 2 \\
+F2 & Cylinder & Gaussian averaged over $x,x+6$ & 2 \\
+S1 & Square & Same Gaussian as C1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Within seed, C1 and C2 share identical training histories, initial weights, arbitrary symbol permutation and minibatch indices. Their history channels are identical. The second target is unchanged by an antipodal shift of the walk and the corresponding relabelling of histories. Unlike F2, C2 still permits ordinary position information in its input. For S1 the cyclic closing edge would cross two disconnected ends of a row; any reported period there refers solely to the artificial closure.
+
+\paragraph{Readout and intervention.}
+Our state is the 128-vector just after final layer normalization. Use $B_0$ with columns proportional to $\cos(2\pi a/6)$ and $\sin(2\pi a/6)$, repeated over $b$. The active projection in Proposition~\ref{prop:bound} uses the learned output matrix in canonical token order. This is an output-defined subspace, not an unsupervised discovery. The complement need not be invisible to other logits. Euclidean measurements depend on parametrization even when forecasts agree.
+
+For each history ending at $x$, take an independent donor at $x+s$ from the other panel. Replace the active, complementary or entire state after normalization. Measure mean cross-entropy against the recipient's exact target and subtract the cost of an independent same-column donor. Call the difference $J_s$, averaging $s=\pm3$ for a quarter turn. This is a last-layer test; projected edits need not lie on the learned manifold.
+\begin{prop}[A symmetry control]\label{prop:swap}
+In the population with uniform columns, write $\bar q=Lq$, $\bar\ell=L(W^\top f)$. For a full swap,
+\[
+ J_s^{\rm full}=\frac1n\sum_x\left\langle\bar q_x,\bar\ell_x-\bar\ell_{x+s}\right\rangle.
+\]
+In C2 and F2, $J_6^{\rm full}=0$ for \emph{every} predictor. The active-swap contrast has the same target-linear term as the full swap in the four new arms, but its log-normalizers need not cancel.
+\end{prop}
+\begin{proof}
+For full swaps donor logits and target are conditionally independent given the recipient column. Translating a uniform donor index does not change the average log-normalizer. In C2 and F2 the half-turn symmetry gives $\bar q_x=\bar q_{x+6}$, hence the zero. For projected swaps first center logits over the vocabulary, leaving the loss unchanged. Every target minus uniform lies in the span of $B_0$. The complementary state contributes nothing to its inner product with centered logits, proving the last statement.
+\end{proof}
+The null contrast by itself is consequently weak evidence. We ask for a non-negligible quarter-turn effect alongside it and report complementary swaps. A successful contrast does not show that a topological class itself is a necessary computational resource.
+
+\paragraph{Pre-specified decisions.}
+We froze the protocol locally before training (Appendix~\ref{app:protocol}). Each criterion must hold separately on all three matched seeds and both panels, with no vote across histories. We predict that switching C1 to C2 changes the active profile from primitive to double and test whether the same happens in the whole state. This is a prediction about training, not an implication of Bayes optimality. Each panel contains 512 independent histories per endpoint column. We also reuse four archived ordinary next-token fits as a separate descriptive comparison.
+
+
+\section{What changed under training?}
+\begin{figure}[t]
+\centering\includegraphics[width=.94\linewidth]{paths.pdf}
+\caption{Active conditional means, seed 92701, first panel. Numbers are endpoint columns. Coordinates use the polar orthonormalization of the two readout vectors; we center and rescale for display. The second traverse in C2 nearly retraces the first. The dashed grey seam in S1 has no physical edge. None of these plots is a sample of individual history states.}\label{fig:path}
+\end{figure}
+\paragraph{Changing only the target.}
+Every C1 full state profile has a primitive interval and no double interval. In C2 the situation reverses (Table~\ref{tab:width}). The C1 and C2 active profiles pass the primary criteria, including forecast quality. The trained model reduces KL relative to the uniform forecast by $99.59$--$99.71\%$ in C1 and $93.70$--$95.77\%$ in C2. The whole-state switch passes separately. The measured double interval of the C2 full state spans $0.289$--$0.330$ of its diameter. Trimming the ideal interval by the observed chord error certifies $0.153$--$0.282$ of the diameter in those same panels. These are bounds for the finite profiles, not intervals for a population parameter.
+
+The empirical full-state energy ratios are far below the threshold for C1 ($0.0297$--$0.0321$ to rounding) and far above for C2 ($227$--$419$). These are endpoint tests of the predicted distinction, not an empirical localization of the transition near $1/\sqrt3$. We did not train at intermediate frequencies or mixtures.
+
+\begin{table}[ht]
+\centering\small
+\caption{Widths as fractions of each profile's own diameter. Entries are medians with minima and maxima over three paired seeds and two evaluation panels. Archived fits use four seeds, two per sensor width. Omitted period (one or two) is zero in every cell. S1 uses an artificial closing edge.}\label{tab:width}
+\begin{tabular}{lllll}
+\toprule Arm & Width & Initial state & Trained state & Active plane\\
+\midrule
+C1 &$W_1$& .346 [.264,.420] & .581 [.572,.593] & .582 [.573,.592]\\
+C2 &$W_2$& .000 [.000,.000] & .317 [.289,.330] & .309 [.281,.316]\\
+F2 &$W_2$& .109 [.033,.193] & .296 [.260,.334] & .290 [.249,.340]\\
+S1$^\ast$ &$W_1$& .196 [.158,.228] & .216 [.200,.219] & .218 [.216,.228]\\
+Archived &$W_1$& .375 [.311,.467] & .561 [.535,.574] & .563 [.543,.576]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{No extra primitive interval over all controls.}
+The C1 state improves on initialization, but the gain criterion fails on every panel. The target itself has median $W_1=.588$ against $.581$ in the learned state. In C2 an ordinary sensor and the same untrained network as in C1 supply a primitive profile. The true C2 target has median $W_2=.325$, close to the learned state's $.317$; even the orthogonal complement has $.272$. A simple quantification of phase in a circle is therefore insufficient evidence that training learned the world's primitive class beyond prediction. Nor does a double interval in means imply that individual states have lost all information distinguishing antipodes.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.98\linewidth]{widths.pdf}
+\caption{Matched controls. Points show both panels of each seed; the segment spans the range. Dashed lines mark the $0.10$ width criterion where applicable. The left panel shows $W_1$ only, the right $W_2$ only. Both input controls in C2 retain the \emph{primitive} profile of C1.}\label{fig:controls}
+\end{figure}
+
+\paragraph{Two sources of misleading evidence.}
+In F2 the input sensor already identifies antipodes. The full-state double width after training passes its criterion, but an initial double interval is present too. In S1 both the sensor and the prediction target retain phase information while the walk no longer crosses the seam. Artificially closing the learned row yields median $W_1=.216$ although the square has $H_1=0$. Its last-symbol profile is identical to the matched C1 profile ($.429$ median), because the endpoint sampler and sensor are shared. The history unigram loses its primitive interval on S1. The negative control illustrates why observing the physical seam and comparing the right map matter. We cannot vary the geometry here without changing the transition law at the boundary.
+
+As an order control, 32 permutations per state panel leave each unmarked diagram unchanged. No such permutation gives positive $W_1$ or $W_2$ in the tested arms. This contrasts with an unmarked rational hole occurring over a median fraction $.338$ of diameter in C2 states. Random permutations frequently delay cycle eligibility itself. This is a diagnostic of ordering, not a calibrated significance test.
+
+\paragraph{Ordinary forecasting.}
+Four archived next-token transformers also show a primitive profile, but the corresponding ideal next-token forecast has median $W_1=.566$ and the learned state $.561$. These models use broader sensors and another training schedule. Their role is to check whether a primitive result is confined to the explicitly harmonic targets; they do not test a target switch.
+
+\begin{table}[ht]
+\centering\small
+\caption{Excess predictive cost (nats) over a same-column independent donor. Medians across the six panels per arm. The whole-state and complementary interventions are controls, not additive decompositions of the active contrast.}\label{tab:swap}
+\begin{tabular}{lrr rr rr}
+\toprule &\multicolumn{2}{c}{Active} &\multicolumn{2}{c}{Whole}&\multicolumn{2}{c}{Complement}\\
+& $J_3$ & $J_6$ & $J_3$ & $J_6$ & $J_3$ & $J_6$ \\
+\midrule
+C1 & .2533 & .4830 & .2364 & .4733 & .0171 & .0104 \\
+C2 & .1109 & $-.0007$ & .1053 & $-.0007$ & .0050 & $-.00005$ \\
+F2 & .0523 & $-.0009$ & .0489 & $-.0009$ & .0031 & $-.00006$ \\
+S1 & .2788 & .5229 & .2579 & .5095 & .0210 & .0136 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the head uses.}
+Replacing the active coordinates by a half-turn donor costs at least $.482$ nat on C1. On C2 the cost is between $-.00174$ and $.00063$ nat, whereas a quarter turn costs $.108$--$.112$ nat. The functional contrast passes. Proposition~\ref{prop:swap} limits its interpretation: the C2 null is automatic for a full swap and the target-linear part of an active one. In S1 the cost also depends on the shift although no world cycle exists. These experiments link the measured profile to a prediction-sensitive part of the state. They do not establish that predictions require the network to compute a loop or rule out a lookup-like implementation.
+
+\section{Closest precedents and scope}
+Integral cocycles have long supplied circle-valued coordinates \cite{circ}. Adamaszek \cite{power} computed homotopy types of clique complexes of cycle powers, and Adamaszek and Adams \cite{rips} studied Rips complexes of the circle via cyclic graphs. The first row of Theorem~\ref{th:band} is elementary and already follows at the group level from cycle powers. Our second band need not be an interval of neighbours in world order. The additional calculation is where the marked circuit changes from primitive to twice a generator and where the latter disappears. Perea and Harer \cite{ph} link Fourier decompositions of sliding-window curves to persistence. We do not claim novelty for detecting Fourier periodicity or for the two-harmonic embedding.
+
+Bauer et al.\ \cite{cycling} classify recurrent motions using algebraic topology. Hien \cite{hien} constructs cycles by following an ordered point cloud and closing at a short edge, with a chain map from a distance filtration. The marked path itself therefore has a close precedent. Here the order comes from a latent spine rather than sample time. The integer image of its entire circuit is the object of the band calculation. Yoon et al.\ \cite{bars,neural} compare features across systems using dissimilarities and persistent extensions. We instead know an experimental labelling and ask about an integral multiplicity, not a correspondence inferred from cross-system distance.
+
+Networks trained on partially observed processes can encode belief geometry \cite{shai,piotr}. Wurgaft et al.\ \cite{wur} connect paths on representation manifolds to output paths, including a cylinder; Brenner et al.\ \cite{bren} identify a predictive computation in grid walks. Our experiments cannot establish a new general mechanism for world models. They isolate a target switch on identical inputs and test the marked integral image that the theory distinguishes. We neither train with a topological loss nor add a topology-aware architecture \cite{tdl}. In contrast to model classes constraining layer dimension to track topological change \cite{ren}, we study an externally indexed response of a fixed-width transformer.
+
+\section{Limitations and conclusion}
+The 12 sites, uniform vertical average and final-layer mean profiles are deliberate restrictions. Other conditionings could change both widths and period. A pointwise history cloud, a distribution-valued embedding and a conditional mean need not share topology. Repeated panels assess Monte Carlo sensitivity; only three independent matched training seeds were used. The ideal chord guarantee is deterministic and conditional. The symbol channel is fairly informative, the main targets deliberately encode a harmonic, and the measured endpoints are far from the theoretical phase boundary. There is no claim of a general law for language models. Priority for the precise two-band statement merits specialist verification, especially against work on clique complexes of circulants.
+
+One turn of the hidden cylinder has two different, experimentally reproducible images in the same trained architecture. The standard and aliased objectives select different periods even with identical histories. The appropriate comparison is with the image of the physical class and with the forecast itself. Here the forecast already accounts for the qualitative distinction; this study does not establish recovery of latent topology beyond the task.
+
+\appendix
+\section{Protocol and replication}\label{app:protocol}
+\paragraph{Scope and provenance.}
+The separate TPA-1 protocol, copied network and four inherited weight files were locally hashed before any new model training; the training script was hashed before the first optimizer update, and the evaluation code before panel inference. These are audit records, not external registration. We used two linked arrays: the controlled task family and the held-out profile/readout analysis with archived controls. The earlier TOPO-PILOT manuscript on direction and uncertainty is unchanged. No earlier model was retrained. The final study does not pool evidence from earlier intervention experiments. This working manuscript was prepared with AI assistance in research, coding, analysis and writing; it has not received external peer review.
+
+\paragraph{Optimization.}
+We use the existing four-block, four-head, width-128 pre-normalized causal decoder, learned positions, GELU feedforward width 512, no dropout and an untied bias-free 36-symbol head. Each arm uses 32,768 independent histories and 800 AdamW steps with batch size 32 sampled with replacement. The learning rate rises linearly for 80 steps to $.001$ then follows a cosine decay. Weight decay $.1$ applies to non-embedding matrices, including the output; gradients are clipped to norm 1. Seeds 92701--92703 set initialization, token permutation, training data and batches by fixed offsets as recorded in code. The decoder's labels are permuted internally and converted back to canonical order before computing the target loss. We check symbol order and cross-entropy conventions before training and reconstruct the logits from weights and normalized activations in all evaluations. No run was selected or repeated. Archived models use original labels, logits returned to canonical order, $\sigma=1.75$ or 2, and predict the ordinary next Gaussian observation.
+
+\paragraph{Decisions.}
+Each line below is required for every paired seed on both independent held-out panels. One panel also serves as the other's donor, so contrasts are not independent. We count no history-level significance tests.
+\begin{itemize}
+\item Primary: active $W_1(\mathrm{C1}), W_2(\mathrm{C2})$ and the C2-minus-C1 active $W_2$ difference all at least $.10$, with at least 50\% reduction of KL relative to a uniform forecast for both arms. Passed.
+\item State: full-state C2 $W_2$ and its difference from C1 both at least $.10$. Passed. Fold: F2 state $W_2\ge .10$. Passed.
+\item Gain: C1 full state $W_1$ at least $.05$ above each of initial state, last one-hot, unigram and true target. Failed.
+\item Use: C1 active $J_6\ge .01$, C2 active $J_3\ge .005$, and $|J_6|\le .25 J_3$ for C2. Passed.
+\end{itemize}
+
+\paragraph{Computing integral periods.}
+At each new edge introduce a free integral variable. When a triangle closes, its signed sum is one homogeneous relation in the remaining free variables. Unimodular B\'ezout operations send it to a single pivot; eliminate that variable. Thus every surviving cocycle is parametrized over the integers, without rounding rational solutions to a sublattice. Coboundaries vanish on $\gamma$. The gcd of its evaluation coefficients gives $d$. Tied edge lengths are processed together before reporting the next event. Integer elimination is exact for the event order of the computed floating-point distances.
+
+A separate checker uses the path $0,\ldots,11$ as a spanning tree at eligible scales, deletes its edge coordinates and forms the triangle relations. If appending the closing edge does not increase rank then $d=0$. Otherwise $d$ is the ratio of torsion orders after and before appending, by Smith form: quotienting a finitely generated group by an element of infinite order retains its old torsion and multiplies its order by the content in the free quotient. We checked both endpoints of every constant eligible degree segment over 288 non-permuted profiles (1,074 checks; some matrices recur). Nesting fixes intervening degrees. Recomputed swap and fit statistics agree. The two-band formula was checked on 455 graphs with $4\le m\le15$ and the chord criterion on 602 exact squared-distance orderings. These finite checks complement the proofs.
+
+\paragraph{Reproduction.}
+The accompanying archive contains scripts, seeds, all 16 weight sets, per-panel event tables, training logs and the locked protocol. No further fit is needed for an evaluation replay. See the README for clean-directory instructions and the scope of the simulation review.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{circ} V. de Silva and M. Vejdemo-Johansson. Persistent cohomology and circular coordinates. \emph{SoCG}, 2009. \href{https://arxiv.org/abs/0905.4887}{arXiv:0905.4887}.
+\bibitem{power} M. Adamaszek. Clique complexes and graph powers. \href{https://arxiv.org/abs/1104.0433}{arXiv:1104.0433}, 2011.
+\bibitem{rips} M. Adamaszek and H. Adams. The Vietoris--Rips complexes of a circle. \emph{Pacific J. Math.} 290(1), 1--40, 2017. \href{https://arxiv.org/abs/1503.03669}{arXiv:1503.03669}.
+\bibitem{ph} J. Perea and J. Harer. Sliding windows and persistence: An application of topological methods to signal analysis. \href{https://arxiv.org/abs/1307.6188}{arXiv:1307.6188}, 2013.
+\bibitem{cycling} U. Bauer, D. Hien, O. Junge, K. Mischaikow. Cycling signatures: Identifying cycling motions in time series using algebraic topology. \emph{J. Comput. Dyn.} \href{https://doi.org/10.3934/jcd.2025007}{10.3934/jcd.2025007}.
+\bibitem{hien} D. Hien. Distance matrices of ordered point clouds and their persistent homology. \emph{J. Appl. Comput. Topol.} 10, 33, 2026. \href{https://doi.org/10.1007/s41468-026-00261-z}{10.1007/s41468-026-00261-z}.
+\bibitem{bars} I. H. R. Yoon, R. Ghrist, C. Giusti. Persistent extension and analogous bars: Data-induced relations between persistence barcodes. \href{https://arxiv.org/abs/2201.05190}{arXiv:2201.05190}, 2022.
+\bibitem{neural} I. H. R. Yoon et al. Tracking the topology of neural manifolds across populations. \emph{PNAS} 121(46), e2407997121, 2024. \href{https://arxiv.org/abs/2503.20629}{arXiv:2503.20629}.
+\bibitem{shai} A. S. Shai et al. Transformers represent belief state geometry in their residual stream. \href{https://proceedings.neurips.cc/paper_files/paper/2024/hash/8936fa1691764912d9519e1b5673ea66-Abstract-Conference.html}{NeurIPS}, 2024.
+\bibitem{piotr} M. Piotrowski, P. M. Riechers, D. Filan, A. Shai. Constrained belief updates explain geometric structures in transformer representations. \href{https://proceedings.mlr.press/v267/piotrowski25a.html}{ICML}, 2025.
+\bibitem{wur} D. Wurgaft et al. Manifold steering reveals the shared geometry of neural network representation and behavior. \href{https://arxiv.org/abs/2605.05115}{arXiv:2605.05115}, 2026.
+\bibitem{bren} S. Brenner, T. R. Kn\"osche, N. Scherf. Emergent world models in grid walkers: An exactly solvable case study. \href{https://arxiv.org/abs/2603.16689v3}{arXiv:2603.16689v3}, 2026.
+\bibitem{tdl} A. Zia et al. Topological deep learning: A review of an emerging paradigm. \href{https://arxiv.org/abs/2302.03836}{arXiv:2302.03836}, 2023.
+\bibitem{ren} J. Ren and L.-H. Lim. Low-dimensional topology of deep neural networks. \href{https://proceedings.mlr.press/v306/ren26g.html}{ICML}, 2026.
+\end{thebibliography}
+\end{document}

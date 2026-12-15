@@ -1,0 +1,12 @@
+92701C1 verified: paired swaps, relative KL, 18 marked profiles; 68 Smith cross-checks
+92701C2 verified: paired swaps, relative KL, 18 marked profiles; 68 Smith cross-checks
+92701F2 verified: paired swaps, relative KL, 18 marked profiles; 66 Smith cross-checks
+92701S1 verified: paired swaps, relative KL, 18 marked profiles; 60 Smith cross-checks
+92702C1 verified: paired swaps, relative KL, 18 marked profiles; 68 Smith cross-checks
+92702C2 verified: paired swaps, relative KL, 18 marked profiles; 68 Smith cross-checks
+92702F2 verified: paired swaps, relative KL, 18 marked profiles; 67 Smith cross-checks
+92702S1 verified: paired swaps, relative KL, 18 marked profiles; 60 Smith cross-checks
+92703C1 verified: paired swaps, relative KL, 18 marked profiles; 68 Smith cross-checks
+92703C2 verified: paired swaps, relative KL, 18 marked profiles; 68 Smith cross-checks
+92703F2 verified: paired swaps, relative KL, 18 marked profiles; 68 Smith cross-checks
+92703S1 verified: paired swaps, relative KL, 18 marked profiles; 60 Smith cross-checks

@@ -1,0 +1,212 @@
+Running audit/verify_tables.py
+PASS: same leading class at mid-lifetime and higher mapped output score on 24/24 panels.
+PASS: 12/12 beat Bayes-4, 6/12 beat Bayes-8. The unordered control reverses rank on 4/4 cohorts.
+PASS: separate stored-phase comparison. These checks test summaries, not the underlying data.
+Running -m unittest discover -s standalone
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.221s
+
+OK
+Running -m unittest test_review
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.050s
+
+OK
+Running standalone/replay_holdout.py
+PASS: local commitment, file hashes, draw, order digests, recomputed scores and intervals
+Decision: supported
+620611 S 0.026879 primary lower d 1.6030461151421956e-07 G 0.00032818738637461657
+620612 S 0.022786 primary lower d 1.32378569932856e-07 G 0.0003323610058913952
+620613 S 0.027067 primary lower d 1.5704087256830804e-07 G 0.0003250676041521739
+Running oracle_design.py
+Reproduced oracle_design.json
+Running matched.py
+Reproduced matched.json
+Running bridge/bridge_verify.py bridge
+PASS 393 values checked in 9 models
+Running bridge/bridge_verify.py bridge/fresh
+PASS 351 values checked in 9 models
+Running internal/check_tables.py
+Exchange study: share of the response carried by the code
+model  K=3 GLS (registered)  K=1 GLS  K=2 GLS  K=3 Euclid  visible  null-space
+1729   0.851                 0.938    0.844    0.907       1.036    -0.185
+2718   0.854                 0.941    0.850    0.923       1.048    -0.195
+3141   0.856                 0.943    0.842    0.927       0.958    -0.102
+
+Final study: registered response of the radius arm and its raw-order reproduction
+model   registered A   interval              reproduced (raw order)   corrected A   entropy order   retained
+620301  -0.0088        [-0.0130, -0.0046]    -0.0088                  0.4760        0.9997          0.932
+620302  +0.0281        [+0.0240, +0.0323]    +0.0281                  0.4745        1.0000          0.948
+620303  +0.0385        [+0.0346, +0.0423]    +0.0385                  0.4700        0.9998          0.945
+620611  no eligible history (coverage 0.0)
+620612  no eligible history (coverage 0.0)
+620613  no eligible history (coverage 0.0)
+620621  +0.0209        [+0.0137, +0.0281]    +0.0209                  0.5295        0.9993          0.895
+620622  +0.0205        [+0.0164, +0.0245]    +0.0205                  0.5517        0.9998          0.929
+620623  +0.0009        [-0.0036, +0.0054]    +0.0009                  0.5565        0.9998          0.951
+
+PASS
+Running internal/theory_checks.py
+ok   both examples have M1 = 0.5
+ok   their entropies are 0.693 and 1.789 nats
+ok   uniform and two opposite point masses both have M1 = 0
+ok   the tilt with M1 = 0.5 has entropy 2.217, above both examples
+ok   no distribution with the same first moment has larger entropy (2,000 perturbations)
+ok   the emission normaliser along the periodic axis is the same for every cell
+ok   eigenvalues of the walk: lambda_k = 1 - (1 - s)(1 - cos(k theta))/2
+ok   e_1 lies in the span of the modes 1 and 7
+ok   A = 0.76394, |B| = 0.001192
+ok   reconstruction error bound |B|/A = 0.00156
+ok   z1 = A M1 + (complex B) M7 for 200 random beliefs
+ok   M1 = (z2 - lambda7 z1) / [A (lambda1 - lambda7)] for 200 random beliefs
+ok   six column probabilities: five free values against eleven of the belief
+ok   open-loop column forecasts see 5 belief dimensions at one step and 9 over all horizons
+ok   lambda_3 = lambda_9, and the moment M6 enters no column forecast
+ok   two opposite cells with masses 0.75 and 0.25 have M1 = 0.5 and attain H = h2(0.75) = 0.5623
+ok   H >= h2((1 + r)/2) for 5,000 random distributions
+ok   dH = -Cov_p(z, dz)
+ok   a uniform scaling of the logits lowers the entropy
+ok   dz/d(eps) = v - rho z_c under the final normalisation
+ok   shares of complementary projectors sum to one
+ok   the share is linear in the projector
+
+PASS
+Running internal/identification_checks.py
+ok   Original: e_j lies in the span of the modes j and j + 6, for j = 0..5
+ok   Original: Z_1 = alpha_1 M_1 + i alpha_7 M_7 with real alpha_1 = 0.763943, alpha_7 = 0.001192
+ok   Original: without the offset 0.5 the coefficients carry the phase exp(-i pi/12) and are not real
+ok   Original: |Z_1/alpha_1 - M_1| <= |alpha_7|/alpha_1 = 0.001560 (largest of 300 beliefs 0.001553)
+ok   Original: the joint forecast is a distribution and contains both single-time forecasts
+ok   Original: identified coordinates of the belief: next observation 5, all single-time forecasts 9, joint two-step forecast 11 of 11; rank of the joint operator 12 of 12
+ok   Original: Z_j1j2 = lambda_m P M_m + lambda_(m+6) R M_(m+6) with m = j1 + j2
+ok   Original: lambda_m differs from lambda_(m+6) for m = 1, 2, so two horizons separate M_m and M_(m+6)
+ok   Original: M_6 enters the joint coefficient (1, -1) with weight s c_1 c_7 (lambda_1 - lambda_7), |.| = 5.26e-04
+ok   Original: lambda_3 = lambda_9 and the joint coefficient (1, 2) has |P| = 0.2741, |R| = 1.21e-02
+ok   Original: single-time forecasts see one real combination of M_3 and nothing of M_6
+ok   Original: from every cell the six column distances are 0.5, 1.5, ..., 5.5, each once
+ok   Original: D(t) E_x has the monomial entries t^(r(r+1)/2) with t = exp(-1/sigma^2); T_x = (1 - 2p) I + p A, p = 0.2000
+ok   Original: at t = 0 the minor of the twelve ordered adjacent pairs is p I
+ok   Original: the twelve adjacent-pair probabilities alone determine the belief (smallest singular value of the minor 9.4e-04)
+ok   Original: the checkerboard and the period-four vector are invisible to every single-time forecast; horizons one and two reach rank 10
+ok   Original: joint operator on zero-sum differences: singular values from 0.651 down to 9.98e-04, condition number 6.5e+02
+ok   Original: 300 random beliefs recovered from their joint forecasts, largest error 1.7e-14
+ok   Original: a change of M_6 alone is invisible to every single-time forecast and visible in the joint one (largest change 7.8e-05 for a belief change of 0.083 per cell)
+ok   Wider: e_j lies in the span of the modes j and j + 6, for j = 0..5
+ok   Wider: Z_1 = alpha_1 M_1 + i alpha_7 M_7 with real alpha_1 = 0.622731, alpha_7 = 0.000030
+ok   Wider: without the offset 0.5 the coefficients carry the phase exp(-i pi/12) and are not real
+ok   Wider: |Z_1/alpha_1 - M_1| <= |alpha_7|/alpha_1 = 0.000048 (largest of 300 beliefs 0.000047)
+ok   Wider: the joint forecast is a distribution and contains both single-time forecasts
+ok   Wider: identified coordinates of the belief: next observation 5, all single-time forecasts 9, joint two-step forecast 11 of 11; rank of the joint operator 12 of 12
+ok   Wider: Z_j1j2 = lambda_m P M_m + lambda_(m+6) R M_(m+6) with m = j1 + j2
+ok   Wider: lambda_m differs from lambda_(m+6) for m = 1, 2, so two horizons separate M_m and M_(m+6)
+ok   Wider: M_6 enters the joint coefficient (1, -1) with weight s c_1 c_7 (lambda_1 - lambda_7), |.| = 1.07e-05
+ok   Wider: lambda_3 = lambda_9 and the joint coefficient (1, 2) has |P| = 0.0980, |R| = 2.87e-04
+ok   Wider: single-time forecasts see one real combination of M_3 and nothing of M_6
+ok   Wider: from every cell the six column distances are 0.5, 1.5, ..., 5.5, each once
+ok   Wider: D(t) E_x has the monomial entries t^(r(r+1)/2) with t = exp(-1/sigma^2); T_x = (1 - 2p) I + p A, p = 0.2000
+ok   Wider: at t = 0 the minor of the twelve ordered adjacent pairs is p I
+ok   Wider: the twelve adjacent-pair probabilities alone determine the belief (smallest singular value of the minor 1.5e-05)
+ok   Wider: the checkerboard and the period-four vector are invisible to every single-time forecast; horizons one and two reach rank 10
+ok   Wider: joint operator on zero-sum differences: singular values from 0.502 down to 1.52e-05, condition number 3.3e+04
+ok   Wider: 300 random beliefs recovered from their joint forecasts, largest error 8.0e-13
+ok   Wider: a change of M_6 alone is invisible to every single-time forecast and visible in the joint one (largest change 1.2e-06 for a belief change of 0.083 per cell)
+ok   Slow walk: e_j lies in the span of the modes j and j + 6, for j = 0..5
+ok   Slow walk: Z_1 = alpha_1 M_1 + i alpha_7 M_7 with real alpha_1 = 0.798189, alpha_7 = 0.003968
+ok   Slow walk: without the offset 0.5 the coefficients carry the phase exp(-i pi/12) and are not real
+ok   Slow walk: |Z_1/alpha_1 - M_1| <= |alpha_7|/alpha_1 = 0.004972 (largest of 300 beliefs 0.004875)
+ok   Slow walk: the joint forecast is a distribution and contains both single-time forecasts
+ok   Slow walk: identified coordinates of the belief: next observation 5, all single-time forecasts 9, joint two-step forecast 11 of 11; rank of the joint operator 12 of 12
+ok   Slow walk: Z_j1j2 = lambda_m P M_m + lambda_(m+6) R M_(m+6) with m = j1 + j2
+ok   Slow walk: lambda_m differs from lambda_(m+6) for m = 1, 2, so two horizons separate M_m and M_(m+6)
+ok   Slow walk: M_6 enters the joint coefficient (1, -1) with weight s c_1 c_7 (lambda_1 - lambda_7), |.| = 4.56e-04
+ok   Slow walk: lambda_3 = lambda_9 and the joint coefficient (1, 2) has |P| = 0.3283, |R| = 2.49e-02
+ok   Slow walk: single-time forecasts see one real combination of M_3 and nothing of M_6
+ok   Slow walk: from every cell the six column distances are 0.5, 1.5, ..., 5.5, each once
+ok   Slow walk: D(t) E_x has the monomial entries t^(r(r+1)/2) with t = exp(-1/sigma^2); T_x = (1 - 2p) I + p A, p = 0.0417
+ok   Slow walk: at t = 0 the minor of the twelve ordered adjacent pairs is p I
+ok   Slow walk: the twelve adjacent-pair probabilities alone determine the belief (smallest singular value of the minor 8.2e-04)
+ok   Slow walk: the checkerboard and the period-four vector are invisible to every single-time forecast; horizons one and two reach rank 10
+ok   Slow walk: joint operator on zero-sum differences: singular values from 0.704 down to 8.66e-04, condition number 8.1e+02
+ok   Slow walk: 300 random beliefs recovered from their joint forecasts, largest error 1.9e-14
+ok   Slow walk: a change of M_6 alone is invisible to every single-time forecast and visible in the joint one (largest change 6.8e-05 for a belief change of 0.083 per cell)
+ok   Noisier: e_j lies in the span of the modes j and j + 6, for j = 0..5
+ok   Noisier: Z_1 = alpha_1 M_1 + i alpha_7 M_7 with real alpha_1 = 0.550395, alpha_7 = 0.000081
+ok   Noisier: without the offset 0.5 the coefficients carry the phase exp(-i pi/12) and are not real
+ok   Noisier: |Z_1/alpha_1 - M_1| <= |alpha_7|/alpha_1 = 0.000147 (largest of 300 beliefs 0.000147)
+ok   Noisier: the joint forecast is a distribution and contains both single-time forecasts
+ok   Noisier: identified coordinates of the belief: next observation 5, all single-time forecasts 9, joint two-step forecast 11 of 11; rank of the joint operator 12 of 12
+ok   Noisier: Z_j1j2 = lambda_m P M_m + lambda_(m+6) R M_(m+6) with m = j1 + j2
+ok   Noisier: lambda_m differs from lambda_(m+6) for m = 1, 2, so two horizons separate M_m and M_(m+6)
+ok   Noisier: M_6 enters the joint coefficient (1, -1) with weight s c_1 c_7 (lambda_1 - lambda_7), |.| = 2.57e-05
+ok   Noisier: lambda_3 = lambda_9 and the joint coefficient (1, 2) has |P| = 0.0512, |R| = 9.62e-05
+ok   Noisier: single-time forecasts see one real combination of M_3 and nothing of M_6
+ok   Noisier: from every cell the six column distances are 0.5, 1.5, ..., 5.5, each once
+ok   Noisier: D(t) E_x has the monomial entries t^(r(r+1)/2) with t = exp(-1/sigma^2); T_x = (1 - 2p) I + p A, p = 0.2000
+ok   Noisier: at t = 0 the minor of the twelve ordered adjacent pairs is p I
+ok   Noisier: the twelve adjacent-pair probabilities alone determine the belief (smallest singular value of the minor 6.8e-06)
+ok   Noisier: the checkerboard and the period-four vector are invisible to every single-time forecast; horizons one and two reach rank 10
+ok   Noisier: joint operator on zero-sum differences: singular values from 0.440 down to 2.14e-05, condition number 2.1e+04
+ok   Noisier: 300 random beliefs recovered from their joint forecasts, largest error 4.5e-13
+ok   Noisier: a change of M_6 alone is invisible to every single-time forecast and visible in the joint one (largest change 1.5e-06 for a belief change of 0.083 per cell)
+ok   Noisiest: e_j lies in the span of the modes j and j + 6, for j = 0..5
+ok   Noisiest: Z_1 = alpha_1 M_1 + i alpha_7 M_7 with real alpha_1 = 0.429783, alpha_7 = 0.000576
+ok   Noisiest: without the offset 0.5 the coefficients carry the phase exp(-i pi/12) and are not real
+ok   Noisiest: |Z_1/alpha_1 - M_1| <= |alpha_7|/alpha_1 = 0.001341 (largest of 300 beliefs 0.001313)
+ok   Noisiest: the joint forecast is a distribution and contains both single-time forecasts
+ok   Noisiest: identified coordinates of the belief: next observation 5, all single-time forecasts 9, joint two-step forecast 11 of 11; rank of the joint operator 12 of 12
+ok   Noisiest: Z_j1j2 = lambda_m P M_m + lambda_(m+6) R M_(m+6) with m = j1 + j2
+ok   Noisiest: lambda_m differs from lambda_(m+6) for m = 1, 2, so two horizons separate M_m and M_(m+6)
+ok   Noisiest: M_6 enters the joint coefficient (1, -1) with weight s c_1 c_7 (lambda_1 - lambda_7), |.| = 1.04e-04
+ok   Noisiest: lambda_3 = lambda_9 and the joint coefficient (1, 2) has |P| = 0.0095, |R| = 6.70e-04
+ok   Noisiest: single-time forecasts see one real combination of M_3 and nothing of M_6
+ok   Noisiest: from every cell the six column distances are 0.5, 1.5, ..., 5.5, each once
+ok   Noisiest: D(t) E_x has the monomial entries t^(r(r+1)/2) with t = exp(-1/sigma^2); T_x = (1 - 2p) I + p A, p = 0.1250
+ok   Noisiest: at t = 0 the minor of the twelve ordered adjacent pairs is p I
+ok   Noisiest: the twelve adjacent-pair probabilities alone determine the belief (smallest singular value of the minor 2.2e-05)
+ok   Noisiest: the checkerboard and the period-four vector are invisible to every single-time forecast; horizons one and two reach rank 10
+ok   Noisiest: joint operator on zero-sum differences: singular values from 0.345 down to 8.51e-05, condition number 4.1e+03
+ok   Noisiest: 300 random beliefs recovered from their joint forecasts, largest error 1.5e-13
+ok   Noisiest: a change of M_6 alone is invisible to every single-time forecast and visible in the joint one (largest change 5.4e-06 for a belief change of 0.083 per cell)
+ok   Original: the article's table row ('0.001560', '1.0e-03', '6.5e+02') matches ('0.001560', '1.0e-03', '6.5e+02')
+ok   Wider: the article's table row ('0.000048', '1.5e-05', '3.3e+04') matches ('0.000048', '1.5e-05', '3.3e+04')
+ok   Slow walk: the article's table row ('0.004972', '8.7e-04', '8.1e+02') matches ('0.004972', '8.7e-04', '8.1e+02')
+ok   Noisier: the article's table row ('0.000147', '2.1e-05', '2.1e+04') matches ('0.000147', '2.1e-05', '2.1e+04')
+ok   Noisiest: the article's table row ('0.001341', '8.5e-05', '4.1e+03') matches ('0.001341', '8.5e-05', '4.1e+03')
+ok   the bound on the error of M_1 is below 0.005 in every environment
+
+environment  sigma  stay  bound on |Z1/a1 - M1|   identified (1 step / single-time / joint)   smallest singular value: 1 step, joint   condition number of the joint operator
+Original    1.25  0.200   0.001560                5 / 9 / 11 of 11                              1.746e-01  9.978e-04              6.53e+02
+Wider       1.75  0.200   0.000048                5 / 9 / 11 of 11                              2.780e-02  1.521e-05              3.30e+04
+Slow walk   1.25  0.833   0.004972                5 / 9 / 11 of 11                              2.667e-01  8.662e-04              8.13e+02
+Noisier     2.00  0.200   0.000147                5 / 9 / 11 of 11                              1.004e-02  2.135e-05              2.06e+04
+Noisiest    2.50  0.500   0.001341                5 / 9 / 11 of 11                              7.802e-03  8.512e-05              4.06e+03
+
+101 checks
+PASS
+Running checkpoints.py
+620611 49152 rows, max absolute difference 4.76837158203125e-06 parameter sha256 c115eead63e2ef97f837c8f885f54e26d3311071446ae71539d4dae01d1eb022
+620612 49152 rows, max absolute difference 5.7220458984375e-06 parameter sha256 2845f196744e66d07af1426b24f6c5707476267d0fb23cb7cb9f708405158eaa
+620613 49152 rows, max absolute difference 4.76837158203125e-06 parameter sha256 9269d966b663a6fc138b8693d37811ae35136d8541b3d8a81c9ff2de91a0b9b3
+Running geometry.py
+Reproduced geometry.json
+Running same_cohort.py
+Traceback (most recent call last):
+  File "legacy/order-study/same_cohort.py", line 16, in <module>
+    from ripser import ripser
+ModuleNotFoundError: No module named 'ripser'
+Traceback (most recent call last):
+  File "legacy/order-study/verify.py", line 87, in <module>
+    main()
+  File "legacy/order-study/verify.py", line 82, in main
+    check_panels()
+  File "legacy/order-study/verify.py", line 47, in check_panels
+    rows = list(csv.reader(io.StringIO(run("same_cohort.py", capture=True))))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "legacy/order-study/verify.py", line 18, in run
+    task = subprocess.run([sys.executable, "-B", *args], cwd=HERE, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[runtime]/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['[runtime]/python', '-B', 'same_cohort.py']' returned non-zero exit status 1.
